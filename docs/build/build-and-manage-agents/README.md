@@ -222,10 +222,13 @@ If **Preview** is disabled, the draft has configuration errors. n8n lists the it
 Publish an agent to make it available to users, channels, and schedules. Only the published version runs in production, so you can keep editing the draft without changing what people see or what your schedules use.
 
 1. Open the agent in the Agent Builder.
-2. Check for errors. If **Publish** is disabled, n8n lists the configuration items you need to resolve.
-3. Select **Publish**.
+2. If the agent uses workflows as tools, publish those workflows first. n8n won't publish the agent until you publish every workflow it uses as a tool, and names the workflows you still need to publish.
+3. Check for errors. If **Publish** is disabled, n8n lists the configuration items you need to resolve.
+4. Select **Publish**.
 
 Publishing takes a snapshot of the current draft and marks it as the active version.
+
+Who can publish depends on the project that owns the agent. In a team project, project admins and editors can publish. In a personal project, only instance owners and admins can publish. Members can't publish agents from their personal project.
 
 #### Update a published agent
 
@@ -286,7 +289,7 @@ When you export an agent or workflow, stored credential secrets don't transfer. 
 Standalone agents don't share the way workflows do. Compared with workflow sharing:
 
 * **You can't add individual users to an agent.** For a workflow in your **Personal** space, you select **Share** and pick users. For an agent, access comes from the project that owns it, so you give people a role in that team project.
-* **You can't publish an agent from your personal project.** Your personal project doesn't include the permission to publish agents, so others can't use it from there. To share it, export the agent as JSON, create a new agent in a team project, and select **Import JSON** on it. **Duplicate** copies the agent into the same project, and moving an agent only changes its folder, so neither reaches a team project.
+* **Members can't publish an agent from their personal project.** For members, the personal project doesn't include the permission to publish agents. Instance owners and admins can publish from their personal project. To share an agent as a member, export the agent as JSON, create a new agent in a team project, and select **Import JSON** on it. **Duplicate** copies the agent into the same project, and moving an agent only changes its folder, so neither reaches a team project.
 * **You can't give people a chat URL for the agent.** Hosted Chat URLs come from the Chat Trigger in a workflow. People reach a standalone agent through n8n Chat, through the other channels you connect to it, or through the chat in the Agent Builder if they have access to the project.
 * **You can't share an agent with read-only or run-only access directly.** Workflow sharing gives editors view, run, and update permissions. For an agent, access comes from the project role. Give someone the Viewer role for read-only access: they can view the agent and chat with it, but can't change it. Give someone the Chat user role for run-only access: they can chat with the agent in n8n Chat but can't view its configuration. To let people edit the agent, give them an editing role in the project.
 * **You can't move credentials with the agent.** Export and import carry the agent's configuration but not credential secrets.

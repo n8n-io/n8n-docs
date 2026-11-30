@@ -98,6 +98,28 @@ Both variables are now deprecated, and n8n logs a warning at startup if you set 
 
 Poll triggers and system tasks stay on their current schedulers. Learn more in the [durable scheduler documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/durable-scheduler).
 
+## Control which nodes and credentials teams can use
+
+**Released:** 2026-11-24 in [n8n 2.50](release-notes.md#n8n250)
+
+You can now manage node and credential access across your entire instance from a single settings page. Open **Settings > Security > Node and credential policies**, then click **Instance** to see every installed node type and credential type, how many workflows use each one, and whether it's currently allowed or restricted.
+
+To restrict a type, find it on the Nodes or Credential types tab and set its access to Restricted. If any workflows depend on it, a review dialog shows exactly how many workflows and active workflows will be affected before the change applies, so you can decide whether to proceed or cancel. Restricting a type prevents workflows that use it from being published, and causes their executions to fail until you allow the type again or remove it from the workflow. Node types and their triggers have separate controls: you can allow the Slack Trigger while restricting the Slack node, or the other way around. You can also click any row to open an access dialog that shows related nodes and credentials, so you can review and adjust connected types together.
+
+Usage counts load once per tab visit. If you've had the tab open for a while, reload the page to see current numbers.
+
+Learn more in the [Node and Credential Policies — Instance Configuration documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+
+{% hint style="warning" %}
+**Preview feature**
+
+Node type policies are in preview and may change in future releases. Avoid relying on them in production environments.
+{% endhint %}
+
+{% hint style="info" %}
+**Availability:** Enterprise.
+{% endhint %}
+
 ## Control which nodes users can add and run, per instance or per project
 
 **Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)

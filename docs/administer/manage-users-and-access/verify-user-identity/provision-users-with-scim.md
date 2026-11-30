@@ -85,7 +85,7 @@ You don't need to map roles in Okta for SCIM.
 | You unassign or deactivate a user | n8n disables the account. The user's personal project and workflows stay. n8n doesn't transfer or delete anything. |
 | You delete a user | n8n applies the deprovisioning policy. The default is to disable the account. |
 
-An admin can transfer or delete a disabled user's workflows by hand after n8n disables the account. For how to do this, see [Delete a user](../add-and-remove-users.md#delete-a-user).
+An admin can transfer or delete a disabled user's workflows by hand after n8n disables the account. For how to do this, see [Delete a user](../manage-users/add-and-remove-users.md#delete-a-user).
 
 ### What happens when your IdP deletes a user
 
@@ -136,4 +136,4 @@ SCIM provisioning currently has these limitations:
 * [Connect LDAP](connect-ldap.md)
 * [Use SAML](use-saml/README.md)
 * [Use OIDC](use-oidc/README.md)
-* [Understand instance roles](../understand-instance-roles.md)
+* [Understand instance roles](../set-permissions-and-roles-rbac/understand-instance-roles.md)

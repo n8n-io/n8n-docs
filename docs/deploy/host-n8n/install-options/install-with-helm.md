@@ -87,10 +87,11 @@ EOF
 
 helm install n8n oci://ghcr.io/n8n-io/n8n-helm-chart/n8n \
 	--namespace n8n \
-	--values values.yaml
+	--values values.yaml \
+	--version '^2.0.0'
 ```
 
-Helm installs the latest chart version. The chart checks your values file against its schema, so the installation stops at a misspelled key, and the error names it.
+`--version '^2.0.0'` selects the latest chart 2.x version. The chart checks your values file against its schema, so the installation stops at a misspelled key, and the error names it.
 
 ### Check that n8n is running
 
@@ -277,7 +278,8 @@ EOF
 
 helm install n8n oci://ghcr.io/n8n-io/n8n-helm-chart/n8n \
 	--namespace n8n \
-	--values values.yaml
+	--values values.yaml \
+	--version '^2.0.0'
 ```
 
 To use your own PostgreSQL and Redis instead of the examples, skip the manifests in [Deploy PostgreSQL and Redis](#deploy-postgresql-and-redis). Create `n8n-db-secret` with your database password, and set `database.host` and `redis.host` to your hosts. n8n creates its tables on startup, but not the database itself, so create an empty database that n8n's user owns first. For passwords, TLS, and other connection settings, see [`values.yaml`](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/values.yaml) in the chart.
@@ -391,7 +393,8 @@ EOF
 
 helm upgrade n8n oci://ghcr.io/n8n-io/n8n-helm-chart/n8n \
 	--namespace n8n \
-	--values values.yaml
+	--values values.yaml \
+	--version '^2.0.0'
 ```
 
 The chart sets n8n's editor and webhook URLs to `https://` and the first hostname, so webhook and OAuth callback URLs use your domain.
@@ -444,19 +447,26 @@ For autoscaling with HPA or KEDA, see [Scaling guidance](https://github.com/n8n-
 
 ## Upgrade the Helm chart
 
-This section covers upgrades within chart 2.x. To move from chart 1.x, follow [Upgrade to Helm chart 2.0](install-with-helm/upgrade-to-helm-chart-20.md).
+This section covers upgrades within chart 2.x.
+
+{% hint style="info" %}
+**Check which chart your release runs**
+
+Look at the `CHART` column of `helm list --namespace n8n`. If it shows a 1.x version, such as `n8n-1.21.0`, don't use the command in this section. To move to chart 2.x, follow [Upgrade to Helm chart 2.0](install-with-helm/upgrade-to-helm-chart-20.md). To upgrade within chart 1.x, see the README on the [`release/n8n-2.x` branch](https://github.com/n8n-io/n8n-hosting/tree/release/n8n-2.x/charts/n8n) of the chart's repository.
+{% endhint %}
 
 Each chart release installs one n8n version by default, so upgrading the chart also updates n8n. The [chart releases](https://github.com/n8n-io/n8n-hosting/releases) list the n8n version each one installs, with any upgrade notes.
 
-Before you upgrade, back up the database, the encryption key, and the persistent volume if you use one. A newer n8n version can change the database, and Helm can't undo that. Then upgrade to the latest chart version:
+Before you upgrade, back up the database, the encryption key, and the persistent volume if you use one. A newer n8n version can change the database, and Helm can't undo that. Then upgrade to the latest chart 2.x version:
 
 ```bash
 helm upgrade n8n oci://ghcr.io/n8n-io/n8n-helm-chart/n8n \
 	--namespace n8n \
-	--values values.yaml
+	--values values.yaml \
+	--version '^2.0.0'
 ```
 
-To choose a chart version, add `--version` with a version from the chart releases. To run another n8n version on the same chart, set `image.tag` in `values.yaml`.
+To choose a chart version, replace the range with a version from the chart releases. To run another n8n version on the same chart, set `image.tag` in `values.yaml`.
 
 Pass your values file with `--values` instead of using `--reuse-values`. `--reuse-values` keeps the defaults of the chart version you installed, and those can conflict with the new version. If you no longer have your values file, `helm get values n8n --namespace n8n --output yaml` prints the values you set.
 

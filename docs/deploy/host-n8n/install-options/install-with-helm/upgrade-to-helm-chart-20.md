@@ -64,7 +64,7 @@ The chart includes a script that migrates a chart 1.x values file. It renames or
 Download the chart, and run the script on your values file:
 
 ```bash
-helm pull oci://ghcr.io/n8n-io/n8n-helm-chart/n8n --untar
+helm pull oci://ghcr.io/n8n-io/n8n-helm-chart/n8n --version '^2.0.0' --untar
 bash n8n/scripts/migrate-values.sh values.yaml > values-2.0.yaml
 ```
 

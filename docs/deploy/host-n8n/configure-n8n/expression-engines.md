@@ -55,7 +55,7 @@ The `vm` and `quickjs` engines limit each expression. The `legacy` engine has no
 | Time for one expression | 5000 ms | `N8N_EXPRESSION_ENGINE_TIMEOUT` | `Expression timed out` |
 | Memory for one sandbox | 128 MiB | `N8N_EXPRESSION_ENGINE_MEMORY_LIMIT` | `Expression exceeded memory limit` |
 
-On the `vm` engine, a sandbox that exceeds the memory limit can't be used again. Later expressions in the same execution that need the engine also fail. The next execution gets a new sandbox.
+On the `vm` engine, n8n can't reuse a sandbox that exceeds the memory limit. Later expressions in the same execution that need the engine also fail. The next execution gets a new sandbox.
 
 The editor's `quickjs` engine always uses a 5000 ms time limit and a 128 MiB memory limit. The backend settings don't change them.
 
@@ -65,16 +65,16 @@ The sandboxed engines work on a copy of your workflow data. The `legacy` engine 
 
 | What the expression does | On `legacy` | On `vm` and `quickjs` | What to do |
 | :----------------------- | :---------- | :-------------------- | :--------- |
-| Writes to workflow data, such as `{{ $json.count++ }}`, `{{ $json.list.push(1) }}`, or `{{ $json.list.sort() }}` | The change stays in the node data, and later expressions see it. | The expression returns the same value, but the change applies to a copy and is gone when the expression ends. | Don't use expressions to store state. Use an **Edit Fields** node, or `$getWorkflowStaticData('global')` in a **Code** node. |
-| Calls a method of a class instance in node output, such as `{{ $json._id.toString() }}` on a MongoDB `ObjectId` | Calls the method. | The instance arrives as a plain object without its methods. `toString()` gives `[object Object]`. | Node output must contain JSON values. Use a node version that returns them, for example MongoDB node version 1.4. In a **Code** node, return plain objects. |
+| Writes to workflow data, such as `{{ $json.count++ }}`, `{{ $json.list.push(1) }}`, or `{{ $json.list.sort() }}` | The change stays in the node data, and later expressions see it. | The expression returns the same value, but the change applies to a copy that n8n discards when the expression ends. | Don't use expressions to store state. Use an **Edit Fields** node, or `$getWorkflowStaticData('global')` in a JavaScript **Code** node. |
+| Calls a method of a class instance in node output, such as `{{ $json._id.toString() }}` on a MongoDB `ObjectId` | Calls the method. | The instance arrives as a plain object without its methods. `toString()` gives `[object Object]`. | Node output must contain JSON values. Use a node version that returns them, for example **MongoDB** node version 1.4. In a **Code** node, return plain objects. |
 | Reads the output of a **Function**, **Function Item**, or **LangChain Code** node | Returns the value. | Can return `undefined`. | Replace these deprecated nodes with the **Code** node. |
 | Reads a field that holds a function or a symbol | Returns the value. | Returns `undefined`. | Return JSON values from the node. |
 | Reads a field that holds a Promise, a `WeakMap`, or a similar object | Returns the object. | Returns an empty object. | Return JSON values from the node. |
 | Reads an array with empty slots | Skips the empty slots. | Treats each empty slot as `undefined`. | Remove empty slots before the expression, for example with `filter()` in a **Code** node. |
-| Runs for a long time or builds a very large value | No limit. | Fails at the time or memory limit. | Refer to [Sandbox limits for the vm and quickjs engines](#sandbox-limits-for-the-vm-and-quickjs-engines). |
+| Runs for a long time or builds a large value | No limit. | Fails at the time or memory limit. | Refer to [Sandbox limits for the vm and quickjs engines](#sandbox-limits-for-the-vm-and-quickjs-engines). |
 | Contains a chain of thousands of operators | Returns `null`. | Fails with an error. | Split the expression. |
 
-Class instances usually only exist while the data is in memory. After n8n saves and reloads execution data, for example in queue mode or when you open a past execution, the data is plain JSON and gives the same result on every engine.
+Class instances usually only exist while the data is in memory. After n8n saves and reloads execution data, the data is plain JSON and gives the same result on every engine. This happens in queue mode, for example, or when you open a past execution.
 
 `extractUrlPath()` can give a different result across engines for host names with non-ASCII characters and for some `file:` URLs. Refer to [String](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/transform-data/expression-reference/string).
 
@@ -104,7 +104,7 @@ A method call on a class instance returns a different value in the sandbox:
 
 If your instance sets `N8N_EXPRESSION_ENGINE=legacy`, n8n logs a deprecation warning at startup. Follow these steps to move to `vm`.
 
-1. **Update n8n.** Use the latest stable version. Recent releases made the `vm` engine faster, reduced its memory use, and removed differences with `legacy`.
+1. **Update n8n.** Use the latest stable version. Recent releases made the `vm` engine faster, reduced its memory use, and reduced its differences from `legacy`.
 2. **Check your workflows** for the patterns in [How the vm and quickjs engines differ from the legacy engine](#how-the-vm-and-quickjs-engines-differ-from-the-legacy-engine) and [Expressions that stay slow in the sandbox](#expressions-that-stay-slow-in-the-sandbox).
 3. **Switch a test instance first.** Remove `N8N_EXPRESSION_ENGINE`, or set it to `vm`. If the instance is busy, also apply the [recommended settings](#recommended-settings). Restart n8n.
 4. **Run your busiest workflows** with realistic data. Compare the results and the execution times with the `legacy` instance.
@@ -136,7 +136,7 @@ The `legacy` engine runs expressions without isolation. Report the problem to n8
 
 ## Make expressions faster
 
-A sandbox costs time for each expression, and time and memory for each sandbox that n8n creates. The `legacy` engine has neither cost, which is why some instances stayed on it. These settings, and a few changes to your workflows, can reduce this overhead.
+A sandbox costs time for each expression, and time and memory for each sandbox that n8n creates. The `legacy` engine has neither cost, which is why some instances stayed on it. These settings, and changes to your workflows, can reduce this overhead.
 
 ### Recommended settings
 
@@ -147,7 +147,7 @@ The defaults suit most instances. If your instance handles many items, webhook r
 3. Set `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE=true`. n8n then creates a sandbox only when an expression needs the engine. Available from n8n 2.40.0.
 4. Set `N8N_EXPRESSION_ENGINE_COMPILE_CACHE=true` to make sandbox creation faster on the `vm` engine. Available from n8n 2.40.0.
 
-All of these settings are off by default. n8n reads them at startup. In [queue mode](scaling/enable-queue-mode.md), set the same values on main, worker, and webhook processes.
+These settings are all off by default. n8n reads them at startup. In [queue mode](scaling/enable-queue-mode.md), set the same values on main, worker, and webhook processes.
 
 Two settings that don't help throughput:
 
@@ -166,7 +166,7 @@ Most expressions in a workflow are small. They read a field, compare two values,
 Hello {{ $json.firstName.trim() }}
 ```
 
-A sandbox costs more than the work these expressions do. With native evaluation on, n8n computes them directly. n8n doesn't run the expression as JavaScript on this path. It reads the parsed expression and supports only a fixed set of operations. Every other expression runs in the engine that `N8N_EXPRESSION_ENGINE` selects, exactly as before.
+A sandbox costs more than the work these expressions do. With native evaluation on, n8n computes them directly. n8n doesn't run the expression as JavaScript on this path. It reads the parsed expression and supports only a fixed set of operations. Every other expression runs in the engine that `N8N_EXPRESSION_ENGINE` selects, as before.
 
 Simple here means a fixed list of reads, operators, and methods. Every expression outside that list goes to the engine, unchanged. The full list is in [When native evaluation helps](#when-native-evaluation-helps).
 
@@ -180,7 +180,7 @@ Native evaluation applies to every backend engine, including `legacy`. It has no
 | Many executions or webhook requests use only simple expressions. | By default, n8n usually takes a sandbox when an execution starts, before it knows whether an expression needs one. With lazy creation on, it creates none. | Turn on `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` together with native evaluation. |
 | A parameter uses something outside the list below. | The expression runs in the engine, at the same cost as before. | If the parameter runs for many items, compute the value in an earlier node and read the result with a simple expression. |
 | The workflow contains a **Function**, **Function Item**, or **LangChain Code** node. | n8n doesn't use native evaluation anywhere in that workflow. | Replace these deprecated nodes with the **Code** node. |
-| Node output holds class instances, or very large or deeply nested values. | n8n starts the expression natively, then hands it to the engine. | Return JSON values from the node, and keep the values that expressions read small. |
+| Node output holds class instances, or large or deeply nested values. | n8n starts the expression natively, then hands it to the engine. | Return JSON values from the node, and keep the values that expressions read small. |
 
 <details>
 
@@ -255,7 +255,7 @@ After you update n8n or change a setting, measure your own workflows: compare ex
 
 With `N8N_METRICS=true`, n8n exposes [Prometheus metrics](../keep-n8n-running/monitor-n8n.md) for expression evaluation. The names below use the default `n8n_` prefix.
 
-n8n only emits these metrics when the backend uses the `vm` or `quickjs` engine. With `legacy`, none of them exist, including the native evaluation counter.
+n8n only emits these metrics when the backend uses the `vm` or `quickjs` engine and `N8N_EXPRESSION_ENGINE_OBSERVABILITY_ENABLED` keeps its default, `true`. With `legacy`, none of them exist, including the native evaluation counter.
 
 | Metric | Type | What it tells you |
 | :----- | :--- | :---------------- |

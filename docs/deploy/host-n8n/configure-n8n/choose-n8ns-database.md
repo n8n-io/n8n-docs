@@ -43,7 +43,7 @@ n8n supports:
 - One additional major version for compatibility (**16**).
 
 {% hint style="warning" %}
-PostgreSQL 16 support ends when PostgreSQL 19.1 comes out, planned for February 11, 2027. After that, n8n supports PostgreSQL 18 and 19, with 17 for compatibility. Upgrade to PostgreSQL 17 or newer before then.
+PostgreSQL 16 support ends when PostgreSQL 19.1 comes out, expected in February 2027. After that, n8n supports PostgreSQL 18 and 19, with 17 for compatibility. Upgrade to PostgreSQL 17 or newer before then.
 {% endhint %}
 
 Run the latest minor release within your major version.

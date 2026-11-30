@@ -14,6 +14,10 @@ layout:
 
 # Troubleshooting OIDC SSO <a href="#troubleshooting-oidc-sso" id="troubleshooting-oidc-sso"></a>
 
+Troubleshooting OIDC SSO helps you find and fix problems when single sign-on (SSO) with OpenID Connect (OIDC) doesn't work in n8n.
+
+{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/3sB2Mxc1yXYEg1FeAYjK/" %}
+
 ## Known issues <a href="#known-issues" id="known-issues"></a>
 
 ### State parameter not supported <a href="#state-parameter-not-supported" id="state-parameter-not-supported"></a>
@@ -37,3 +41,8 @@ OIDC providers that require PKCE (Proof Key for Code Exchange) may fail authenti
 The only work around is to configure your OIDC provider to not require PKCE for the n8n client if this option is available in your providers settings. 
 
 n8n plans on adding PKCE support in a future release
+
+## Related resources
+
+* [Use OIDC](./)
+* [Set up OIDC](set-up-oidc.md)

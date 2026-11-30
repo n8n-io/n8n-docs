@@ -72,14 +72,25 @@ n8n execute --id <ID>
 You can publish or unpublish a workflow using the CLI. In n8n 2.0, the [previous active/inactive toggle](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v20-breaking-changes) was replaced by a publish/unpublish model. Use `publish:workflow` and `unpublish:workflow` to change a workflow's published state from the CLI.
 
 {% hint style="info" %}
-**Restart required**
+**When changes take effect**
 
-These commands operate on your n8n database. If you execute them while n8n is running, the changes don't take effect until you restart n8n.
+These commands change your n8n database. When a running n8n applies the change depends on your setup:
+
+- If `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` is on (the default), the running instance applies the change without a restart. It checks for changes every 15 seconds by default. If n8n isn't running, it applies the change when it starts.
+- Otherwise, restart n8n to apply the change.
 {% endhint %}
 
 ### Publish a workflow <a href="#publish-a-workflow" id="publish-a-workflow"></a>
 
 Use `publish:workflow` to publish a workflow by its ID. You can optionally publish a specific historical version by passing its `versionId`.
+
+`publish:workflow` runs the same checks as publishing from the editor, such as node validation and webhook path conflicts. If the workflow fails a check, the command doesn't publish it and prints the reason.
+
+{% hint style="warning" %}
+**Republishing a published workflow**
+
+If `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` is `false`, `publish:workflow` refuses to publish a workflow that's already published. Unpublish the workflow first, publish it again, and then restart n8n.
+{% endhint %}
 
 Command flags:
 
@@ -151,6 +162,8 @@ Set the active status of a workflow by its ID to true:
 n8n update:workflow --id=<ID> --active=true
 ```
 
+This publishes the current version of the workflow, with the same checks and limits as [`publish:workflow`](#publish-a-workflow).
+
 Set the active status to false for all the workflows:
 
 ```bash
@@ -182,6 +195,12 @@ n8n export:entities --outputDir=./outputs --includeExecutionHistoryDataTables=tr
 ## Export workflows and credentials <a href="#export-workflows-and-credentials" id="export-workflows-and-credentials"></a>
 
 You can export your workflows and credentials from n8n using the CLI.
+
+{% hint style="info" %}
+**Planning a full backup**
+
+The `--backup` flag exports workflows and credentials only. For what a complete backup of a self-hosted instance includes, and how to restore it, see [Back up and restore](../keep-n8n-running/backup-and-restore.md).
+{% endhint %}
 
 Command flags:
 
@@ -412,7 +431,15 @@ n8n license:info
 
 ## User management <a href="#user-management" id="user-management"></a>
 
-You can reset user management using the n8n CLI. This returns user management to its pre-setup state. It removes all user accounts.
+You can reset user management using the n8n CLI. This returns user management to its pre-setup state, so the instance owner setup screen runs again.
+
+The command:
+
+- Deletes all user accounts except the instance owner, including pending invites. Service accounts are kept.
+- Clears the owner's email, name, and password. The owner's MFA settings and API keys are kept.
+- Keeps all workflows and credentials, and moves ownership of workflows and project credentials to the owner's personal project. Instance credentials stay instance-owned.
+
+The command isn't transactional. If it fails partway, the ownership changes it already made stay in place. It fails if any other user has a linked SAML, OIDC, or LDAP identity. For LDAP, first run `n8n ldap:reset`, which deletes all LDAP users (see [Disable LDAP](#disable-ldap)). There's no CLI command to remove SAML or OIDC users. Restart n8n after the command finishes.
 
 Use this if you forget your password, and don't have SMTP set up to do password resets by email.
 
@@ -487,3 +514,7 @@ n8n audit
 ```
 
 [^1]: In n8n, entitlements grant n8n instances access to plan-restricted features for a specific period of time.
+
+## Related resources
+
+* [Configure n8n](./)

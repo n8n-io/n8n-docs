@@ -41,7 +41,7 @@ In personal projects, only instance owners and admins can use secrets from globa
 
 ## Project vaults <a href="#project-vaults" id="project-vaults"></a>
 
-Instance admins can share a vault with a specific [project](../manage-users-and-access/set-permissions-and-roles-rbac/organize-work-in-projects.md). Once you assign a vault to a project, only that project’s credentials can reference its secrets. You can choose to tie a vault to a single project or keep it global.
+Instance admins can share a vault with a specific [project](../manage-users-and-access/organize-work-in-projects/README.md). Once you assign a vault to a project, only that project’s credentials can reference its secrets. You can choose to tie a vault to a single project or keep it global.
 
 To change the vault scope:
 
@@ -290,10 +290,10 @@ You can share a vault with a project so that only that project's credentials can
 {% hint style="info" %}
 **Feature availability**
 
-Granting project editors and project admins access to external secrets is available from n8n 2.13.0. Before n8n 2.13.0, using external secrets in an [RBAC project](../manage-users-and-access/set-permissions-and-roles-rbac/README.md) required an [instance owner or instance admin](../manage-users-and-access/understand-instance-roles.md) as a member of the project.
+Granting project editors and project admins access to external secrets is available from n8n 2.13.0. Before n8n 2.13.0, using external secrets in an [RBAC project](../manage-users-and-access/set-permissions-and-roles-rbac/README.md) required an [instance owner or instance admin](../manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles.md) as a member of the project.
 {% endhint %}
 
-From n8n 2.13.0, instance owners and admins can grant [project editors](../manage-users-and-access/set-permissions-and-roles-rbac/see-available-roles.md#project-editor) and [project admins](../manage-users-and-access/set-permissions-and-roles-rbac/see-available-roles.md#project-admin) access to external secrets.
+From n8n 2.13.0, instance owners and admins can grant [project editors](../manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles.md#project-editor) and [project admins](../manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles.md#project-admin) access to external secrets.
 
 To enable this:
 
@@ -341,5 +341,15 @@ In this case, only use external secrets in credentials owned by an instance owne
 
 See [Manage credentials](README.md) for other ways to secure and share credentials.
 
+If you deploy n8n on AWS using the [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module, see [Configure Enterprise features on AWS](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws#external-secrets) for how to grant keyless access to AWS Secrets Manager.
+
 [^1]: In n8n, credentials store authentication information to connect with specific apps and services. After creating credentials with your authentication information (username and password, API key, OAuth secrets, etc.), you can use the associated app node to interact with the service.
 [^2]: In n8n, expressions allow you to populate node parameters dynamically by executing JavaScript code. Instead of providing a static value, you can use the n8n expression syntax to define the value using data from previous nodes, other workflows, or your n8n environment.
+
+## Related resources
+
+* [Manage credentials](./)
+* [Share credentials securely](share-credentials-securely.md)
+* [End-user credentials](end-user-credentials.md)
+* [Credential overwrites](credential-overwrites.md)
+* [Automatic OAuth client registration](automatic-oauth-client-registration.md)

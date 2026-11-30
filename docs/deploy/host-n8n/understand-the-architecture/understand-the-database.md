@@ -69,11 +69,11 @@ A log of all database migrations. Read more about [Migrations](https://typeorm.i
 
 ### project <a href="#project" id="project"></a>
 
-Lists the [projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/organize-work-in-projects) in your instance.
+Lists the [projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects) in your instance.
 
 ### project_relation <a href="#projectrelation" id="projectrelation"></a>
 
-Describes the relationship between a user and a [project](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/organize-work-in-projects), including the user's [role type](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/see-available-roles).
+Describes the relationship between a user and a [project](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects), including the user's [role type](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles).
 
 ### role <a href="#role" id="role"></a>
 
@@ -133,3 +133,8 @@ Maps tags to workflows. [`tag_entity`](#tagentity) contains tag details.
 ![Entity relationship diagram showing foreign-key connections between n8n's database tables, including user, workflow_entity, execution_entity, and credentials_entity](../../.gitbook/assets/n8n-database-diagram.png)
 
 [^1]: In n8n, credentials store authentication information to connect with specific apps and services. After creating credentials with your authentication information (username and password, API key, OAuth secrets, etc.), you can use the associated app node to interact with the service.
+
+## Related resources
+
+* [Understand the architecture](./)
+* [How n8n works](how-n8n-works.md)

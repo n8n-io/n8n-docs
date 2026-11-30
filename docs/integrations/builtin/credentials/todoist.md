@@ -39,7 +39,7 @@ To configure this credential, you'll need a [Todoist](https://todoist.com/) acco
 
 To get your **API Key**:
 
-1. In Todoist, open your [**Integration settings**](https://todoist.com/prefs/integrations).
+1. In Todoist, open your [**Settings > Integrations**](https://app.todoist.com/app/settings/integrations).
 2. Select the **Developer** tab.
 3. Copy your **API token** and enter it as the **API Key** in your n8n credential.
 
@@ -49,7 +49,9 @@ Refer to [Find your API token](https://todoist.com/help/articles/find-your-api-t
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/HoGXnGIfupVt81dGox48/" %}
 
-If you're [self-hosting](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n) n8n, you'll need a [Todoist](https://todoist.com/) account and:
+If you're [self-hosting](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n) n8n, you can connect without a Todoist app of your own. Select **Automatic (recommended)**, then **Connect my account**, and n8n registers itself with Todoist. The **Automatic (recommended)** option is available from n8n 2.49.0 and n8n 3.2.2. New credentials start on this option. Existing credentials stay on **Custom OAuth2** until you switch them. Refer to [Automatic OAuth client registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration).
+
+To use your own Todoist app instead, select **Custom OAuth2**. You'll need a [Todoist](https://todoist.com/) account and:
 
 - A **Client ID**
 - A **Client Secret**

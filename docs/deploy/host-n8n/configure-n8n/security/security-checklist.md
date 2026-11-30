@@ -22,8 +22,6 @@ This checklist applies to self-hosted n8n. It doesn't apply to n8n Cloud, where 
 - [ ] n8n isn't exposed directly to the internet, and only the ports you need are open. Refer to [Production requirements](../../install-options/production-requirements.md#network).
 - [ ] `N8N_PROXY_HOPS`, `N8N_EDITOR_BASE_URL`, and the webhook URL variables match your proxy setup. Refer to [Configure n8n webhooks with reverse proxy](../basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy.md).
 - [ ] You configure Content Security Policy (CSP) in n8n, not at the proxy. Before n8n 3.0, n8n by default only reports violations through `N8N_CONTENT_SECURITY_POLICY_REPORT_ONLY`. Review them, then enforce with `N8N_CONTENT_SECURITY_POLICY=default`. From n8n 3.0, n8n enforces a policy by default. Refer to [Security environment variables](../basic-configuration/use-environment-variables/security.md).
-- [ ] To restrict which sites can embed n8n, you add `frame-ancestors` to `N8N_CONTENT_SECURITY_POLICY`.
-- [ ] If you use SAML SSO with POST binding, your policy doesn't include `form-action 'self'`.
 - [ ] You restrict outbound requests from nodes to the hosts they need. Refer to [SSRF protection](enable-ssrf-protection.md).
 - [ ] You limit sensitive endpoints to approved IP ranges where appropriate, for example at your firewall or proxy.
 
@@ -49,7 +47,6 @@ This checklist applies to self-hosted n8n. It doesn't apply to n8n Cloud, where 
 ## Nodes and code execution
 
 - [ ] You block nodes that run commands or access the host, such as Execute Command, SSH, and Read/Write Files from Disk. If you set `NODES_EXCLUDE`, it replaces the default list, so include the nodes n8n blocks by default. Refer to [Block access to nodes](block-specific-nodes.md).
-- [ ] Code nodes and expressions can't read environment variables. n8n blocks this by default, so confirm that `N8N_BLOCK_ENV_ACCESS_IN_NODE` isn't set to `false`. Refer to [Security environment variables](../basic-configuration/use-environment-variables/security.md).
 - [ ] You harden task runners. Refer to [Hardening task runners](harden-task-runners.md).
 - [ ] Webhooks that accept external input require authentication. Refer to [Webhook](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.webhook#supported-authentication-methods).
 

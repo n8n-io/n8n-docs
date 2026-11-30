@@ -49,7 +49,7 @@ Set either `N8N_LICENSE_CERT` or `N8N_LICENSE_ACTIVATION_KEY`, never both.
 
 
 
-## Data sent to the license server
+## Request ID header
 
 When your instance activates or renews its license, it sends an `x-request-id` header to the n8n license server.
 

@@ -51,6 +51,16 @@ To report usage from air-gapped instances, see [Report usage from air-gapped ins
 
 
 
+## Install ID
+
+From n8n 2.50.0, your instance sends an install ID to the n8n license server when it activates or renews its license.
+
+n8n generates the install ID at random the first time it starts with a new database, and stores it there. Every main and worker process that shares that database sends the same install ID. It isn't derived from your license key, your encryption key, or your hardware, and you can't set it with an environment variable.
+
+Unlike the instance ID, two installs that share an encryption key still get different install IDs. The license server stores the install ID with your license activation, so n8n can tell those installs apart and attribute the usage each one reports to the install that sent it.
+
+The install ID stays the same for as long as you keep the database, so it identifies your install across activations and renewals. There's no setting to stop sending it.
+
 ## Related resources
 
 * [Configure n8n](./)

@@ -136,7 +136,7 @@ The `legacy` engine runs expressions without isolation. Report the problem to n8
 
 ## Make expressions faster
 
-A sandbox costs time for each expression, and time and memory for each sandbox that n8n creates. The `legacy` engine has neither cost, which is why some instances stayed on it. These settings, and changes to your workflows, can reduce this overhead.
+A sandbox costs time for each expression, and time and memory for each sandbox that n8n creates. The `legacy` engine has neither cost, which is why some instances stayed on it. The settings below and changes to your workflows can reduce this overhead.
 
 ### Recommended settings
 

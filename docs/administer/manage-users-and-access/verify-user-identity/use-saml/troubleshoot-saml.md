@@ -32,14 +32,14 @@ When n8n rejects a SAML response, the error page shows an error code. The n8n lo
 
 | Error code | Meaning | Fix |
 | ---------- | ------- | --- |
-| `ERR_AUDIENCE_MISMATCH` | The audience in the response isn't the n8n **Entity ID URL**. | Copy the **Entity ID URL** from **Settings** > **Authentication** > **Single sign-on (SSO)** into the IdP, for example **Audience URI** (Okta) or **Identifier** (Microsoft Entra). |
-| `ERR_RECIPIENT_MISMATCH` | The destination or the recipient in the response isn't the n8n **Redirect URL**. | Copy the **Redirect URL** from **Settings** > **Authentication** > **Single sign-on (SSO)** into the IdP, for example **Single sign-on URL** (Okta) or **Reply URL** (Microsoft Entra). |
-| `NO_SELECTED_CERTIFICATE` | The IdP metadata in n8n has no signing certificate. | Download the IdP metadata again and save it in **Settings** > **Authentication** > **Single sign-on (SSO)**. |
+| `ERR_AUDIENCE_MISMATCH` | The audience in the response isn't the n8n **Entity ID URL**. | Copy the **Entity ID URL** from **Instance settings** > **Authentication** > **Single sign-on (SSO)** into the IdP, for example **Audience URI** (Okta) or **Identifier** (Microsoft Entra). |
+| `ERR_RECIPIENT_MISMATCH` | The destination or the recipient in the response isn't the n8n **Redirect URL**. | Copy the **Redirect URL** from **Instance settings** > **Authentication** > **Single sign-on (SSO)** into the IdP, for example **Single sign-on URL** (Okta) or **Reply URL** (Microsoft Entra). |
+| `NO_SELECTED_CERTIFICATE` | The IdP metadata in n8n has no signing certificate. | Download the IdP metadata again and save it in **Instance settings** > **Authentication** > **Single sign-on (SSO)**. |
 | `ERR_SUBJECT_UNCONFIRMED` | The response expired, or it has no valid subject confirmation. | Check the server clocks and the SAML settings of the n8n app in the IdP. |
 | `ERR_INRESPONSETO_MISMATCH` | The request ID is only on the unsigned outer response. | Turn on response signing in the IdP. |
 | `ERR_REPLAYED_ASSERTION` | The browser sent the same response twice. | Sign in again. |
 
-If n8n shows the wrong domain in **Settings** > **Authentication** > **Single sign-on (SSO)**, set `N8N_EDITOR_BASE_URL` to the public URL of your n8n instance.
+If n8n shows the wrong domain in **Instance settings** > **Authentication** > **Single sign-on (SSO)**, set `N8N_EDITOR_BASE_URL` to the public URL of your n8n instance.
 
 The instance owner can still sign in with email and password while you fix the problem.
 

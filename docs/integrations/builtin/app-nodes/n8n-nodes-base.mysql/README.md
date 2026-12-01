@@ -117,7 +117,7 @@ Enter these parameters:
 - **Connections Limit**: The maximum number of connections to the database. Default is 10.
 - **Output Query Execution Details**: Whether to output the details of the executed query for each statement, instead of a confirmation of success. Default is off.
 - **Priority**: The priority of the INSERT statement. The node sends no priority keyword until you add this option.
-    - **Low Prioirity**: Delays the insert until no other client reads from the table. n8n selects this choice when you add the option.
+    - **Low Priority**: Delays the insert until no other client reads from the table. n8n selects this choice when you add the option.
     - **High Priority**: Overrides the server's `--low-priority-updates` option, and stops the server from using concurrent inserts.
 - **Query Batching**: The way to send queries to the database:
     - **Single Query**: One query for all incoming items. This is the default.

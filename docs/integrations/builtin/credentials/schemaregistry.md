@@ -25,7 +25,7 @@ The Kafka node and Kafka Trigger use a Schema Registry to encode and decode Avro
 - Basic Auth (username and password), such as a Confluent Cloud Schema Registry API key and secret
 - OAuth2 Client Credentials (a bearer token minted from your identity provider), supported by Confluent Platform 7.7 and later. Available from n8n 3.5.0. No n8n 2.x release includes it.
 
-You can combine any of these methods with TLS: a custom certificate authority, a client certificate for mutual TLS, or both. n8n applies the TLS fields to an `https` registry URL only. The **CA Certificate**, **Client Certificate**, and **Client Private Key** fields are available from n8n 3.4.1. No n8n 2.x release includes them.
+You can combine any of these methods with TLS: a custom certificate authority, a client certificate for mutual TLS, or both. These fields need an `https` registry URL. The **CA Certificate**, **Client Certificate**, and **Client Private Key** fields are available from n8n 3.4.1. No n8n 2.x release includes them.
 
 ## Related resources
 

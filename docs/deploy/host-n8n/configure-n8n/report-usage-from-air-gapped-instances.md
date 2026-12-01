@@ -84,6 +84,8 @@ The submit page lists each month with its status.
 
 ![Submit usage to n8n page listing each month with its status, In progress or Sent](../../.gitbook/assets/airgap-monitoring-submit-usage.png)
 
+This flow needs a browser that can reach both the monitoring service and n8n. If your environment doesn't allow that, you can still use air-gapped usage reporting. You can discuss the details of an alternative reporting channel with your n8n contact.
+
 ## How air-gapped usage reporting works
 
 Air-gapped usage reporting has three parts:

@@ -173,7 +173,7 @@ Enter these parameters:
 {% hint style="info" %}
 **Feature availability**
 
-The **Start After** parameter of the Postgres node is available from n8n 2.50.0. It shows on nodes with node version 2.7 or higher.
+The **Start After** parameter of the Postgres node is available from n8n 2.50.0 and n8n 3.4.0. It shows on nodes with node version 2.7 or higher.
 {% endhint %}
 
 **Start After** lets the **Select** operation of the Postgres node read a large table one page at a time. **Limit** sets the page size. Each run returns the rows that come after the last row of the previous page.

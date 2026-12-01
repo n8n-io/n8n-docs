@@ -176,7 +176,7 @@ Enter these parameters:
 {% hint style="info" %}
 **Feature availability**
 
-The **Start After** parameter of the MySQL node is available from n8n 2.50.0.
+The **Start After** parameter of the MySQL node is available from n8n 2.50.0 and n8n 3.4.0.
 {% endhint %}
 
 **Start After** lets the **Select** operation of the MySQL node read a large table one page at a time. **Limit** sets the page size. Each run returns the rows that come after the last row of the previous page.
@@ -202,7 +202,7 @@ The node checks **Column** before each page and stops with an error that names t
 - For a text column, no row has empty text. An empty **Value** means the first page, so a page that ends on that row would start the table again.
 - It's in **Output Columns**, if you set that option.
 
-For a `DECIMAL` column, keep **Output Decimals as Numbers** off.
+For a `DECIMAL` column, keep **Output Decimals as Numbers** off. For a `BIGINT` column with values above 9007199254740991 or below -9007199254740991, keep **Output Large-Format Numbers As** set to **Text**.
 
 **Start After** sets the sort order of the pages:
 
@@ -210,7 +210,7 @@ For a `DECIMAL` column, keep **Output Decimals as Numbers** off.
 - If you add **Sort** rules, **Column** must be the first rule.
 - To get the highest values first, sort **Column** in descending order. Each page then returns the rows before **Value**.
 
-On n8n releases before 2.50.0, **Select** has no **Start After** parameter and no offset. To read a large table in pages there, add a **Select Rows** condition like `id` **Greater Than** the last ID you read, and a **Sort** rule on the same column with the **Direction** set to ascending. Update the last ID after each run. This works for numeric columns only. For other columns, use **Execute SQL** and write the query yourself.
+On earlier n8n releases, **Select** has no **Start After** parameter and no offset. To read a large table in pages there, add a **Select Rows** condition like `id` **Greater Than** the last ID you read, and a **Sort** rule on the same column with the **Direction** set to ascending. Update the last ID after each run. This works for numeric columns only. For other columns, use **Execute SQL** and write the query yourself.
 
 #### Select options <a href="#select-options" id="select-options"></a>
 

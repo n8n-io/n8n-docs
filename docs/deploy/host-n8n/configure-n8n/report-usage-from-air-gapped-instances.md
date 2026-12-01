@@ -45,6 +45,45 @@ The license server receives no workflows, execution data, credentials, or person
 
 If your instances can't send this data, or can't reach the internet at all, you need an air-gapped license, and the rest of this page applies. Otherwise, a standard license key is simpler to run. See [Manage your license](manage-your-license.md).
 
+## How your air-gapped usage data reaches n8n
+
+Your n8n instances send usage reports to the n8n-airgap-monitoring service inside your network, and a browser on your side sends the monthly usage to n8n.
+
+```mermaid
+flowchart LR
+    subgraph airgap["Your air-gapped environment"]
+        n1["n8n instance"]
+        n2["n8n instance"]
+        n3["n8n instance"]
+        mon["n8n-airgap-monitoring"]
+        n1 -- "daily usage report" --> mon
+        n2 -- "daily usage report" --> mon
+        n3 -- "daily usage report" --> mon
+    end
+
+    user(["Someone on your team"])
+    browser["Browser<br/>(/ path of n8n-airgap-monitoring)"]
+    n8n["n8n"]
+
+    user --- browser
+
+    browser -- "get monthly usage data<br/>(using your read token)" --> mon
+    browser -- "send monthly usage" --> n8n
+```
+
+The diagram shows three n8n instances, but the setup is the same for a single one.
+
+Nothing inside your air-gapped environment opens a connection to the outside:
+
+1. Each n8n instance sends one usage report a day to the monitoring service.
+1. The monitoring service stores the reports. It only answers requests and makes no outbound requests.
+1. Once a month, someone on your team opens the monitoring service's submit page in a browser that can reach both the monitoring service and n8n. The submit page is at the root URL of the monitoring service and asks for your read token.
+1. The browser reads the usage of every finished month from the monitoring service and sends it to n8n.
+
+The submit page lists each month with its status.
+
+![Submit usage to n8n page listing each month with its status, In progress or Sent](../../.gitbook/assets/airgap-monitoring-submit-usage.png)
+
 ## How air-gapped usage reporting works
 
 Air-gapped usage reporting has three parts:
@@ -68,7 +107,7 @@ You need:
 
 1. **Deploy the monitoring service.** Run the `ghcr.io/n8n-io/n8n-airgap-monitoring` image with a read token you generate and a persistent volume. Follow [Self-host n8n-airgap-monitoring](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#1-self-host-n8n-airgap-monitoring) in the user guide, or use the [Helm chart](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/charts/airgap-monitoring/README.md) on Kubernetes.
 1. **Enable reporting on every n8n instance.** Set the environment variables in [Enable reporting on every n8n instance](#enable-reporting-on-every-n8n-instance).
-1. **Share the usage report with n8n once per month.** Your n8n-airgap-monitoring service offers a web page that submits the collected data to n8n from a computer with internet access.
+1. **Share the usage report with n8n once per month.** Your n8n-airgap-monitoring service offers a web page that submits the collected data to n8n from a computer with internet access. See [How your air-gapped usage data reaches n8n](#how-your-air-gapped-usage-data-reaches-n8n).
 
 ## Keep the monitoring service off the public internet
 

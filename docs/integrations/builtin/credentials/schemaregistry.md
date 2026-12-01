@@ -23,9 +23,9 @@ The Kafka node and Kafka Trigger use a Schema Registry to encode and decode Avro
 
 - None
 - Basic Auth (username and password), such as a Confluent Cloud Schema Registry API key and secret
-- OAuth2 Client Credentials (a bearer token minted from your identity provider), supported by Confluent Platform 7.7 and later
+- OAuth2 Client Credentials (a bearer token minted from your identity provider), supported by Confluent Platform 7.7 and later. Available from n8n 3.5.0. No n8n 2.x release includes it.
 
-You can combine any of these methods with TLS: a custom certificate authority, a client certificate for mutual TLS, or both. n8n applies the TLS fields to an `https` registry URL only.
+You can combine any of these methods with TLS: a custom certificate authority, a client certificate for mutual TLS, or both. n8n applies the TLS fields to an `https` registry URL only. The **CA Certificate**, **Client Certificate**, and **Client Private Key** fields are available from n8n 3.4.1. No n8n 2.x release includes them.
 
 ## Related resources
 
@@ -41,7 +41,7 @@ To configure this credential, you'll need the URL of your Schema Registry and, i
     - **Basic Auth**: use this for a Schema Registry that requires HTTP Basic Auth, such as Confluent Cloud. Then add:
         1. The **Username**. For Confluent Cloud, this is the Schema Registry API key.
         2. The **Password**. For Confluent Cloud, this is the Schema Registry API secret.
-    - **OAuth2 Client Credentials** (available from n8n 2.51.0): use this for a Schema Registry behind an identity provider. Then add:
+    - **OAuth2 Client Credentials** (available from n8n 3.5.0): use this for a Schema Registry behind an identity provider. Then add:
         1. The **Token URL** of the token endpoint that issues the bearer token.
         2. The **Client ID** and **Client Secret** of the application you registered with that provider.
         3. The **Client Authentication** method. **Authorization Header** sends the client ID and secret as HTTP Basic, which Okta and PingFederate expect by default. Choose **Request Body** if your provider requires the pair as form fields instead.

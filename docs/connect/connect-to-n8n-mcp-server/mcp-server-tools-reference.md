@@ -92,7 +92,7 @@ Get detailed information about a specific workflow, including trigger details.
 | Name          | Type     | Required      | Default | Description                        |
 | ------------- | -------- | ------------- | ------- | ---------------------------------- |
 | `workflowId`  | `string` | Yes           |         | The ID of the workflow to retrieve |
-| `detailLevel` | \`"full" | "execution"\` | No      | `"full"`                           |
+| `detailLevel` | `"full" \| "execution"`  | No      | `"full"` | The level of detail to return: the full workflow or only the metadata and trigger information needed to run it. |
 
 {% hint style="info" %}
 **Feature availability**

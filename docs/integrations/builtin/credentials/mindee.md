@@ -42,7 +42,7 @@ To configure this credential, you'll need:
 ## Using Mindee V1 <a href="#using-mindee-v1" id="using-mindee-v1"></a>
 
 {% hint style="warning" %}
-It is [no longer possible](https://docs.mindee.com/v1/get-started/setup-your-account) to create new Mindee V1 accounts.
+It's [no longer possible](https://docs.mindee.com/v1/get-started/setup-your-account) to create new Mindee V1 accounts.
 
 Access to the [V1 platform](https://platform.mindee.com/) allows managing V1 API keys.
 {% endhint %}

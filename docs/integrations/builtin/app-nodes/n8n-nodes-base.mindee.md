@@ -32,7 +32,7 @@ All operations use one of your Mindee models. You must create a model on the Min
 Parameters common to all operations:
 - **Document Source**: The file to process. It can be a binary file or a URL:
   - **Input Data Field Name**: Select the field containing the file data, from the previous node.
-  - **Document URL**: Enter in the URL of the document. Must be HTTPS.
+  - **Document URL**: Enter the URL of the document. It must use HTTPS.
 - **Model ID**: Select a model from the list or enter a custom model ID.
 - **Polling Timeout (Seconds)**: Maximum time to wait when processing the document, in seconds.
 

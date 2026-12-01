@@ -96,6 +96,7 @@
     * [Change instance owner email](host-n8n/configure-n8n/change-instance-owner-email.md)
     * [Manage settings using environment variables](host-n8n/configure-n8n/manage-settings-using-environment-variables.md)
     * [Set up task runners](host-n8n/configure-n8n/set-up-task-runners.md)
+    * [Expression engines](host-n8n/configure-n8n/expression-engines.md)
     * [Durable scheduler](host-n8n/configure-n8n/durable-scheduler.md)
     * [System tasks](host-n8n/configure-n8n/system-tasks.md)
     * [Set up n8n Assistant](host-n8n/configure-n8n/set-up-n8n-assistant.md)

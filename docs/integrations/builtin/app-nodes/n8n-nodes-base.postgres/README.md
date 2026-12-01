@@ -36,6 +36,8 @@ Refer to [Postgres credentials](../../credentials/postgres.md) for guidance on s
 * [**Execute Query**](#execute-query): Execute an SQL query
 * [**Insert**](#insert): Insert rows in a table
 * [**Insert or Update**](#insert-or-update): Insert or update rows in a table
+* [**List Schemas**](#list-schemas): List the schemas, the same ones the **Schema** dropdown offers
+* [**List Tables**](#list-tables): List the tables, views, and foreign tables in a schema
 * [**Select**](#select): Select rows from a table
 * [**Update**](#update): Update rows in a table
 
@@ -64,7 +66,7 @@ Enter these parameters:
 - **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
 - **Query Batching**: The way to send queries to the database:
 	- **Single Query**: A single query for all incoming items.
-	- **Independently**: Execute one query per incoming item of the execution.
+	- **Independent**: Execute one query for each incoming item.
 	- **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
 - **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
 	- **Numbers**: Use this for standard numbers.
@@ -78,7 +80,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [Postgres credential](../../credentials/postgres.md).
 - **Operation**: Select **Execute Query**.
-- **Query**: The SQL query to execute. You can use n8n [expressions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/expressions-versus-data-nodes) and tokens like `$1`, `$2`, and `$3` to build [prepared statements](https://www.postgresql.org/docs/current/sql-prepare.html) to use with [query parameters](#use-query-parameters).
+- **Query**: The SQL query to execute. You can use n8n [expressions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/expressions-versus-data-nodes) and placeholders such as `$1`, `$2`, and `$3` for [query parameters](#use-query-parameters).
 
 #### Execute Query options <a href="#execute-query-options" id="execute-query-options"></a>
 
@@ -86,9 +88,12 @@ Enter these parameters:
 - **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
 - **Query Batching**: The way to send queries to the database:
 	- **Single Query**: A single query for all incoming items.
-	- **Independently**: Execute one query per incoming item of the execution.
+	- **Independent**: Execute one query for each incoming item.
 	- **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
 - **Query Parameters**: A comma-separated list of values that you want to use as [query parameters](#use-query-parameters).
+- **Treat query parameters in single quotes as text**: Whether to keep a quoted placeholder, such as `'$1'`, as literal text. The option applies only to quotes that contain just the placeholder, not to text such as `'%$1%'`. To use a value inside a pattern, build the pattern outside the quotes, such as `WHERE name LIKE '%' || $1 || '%'`. The option appears after you add **Query Parameters**, and it's off by default:
+	- **Off**: n8n replaces the `$1` inside the quotes with the parameter value. For a text value, the result is invalid SQL, and Postgres returns a syntax error. To pass a value, remove the quotes: write `WHERE email = $1`, not `WHERE email = '$1'`. n8n quotes text values for you.
+	- **On**: n8n leaves `'$1'` alone, so the query uses the literal text `$1`.
 - **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
 	- **Numbers**: Use this for standard numbers.
 	- **Text**: Use this if you expect numbers longer than 16 digits. Without this, numbers may be incorrect.
@@ -104,9 +109,9 @@ Enter these parameters:
 - **Operation**: Select **Insert**.
 - **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
 - **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list or **By Name** to enter the table name.
-- **Mapping Column Mode**: How to map column names to incoming data:
+- **Mapping Column Mode** (**Data Mode** in node versions 2 and 2.1): How to map column names to incoming data:
 	- **Map Each Column Manually**: Select the values to use for each column.
-	- **Map Automatically**: Automatically map incoming data to matching column names in Postgres. The incoming data field names must match the column names in Postgres for this to work. If necessary, consider using the [edit fields (set) node](../../core-nodes/n8n-nodes-base.set.md) before this node to adjust the format as needed.
+	- **Map Automatically** (**Auto-Map Input Data to Columns** in node versions 2 and 2.1): Automatically map incoming data to matching column names in Postgres. The incoming data field names must match the column names in Postgres for this to work. If the names don't match, use an [Edit Fields (Set) node](../../core-nodes/n8n-nodes-base.set.md) before this node to rename the fields.
 
 #### Insert options <a href="#insert-options" id="insert-options"></a>
 
@@ -114,7 +119,7 @@ Enter these parameters:
 - **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
 - **Query Batching**: The way to send queries to the database:
 	- **Single Query**: A single query for all incoming items.
-	- **Independently**: Execute one query per incoming item of the execution.
+	- **Independent**: Execute one query for each incoming item.
 	- **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
 - **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/expressions-versus-data-nodes).
 - **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
@@ -133,9 +138,9 @@ Enter these parameters:
 - **Operation**: Select **Insert or Update**.
 - **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
 - **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list or **By Name** to enter the table name.
-- **Mapping Column Mode**: How to map column names to incoming data:
+- **Mapping Column Mode** (**Data Mode** in node versions 2 and 2.1): How to map column names to incoming data:
 	- **Map Each Column Manually**: Select the values to use for each column.
-	- **Map Automatically**: Automatically map incoming data to matching column names in Postgres. The incoming data field names must match the column names in Postgres for this to work. If necessary, consider using the [edit fields (set) node](../../core-nodes/n8n-nodes-base.set.md) before this node to adjust the format as needed.
+	- **Map Automatically** (**Auto-Map Input Data to Columns** in node versions 2 and 2.1): Automatically map incoming data to matching column names in Postgres. The incoming data field names must match the column names in Postgres for this to work. If the names don't match, use an [Edit Fields (Set) node](../../core-nodes/n8n-nodes-base.set.md) before this node to rename the fields.
 
 #### Insert or Update options <a href="#insert-or-update-options" id="insert-or-update-options"></a>
 
@@ -143,13 +148,71 @@ Enter these parameters:
 - **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
 - **Query Batching**: The way to send queries to the database:
 	- **Single Query**: A single query for all incoming items.
-	- **Independently**: Execute one query per incoming item of the execution.
+	- **Independent**: Execute one query for each incoming item.
 	- **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
 - **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/expressions-versus-data-nodes).
 - **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
 	- **Numbers**: Use this for standard numbers.
 	- **Text**: Use this if you expect numbers longer than 16 digits. Without this, numbers may be incorrect.
 - **Replace Empty Strings with NULL**: Whether to replace empty strings with NULL in input. This may be useful when working with data exported from spreadsheet software.
+
+### List Schemas
+
+Use this operation to list the schemas in the database. It runs a fixed, read-only query and takes no SQL, so you can give it to an **AI Agent** node as a tool without letting the agent run its own queries.
+
+Enter these parameters:
+
+- **Credential to connect with**: Create or select an existing [Postgres credential](../../credentials/postgres.md).
+- **Operation**: Select **List Schemas**. This operation takes no **Schema** or **Table**.
+
+The node returns one item for each schema, as `{ "schema_name": "public" }`. It runs the same query as the **Schema** dropdown, so the two always agree. The list shows the schemas that the credential's database user owns or has a privilege on. It includes the system schemas `pg_catalog` and `information_schema`, which most workflows filter out.
+
+Like the other operations, **List Schemas** runs its query one time for each item the node receives. Turn on **Execute Once** in the node's **Settings** to run it one time.
+
+#### List Schemas options
+
+- **Connection Timeout**: The number of seconds to try to connect to the database.
+- **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
+- **Query Batching**: The way to send queries to the database:
+	- **Single Query**: A single query for all incoming items.
+	- **Independent**: Execute one query for each incoming item.
+	- **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
+- **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as. This operation returns no numeric columns, so the setting makes no difference to its output.
+
+### List Tables
+
+Use this operation to list the tables, views, and foreign tables in a schema, for example to loop over every table in it. It runs a fixed, read-only query and takes no SQL, so you can give it to an **AI Agent** node as a tool without letting the agent run its own queries.
+
+Enter these parameters:
+
+- **Credential to connect with**: Create or select an existing [Postgres credential](../../credentials/postgres.md).
+- **Operation**: Select **List Tables**.
+- **Schema**: Choose the schema that contains the tables you want to list. Select **From List** to choose the schema from the dropdown list or **By Name** to enter the schema name. This is required and defaults to `public`. This operation takes no **Table**.
+
+The node returns one item for each entry, as `{ "table_name": "orders", "table_type": "BASE TABLE" }`. A schema holds more than tables, so use `table_type` to tell them apart:
+
+- `BASE TABLE` is a table. A partitioned table and each of its partitions all report `BASE TABLE`, so the list includes both.
+- `VIEW` is a view.
+- `FOREIGN` is a foreign table.
+- `LOCAL TEMPORARY` is a temporary table that belongs to the database connection the node runs on. Temporary tables from other connections never appear.
+
+Materialized views never appear. The list only includes entries the credential's database user owns or has a privilege on. A schema with no matching entries, or a schema name that doesn't exist, returns no items rather than an error.
+
+#### List Tables options
+
+- **Connection Timeout**: The number of seconds to try to connect to the database.
+- **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
+- **Query Batching**: The way to send queries to the database:
+	- **Single Query**: A single query for all incoming items.
+	- **Independent**: Execute one query for each incoming item.
+	- **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
+- **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as. This operation returns no numeric columns, so the setting makes no difference to its output.
+
+{% hint style="info" %}
+**List Schemas and List Tables run once for each input item**
+
+Like the other operations, these run their query one time for each item the node receives, so three input items give you the list three times. Turn on **Execute Once** in the node's **Settings** to run the query one time. When you connect the node to an **AI Agent** node as a tool, **Execute Once** isn't available, and the node runs its query each time the agent calls the tool.
+{% endhint %}
 
 ### Select <a href="#select" id="select"></a>
 
@@ -167,6 +230,15 @@ Enter these parameters:
 - **Select Rows**: Set the conditions to select rows. Define a **Column**, **Operator**, and **Value** to match rows on. If you don't select anything, Postgres selects all rows.
 - **Combine Conditions**: How to combine the conditions in **Select Rows**. **AND** requires all conditions to be true, while **OR** requires at least one condition to be true.
 - **Sort**: Choose how to sort the selected rows. Choose a **Column** from a list or by ID and a sort **Direction**.
+
+**Select** returns either all matching rows or the first rows up to the **Limit** value. From n8n 2.50.0 and n8n 3.4.0, on node version 2.7 and higher, **Select** also has a [**Start After**](#read-a-postgres-table-page-by-page-with-start-after) parameter that reads a large table page by page. On earlier n8n releases and node versions, **Select** has no offset or cursor option. To read a large table in batches on those versions, use [**Execute Query**](#execute-query) with a query such as `SELECT * FROM orders WHERE id > $1 ORDER BY id LIMIT 1000`. In [**Query Parameters**](#use-query-parameters), set `$1` to the last `id` you read. To avoid skipped or repeated rows:
+
+- Use a unique column that can't be NULL. On any other column, the node skips some rows without an error.
+- Don't use a timestamp column. n8n keeps only milliseconds for a `timestamp with time zone`, and for a `timestamp without time zone` before node version 2.9, so the last row of a batch can come back in the next one.
+- For a `NUMERIC` or `BIGINT` column, set **Output Large-Format Numbers As** to **Text**, so the last value keeps all its digits.
+- Changes to the table while you read can still skip or repeat rows, for example a row whose value in that column changes between batches.
+
+Run the node again with the last value from the previous batch, for example in a loop, until a batch returns no rows. Pass the node a single item that holds the last value, because the node runs the query once for each input item.
 
 #### Read a Postgres table page by page with Start After
 
@@ -215,7 +287,7 @@ For a `numeric` column, set **Output Large-Format Numbers As** to **Text** in th
 - **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
 - **Query Batching**: The way to send queries to the database:
 	- **Single Query**: A single query for all incoming items.
-	- **Independently**: Execute one query per incoming item of the execution.
+	- **Independent**: Execute one query for each incoming item.
 	- **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
 - **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/expressions-versus-data-nodes).
 - **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
@@ -232,9 +304,9 @@ Enter these parameters:
 - **Operation**: Select **Update**.
 - **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
 - **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list or **By Name** to enter the table name.
-- **Mapping Column Mode**: How to map column names to incoming data:
+- **Mapping Column Mode** (**Data Mode** in node versions 2 and 2.1): How to map column names to incoming data:
 	- **Map Each Column Manually**: Select the values to use for each column.
-	- **Map Automatically**: Automatically map incoming data to matching column names in Postgres. The incoming data field names must match the column names in Postgres for this to work. If necessary, consider using the [edit fields (set) node](../../core-nodes/n8n-nodes-base.set.md) before this node to adjust the format as needed.
+	- **Map Automatically** (**Auto-Map Input Data to Columns** in node versions 2 and 2.1): Automatically map incoming data to matching column names in Postgres. The incoming data field names must match the column names in Postgres for this to work. If the names don't match, use an [Edit Fields (Set) node](../../core-nodes/n8n-nodes-base.set.md) before this node to rename the fields.
 
 #### Update options <a href="#update-options" id="update-options"></a>
 
@@ -242,7 +314,7 @@ Enter these parameters:
 - **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
 - **Query Batching**: The way to send queries to the database:
 	- **Single Query**: A single query for all incoming items.
-	- **Independently**: Execute one query per incoming item of the execution.
+	- **Independent**: Execute one query for each incoming item.
 	- **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
 - **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/expressions-versus-data-nodes).
 - **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
@@ -292,6 +364,8 @@ Then in **Query Parameters**, provide the field values to use. You can provide f
 // users is an example table name
 {{ [ 'users', $json.email ] }} 
 ```
+
+If your query has a placeholder inside single quotes, such as `'$1'`, refer to **Treat query parameters in single quotes as text** in [Execute Query options](#execute-query-options).
 
 ## Common issues <a href="#common-issues" id="common-issues"></a>
 

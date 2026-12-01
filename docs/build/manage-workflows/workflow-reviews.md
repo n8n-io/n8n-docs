@@ -74,28 +74,20 @@ Instance admins enable workflow reviews for the whole instance in **Settings** >
 
 ## Require reviews
 
-You can require an approved review before anyone publishes a new version of a workflow. Set the requirement on the instance, on a project, or on a workflow. A lower level can make the requirement stricter, but can't relax a requirement from a higher level.
+Workflow reviews are opt-in by default. Users choose whether to submit a workflow for review or publish it directly. Admins can require reviews on these levels:
 
-| Level | Where | Who can change it |
-| --- | --- | --- |
-| Instance | **Settings** > **Policies** > **Reviews** > **Require approval** | Instance admins |
-| Single project, set by the instance | **Settings** > **Policies** > **Reviews** > **View all** | Instance admins |
-| Project | Project settings > **Reviews** > **Require approval** | Project admins |
-| Workflow | **Publish** menu > **Review required** (see [Review required preference](#review-required-preference)) | Each user, in their own browser |
+* **Instance.** An instance admin requires reviews for every team project. In **Settings** > **Policies** > **Reviews**, set **Require approval** to **Always required**.
+* **Single projects, set by the instance.** An instance admin requires reviews for selected projects. In **Settings** > **Policies** > **Reviews**, select **View all** and set a project to **Required**. Project admins can't turn this off.
+* **Project.** A project admin requires reviews for their project. In the project settings, under **Reviews**, set **Require approval** to **Always required**.
 
-**Require approval** on the instance has two options:
+A lower level always respects a requirement from a higher level. For example, if the instance requires reviews, project admins can't change the project setting. A lower level can only add a requirement where no higher level sets one.
 
-* **Set per project or workflow** (default): the projects and workflows decide.
-* **Always required**: every team project requires reviews. Project admins can't turn it off.
-
-Select **View all** to require reviews for single projects. Set a project to **Required** or **Not required**. **Not required** lets the project admin decide. If the project admin already requires reviews, the row shows **Required by project admin**. While the instance is on **Always required**, every project shows **Required** and you can't change it.
-
-In project settings, **Require approval** has the options **Set per workflow** (default) and **Always required**. If the instance requires reviews for the project, the setting shows **Always required**, locked.
+Users can also turn on **Review required** for a single workflow. This is a personal preference stored in their browser and doesn't apply to anyone else (see [Review required preference](#review-required-preference)).
 
 Where reviews are required:
 
 * The editor offers **Submit for review** instead of **Publish**. **Review required** shows on and locked, with the level that sets it.
-* n8n rejects a publish of any version that isn't live and has no approved review. This applies to the editor, the public API, and the n8n MCP server, for every user, including instance admins.
+* n8n rejects a publish of any version that isn't live and has no approved review. This applies to the editor, the public API, and the n8n MCP server, for every user, including admins. Instance admins and project admins can approve their own reviews.
 * You can publish a version that has an approved review, for example to roll back to it.
 * You can unpublish without a review.
 

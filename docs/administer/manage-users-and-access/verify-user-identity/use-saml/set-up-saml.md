@@ -42,6 +42,23 @@ Configuring SAML using environment variables instead of the UI is available from
 n8n doesn't support `POST` binding. Configure your IdP to use `HTTP` request binding instead.
 {% endhint %}
 
+{% hint style="warning" %}
+**Upgrade note: n8n validates SAML responses**
+
+n8n checks that each SAML response is meant for your instance:
+
+* The audience in the response must match the n8n **Entity ID URL**.
+* The destination and the recipient in the response must match the n8n **Redirect URL**.
+* n8n accepts each SAML response only once.
+* The IdP metadata must contain a signing certificate.
+
+If your IdP uses different values, for example because you configured it with a different domain, SSO sign-in fails after you upgrade. Copy the **Entity ID URL** and **Redirect URL** from **Settings** > **Authentication** > **Single sign-on (SSO)** into your IdP. Use the IdP fields that hold the audience and the destination, for example **Audience URI** and **Single sign-on URL** in Okta, or **Identifier** and **Reply URL** in Microsoft Entra.
+
+If n8n shows the wrong domain in these fields, set `N8N_EDITOR_BASE_URL` to the public URL of your n8n instance.
+
+The instance owner can still sign in with email and password if SSO sign-in fails. For error codes, see [Troubleshooting SAML SSO](troubleshoot-saml.md#sign-in-errors).
+{% endhint %}
+
 ## Generic IdP setup <a href="#generic-idp-setup" id="generic-idp-setup"></a>
 
 The steps to configure the IdP vary depending on your chosen IdP. These are some common setup tasks:

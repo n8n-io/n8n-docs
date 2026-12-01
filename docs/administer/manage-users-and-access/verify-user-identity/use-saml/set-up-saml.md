@@ -45,7 +45,7 @@ n8n doesn't support `POST` binding. Configure your IdP to use `HTTP` request bin
 {% hint style="warning" %}
 **Upgrade note: n8n validates SAML responses**
 
-n8n checks that each SAML response is meant for your instance:
+From n8n 3.4.1, n8n checks that each SAML response is for your instance:
 
 * The audience in the response must match the n8n **Entity ID URL**.
 * The destination and the recipient in the response must match the n8n **Redirect URL**.

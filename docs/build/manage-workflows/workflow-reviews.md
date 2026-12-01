@@ -74,17 +74,17 @@ Instance admins enable workflow reviews for the whole instance in **Settings** >
 
 ## Require reviews
 
-Workflow reviews are opt-in by default. Users choose whether to submit a workflow for review or publish it directly. Admins can require reviews on these levels:
+Workflow reviews are opt-in by default. Users choose whether to submit a workflow for review or publish it directly. Admins can make reviews mandatory on these levels:
 
-* **Instance.** An instance admin requires reviews for every team project. In **Settings** > **Policies** > **Reviews**, set **Require approval** to **Always required**.
-* **Single projects, set by the instance.** An instance admin requires reviews for selected projects. In **Settings** > **Policies** > **Reviews**, select **View all** and set a project to **Required**. Project admins can't turn this off.
-* **Project.** A project admin requires reviews for their project. In the project settings, under **Reviews**, set **Require approval** to **Always required**.
+* The whole instance, in **Settings** > **Policies** > **Reviews**.
+* Selected team projects, set by an instance admin in **Settings** > **Policies** > **Reviews** > **View all**.
+* A single team project, set by a project admin in the project settings, under **Reviews**.
 
 A lower level always respects a requirement from a higher level. For example, if the instance requires reviews, project admins can't change the project setting. A lower level can only add a requirement where no higher level sets one.
 
-Users can also turn on **Review required** for a single workflow. This is a personal preference stored in their browser and doesn't apply to anyone else (see [Review required preference](#review-required-preference)).
+If no admin requires reviews, you can turn on **Review required** for a workflow to always submit it for review instead of publishing directly. This setting only applies to you (see [Review required preference](#review-required-preference)).
 
-Where reviews are required:
+When reviews are mandatory:
 
 * The editor offers **Submit for review** instead of **Publish**. **Review required** shows on and locked, with the level that sets it.
 * n8n rejects a publish of any version that isn't live and has no approved review. This applies to the editor, the public API, and the n8n MCP server, for every user, including admins. Instance admins and project admins can approve their own reviews.

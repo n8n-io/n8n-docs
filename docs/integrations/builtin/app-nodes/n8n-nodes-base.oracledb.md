@@ -178,6 +178,8 @@ To read a table page by page:
 5. To get the next page, set **Value** to the value of **Column** in the last row of the previous page.
 6. Repeat until a page returns fewer rows than **Limit**.
 
+When no rows remain, the Oracle Database node returns one item with `success: true` instead of an empty page. Stop the loop when the last item has no value for **Column**, and don't pass that item to **Value**. An empty **Value** starts the table again.
+
 The node runs once for each input item. In a loop, pass it only the last row of the previous page, for example with a **Limit** node that keeps the last item. Then set **Value** with an expression like `{{ $json.ID }}`.
 
 Conditions in **Select Rows** apply to every page.
@@ -190,7 +192,11 @@ The node checks **Column** before each page and stops with an error that names t
 - For a text column, the `NLS_SORT` setting of the database session is `BINARY`. With another setting, use a `NUMBER` column.
 - It's in **Output Columns**, if you set that option.
 
-For a `NUMBER` column with values above 9007199254740991 or below -9007199254740991, or with a fraction and more than 15 digits, turn on **Output Numbers As String** in the options. Without it, n8n rounds those values and a page can repeat or skip rows. Do the same for a column declared as `NUMBER` with no precision or scale when its values have a fraction.
+For some `NUMBER` columns, turn on **Output Numbers As String** in the options. Without it, n8n would round the values, so the node stops with an error. This applies when:
+
+- The declaration of **Column** has decimal places and a precision above 15, for example `NUMBER(18,2)`. The node checks the declaration, not the values.
+- **Column** has values above 9007199254740991 or below -9007199254740991.
+- The declaration of **Column** is `NUMBER` with no precision or scale, and its values have a fraction.
 
 **Start After** sets the sort order of the pages:
 

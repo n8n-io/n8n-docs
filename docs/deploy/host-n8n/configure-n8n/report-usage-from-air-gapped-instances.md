@@ -80,9 +80,9 @@ Nothing inside your air-gapped environment opens a connection to the outside:
 1. Once a month, someone on your team opens the monitoring service's submit page in a browser that can reach both the monitoring service and n8n. The submit page is at the root URL of the monitoring service and asks for your read token.
 1. The browser reads the usage of every finished month from the monitoring service and sends it to n8n.
 
-The submit page lists each month with its status.
+The submit page lists each month with its status: **In progress** for the current month, **Pending** for a finished month that has not been submitted yet, and **Sent** for a month that n8n has received.
 
-![Submit usage to n8n page listing each month with its status, In progress or Sent](../../.gitbook/assets/airgap-monitoring-submit-usage.png)
+<figure><img src="../../.gitbook/assets/airgap-monitoring-submit-usage.png" alt="Submit usage to n8n page listing each month with its status" width="450"><figcaption></figcaption></figure>
 
 This flow needs a browser that can reach both the monitoring service and n8n. If your environment doesn't allow that, you can still use air-gapped usage reporting. You can discuss the details of an alternative reporting channel with your n8n contact.
 

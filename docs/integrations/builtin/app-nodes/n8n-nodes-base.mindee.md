@@ -40,7 +40,7 @@ Parameters common to all operations:
 
 Extract data from documents using any Mindee extraction model. You can use a model created either from a template or from scratch.
 
-The return will be dependent on the model used. Refer to your Data Schema for the fields and their type.
+The returned fields depend on the model. Refer to your Data Schema for the fields and their types.
 
 Specific Data Extraction parameters:
 - **Enable Confidence Scores**: Improve extraction precision and accuracy. Add a confidence score to each extracted field.

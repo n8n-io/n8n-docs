@@ -30,7 +30,7 @@ Refer to [Mindee credentials](../credentials/mindee.md) for guidance on setting 
 All operations use one of your Mindee models. You must create a model on the Mindee platform before using it in n8n.
 
 Parameters common to all operations:
-- **Document Source**: The file to process, can be a binary File or an URL:
+- **Document Source**: The file to process. It can be a binary file or a URL:
   - **Input Data Field Name**: Select the field containing the file data, from the previous node.
   - **Document URL**: Enter in the URL of the document. Must be HTTPS.
 - **Model ID**: Select a model from the list or enter a custom model ID.

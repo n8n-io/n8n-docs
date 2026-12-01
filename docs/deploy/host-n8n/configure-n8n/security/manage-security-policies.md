@@ -75,7 +75,7 @@ When you disable sharing:
 
 ### Publishing workflows <a href="#publishing-workflows" id="publishing-workflows"></a>
 
-Controls whether users can publish workflows from their personal space to make them available for execution.
+Controls whether users can publish workflows from their personal space to make them available for execution. The same setting controls publishing [agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#publish-an-agent) from a personal space.
 
 To manage publishing:
 

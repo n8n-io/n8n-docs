@@ -107,7 +107,17 @@ You need:
 
 ## Set up air-gapped usage reporting
 
-1. **Deploy the monitoring service.** Run the `ghcr.io/n8n-io/n8n-airgap-monitoring` image with a read token you generate and a persistent volume. Follow [Self-host n8n-airgap-monitoring](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#1-self-host-n8n-airgap-monitoring) in the user guide, or use the [Helm chart](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/charts/airgap-monitoring/README.md) on Kubernetes.
+1. **Deploy the monitoring service.** Run the `ghcr.io/n8n-io/n8n-airgap-monitoring` image with a persistent volume and two required environment variables:
+
+    - `N8N_MONITORING_READ_TOKEN`: a secret string you generate. The submit page asks for it each time you open it.
+    - `N8N_MONITORING_REPORT_DESTINATION_URL`: the URL the submit page sends your monthly usage to.
+
+    Follow [Self-host n8n-airgap-monitoring](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#1-self-host-n8n-airgap-monitoring) in the user guide, or use the [Helm chart](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/charts/airgap-monitoring/README.md) on Kubernetes.
+
+    {% hint style="info" %}
+    Your n8n contact shares the `N8N_MONITORING_REPORT_DESTINATION_URL` value with you.
+    {% endhint %}
+
 1. **Enable reporting on every n8n instance.** Set the environment variables in [Enable reporting on every n8n instance](#enable-reporting-on-every-n8n-instance).
 1. **Share the usage report with n8n once per month.** Your n8n-airgap-monitoring service offers a web page that submits the collected data to n8n from a computer with internet access. See [How your air-gapped usage data reaches n8n](#how-your-air-gapped-usage-data-reaches-n8n).
 

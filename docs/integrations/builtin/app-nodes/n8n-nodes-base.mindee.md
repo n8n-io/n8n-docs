@@ -60,7 +60,7 @@ Each file processed will return a single class.
 
 ### Document Crop Operation <a href="#document-crop-operation" id="document-crop-operation"></a>
 
-Identify the borders of documents on each page, and match one to a category.
+Identify the borders of documents on each page and match each document to a category.
 
 Each document identified contains its class, coordinates and 0-based page number.
 

@@ -50,7 +50,7 @@ Specific Data Extraction parameters:
 
 Setting these parameters in the n8n node will override their default values set in the platform.
 
-Some parameters may consume additional credits, check the model's [Credit Cost](https://docs.mindee.com/models/pricing) page on the platform.
+Some parameters may consume additional credits. Check the model's [Credit Cost](https://docs.mindee.com/models/pricing) page on the platform.
 
 ### Document Classification <a href="#document-classification" id="document-classification"></a>
 

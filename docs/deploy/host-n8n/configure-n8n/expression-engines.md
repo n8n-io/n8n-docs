@@ -70,7 +70,7 @@ The sandboxed engines work on a copy of your workflow data. The `legacy` engine 
 | Reads the output of a **Function**, **Function Item**, or **LangChain Code** node | Returns the value. | Can return `undefined`. | Replace these deprecated nodes with the **Code** node. |
 | Reads a field that holds a function or a symbol | Returns the value. | Returns `undefined`. | Return JSON values from the node. |
 | Reads a field that holds a Promise, a `WeakMap`, or a similar object | Returns the object. | Returns an empty object. | Return JSON values from the node. |
-| Reads an array with empty slots | Skips the empty slots. | Treats each empty slot as `undefined`. | Remove empty slots before the expression, for example with `filter()` in a **Code** node. |
+| Reads an array with empty slots from workflow data | Skips the empty slots. | Treats each empty slot as `undefined`. | Remove empty slots before the expression, for example with `filter()` in a **Code** node. |
 | Runs for a long time or builds a large value | No limit. | Fails at the time or memory limit. | Refer to [Sandbox limits for the vm and quickjs engines](#sandbox-limits-for-the-vm-and-quickjs-engines). |
 | Contains a chain of thousands of operators | Returns `null`. | Fails with an error. | Split the expression. |
 

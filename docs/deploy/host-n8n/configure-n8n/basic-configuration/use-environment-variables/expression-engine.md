@@ -60,7 +60,7 @@ n8n can evaluate simple expressions directly, without a sandbox. n8n does this o
 | Variable | Type | Default | Description |
 | :------- | :--- | :------ | :---------- |
 | `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` | Boolean | `false` | Whether n8n evaluates simple expressions directly instead of sending them to the expression engine. Applies to every backend engine, including `legacy`. Available from n8n 2.43.0. |
-| `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION_VERIFY_SAMPLE` | Number | `0` | Share of simple expressions, from `0` to `1`, that n8n evaluates both natively and with the engine to compare the results. n8n always uses the engine's result and reports differences to Sentry, once for each expression shape. The report contains a masked form of the expression and no workflow data. Doesn't work with the `legacy` engine. Only works when you set `N8N_SENTRY_DSN` and leave `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` at `false`. Available from n8n 2.46.0. |
+| `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION_VERIFY_SAMPLE` | Number | `0` | Share of simple expressions, from `0` to `1`, that n8n evaluates both natively and with the engine to compare the results. n8n always uses the engine's result and reports differences to Sentry. Each n8n process reports each difference once, up to 1000 differences. A difference is the masked expression, the engine, and the type of each result. The report contains a masked form of the expression and the workflow ID, but no workflow data. Doesn't work with the `legacy` engine. Only works when you set `N8N_SENTRY_DSN` and leave `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` at `false`. Available from n8n 2.46.0. |
 
 ## Configure the sandboxed backend engines
 

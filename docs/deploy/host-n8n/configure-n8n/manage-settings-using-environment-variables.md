@@ -113,7 +113,7 @@ Set either `N8N_SSO_SAML_METADATA` (inline XML) or `N8N_SSO_SAML_METADATA_URL` (
 {% hint style="info" %}
 **Feature availability**
 
-Managing the security policy from environment variables is available from n8n 2.18.0. `N8N_DATA_REDACTION_ENFORCEMENT_SCOPE` is available from n8n 3.6.0.
+Managing the security policy from environment variables is available from n8n 2.18.0. `N8N_DATA_REDACTION_ENFORCEMENT_SCOPE` is available from n8n 3.6.0 and requires an Enterprise license with the data redaction feature.
 {% endhint %}
 
 Manage the instance security policy from environment variables, including MFA enforcement, personal space restrictions, and the data redaction enforcement scope.

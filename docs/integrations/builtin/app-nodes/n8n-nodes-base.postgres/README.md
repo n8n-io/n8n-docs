@@ -30,6 +30,14 @@ Refer to [Postgres credentials](../../credentials/postgres.md) for guidance on s
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/6vuTxJwns2nA8U7V56ij/" %}
 
+## Supported PostgreSQL versions
+
+The Postgres node supports PostgreSQL 15 and later, up to the newest major version that the PostgreSQL project supports.
+
+The range follows the [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/). When the PostgreSQL project ends support for a major version, n8n drops that version from the range.
+
+The node doesn't check the server version, so it doesn't block a connection to a version outside the range. n8n doesn't support those versions.
+
 ## Operations <a href="#operations" id="operations"></a>
 
 * [**Delete**](#delete): Delete an entire table or rows in a table

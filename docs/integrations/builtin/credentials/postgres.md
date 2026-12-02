@@ -50,6 +50,8 @@ The Agent node doesn't support SSH tunnels.
 
 [Create a user account](https://www.postgresql.org/docs/current/sql-createuser.html) on a Postgres server.
 
+The Postgres node supports PostgreSQL 15 and later, up to the newest major version that the PostgreSQL project supports. When the PostgreSQL project ends support for a major version, n8n drops that version from the range. Refer to [Supported PostgreSQL versions](../app-nodes/n8n-nodes-base.postgres/README.md#supported-postgresql-versions) for details.
+
 ## Supported authentication methods <a href="#supported-authentication-methods" id="supported-authentication-methods"></a>
 
 * Database connection

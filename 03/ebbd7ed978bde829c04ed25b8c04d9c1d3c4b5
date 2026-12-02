@@ -1,0 +1,19 @@
+docs/deploy/host-n8n/configure-n8n/manage-your-license.md
+  s_3928d4e9d2e8da::t_62bc292960590d 54-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "03ebbd7ed978bde829c04ed25b8c04d9c1d3c4b5",
+  "prompts": {},
+  "sessions": {
+    "s_3928d4e9d2e8da": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6fd7f3ec-b0b7-440d-8e25-cc97231739de",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jessie Auguste <jessie.auguste@n8n.io>"
+    }
+  }
+}

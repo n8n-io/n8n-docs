@@ -1,0 +1,43 @@
+docs/deploy/host-n8n/configure-n8n/README.md
+  s_83a13d79563873::t_7a1fffe2485df9 37
+docs/deploy/SUMMARY.md
+  s_83a13d79563873::t_98071f5da9f89b 99
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/README.md
+  s_83a13d79563873::t_cda4f346d14ac8 39
+docs/deploy/host-n8n/configure-n8n/expression-engines.md
+  s_83a13d79563873::t_d7424f50bbe6ac 177-179,203
+  s_83a13d79563873::t_34d74d097d9b77 1-170,189-201,206-305
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/expression-engine.md
+  s_83a13d79563873::t_83df386036b482 27-29,34
+  s_83a13d79563873::t_6e349f3e39c5bf 63
+  s_77a0ac73bb82ef::t_1b68f6301f5c88 51
+  s_83a13d79563873::t_d31ca17c8af202 55-62,64,67,71-73,75-76
+  s_83a13d79563873::t_f376aa8adc9613 5
+  s_83a13d79563873::t_a8ca88598895d9 90-91,94
+docs/build/work-with-data/transform-data/expression-reference/string.md
+  s_83a13d79563873::t_9c8713ff9f5c31 170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "8de1bd395547b83b2baa114e6274f60fa41f20b3",
+  "prompts": {},
+  "sessions": {
+    "s_77a0ac73bb82ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9af16c6a-6569-429c-aaf8-871ae568c72d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    },
+    "s_83a13d79563873": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f4565887-422a-430b-9f64-4bb329b1b12a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}

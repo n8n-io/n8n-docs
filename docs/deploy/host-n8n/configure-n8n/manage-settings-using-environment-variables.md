@@ -183,6 +183,7 @@ export N8N_SECURITY_POLICY_MANAGED_BY_ENV=true
 export N8N_MFA_ENFORCED_ENABLED=true
 export N8N_PERSONAL_SPACE_PUBLISHING_ENABLED=false
 export N8N_PERSONAL_SPACE_SHARING_ENABLED=false
+export N8N_DATA_REDACTION_ENFORCEMENT_SCOPE=production
 
 # Log streaming <a href="#log-streaming" id="log-streaming"></a>
 export N8N_LOG_STREAMING_MANAGED_BY_ENV=true

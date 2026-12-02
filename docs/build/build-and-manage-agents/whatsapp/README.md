@@ -75,7 +75,7 @@ The WhatsApp channel runs the published version of the agent. Until you publish 
 
 The WhatsApp channel works in one-to-one chats only. WhatsApp groups aren't supported.
 
-Anyone who has the phone number can message the agent. The channel doesn't have an allow list, so write the agent's instructions with that in mind, and choose carefully which tools it can use.
+Anyone who has the phone number can message the agent. The channel doesn't have an allow list, so write the agent's instructions with that in mind. Only give it tools that are safe for anyone to use.
 
 ## Conversations and sessions
 
@@ -87,8 +87,8 @@ The agent remembers earlier messages in a session. A new session starts automati
 
 WhatsApp only lets a business send free-form messages within 24 hours of the person's last message. This is the customer service window. Each new message from the person opens it again.
 
-* **Inside the window:** the agent can reply and send messages freely.
-* **Outside the window:** the agent can only send an approved [template message](#template-messages). If it tries to send free-form text, n8n stops the message and tells the agent to use a template instead. If no template fits, the agent tells you the person can't be reached until they message again.
+* **Inside the window:** the agent can reply and send any message.
+* **Outside the window:** the agent can only send an approved [template message](#template-messages). If it tries to send free-form text, n8n stops the message and tells the agent to use a template instead. If no template fits, the agent tells you it can't reach the person until they message again.
 
 Sending a template doesn't open the window again. The window only opens when the person replies.
 
@@ -143,8 +143,8 @@ For other message types, the agent gets a text description instead of the conten
 | --- | --- |
 | Text | The text |
 | Image or document | The caption, or the file name for a document without a caption, plus the file if **Download media** is on |
-| Audio or voice message | A note saying what was sent, for example `[Voice message]`, plus the audio file if **Download media** is on |
-| Video or sticker | A note saying what was sent, for example `[Video]` |
+| Audio or voice message | A note naming the message type, for example `[Voice message]`, plus the audio file if **Download media** is on |
+| Video or sticker | A note naming the message type, for example `[Video]` |
 | Location | The place name or coordinates, and the address |
 | Contact | The contact's name and phone number |
 

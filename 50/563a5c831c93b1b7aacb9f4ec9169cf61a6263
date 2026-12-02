@@ -1,0 +1,21 @@
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/expression-engine.md
+  s_56e610505723c8::t_93f22cd57a39ad 63
+docs/deploy/host-n8n/configure-n8n/expression-engines.md
+  s_56e610505723c8::t_6906074561a076 139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "50563a5c831c93b1b7aacb9f4ec9169cf61a6263",
+  "prompts": {},
+  "sessions": {
+    "s_56e610505723c8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "613090d2-bf3e-443f-bddd-b49506ad31d6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lorent Lempereur <lorent.lempereur@n8n.io>"
+    }
+  }
+}

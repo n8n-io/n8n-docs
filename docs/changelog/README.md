@@ -66,6 +66,28 @@ Agents, including archive and restore, are in [Preview](https://app.gitbook.com/
 
 Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
 
+## Review and approve promotions through GitLab merge requests
+
+**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
+
+You can now review every promotion before it reaches the next environment, using the GitLab merge requests your team already works with. Connect an environment to GitLab, and each promotion opens a merge request that shows up as a promotion review in **Reviews**, next to workflow reviews. Both gitlab.com and self-managed GitLab work: enter a base URL and an access token, then pick the repository and branch from a list.
+
+Reviewers open the review in n8n and see a canvas diff of every changed workflow and dependency, before and after, so nobody has to read workflow JSON. Selecting **Approve and merge** approves and merges the merge request on GitLab, deletes the branch, and adds a note with the name of the n8n user who approved. The target instance sees the changes only after that approval. **Approve and merge** is disabled when a reviewer has requested changes on GitLab, when there are conflicts, or when new commits were pushed since you loaded the review. While a review is open for a project, that project can't be promoted again.
+
+The review step is optional per environment. Turn on **Open a merge request in GitLab** when you want it, or leave it off to commit directly. Nothing about your repository setup changes either way.
+
+Learn more in the [Promotion reviews documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/promotion-reviews).
+
+{% hint style="warning" %}
+**Preview feature**
+
+This feature is in Preview as part of the Environments release. Test it in a non-production environment before relying on it for production promotions.
+{% endhint %}
+
+{% hint style="info" %}
+**Availability:** Enterprise.
+{% endhint %}
+
 ## Use your personal credentials in team projects
 
 **Released:** 2026-10-27 in n8n 2.46.0

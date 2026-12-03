@@ -66,6 +66,20 @@ Agents, including archive and restore, are in [Preview](https://app.gitbook.com/
 
 Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
 
+## Make Slack agents reply only when mentioned
+
+**Released:** 2026-10-27 in [n8n 3.0](release-notes.md#n8n30)
+
+You can now set a Slack agent to reply only when someone @mentions it. Until now, an agent could reply to any message in the channels it was in, which got noisy in busy ones. Open the Slack channel settings on the agent and turn on **Reply only when @mentioned**. Channel messages, thread replies, and group DMs then need a mention before the agent responds, while one-to-one DMs work as before. The option is off by default, so existing connections don't change. The same update groups Slack settings into Conversations and Agent permissions sections, and renames the approval control to Ask before certain actions.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+Learn more in [Reach agents from other places](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#reach-agents-from-other-places).
+
 ## Use your personal credentials in team projects
 
 **Released:** 2026-10-27 in n8n 2.46.0

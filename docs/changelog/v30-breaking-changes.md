@@ -33,10 +33,10 @@ n8n 3.0 includes important changes. This page lists the breaking changes and the
 {% hint style="info" %}
 **Feature availability**
 
-n8n 3.0 is generally available. n8n 3.0.0 released on October 27, 2026.
+n8n 3.0 is the stable release from n8n 3.4.1, released on November 26, 2026. Earlier 3.x versions were beta releases.
 {% endhint %}
 
-Before you upgrade from n8n 2.x, use the [n8n 3.0 migration tool](v30-migration-tool.md) at **Settings > Migration Report** on your 2.x instance. n8n 3.x instances don't show the migration report. The tool lists the workflows and instance settings on your own instance that need attention, so you don't have to check every change on this page by hand.
+Before you upgrade from n8n 2.x, use the [n8n 3.0 migration tool](v30-migration-tool.md) at **Settings > Migration Report** on your 2.x instance. From n8n 3.5.0, n8n 3.x instances don't show the migration report. The tool lists the workflows and instance settings on your own instance that need attention, so you don't have to check every change on this page by hand.
 
 ## Deployment <a href="#deployment" id="deployment"></a>
 

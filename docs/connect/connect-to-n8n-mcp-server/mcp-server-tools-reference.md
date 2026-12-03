@@ -278,6 +278,7 @@ Prepare test pin data for a workflow. Trigger nodes, nodes with credentials, and
 
 * Schemas should be used to generate realistic sample data for `test_workflow`.
 * Renamed from `prepare_test_pin_data` in n8n 2.34.0.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return the message in an `error` field.
 
 ***
 
@@ -519,7 +520,7 @@ Search for projects accessible to the current user. Use this to resolve a projec
 | `count`               | `integer`              | Total number of matching projects                                                                                                                                                                                                                                                                                                    |
 | `teamProjectsEnabled` | `boolean`              | Whether team projects are licensed on this instance. When `false`, `projectId` is omitted by default on `create_workflow_from_code`, so the workflow is created in the caller's personal project, unless the user explicitly selects one of the returned accessible projects. Omitted on error responses. Available from n8n 2.26.0. |
 | `hint`                | `string`               | Guidance for picking a result. Present when the match is ambiguous (for example, no exact match but multiple partial matches), or when team projects aren't licensed on this instance                                                                                                                                                |
-| `error`               | `string`               | Error message when the search fails. Present only on failure. `error` is available from n8n 3.6.0.                                                                                                                                                                                                                                   |
+| `error`               | `string`               | Error message when the search fails. Present only on failure. `data` is then empty and `count` is `0`. `error` is available from n8n 3.6.0.                                                                                                                                                                                          |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -1429,6 +1430,7 @@ Archive a workflow in n8n by its ID.
 #### Notes <a href="#notes" id="notes"></a>
 
 * Idempotent - skips already-archived workflows.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return the message in an `error` field.
 
 ***
 
@@ -2864,7 +2866,7 @@ Search for data tables accessible to the current user. Use this to find a data t
 | `data[].columns[].type`  | `string`  | Column data type. One of: `"string"`, `"number"`, `"boolean"`, `"date"` |
 | `data[].columns[].index` | `integer` | Column position in the table                                            |
 | `count`                  | `integer` | Total number of matching data tables                                    |
-| `error`                  | `string`  | Error message when the search fails. Present only on failure. `error` is available from n8n 3.6.0. |
+| `error`                  | `string`  | Error message when the search fails. Present only on failure. `data` is then empty and `count` is `0`. `error` is available from n8n 3.6.0. |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -2905,6 +2907,7 @@ Create a new data table with the specified columns.
 * At least one column is required.
 * Table name must be unique within the project.
 * Column names must match the pattern: `^[a-zA-Z][a-zA-Z0-9_]*$` (max 63 chars).
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return the message in an `error` field.
 
 ***
 
@@ -2942,6 +2945,7 @@ Add a new column to an existing data table.
 
 * Column names must match the pattern: `^[a-zA-Z][a-zA-Z0-9_]*$` (max 63 chars).
 * Column type is immutable (through MCP) after creation.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return `success: false` and the message in `message`.
 
 ***
 
@@ -2978,6 +2982,7 @@ Rename a column in a data table.
 #### Notes <a href="#notes" id="notes"></a>
 
 * New name must follow column naming rules: `^[a-zA-Z][a-zA-Z0-9_]*$` (max 63 chars).
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return `success: false` and the message in `message`.
 
 ***
 
@@ -3073,6 +3078,7 @@ Insert rows into an existing data table. Each row is an object mapping column na
 * Maximum 1000 rows per call.
 * Row values must be `string`, `number`, `boolean`, or `null`.
 * Column names in row objects must match existing column names in the data table.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return `success: false`, `insertedCount: 0`, and the message in `error`.
 
 ## Related resources
 

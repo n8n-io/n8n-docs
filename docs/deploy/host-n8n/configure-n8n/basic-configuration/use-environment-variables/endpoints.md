@@ -41,7 +41,7 @@ This page lists environment variables for customizing endpoints in n8n.
 | `N8N_METRICS_INCLUDE_API_PATH_LABEL` | Boolean | `false` | Whether to include a label for the path of API invocations. |
 | `N8N_METRICS_INCLUDE_API_METHOD_LABEL` | Boolean | `false` | Whether to include a label for the HTTP method (GET, POST, ...) of API invocations. |
 | `N8N_METRICS_INCLUDE_API_STATUS_CODE_LABEL` | Boolean | `false` | Whether to include a label for the HTTP status code (200, 404, ...) of API invocations. |
-| `N8N_METRICS_INCLUDE_QUEUE_METRICS` | Boolean | `false` | Whether to include metrics for jobs in scaling mode. |
+| `N8N_METRICS_INCLUDE_QUEUE_METRICS` | Boolean | `false` | Whether to include metrics for jobs in scaling mode. Not supported in multi-main setups. |
 | `N8N_METRICS_QUEUE_METRICS_INTERVAL` | Integer | `20` | How often (in seconds) to update queue metrics. |
 | `N8N_METRICS_INCLUDE_SCHEDULER_METRICS` | Boolean | `false` | Whether to include metrics for the durable scheduler, such as queue depth, scheduling lag, dispatch throughput, retries, and dead-letters. Main instances only. For what each metric means, see [Durable scheduler observability](../../durable-scheduler.md#observability). |
 | `N8N_METRICS_SCHEDULER_INTERVAL` | Integer | `20` | How often (in seconds) to refresh the queue-health gauges for the durable scheduler. See [Durable scheduler observability](../../durable-scheduler.md#observability). |
@@ -49,6 +49,24 @@ This page lists environment variables for customizing endpoints in n8n.
 | `N8N_METRICS_INCLUDE_SYSTEM_TASK_METRICS` | Boolean | `false` | Whether to include metrics for n8n's internal maintenance tasks, such as run duration, last success, skipped occurrences, and timer lag. Main instances only. For what each metric means, see [System task observability](../../system-tasks.md#observability). |
 | `N8N_METRICS_INCLUDE_SSRF_METRICS` | Boolean | `false` | Whether to include metrics for SSRF protection checks. |
 | `N8N_METRICS_INCLUDE_DNS_CACHE_METRICS` | Boolean | `false` | Whether to include metrics for the DNS cache (currently only used by SSRF protection). |
+| `N8N_METRICS_INCLUDE_WORKFLOW_NAME_LABEL` | Boolean | `false` | Whether to include a label for the workflow name on workflow metrics. Available from n8n 1.103.0. |
+| `N8N_METRICS_INCLUDE_WORKFLOW_EXECUTION_DURATION` | Boolean | `true` | Whether to include a histogram of workflow execution duration. Available from n8n 2.13.0. |
+| `N8N_METRICS_INCLUDE_WORKFLOW_STATISTICS` | Boolean | `false` | Whether to include workflow execution statistics as metrics. Available from n8n 1.122.0. |
+| `N8N_METRICS_WORKFLOW_STATISTICS_INTERVAL` | Integer | `300` | How often (in seconds) to update the workflow statistics metrics. |
+| `N8N_METRICS_ACTIVE_WORKFLOW_METRIC_INTERVAL` | Integer | `60` | How often (in seconds) to update the active workflow count metric. |
+| `N8N_METRICS_INCLUDE_WORKFLOW_INFO` | Boolean | `false` | Whether to include a gauge that maps workflow IDs to their human-readable names. Available from n8n 2.28.0. See [Workflow name lookup](../../../keep-n8n-running/visualize-metrics-with-grafana.md#workflow-name-lookup). |
+| `N8N_METRICS_WORKFLOW_INFO_METRIC_INTERVAL` | Integer | `60` | How often (in seconds) to refresh the workflow info metric cache. |
+| `N8N_METRICS_INCLUDE_WEBHOOK_METRICS` | Boolean | `false` | Whether to include a duration histogram for webhook requests. Available from n8n 2.28.0. See [Webhook observability](../../../keep-n8n-running/visualize-metrics-with-grafana.md#webhook-observability). |
+| `N8N_METRICS_INCLUDE_FORM_METRICS` | Boolean | `false` | Whether to include a duration histogram for form submissions. Available from n8n 2.28.0. See [Form submission observability](../../../keep-n8n-running/visualize-metrics-with-grafana.md#form-submission-observability). |
+| `N8N_METRICS_INCLUDE_EXECUTION_DATA_METRICS` | Boolean | `false` | Whether to include metrics for execution data reads and writes. Available from n8n 2.26.0. |
+| `N8N_METRICS_INCLUDE_DB_POOL_METRICS` | Boolean | `false` | Whether to include database pool metrics for usage, acquisition, connection state, and recovery. Available from n8n 2.29.0. |
+| `N8N_METRICS_INCLUDE_WORKFLOW_PUBLICATION_METRICS` | Boolean | `false` | Whether to include metrics for the workflow publication service. Main instances only. Available from n8n 2.30.0. |
+| `N8N_METRICS_WORKFLOW_PUBLICATION_METRIC_INTERVAL` | Integer | `60` | How often (in seconds) to refresh the cached workflow publication outbox gauges. |
+| `N8N_METRICS_INCLUDE_ENCRYPTION_METRICS` | Boolean | `false` | Whether to include metrics for decryption and key-lookup latency. Available from n8n 2.40.0. |
+| `N8N_METRICS_INCLUDE_MCP_POST_SAVE_METRICS` | Boolean | `false` | Whether to include metrics for failures after the MCP workflow builder saves a workflow. Available from n8n 2.41.0. |
+| `N8N_METRICS_INCLUDE_AGENT_METRICS` | Boolean | `false` | Whether to include metrics for agent runs, including the n8n Assistant: run counts by status, run duration, tool calls, tokens, estimated cost, and runs in progress. Available from n8n 2.50.0. |
+| `N8N_METRICS_INCLUDE_EXECUTION_LEDGER_METRICS` | Boolean | `false` | Whether to include metrics for the `execution-ledger` module: runs waiting to be counted, the time of the last successful count, and failures for each counting step. Main instances only, and only when you enable the module. Available from n8n 2.50.0. |
+| `N8N_METRICS_INCLUDE_EXECUTION_LIMITS_METRICS` | Boolean | `false` | Whether to include metrics for the `execution-limits` module: how long n8n takes to refresh the execution counts it compares with your limits, the time of the last successful refresh, and how often a refresh fails. Main and webhook instances only, and only when execution limits are licensed. Available from n8n 3.5.0. |
 | `N8N_ENDPOINT_REST` | String | `rest` | The path used for REST endpoint. |
 | `N8N_ENDPOINT_WEBHOOK` | String | `webhook` | The path used for webhook endpoint. |
 | `N8N_ENDPOINT_WEBHOOK_TEST` | String | `webhook-test` | The path used for test-webhook endpoint. |

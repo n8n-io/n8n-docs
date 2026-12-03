@@ -80,7 +80,7 @@ Poll triggers and system tasks stay on their current schedulers. Learn more in t
 
 **Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
 
-You can now move workflows, credentials, variables, data table schemas, folders, tags, and projects from one n8n instance to the next through a Git repository, choosing exactly what to promote and reviewing every change before it lands. This is the second generation of Environments, appearing in the product as Environments, with the previous feature becoming Environments (Classic).
+You can now move workflows, credentials, variables, data table schemas, folders, tags, and projects between n8n instances through a Git repository. Choose what to promote and review each change before it lands. This is the second generation of Environments. The previous version is now called Environments (Classic).
 
 Each instance belongs to one environment and promotes to the next. On the source, open a team project, select the workflows you want to promote, and inspect each change marked **New**, **Modified**, **Renamed**, **Moved**, **Archived**, or **Deleted**. A canvas diff shows what changed before you commit. On the target, incoming changes appear with a **Blockers** tab that lists missing credentials, missing variables, access gaps, and conflicts. Missing credentials and variables are created once on the target during **Apply** and stay there across future promotions. Secrets in credentials never travel to the repository. Changes that would remove or retype data table columns, or delete entire projects, require an explicit confirmation before **Apply** proceeds. You can also promote and apply at the instance level to seed a new instance or bring it fully in line with the branch.
 

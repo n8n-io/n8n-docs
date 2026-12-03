@@ -519,6 +519,7 @@ Search for projects accessible to the current user. Use this to resolve a projec
 | `count`               | `integer`              | Total number of matching projects                                                                                                                                                                                                                                                                                                    |
 | `teamProjectsEnabled` | `boolean`              | Whether team projects are licensed on this instance. When `false`, `projectId` is omitted by default on `create_workflow_from_code`, so the workflow is created in the caller's personal project, unless the user explicitly selects one of the returned accessible projects. Omitted on error responses. Available from n8n 2.26.0. |
 | `hint`                | `string`               | Guidance for picking a result. Present when the match is ambiguous (for example, no exact match but multiple partial matches), or when team projects aren't licensed on this instance                                                                                                                                                |
+| `error`               | `string`               | Error message when the search fails. Present only on failure. `error` is available from n8n 3.6.0.                                                                                                                                                                                                                                   |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -2863,6 +2864,7 @@ Search for data tables accessible to the current user. Use this to find a data t
 | `data[].columns[].type`  | `string`  | Column data type. One of: `"string"`, `"number"`, `"boolean"`, `"date"` |
 | `data[].columns[].index` | `integer` | Column position in the table                                            |
 | `count`                  | `integer` | Total number of matching data tables                                    |
+| `error`                  | `string`  | Error message when the search fails. Present only on failure. `error` is available from n8n 3.6.0. |
 
 #### Notes <a href="#notes" id="notes"></a>
 

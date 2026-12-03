@@ -41,7 +41,7 @@ This page lists environment variables for customizing endpoints in n8n.
 | `N8N_METRICS_INCLUDE_API_PATH_LABEL` | Boolean | `false` | Whether to include a label for the path of API invocations. |
 | `N8N_METRICS_INCLUDE_API_METHOD_LABEL` | Boolean | `false` | Whether to include a label for the HTTP method (GET, POST, ...) of API invocations. |
 | `N8N_METRICS_INCLUDE_API_STATUS_CODE_LABEL` | Boolean | `false` | Whether to include a label for the HTTP status code (200, 404, ...) of API invocations. |
-| `N8N_METRICS_INCLUDE_QUEUE_METRICS` | Boolean | `false` | Whether to include metrics for jobs in scaling mode. Not supported in multi-main setups. |
+| `N8N_METRICS_INCLUDE_QUEUE_METRICS` | Boolean | `false` | Whether to include metrics for jobs in scaling mode. |
 | `N8N_METRICS_QUEUE_METRICS_INTERVAL` | Integer | `20` | How often (in seconds) to update queue metrics. |
 | `N8N_METRICS_INCLUDE_SCHEDULER_METRICS` | Boolean | `false` | Whether to include metrics for the durable scheduler, such as queue depth, scheduling lag, dispatch throughput, retries, and dead-letters. Main instances only. For what each metric means, see [Durable scheduler observability](../../durable-scheduler.md#observability). |
 | `N8N_METRICS_SCHEDULER_INTERVAL` | Integer | `20` | How often (in seconds) to refresh the queue-health gauges for the durable scheduler. See [Durable scheduler observability](../../durable-scheduler.md#observability). |
@@ -64,7 +64,7 @@ This page lists environment variables for customizing endpoints in n8n.
 | `N8N_METRICS_WORKFLOW_PUBLICATION_METRIC_INTERVAL` | Integer | `60` | How often (in seconds) to refresh the cached workflow publication outbox gauges. |
 | `N8N_METRICS_INCLUDE_ENCRYPTION_METRICS` | Boolean | `false` | Whether to include metrics for decryption and key-lookup latency. Available from n8n 2.40.0. |
 | `N8N_METRICS_INCLUDE_MCP_POST_SAVE_METRICS` | Boolean | `false` | Whether to include metrics for failures after the MCP workflow builder saves a workflow. Available from n8n 2.41.0. |
-| `N8N_METRICS_INCLUDE_AGENT_METRICS` | Boolean | `false` | Whether to include metrics for agent runs, including the n8n Assistant: run counts and duration, tool calls, token use, and estimated cost. Available from n8n 2.50.0. |
+| `N8N_METRICS_INCLUDE_AGENT_METRICS` | Boolean | `false` | Whether to include metrics for agent runs, including n8n Assistant runs. They cover run counts and duration, tool calls, token use, and estimated cost. Available from n8n 2.50.0. |
 | `N8N_METRICS_INCLUDE_EXECUTION_LEDGER_METRICS` | Boolean | `false` | Whether to include the `n8n_execution_ledger_*` metrics: rows not yet processed, the time of the last successful run, and failures by step. Main instances only, and only when you enable the execution ledger. Available from n8n 2.50.0. |
 | `N8N_METRICS_INCLUDE_EXECUTION_LIMITS_METRICS` | Boolean | `false` | Whether to include the `n8n_execution_limit_usage_*` metrics: how long n8n takes to read execution usage from the database, the last successful read, and failed reads. Main and webhook instances only, and only when your license includes execution limits. Available from n8n 3.5.0. |
 | `N8N_ENDPOINT_REST` | String | `rest` | The path used for REST endpoint. |

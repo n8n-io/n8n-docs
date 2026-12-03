@@ -98,6 +98,18 @@ Both variables are now deprecated, and n8n logs a warning at startup if you set 
 
 Poll triggers and system tasks stay on their current schedulers. Learn more in the [durable scheduler documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/durable-scheduler).
 
+## Use Google Vertex AI models in agents
+
+**Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)
+
+You can now run agents on Gemini models through Google Vertex AI, which helps teams whose Google Cloud setup rules out the consumer Gemini API. Choose Google Vertex AI as the agent's model provider and connect it with the new [Google Vertex AI credential](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/googlevertexai). The credential holds a service account, a target Google Cloud project, and a region. You can pick the project from a list your service account can see, or enter a project ID by hand. The project doesn't have to be the one that owns the service account. The Vertex AI Chat Model and Embeddings nodes accept the same credential, and workflows that use a Google Service Account credential keep working as before.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
 ## Control which nodes users can add and run, per instance or per project
 
 **Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)

@@ -46,7 +46,7 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 ## Control which nodes and credentials teams can use
 
-**Released:** 2026-11-24 in n8n 2.50
+**Released:** 2026-11-26 in [n8n 3.4.1](release-notes.md#n8n34)
 
 You can now manage node and credential access across your entire instance from a single settings page. Open **Settings > Policies > Node and credential policies**, then click **Instance** to see every installed node type and credential type, how many workflows use each one, and whether it's currently allowed or restricted.
 

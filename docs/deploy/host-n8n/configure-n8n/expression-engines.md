@@ -115,10 +115,8 @@ If your instance sets `N8N_EXPRESSION_ENGINE=legacy`, n8n logs a deprecation war
 # Before: the legacy engine
 export N8N_EXPRESSION_ENGINE=legacy
 
-# After: the vm engine, with the optional settings for a busy instance
+# After: the vm engine, with the optional setting for a busy instance
 export N8N_EXPRESSION_ENGINE=vm
-export N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=true
-export N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE=true
 export N8N_EXPRESSION_ENGINE_COMPILE_CACHE=true
 ```
 
@@ -127,7 +125,7 @@ export N8N_EXPRESSION_ENGINE_COMPILE_CACHE=true
 If you hit a problem that you can't solve on `vm`, go back to the previous behavior:
 
 1. Set `N8N_EXPRESSION_ENGINE=legacy`.
-2. If you turned on native evaluation, set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=false`. Native evaluation applies to every engine, so it stays on with `legacy` until you turn it off.
+2. Set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=false`. Native evaluation is on by default from n8n 3.6.0 and applies to every engine, so it stays on with `legacy` until you turn it off.
 3. Restart every n8n process: main, worker, and webhook processes.
 
 No data changes. If the first setting alone solves your problem, you can turn native evaluation on again.
@@ -143,11 +141,11 @@ A sandbox costs time for each expression, and time and memory for each sandbox t
 The defaults suit most instances. If your instance handles many items, webhook requests, or executions:
 
 1. Update to the latest stable n8n version. Recent versions made the `vm` engine faster and reduced the memory of each sandbox.
-2. Set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=true`. n8n then evaluates simple expressions without a sandbox. Available from n8n 2.43.0.
-3. Set `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE=true`. n8n then creates a sandbox only when an expression needs the engine. Available from n8n 2.40.0.
+2. Keep `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` at `true`. n8n then evaluates simple expressions without a sandbox. Available from n8n 2.43.0, and on by default from n8n 3.6.0.
+3. Keep `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` at `true`. n8n then creates a sandbox only when an expression needs the engine. Available from n8n 2.40.0, and on by default from n8n 3.6.0.
 4. Set `N8N_EXPRESSION_ENGINE_COMPILE_CACHE=true` to make sandbox creation faster on the `vm` engine. Available from n8n 2.40.0.
 
-These settings are all off by default. n8n reads them at startup. In [queue mode](scaling/enable-queue-mode.md), set the same values on main, worker, and webhook processes.
+On versions earlier than 3.6.0, set the first two to `true`. The compile cache is off by default. n8n reads these settings at startup. In [queue mode](scaling/enable-queue-mode.md), set the same values on main, worker, and webhook processes.
 
 Two settings that don't help throughput:
 
@@ -166,7 +164,7 @@ Most expressions in a workflow are small. They read a field, compare two values,
 Hello {{ $json.firstName.trim() }}
 ```
 
-A sandbox costs more than the work these expressions do. With native evaluation on, n8n computes them directly. n8n doesn't run the expression as JavaScript on this path. It reads the parsed expression and supports only a fixed set of operations. Every other expression runs in the engine that `N8N_EXPRESSION_ENGINE` selects, as before.
+A sandbox costs more than the work these expressions do. With native evaluation on, n8n computes them directly. Native evaluation is on by default from n8n 3.6.0. To turn it off, set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=false`. n8n doesn't run the expression as JavaScript on this path. It reads the parsed expression and supports only a fixed set of operations. Every other expression runs in the engine that `N8N_EXPRESSION_ENGINE` selects, as before.
 
 Simple here means a fixed list of reads, operators, and methods. Every expression outside that list goes to the engine, unchanged. The full list is in [When native evaluation helps](#when-native-evaluation-helps).
 
@@ -177,7 +175,7 @@ Native evaluation applies to every backend engine, including `legacy`. It has no
 | Workflow condition | What happens | What to do |
 | :----------------- | :----------- | :--------- |
 | A node receives many items, and its parameters hold simple expressions. | n8n evaluates each parameter once for each item. Every one of those evaluations skips the sandbox. | Keep the expressions in per-item parameters simple. |
-| Many executions or webhook requests use only simple expressions. | By default, n8n usually takes a sandbox when an execution starts, before it knows whether an expression needs one. With lazy creation on, it creates none. | Turn on `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` together with native evaluation. |
+| Many executions or webhook requests use only simple expressions. | With lazy creation on, n8n creates no sandbox. With lazy creation off, n8n usually takes a sandbox when an execution starts, before it knows whether an expression needs one. | Keep `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` and native evaluation on. Both are on by default from n8n 3.6.0. |
 | A parameter uses something outside the list below. | The expression runs in the engine, at the same cost as before. | If the parameter runs for many items, compute the value in an earlier node and read the result with a simple expression. |
 | The workflow contains a **Function**, **Function Item**, or **LangChain Code** node. | n8n doesn't use native evaluation anywhere in that workflow. | Replace these deprecated nodes with the **Code** node. |
 | Node output holds class instances, or large or deeply nested values. | n8n starts the expression natively, then hands it to the engine. | Return JSON values from the node, and keep the values that expressions read small. |

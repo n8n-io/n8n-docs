@@ -53,7 +53,7 @@ When you publish the workflow, n8n creates a webhook with a signing secret on th
 
 To create the webhook, the GitHub account that the credential uses needs these permissions:
 
-* **Repository**: Admin access to the repository. A personal access token (classic) needs the `admin:repo_hook` scope.
+* **Repository**: Admin access to the repository. A personal access token (classic) needs the `repo` or `admin:repo_hook` scope.
 * **Organization**: Owner of the organization. A personal access token (classic) needs the `admin:org_hook` scope. A fine-grained token or a GitHub App needs the organization permission **Webhooks** with read and write access.
 
 {% hint style="warning" %}

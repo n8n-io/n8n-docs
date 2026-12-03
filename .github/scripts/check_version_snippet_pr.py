@@ -30,7 +30,7 @@ ships as a Docker image only, with no npm package, so npm dist-tags no longer sa
 what `stable` and `beta` are (DOC-2724). Docker Hub tags carry no version in the
 `stable` / `beta` names, so registry_versions() maps each one to the single plain
 X.Y.Z tag whose linux/amd64 image has the same digest. It is pure: the orchestrator
-fetches the tag list and passes it in.
+fetches the two alias tags and the version tags and passes them in.
 
 Usage:
     check_version_snippet_pr.py --base FILE --head FILE \
@@ -116,33 +116,41 @@ def _amd64_digest(tag: dict):
     return None
 
 
-def registry_versions(tags: list):
+def alias_versions(alias_tag, version_tags: list) -> list:
+    """The plain X.Y.Z tag names in `version_tags` whose linux/amd64 digest equals
+    the one of `alias_tag`, sorted. Empty if the alias has no amd64 image.
+
+    Suffixed tags (3.4.3-debian, 3.4.3-amd64, ...) share the digest but are not
+    plain X.Y.Z, so they never count.
+    """
+    digest = _amd64_digest(alias_tag) if isinstance(alias_tag, dict) else None
+    if not digest:
+        return []
+    names = {t["name"] for t in version_tags or []
+             if isinstance(t, dict) and _semver(t.get("name"))
+             and _amd64_digest(t) == digest}
+    return sorted(names, key=_semver)
+
+
+def registry_versions(stable_tag, beta_tag, version_tags: list):
     """Map the Docker Hub `stable` and `beta` tags to plain X.Y.Z versions.
 
-    `tags` is the `results` list of
-    https://hub.docker.com/v2/repositories/n8nio/n8n/tags?page_size=100&ordering=last_updated
-    Each of `stable` / `beta` must resolve to exactly one plain X.Y.Z tag with the
-    same linux/amd64 digest. Returns (stable, beta, error); on any doubt (tag
-    missing, no amd64 image, zero or several matching versions) stable and beta are
-    None and error says why, so the caller fails closed.
+    `stable_tag` / `beta_tag` are the tag objects from
+    https://hub.docker.com/v2/repositories/n8nio/n8n/tags/<alias> (None if the tag
+    does not exist). `version_tags` are the tag objects collected from the paged
+    https://hub.docker.com/v2/repositories/n8nio/n8n/tags?name=.&ordering=last_updated
+    list. Each alias must resolve to exactly one plain X.Y.Z tag with the same
+    linux/amd64 digest. Returns (stable, beta, error); on any doubt (tag missing, no
+    amd64 image, zero or several matching versions) stable and beta are None and
+    error says why, so the caller fails closed.
     """
-    by_name = {}
-    for t in tags or []:
-        if isinstance(t, dict) and t.get("name"):
-            by_name.setdefault(t["name"], t)
-
     found = {}
-    for alias in ("stable", "beta"):
-        tag = by_name.get(alias)
-        if tag is None:
+    for alias, tag in (("stable", stable_tag), ("beta", beta_tag)):
+        if not isinstance(tag, dict):
             return None, None, f"Docker Hub tag `{alias}` not found"
-        digest = _amd64_digest(tag)
-        if not digest:
+        if not _amd64_digest(tag):
             return None, None, f"Docker Hub tag `{alias}` has no linux/amd64 image"
-        versions = sorted(
-            {name for name, t in by_name.items()
-             if _semver(name) and _amd64_digest(t) == digest},
-            key=_semver)
+        versions = alias_versions(tag, version_tags)
         if len(versions) != 1:
             got = ", ".join(versions) if versions else "none"
             return None, None, (f"Docker Hub tag `{alias}` must map to exactly one "

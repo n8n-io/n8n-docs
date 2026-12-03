@@ -126,47 +126,50 @@ def main():
     check("verdict no longer reports an npm key", "npm" not in r)
 
     # --- registry_versions: Docker Hub stable/beta -> X.Y.Z by amd64 digest ---
+    # The snapshot is one page of the full tag list. Split it the way the
+    # orchestrator fetches it: the two alias tags, and the version tags (names
+    # with a dot).
     results = DOCKER_HUB["results"]
+    stable = next(t for t in results if t["name"] == "stable")
+    beta = next(t for t in results if t["name"] == "beta")
+    versions = [t for t in results if "." in t["name"]]
     check("real snapshot: stable -> 3.4.3, beta -> 3.5.2",
-          cvs.registry_versions(results) == ("3.4.3", "3.5.2", None))
+          cvs.registry_versions(stable, beta, versions) == ("3.4.3", "3.5.2", None))
     # The snapshot also holds 3.4.3-amd64, 3.4.3-b066ffa and `latest` with the same
     # amd64 digest as `stable`; only the plain X.Y.Z tag counts.
     check("suffixed tags with the same digest are ignored",
-          any(t["name"] == "3.4.3-amd64" for t in results)
-          and cvs.registry_versions(results)[0] == "3.4.3")
+          any(t["name"] == "3.4.3-amd64" for t in versions)
+          and cvs.alias_versions(stable, versions) == ["3.4.3"])
 
-    two = copy.deepcopy(results) + [tag("3.4.4", cvs._amd64_digest(
-        next(t for t in results if t["name"] == "stable")))]
-    s, b, err = cvs.registry_versions(two)
+    two = copy.deepcopy(versions) + [tag("3.4.4", cvs._amd64_digest(stable))]
+    s, b, err = cvs.registry_versions(stable, beta, two)
     check("stable maps to two versions -> no version, error",
           s is None and b is None and "3.4.3, 3.4.4" in (err or ""))
 
-    no_beta = [t for t in results if t["name"] != "beta"]
-    s, b, err = cvs.registry_versions(no_beta)
+    s, b, err = cvs.registry_versions(stable, None, versions)
     check("missing beta tag -> no version, error",
           s is None and b is None and "`beta` not found" in (err or ""))
 
-    no_match = [t for t in results if t["name"] != "3.5.2"]
-    s, b, err = cvs.registry_versions(no_match)
+    no_match = [t for t in versions if t["name"] != "3.5.2"]
+    s, b, err = cvs.registry_versions(stable, beta, no_match)
     check("beta digest matches no X.Y.Z tag -> no version, error",
           s is None and b is None and "found: none" in (err or ""))
 
-    arm_only = [t if t["name"] != "stable" else
-                {"name": "stable", "images": [{"architecture": "arm64", "os": "linux",
-                                               "digest": "sha256:x"}]}
-                for t in results]
-    s, b, err = cvs.registry_versions(arm_only)
+    arm_only = {"name": "stable", "images": [{"architecture": "arm64", "os": "linux",
+                                              "digest": "sha256:x"}]}
+    s, b, err = cvs.registry_versions(arm_only, beta, versions)
     check("stable without an amd64 image -> no version, error",
           s is None and "amd64" in (err or ""))
+    check("alias without an amd64 image maps to nothing",
+          cvs.alias_versions(arm_only, versions) == [])
 
-    check("empty tag list -> no version, error",
-          cvs.registry_versions([])[2] is not None)
+    check("empty version list -> no version, error",
+          cvs.registry_versions(stable, beta, [])[2] is not None)
     check("synthetic stable/beta resolve",
-          cvs.registry_versions([tag("stable", "sha256:a"), tag("beta", "sha256:b"),
-                                 tag("3.4.3", "sha256:a"), tag("3.5.2", "sha256:b"),
-                                 tag("3.4.3-debian", "sha256:c")])
+          cvs.registry_versions(tag("stable", "sha256:a"), tag("beta", "sha256:b"),
+                                [tag("3.4.3", "sha256:a"), tag("3.5.2", "sha256:b"),
+                                 tag("3.4.3-debian", "sha256:a")])
           == ("3.4.3", "3.5.2", None))
-
 
 if __name__ == "__main__":
     main()

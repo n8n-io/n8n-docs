@@ -12,6 +12,7 @@ import importlib.util
 import json
 import os
 import re
+import urllib.error
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +40,52 @@ def snippet(stable, beta):
 
 def unreachable(url):
     raise OSError("Docker Hub unreachable")
+
+
+def hub_tag(name, amd64_digest):
+    return {"name": name, "images": [
+        {"architecture": "amd64", "os": "linux", "digest": amd64_digest},
+        {"architecture": "arm64", "os": "linux", "digest": "sha256:arm-" + name}]}
+
+
+def filler_page(n):
+    """100 version tags that match neither alias (older releases, other digests)."""
+    return [hub_tag(f"2.{n}.{i}", f"sha256:old-{n}-{i}") for i in range(100)]
+
+
+class FakeHub:
+    """Serves the Docker Hub URLs docker_hub_versions() reads, with no network.
+
+    aliases: {"stable": tag or None (None -> HTTP 404), "beta": ...}
+    pages:   list of `results` lists for the version-tag list, in order; or a
+             function page_number -> results for an endless list.
+    """
+
+    def __init__(self, aliases, pages, next_url=None):
+        self.aliases, self.pages, self.next_url = aliases, pages, next_url
+        self.version_pages_read = 0
+
+    def _page_url(self, n):
+        return dam.DOCKER_HUB_VERSION_TAGS + f"&page={n}"
+
+    def __call__(self, url):
+        if url.startswith(dam.DOCKER_HUB_TAG) and "?" not in url:
+            name = url[len(dam.DOCKER_HUB_TAG):]
+            tag = self.aliases.get(name)
+            if tag is None:
+                raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+            return json.dumps(tag).encode()
+        if url.startswith(dam.DOCKER_HUB_VERSION_TAGS_PREFIX):
+            m = re.search(r"&page=(\d+)$", url)
+            n = int(m.group(1)) if m else 1
+            self.version_pages_read += 1
+            if callable(self.pages):
+                results, more = self.pages(n), True
+            else:
+                results, more = self.pages[n - 1], n < len(self.pages)
+            nxt = self.next_url or (self._page_url(n + 1) if more else None)
+            return json.dumps({"count": 0, "next": nxt, "results": results}).encode()
+        raise AssertionError(f"unexpected URL {url}")
 
 checks = []
 
@@ -164,19 +211,79 @@ def main():
                 os.environ[k] = v
 
     # --- Docker Hub lookup (injected fetch, no network) ---
-    check("Docker Hub URL is the n8nio/n8n tag list",
-          dam.DOCKER_HUB_TAGS.startswith(
-              "https://hub.docker.com/v2/repositories/n8nio/n8n/tags?"))
+    check("alias tags are read directly from the n8nio/n8n repo",
+          dam.DOCKER_HUB_TAG == "https://hub.docker.com/v2/repositories/n8nio/n8n/tags/")
+    check("version list is filtered to names with a dot, newest first",
+          dam.DOCKER_HUB_VERSION_TAGS.startswith(
+              "https://hub.docker.com/v2/repositories/n8nio/n8n/tags?")
+          and "name=." in dam.DOCKER_HUB_VERSION_TAGS
+          and "ordering=last_updated" in dam.DOCKER_HUB_VERSION_TAGS)
+
+    snap = json.loads(DOCKER_HUB_BYTES)["results"]
+    snap_aliases = {a: next(t for t in snap if t["name"] == a) for a in ("stable", "beta")}
+    snap_versions = [t for t in snap if "." in t["name"]]
+
+    hub = FakeHub(snap_aliases, [snap_versions])
     check("Docker Hub snapshot resolves stable 3.4.3 / beta 3.5.2",
-          dam.docker_hub_versions(lambda url: DOCKER_HUB_BYTES)
-          == ("3.4.3", "3.5.2", None))
+          dam.docker_hub_versions(hub) == ("3.4.3", "3.5.2", None))
+    check("snapshot: stops after the first version page", hub.version_pages_read == 1)
+
+    hub = FakeHub(snap_aliases, [filler_page(1), filler_page(2), snap_versions,
+                                 filler_page(4)])
+    check("versions only on page 3 -> pages through and resolves 3.4.3 / 3.5.2",
+          dam.docker_hub_versions(hub) == ("3.4.3", "3.5.2", None))
+    check("versions only on page 3 -> stops at page 3", hub.version_pages_read == 3)
+
+    split = [filler_page(1) + [t for t in snap_versions if t["name"] == "3.5.2"],
+             filler_page(2) + [t for t in snap_versions if t["name"] == "3.4.3"]]
+    hub = FakeHub(snap_aliases, split)
+    check("beta on page 1, stable on page 2 -> resolves both",
+          dam.docker_hub_versions(hub) == ("3.4.3", "3.5.2", None)
+          and hub.version_pages_read == 2)
+
+    hub = FakeHub({"stable": None, "beta": snap_aliases["beta"]}, [snap_versions])
+    s, b, err = dam.docker_hub_versions(hub)
+    check("stable tag 404 -> no version, `stable` not found",
+          s is None and b is None and "`stable` not found" in (err or ""))
+
+    def server_error(url):
+        raise urllib.error.HTTPError(url, 500, "Server Error", None, None)
+    s, b, err = dam.docker_hub_versions(server_error)
+    check("alias tag HTTP 500 -> no version, error names the status",
+          s is None and "HTTP 500" in (err or ""))
+
+    hub = FakeHub(snap_aliases, lambda n: filler_page(n))
+    s, b, err = dam.docker_hub_versions(hub)
+    check("no match in an endless list -> stops after 10 pages",
+          hub.version_pages_read == dam.DOCKER_HUB_MAX_PAGES == 10)
+    check("no match in 10 pages -> no version, error says so",
+          s is None and b is None and "found: none" in (err or "")
+          and "searched 10 pages" in (err or ""))
+
+    hub = FakeHub(snap_aliases, [filler_page(1), filler_page(2)])
+    s, b, err = dam.docker_hub_versions(hub)
+    check("list ends without a match -> no version, error",
+          s is None and "found: none" in (err or "") and hub.version_pages_read == 2)
+
+    hub = FakeHub(snap_aliases, [filler_page(1), snap_versions],
+                  next_url="https://evil.example/tags?page=2")
+    s, b, err = dam.docker_hub_versions(hub)
+    check("`next` outside the Docker Hub tag list -> not followed, error",
+          s is None and "outside" in (err or "") and hub.version_pages_read == 1)
+
     s, b, err = dam.docker_hub_versions(unreachable)
     check("Docker Hub unreachable -> no version, error",
           s is None and b is None and "could not read Docker Hub" in (err or ""))
     s, b, err = dam.docker_hub_versions(lambda url: b"<html>rate limited</html>")
     check("Docker Hub returns non-JSON -> no version, error", s is None and err)
-    s, b, err = dam.docker_hub_versions(lambda url: b'{"detail": "not found"}')
-    check("Docker Hub JSON without results -> no version, error", s is None and err)
+
+    def no_results(url):
+        if "?" not in url:
+            return json.dumps(snap_aliases[url.rsplit("/", 1)[1]]).encode()
+        return b'{"detail": "not found"}'
+    s, b, err = dam.docker_hub_versions(no_results)
+    check("version list JSON without results -> no version, error",
+          s is None and "no results list" in (err or ""))
 
     # --- version-snippet verdict through the profile, Docker Hub as the source ---
     vs = dam.PROFILES["version-snippet"]["verdict"]
@@ -184,7 +291,7 @@ def main():
     def io_from(fetch):
         return {"registry_versions": lambda: dam.docker_hub_versions(fetch)}
 
-    ok_io = io_from(lambda url: DOCKER_HUB_BYTES)
+    ok_io = io_from(FakeHub(snap_aliases, [filler_page(1), snap_versions]))
     check("correct 3.x snippet PR merges against Docker Hub",
           vs(snippet("2.36.7", "2.37.3"), snippet("3.4.3", "3.5.2"), ok_io)["verdict"]
           == "merge")
@@ -198,21 +305,18 @@ def main():
     check("Docker Hub unreachable -> snippet PR escalates",
           down["verdict"] == "escalate" and "Docker Hub" in down["reason"])
 
-    tags = json.loads(DOCKER_HUB_BYTES)
-    stable_digest = next(i["digest"] for t in tags["results"] if t["name"] == "stable"
-                         for i in t["images"] if i["architecture"] == "amd64")
-    tags["results"].append({"name": "3.4.4", "images": [
-        {"architecture": "amd64", "os": "linux", "digest": stable_digest}]})
+    stable_digest = next(i["digest"] for i in snap_aliases["stable"]["images"]
+                         if i["architecture"] == "amd64")
     two = vs(snippet("2.36.7", "2.37.3"), snippet("3.4.3", "3.5.2"),
-             io_from(lambda url: json.dumps(tags).encode()))
+             io_from(FakeHub(snap_aliases,
+                             [snap_versions + [hub_tag("3.4.4", stable_digest)]])))
     check("stable maps to two versions -> snippet PR escalates",
           two["verdict"] == "escalate" and "exactly one" in two["reason"])
 
-    tags = json.loads(DOCKER_HUB_BYTES)
-    tags["results"] = [t for t in tags["results"] if t["name"] != "stable"]
     missing = vs(snippet("2.36.7", "2.37.3"), snippet("3.4.3", "3.5.2"),
-                 io_from(lambda url: json.dumps(tags).encode()))
-    check("missing stable tag -> snippet PR escalates",
+                 io_from(FakeHub({"stable": None, "beta": snap_aliases["beta"]},
+                                 [snap_versions])))
+    check("missing stable tag (404) -> snippet PR escalates",
           missing["verdict"] == "escalate" and "`stable` not found" in missing["reason"])
 
     check("approve text names Docker Hub, not npm",

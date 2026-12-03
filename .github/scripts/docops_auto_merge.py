@@ -33,6 +33,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -41,12 +42,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from docops_automations import (  # noqa: E402
     DEFAULT_ALLOWED_AUTHORS, DEFAULT_REQUIRED_CHECKS, PROFILES, get_profile)
-from check_version_snippet_pr import registry_versions  # noqa: E402
+from check_version_snippet_pr import alias_versions, registry_versions  # noqa: E402
 
 # n8n 3.x ships as a Docker image only (no npm package), so the `stable` and `beta`
-# versions come from Docker Hub (DOC-2724). Same list the DocOps engine reads.
-DOCKER_HUB_TAGS = ("https://hub.docker.com/v2/repositories/n8nio/n8n/tags"
-                   "?page_size=100&ordering=last_updated")
+# versions come from Docker Hub (DOC-2724). Same lookup the DocOps engine uses.
+# The alias tags are read directly: about 50 nightly tags land each day, so they fall
+# off the first page of the full list within two days. The version list is filtered
+# to names with a dot (X.Y.Z and its variants; nightly and the aliases have none).
+DOCKER_HUB_TAG = "https://hub.docker.com/v2/repositories/n8nio/n8n/tags/"
+DOCKER_HUB_VERSION_TAGS_PREFIX = "https://hub.docker.com/v2/repositories/n8nio/n8n/tags?"
+DOCKER_HUB_VERSION_TAGS = (DOCKER_HUB_VERSION_TAGS_PREFIX
+                           + "name=.&page_size=100&ordering=last_updated")
+DOCKER_HUB_MAX_PAGES = 10
 
 LABEL_OUTDATED = "status:outdated"
 LABEL_BLOCKED = "status:do-not-merge"
@@ -147,24 +154,62 @@ def get_file(repo, path, ref):
 def docker_hub_versions(fetch=None):
     """Return (stable, beta, error) from the n8nio/n8n Docker Hub tags.
 
-    Each of the `stable` / `beta` tags is mapped to the one plain X.Y.Z tag with the
-    same linux/amd64 digest (see check_version_snippet_pr.registry_versions). Any
-    failure - Docker Hub unreachable, bad JSON, a tag that is missing or maps to zero
-    or several versions - returns (None, None, reason), so the caller fails closed.
+    Reads the `stable` and `beta` tags directly, then pages through the version tags
+    (newest first) until each alias digest maps to a plain X.Y.Z tag. Each alias is
+    mapped to the one plain X.Y.Z tag with the same linux/amd64 digest (see
+    check_version_snippet_pr.registry_versions). Any failure - Docker Hub
+    unreachable, bad JSON, a tag that is missing or maps to zero or several versions
+    - returns (None, None, reason), so the caller fails closed.
     `fetch` (url -> bytes) is injectable for tests; the default uses urllib.
     """
     if fetch is None:
         def fetch(url):
             with urllib.request.urlopen(url, timeout=20) as resp:
                 return resp.read()
-    try:
-        d = json.loads(fetch(DOCKER_HUB_TAGS).decode("utf-8"))
-    except Exception as e:
-        return None, None, f"could not read Docker Hub tags ({type(e).__name__})"
-    results = d.get("results") if isinstance(d, dict) else None
-    if not isinstance(results, list):
-        return None, None, "Docker Hub tags response has no results list"
-    return registry_versions(results)
+
+    # 1. The alias tags, read directly. A 404 means the tag does not exist (None);
+    #    registry_versions turns that into "not found".
+    aliases = {}
+    for alias in ("stable", "beta"):
+        try:
+            aliases[alias] = json.loads(fetch(DOCKER_HUB_TAG + alias).decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                return None, None, (f"could not read Docker Hub tag `{alias}` "
+                                    f"(HTTP {e.code})")
+            aliases[alias] = None
+        except Exception as e:
+            return None, None, (f"could not read Docker Hub tag `{alias}` "
+                                f"({type(e).__name__})")
+
+    # 2. Page through the version tags (names with a dot) until each alias digest
+    #    maps to a plain X.Y.Z tag, at most DOCKER_HUB_MAX_PAGES pages.
+    version_tags, url, pages = [], DOCKER_HUB_VERSION_TAGS, 0
+    while url and pages < DOCKER_HUB_MAX_PAGES:
+        try:
+            d = json.loads(fetch(url).decode("utf-8"))
+        except Exception as e:
+            return None, None, (f"could not read Docker Hub version tags, page "
+                                f"{pages + 1} ({type(e).__name__})")
+        results = d.get("results") if isinstance(d, dict) else None
+        if not isinstance(results, list):
+            return None, None, (f"Docker Hub version tags page {pages + 1} has no "
+                                "results list")
+        version_tags.extend(results)
+        pages += 1
+        if all(alias_versions(aliases[a], version_tags) for a in aliases):
+            break
+        url = d.get("next")
+        # Only follow `next` within the same Docker Hub tag list.
+        if url and not url.startswith(DOCKER_HUB_VERSION_TAGS_PREFIX):
+            return None, None, "Docker Hub `next` link points outside the tag list"
+
+    # 3. Exactly one X.Y.Z per alias, else fail closed.
+    stable, beta, error = registry_versions(aliases["stable"], aliases["beta"],
+                                            version_tags)
+    if error and pages >= DOCKER_HUB_MAX_PAGES:
+        error += f" (searched {pages} pages of version tags)"
+    return stable, beta, error
 
 
 def failed_required_checks(repo, pr, required):

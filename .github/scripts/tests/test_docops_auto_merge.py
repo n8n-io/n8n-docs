@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Network-free tests for the pure helpers in docops_auto_merge.py.
 
-The orchestrator's I/O (gh, npm, webhook) is not exercised here; these cover the
+The orchestrator's I/O (gh, webhook) is not exercised here; these cover the
 decision logic that decides whether a PR is even a candidate and what to do with it,
-plus the automation profiles that drive it.
+plus the automation profiles that drive it. The Docker Hub lookup is exercised
+through an injected fetch, so no network is used.
 
 Run: python3 .github/scripts/tests/test_docops_auto_merge.py
 """
 import importlib.util
+import json
 import os
 import re
 from pathlib import Path
@@ -25,6 +27,18 @@ MARKER = "<!-- docops:automation=version-snippet -->"
 BRANCH_RE = re.compile(r"^doc-[0-9]+-update-version-snippet$")
 ALLOWED = {"its-imad"}
 SNIPPET = "docs/reusable-content/.gitbook/includes/self-hosting/installation/latest-next-version.md"
+DOCKER_HUB_BYTES = (HERE / "fixtures" / "docker_hub" / "tags-2026-12-03.json").read_bytes()
+
+
+def snippet(stable, beta):
+    return ("{% hint style=\"info\" %}\n"
+            f"Current `stable`: {stable}\n"
+            f"Current `beta`: {beta}\n"
+            "{% endhint %}\n")
+
+
+def unreachable(url):
+    raise OSError("Docker Hub unreachable")
 
 checks = []
 
@@ -148,6 +162,62 @@ def main():
         for k, v in saved.items():
             if v is not None:
                 os.environ[k] = v
+
+    # --- Docker Hub lookup (injected fetch, no network) ---
+    check("Docker Hub URL is the n8nio/n8n tag list",
+          dam.DOCKER_HUB_TAGS.startswith(
+              "https://hub.docker.com/v2/repositories/n8nio/n8n/tags?"))
+    check("Docker Hub snapshot resolves stable 3.4.3 / beta 3.5.2",
+          dam.docker_hub_versions(lambda url: DOCKER_HUB_BYTES)
+          == ("3.4.3", "3.5.2", None))
+    s, b, err = dam.docker_hub_versions(unreachable)
+    check("Docker Hub unreachable -> no version, error",
+          s is None and b is None and "could not read Docker Hub" in (err or ""))
+    s, b, err = dam.docker_hub_versions(lambda url: b"<html>rate limited</html>")
+    check("Docker Hub returns non-JSON -> no version, error", s is None and err)
+    s, b, err = dam.docker_hub_versions(lambda url: b'{"detail": "not found"}')
+    check("Docker Hub JSON without results -> no version, error", s is None and err)
+
+    # --- version-snippet verdict through the profile, Docker Hub as the source ---
+    vs = dam.PROFILES["version-snippet"]["verdict"]
+
+    def io_from(fetch):
+        return {"registry_versions": lambda: dam.docker_hub_versions(fetch)}
+
+    ok_io = io_from(lambda url: DOCKER_HUB_BYTES)
+    check("correct 3.x snippet PR merges against Docker Hub",
+          vs(snippet("2.36.7", "2.37.3"), snippet("3.4.3", "3.5.2"), ok_io)["verdict"]
+          == "merge")
+    check("snippet PR already on main closes as outdated",
+          vs(snippet("3.4.3", "3.5.2"), snippet("3.4.3", "3.5.2"), ok_io)["verdict"]
+          == "close_outdated")
+    check("snippet PR ahead of Docker Hub escalates",
+          vs(snippet("3.4.3", "3.5.2"), snippet("3.4.4", "3.5.2"), ok_io)["verdict"]
+          == "escalate")
+    down = vs(snippet("2.36.7", "2.37.3"), snippet("3.4.3", "3.5.2"), io_from(unreachable))
+    check("Docker Hub unreachable -> snippet PR escalates",
+          down["verdict"] == "escalate" and "Docker Hub" in down["reason"])
+
+    tags = json.loads(DOCKER_HUB_BYTES)
+    stable_digest = next(i["digest"] for t in tags["results"] if t["name"] == "stable"
+                         for i in t["images"] if i["architecture"] == "amd64")
+    tags["results"].append({"name": "3.4.4", "images": [
+        {"architecture": "amd64", "os": "linux", "digest": stable_digest}]})
+    two = vs(snippet("2.36.7", "2.37.3"), snippet("3.4.3", "3.5.2"),
+             io_from(lambda url: json.dumps(tags).encode()))
+    check("stable maps to two versions -> snippet PR escalates",
+          two["verdict"] == "escalate" and "exactly one" in two["reason"])
+
+    tags = json.loads(DOCKER_HUB_BYTES)
+    tags["results"] = [t for t in tags["results"] if t["name"] != "stable"]
+    missing = vs(snippet("2.36.7", "2.37.3"), snippet("3.4.3", "3.5.2"),
+                 io_from(lambda url: json.dumps(tags).encode()))
+    check("missing stable tag -> snippet PR escalates",
+          missing["verdict"] == "escalate" and "`stable` not found" in missing["reason"])
+
+    check("approve text names Docker Hub, not npm",
+          "Docker Hub" in dam.PROFILES["version-snippet"]["approve_body"]
+          and "npm" not in dam.PROFILES["version-snippet"]["approve_body"])
 
     # --- verdicts reachable through the profiles ---
     space_index = (

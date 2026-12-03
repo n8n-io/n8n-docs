@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Network-free, table-driven tests for check_version_snippet_pr.py.
 
-Covers every verdict row plus single-tag bump, head between base and npm,
+Covers every verdict row plus single-tag bump, head between base and registry,
 head == base, and the structural failures (extra line, missing line, malformed
-semver, unrelated prose edited).
+semver, unrelated prose edited). Also covers registry_versions(), which maps the
+Docker Hub `stable` / `beta` tags to X.Y.Z by amd64 digest, against a real
+2026-12-03 snapshot of the tag list (fixtures/docker_hub/).
 
 Run: python3 .github/scripts/tests/test_check_version_snippet_pr.py
 """
+import copy
 import importlib.util
+import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -16,6 +20,9 @@ SCRIPT = HERE.parent / "check_version_snippet_pr.py"
 spec = importlib.util.spec_from_file_location("cvs", SCRIPT)
 cvs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cvs)
+
+DOCKER_HUB = json.loads(
+    (HERE / "fixtures" / "docker_hub" / "tags-2026-12-03.json").read_text("utf-8"))
 
 
 def snippet(stable: str, beta: str, extra: str = "", prose: str = "production use") -> str:
@@ -44,12 +51,20 @@ def check(name, cond):
     checks.append((name, bool(cond)))
 
 
-def verdict(base_s, base_b, head_s, head_b, npm_s, npm_b, **kw):
+def verdict(base_s, base_b, head_s, head_b, reg_s, reg_b, **kw):
     return cvs.evaluate(
         snippet(base_s, base_b, prose=kw.get("base_prose", "production use")),
         snippet(head_s, head_b, extra=kw.get("head_extra", ""), prose=kw.get("head_prose", "production use")),
-        npm_s, npm_b,
+        reg_s, reg_b,
     )["verdict"]
+
+
+def tag(name, amd64_digest, arm64_digest="sha256:arm"):
+    """A Docker Hub tag object in the shape the API returns (trimmed)."""
+    return {"name": name, "images": [
+        {"architecture": "amd64", "variant": None, "os": "linux", "digest": amd64_digest},
+        {"architecture": "arm64", "variant": None, "os": "linux", "digest": arm64_digest},
+    ]}
 
 
 def main():
@@ -58,23 +73,23 @@ def main():
           verdict("2.36.7", "2.37.3", "2.36.8", "2.37.4", "2.36.8", "2.37.4") == "merge")
     check("single-tag bump (stable only) -> merge",
           verdict("2.36.7", "2.37.3", "2.36.8", "2.37.3", "2.36.8", "2.37.4") == "merge")
-    check("head between base and npm (npm moved past) -> merge",
+    check("head between base and registry (registry moved past) -> merge",
           verdict("2.36.7", "2.37.3", "2.36.8", "2.37.3", "2.36.9", "2.37.4") == "merge")
 
     # --- close_outdated rows ---
-    check("head == base (improves nothing), base <= npm -> close_outdated",
+    check("head == base (improves nothing), base <= registry -> close_outdated",
           verdict("2.36.7", "2.37.3", "2.36.7", "2.37.3", "2.36.8", "2.37.4") == "close_outdated")
     check("head older than base -> close_outdated",
           verdict("2.36.8", "2.37.4", "2.36.7", "2.37.3", "2.36.8", "2.37.4") == "close_outdated")
 
     # --- escalate rows ---
-    check("any head > npm -> escalate",
+    check("any head > registry -> escalate",
           verdict("2.36.7", "2.37.3", "2.36.9", "2.37.3", "2.36.8", "2.37.4") == "escalate")
-    check("base > npm (docs ahead / rollback), head <= npm -> escalate",
+    check("base > registry (docs ahead / rollback), head <= registry -> escalate",
           verdict("2.36.9", "2.37.3", "2.36.7", "2.37.3", "2.36.7", "2.37.3") == "escalate")
     check("mixed: stable improves, beta regresses below base -> escalate",
           verdict("2.36.7", "2.37.3", "2.36.8", "2.37.2", "2.36.9", "2.37.4") == "escalate")
-    check("npm dist-tag malformed -> escalate",
+    check("registry version malformed -> escalate",
           cvs.evaluate(snippet("2.36.7", "2.37.3"), snippet("2.36.8", "2.37.4"),
                        "2.36", "2.37.4")["verdict"] == "escalate")
 
@@ -106,8 +121,51 @@ def main():
 
     # --- reason plumbing sanity ---
     r = cvs.evaluate(snippet("2.36.7", "2.37.3"), snippet("2.36.8", "2.37.4"), "2.36.8", "2.37.4")
-    check("merge verdict carries base/head/npm", r["base"]["stable"] == "2.36.7"
-          and r["head"]["stable"] == "2.36.8" and r["npm"]["beta"] == "2.37.4")
+    check("merge verdict carries base/head/registry", r["base"]["stable"] == "2.36.7"
+          and r["head"]["stable"] == "2.36.8" and r["registry"]["beta"] == "2.37.4")
+    check("verdict no longer reports an npm key", "npm" not in r)
+
+    # --- registry_versions: Docker Hub stable/beta -> X.Y.Z by amd64 digest ---
+    results = DOCKER_HUB["results"]
+    check("real snapshot: stable -> 3.4.3, beta -> 3.5.2",
+          cvs.registry_versions(results) == ("3.4.3", "3.5.2", None))
+    # The snapshot also holds 3.4.3-amd64, 3.4.3-b066ffa and `latest` with the same
+    # amd64 digest as `stable`; only the plain X.Y.Z tag counts.
+    check("suffixed tags with the same digest are ignored",
+          any(t["name"] == "3.4.3-amd64" for t in results)
+          and cvs.registry_versions(results)[0] == "3.4.3")
+
+    two = copy.deepcopy(results) + [tag("3.4.4", cvs._amd64_digest(
+        next(t for t in results if t["name"] == "stable")))]
+    s, b, err = cvs.registry_versions(two)
+    check("stable maps to two versions -> no version, error",
+          s is None and b is None and "3.4.3, 3.4.4" in (err or ""))
+
+    no_beta = [t for t in results if t["name"] != "beta"]
+    s, b, err = cvs.registry_versions(no_beta)
+    check("missing beta tag -> no version, error",
+          s is None and b is None and "`beta` not found" in (err or ""))
+
+    no_match = [t for t in results if t["name"] != "3.5.2"]
+    s, b, err = cvs.registry_versions(no_match)
+    check("beta digest matches no X.Y.Z tag -> no version, error",
+          s is None and b is None and "found: none" in (err or ""))
+
+    arm_only = [t if t["name"] != "stable" else
+                {"name": "stable", "images": [{"architecture": "arm64", "os": "linux",
+                                               "digest": "sha256:x"}]}
+                for t in results]
+    s, b, err = cvs.registry_versions(arm_only)
+    check("stable without an amd64 image -> no version, error",
+          s is None and "amd64" in (err or ""))
+
+    check("empty tag list -> no version, error",
+          cvs.registry_versions([])[2] is not None)
+    check("synthetic stable/beta resolve",
+          cvs.registry_versions([tag("stable", "sha256:a"), tag("beta", "sha256:b"),
+                                 tag("3.4.3", "sha256:a"), tag("3.5.2", "sha256:b"),
+                                 tag("3.4.3-debian", "sha256:c")])
+          == ("3.4.3", "3.5.2", None))
 
 
 if __name__ == "__main__":

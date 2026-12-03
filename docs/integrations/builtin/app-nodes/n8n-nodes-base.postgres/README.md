@@ -30,6 +30,16 @@ Refer to [Postgres credentials](../../credentials/postgres.md) for guidance on s
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/6vuTxJwns2nA8U7V56ij/" %}
 
+## Supported PostgreSQL versions
+
+The **Postgres** node supports PostgreSQL major versions from 15 to 19 (as of December 2026).
+
+This range covers the PostgreSQL servers the node connects to. For the database n8n itself uses, refer to [Supported PostgreSQL versions for the n8n database](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/choose-n8ns-database#supported-postgresql-versions). If the node connects to the same server n8n uses for its own database, run a version that's in both ranges.
+
+When the PostgreSQL project ends support for a major version, n8n drops that version from the range. The [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) lists the end-of-life date for each major version. A new PostgreSQL major version is in the range once this page lists it.
+
+n8n doesn't support versions outside this range. The node doesn't check the server version, so it still tries to connect to an unsupported server and doesn't warn you. To check your server's version, run `SHOW server_version;` with the [**Execute Query**](#execute-query) operation or any PostgreSQL client. If your server runs an older version, upgrade it to a version in the range.
+
 ## Operations <a href="#operations" id="operations"></a>
 
 * [**Delete**](#delete): Delete an entire table or rows in a table

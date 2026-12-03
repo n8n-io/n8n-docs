@@ -66,6 +66,28 @@ Agents, including archive and restore, are in [Preview](https://app.gitbook.com/
 
 Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
 
+## Promote selected workflows between instances through Git
+
+**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
+
+You can now choose exactly which workflows move from one n8n instance to the next, and review every change before it lands. This is the next generation of Environments. It appears in the product as Environments, and the previous version becomes Environments (Classic).
+
+On the source instance, open a team project, select the workflows to promote, and check each change in a canvas diff. n8n brings along the credentials, variables, data table schemas, folders, and tags they use. On the target instance, a **Blockers** tab lists anything missing, such as credentials, variables, or access, before you apply. Missing credentials and variables are created once and stay there for future promotions, and credential secrets never go to the repository. Changes that would remove data table columns or delete projects need your confirmation first. You can also promote a whole instance to set up a new one.
+
+To get started, go to **Settings** > **Environments** on the source instance and add a promote environment pointing to a Git repository and branch. On the target, add an apply environment pointing to the same repository and branch. Generic Git works with any host over SSH or HTTPS, and GitLab adds a merge request flow you review inside n8n. Only instance owners and instance admins can set up environments, promote, apply, and review. Instances on Environments (Classic) can upgrade from **Settings** > **Environments (Classic)** and switch back while Environments is in Preview.
+
+Learn more in the [Environments documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments).
+
+{% hint style="warning" %}
+**Preview feature**
+
+Git-Based Promotion is in Preview on Enterprise. Behavior and APIs may change before general availability. Test on non-production instances before upgrading a production setup.
+{% endhint %}
+
+{% hint style="info" %}
+**Availability:** Enterprise.
+{% endhint %}
+
 ## Use your personal credentials in team projects
 
 **Released:** 2026-10-27 in n8n 2.46.0

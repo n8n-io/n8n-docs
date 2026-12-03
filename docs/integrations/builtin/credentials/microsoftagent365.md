@@ -24,7 +24,7 @@ You can use these credentials to authenticate the following nodes:
 
 ## Prerequisites <a href="#prerequisites" id="prerequisites"></a>
 
-- Enrollment in the [Microsoft Frontier preview program](https://adoption.microsoft.com/copilot/frontier-program/)
+- Enrollment in the [Microsoft Frontier preview program](https://adoption.microsoft.com/copilot/frontier-program/). Microsoft requires this for the agent user account that the trigger uses to receive notifications. Refer to the [Microsoft quickstart](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/get-started) for details.
 - A [Microsoft Azure](https://azure.microsoft.com/) account
 - An Agent 365 blueprint created using the Agent 365 CLI
 

@@ -32,6 +32,15 @@ To access security settings, navigate to **Settings** > **Policies**.
 
 ## Enforce two-factor authentication <a href="#enforce-two-factor-authentication" id="enforce-two-factor-authentication"></a>
 
+{% hint style="info" %}
+**Feature availability**
+
+Enforcing two-factor authentication is available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+{% endhint %}
+
 You can require all users on your instance to set up two-factor authentication (2FA) when they sign in with email and password.
 
 {% hint style="info" %}
@@ -75,7 +84,7 @@ When you disable sharing:
 
 ### Publishing workflows <a href="#publishing-workflows" id="publishing-workflows"></a>
 
-Controls whether users can publish workflows from their personal space to make them available for execution.
+Controls whether users can publish workflows from their personal space to make them available for execution. The same setting controls publishing [agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#publish-an-agent) from a personal space.
 
 To manage publishing:
 
@@ -152,7 +161,7 @@ Redaction enforcement requires an Enterprise license with the data redaction fea
 
 You can also manage security policy settings from environment variables instead of through the UI. This option is available from n8n 2.18.0. Set `N8N_SECURITY_POLICY_MANAGED_BY_ENV` to `true` and provide the variables below. See [Manage instance settings using environment variables](../manage-settings-using-environment-variables.md) for how the activation pattern works.
 
-When `N8N_SECURITY_POLICY_MANAGED_BY_ENV` is `true`, the **Enforce two-factor authentication** and **Personal Space** toggles on this page become read-only.
+When `N8N_SECURITY_POLICY_MANAGED_BY_ENV` is `true`, the **Enforce two-factor authentication**, **Personal Space**, and **Data redaction** controls on this page become read-only.
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/xVIddGVtWAPFZlRYTrwL/" %}
 

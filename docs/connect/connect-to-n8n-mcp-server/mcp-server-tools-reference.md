@@ -625,7 +625,7 @@ Get execution details by execution ID and workflow ID. By default returns metada
 | `executionId`  | `string`   | Yes      | The ID of the execution to retrieve                                                                       |
 | `includeData`  | `boolean`  | No       | Whether to include full execution result data. Defaults to false (metadata only).                         |
 | `nodeNames`    | `string[]` | No       | When `includeData` is true, return data only for these nodes. If omitted, data for all nodes is included. |
-| `truncateData` | `integer`  | No       | When `includeData` is true, limit the number of data items returned per node output.                      |
+| `truncateData` | `integer`  | No       | When `includeData` is true, limit the number of data items returned per node output. From n8n 3.6.0, this limit also applies to the pinned data of each node. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -641,13 +641,14 @@ Get execution details by execution ID and workflow ID. By default returns metada
 | `execution.retryOf`        | `string \| null` | ID of the execution this is a retry of                          |
 | `execution.retrySuccessId` | `string \| null` | ID of the successful retry execution                            |
 | `execution.waitTill`       | `string \| null` | ISO timestamp the execution is waiting until                    |
-| `data`                     | `unknown`        | Execution result data (only present when `includeData` is true) |
+| `data`                     | `unknown`        | Execution result data (only present when `includeData` is true). From n8n 3.6.0, `data` holds only `resultData` and `redactionInfo`. `resultData` holds `runData`, `pinData`, `error`, `redactedError`, `lastNodeExecuted`, `failedBeforeStart`, and `metadata`. Earlier versions return the full execution data, including engine state such as `executionData`. |
 | `error`                    | `string`         | Error message if the request failed                             |
 
 #### Notes <a href="#notes" id="notes"></a>
 
 * Use lightweight metadata queries (default) when full execution data isn't needed.
 * Filtering by `nodeNames` and truncating via `truncateData` helps manage large result sets.
+* From n8n 3.6.0, when you pass `nodeNames`, `data.resultData` doesn't include `metadata`. Nodes write this custom data without a node name, so n8n can't filter it by node.
 * Renamed from `get_execution` in n8n 2.34.0.
 
 ***

@@ -91,7 +91,7 @@ Learn more in the [Promotion reviews with GitLab](https://app.gitbook.com/s/wMJr
 {% hint style="warning" %}
 **Preview feature**
 
-This feature is in preview as part of the Environments release. Test it in a non-production environment before relying on it for production promotions.
+This feature is in Preview as part of the Environments release. Test it in a non-production environment before relying on it for production promotions.
 {% endhint %}
 
 {% hint style="info" %}

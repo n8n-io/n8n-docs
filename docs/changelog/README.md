@@ -44,6 +44,50 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/iFLUKG9zJaouigaM7IOo/" %}
 
+## Archive and restore agents
+
+**Released:** 2026-11-17 in [n8n 3.3](release-notes.md#n8n33)
+
+You can now archive an agent instead of deleting it, and restore it later. Until now, the only way to remove an agent was to delete it for good. Archiving works the same way it does for workflows.
+
+When you archive an agent, n8n unpublishes it. That disconnects its channels and stops its scheduled tasks, but n8n keeps everything else: configuration, versions, sessions, execution logs, memory, knowledge, and channel settings. Archived agents are hidden from the agent list until you turn on **Show archived agents**. You can still open one in the builder, but it's read-only and can't be published or run.
+
+To bring an agent back, select **Unarchive**. It returns unpublished, so publish it again to reconnect its channels and schedules. To delete an agent permanently, archive it first, then select **Delete**.
+
+Agents that use an archived agent as a sub-agent keep the reference and show it with an Archived badge. A call to an archived sub-agent fails with an error asking you to restore it, so check what depends on an agent before you archive it.
+
+On the n8n MCP server, the `archive_agent` tool replaces `delete_agent`. For package exports, the `includeArchivedWorkflows` flag is now `includeArchived`, and project exports with it set also include archived agents.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents, including archive and restore, are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
+
+## Promote selected workflows between instances through Git
+
+**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
+
+You can now choose exactly which workflows move from one n8n instance to the next, and review every change before it lands. This is the next generation of Environments. It appears in the product as Environments, and the previous version becomes Environments (Classic).
+
+On the source instance, open a team project, select the workflows to promote, and check each change in a canvas diff. n8n brings along the credentials, variables, data table schemas, folders, and tags they use. On the target instance, a **Blockers** tab lists anything missing, such as credentials, variables, or access, before you apply. Missing credentials and variables are created once and stay there for future promotions, and credential secrets never go to the repository. Changes that would remove data table columns or delete projects need your confirmation first. You can also promote a whole instance to set up a new one.
+
+To get started, go to **Settings** > **Environments** on the source instance and add a promote environment pointing to a Git repository and branch. On the target, add an apply environment pointing to the same repository and branch. Generic Git works with any host over SSH or HTTPS, and GitLab adds a merge request flow you review inside n8n. Only instance owners and instance admins can set up environments, promote, apply, and review. Instances on Environments (Classic) can upgrade from **Settings** > **Environments (Classic)** and switch back while Environments is in Preview.
+
+Learn more in the [Environments documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments).
+
+{% hint style="warning" %}
+**Preview feature**
+
+Git-Based Promotion is in Preview on Enterprise. Behavior and APIs may change before general availability. Test on non-production instances before upgrading a production setup.
+{% endhint %}
+
+{% hint style="info" %}
+**Availability:** Enterprise.
+{% endhint %}
+
 ## Use your personal credentials in team projects
 
 **Released:** 2026-10-27 in n8n 2.46.0
@@ -75,28 +119,6 @@ You can keep the previous behavior while you adapt:
 Both variables are now deprecated, and n8n logs a warning at startup if you set either one. A future version will remove them, along with the in-memory scheduler. This release also removes the Skip Durable Scheduler node setting and its `N8N_ENV_FEAT_SKIP_DURABLE_SCHEDULER` flag.
 
 Poll triggers and system tasks stay on their current schedulers. Learn more in the [durable scheduler documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/durable-scheduler).
-
-## Promote selected workflows between instances through Git
-
-**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
-
-You can now move workflows, credentials, variables, data table schemas, folders, tags, and projects between n8n instances through a Git repository. Choose what to promote and review each change before it lands. This is the second generation of Environments. The previous version is now called Environments (Classic).
-
-Each instance belongs to one environment and promotes to the next. On the source, open a team project, select the workflows you want to promote, and inspect each change marked **New**, **Modified**, **Renamed**, **Moved**, **Archived**, or **Deleted**. A canvas diff shows what changed before you commit. On the target, incoming changes appear with a **Blockers** tab that lists missing credentials, missing variables, access gaps, and conflicts. Missing credentials and variables are created once on the target during **Apply** and stay there across future promotions. Secrets in credentials never travel to the repository. Changes that would remove or retype data table columns, or delete entire projects, require an explicit confirmation before **Apply** proceeds. You can also promote and apply at the instance level to seed a new instance or bring it fully in line with the branch.
-
-To get started, go to **Settings** > **Environments** on the source instance and add a promote environment pointing to a Git repository and branch. On the target, add an apply environment pointing to the same repository and branch. n8n supports Generic Git (any host, over SSH or HTTPS) and GitLab (with a native merge request flow reviewed inside n8n). Only instance owners and instance admins can set up environments, promote, apply, and review. Instances already on Environments (Classic) can upgrade from **Settings** > **Environments (Classic)** and switch back while Environments is in Preview.
-
-Learn more in the [Git-Based Promotion documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/~/revisions/ATueQ6hK4tUYtVKSRZAm/environments).
-
-{% hint style="warning" %}
-**Preview feature**
-
-Git-Based Promotion is in preview on Enterprise. Behavior and APIs may change before general availability. Test on non-production instances before upgrading a production setup.
-{% endhint %}
-
-{% hint style="info" %}
-**Availability:** Enterprise.
-{% endhint %}
 
 ## Control which nodes users can add and run, per instance or per project
 
@@ -526,7 +548,7 @@ Connect to MCP servers with less setup
 
 You can now attach custom span attributes to OpenTelemetry traces at the node, workflow, and project level, letting you filter and group execution spans by tenant, environment, customer ID, or any other dimension. Attribute values support expressions, so they can pull live data from webhook payloads or API responses at runtime rather than relying on hardcoded values. Configure tags in node or workflow settings when tracing is enabled (`N8N_OTEL_ENABLED=true`).
 
-Learn more in the [custom span attributes documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry#custom-span-attributes).
+Learn more in the [custom span attributes documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes).
 
 {% hint style="info" %}
 **Availability:** Enterprise.
@@ -701,7 +723,7 @@ Vault connections can now be scoped to a single project. Secrets from that conne
 
 _Instance admin setup released in n8n 2.11 (2026-03-03)._ Instance admins create a project-scoped connection from **Settings > External Secrets**.
 
-_Full team access released in n8n 2.13 (2026-03-16)._ Project admins now manage their own vault connections from **Project Settings > External Secrets**. Instance-level connections shared with them appear as read-only. Project editors can use project-scoped secrets in credentials once an instance admin enables access with the **System Roles** toggle under **Settings > External Secrets**, or through custom roles for finer control. [Custom roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-roles) gained five secrets scopes: list, read, create, update, and delete. Instance admins and owners no longer need to be project members for secrets to resolve.
+_Full team access released in n8n 2.13 (2026-03-16)._ Project admins now manage their own vault connections from **Project Settings > External Secrets**. Instance-level connections shared with them appear as read-only. Project editors can use project-scoped secrets in credentials once an instance admin enables access with the **System Roles** toggle under **Settings > External Secrets**, or through custom roles for finer control. [Custom roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac#custom-roles) gained five secrets scopes: list, read, create, update, and delete. Instance admins and owners no longer need to be project members for secrets to resolve.
 
 Refer to [External secrets](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/use-external-secret-stores) for more information.
 
@@ -756,7 +778,7 @@ Available policies include:
 * **Sharing**: control whether users can share workflows and credentials from their personal space.
 * **Workflow publishing**: control whether users can publish workflows from their personal space.
 
-This release builds on recent updates to the permissions model, including [custom project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-roles), to better support policy-driven governance.
+This release builds on recent updates to the permissions model, including [custom project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac#custom-roles), to better support policy-driven governance.
 
 <figure><img src=".gitbook/assets/personal_space_policies.png" alt="The new Security &#x26; policies settings section"><figcaption><p>The new Security &#x26; policies settings section</p></figcaption></figure>
 
@@ -768,7 +790,7 @@ This release builds on recent updates to the permissions model, including [custo
 
 **Released:** 2026-02-13 in [n8n 2.8.3](release-notes.md#n8n28)
 
-The project role selector now splits built-in system roles and [custom roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-roles) into separate sections, so a long list of custom roles no longer buries the defaults. Hovering over any role shows a summary of its configured permissions, with an option to open the full permission details. Previously you had to leave the assignment flow and open the role itself to check what you were about to grant.
+The project role selector now splits built-in system roles and [custom roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac#custom-roles) into separate sections, so a long list of custom roles no longer buries the defaults. Hovering over any role shows a summary of its configured permissions, with an option to open the full permission details. Previously you had to leave the assignment flow and open the role itself to check what you were about to grant.
 
 <figure><img src=".gitbook/assets/custom_roles_selector.png" alt="System roles and custom roles are now displayed in separate sections"><figcaption><p>System roles and custom roles are now displayed in separate sections</p></figcaption></figure>
 

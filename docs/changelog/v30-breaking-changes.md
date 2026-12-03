@@ -2,7 +2,7 @@
 title: n8n 3.0 breaking changes
 contentType: reference
 nodeTitle: n8n 3.0 breaking changes
-description: Breaking changes coming in n8n 3.0
+description: Breaking changes in n8n 3.0 and the actions to take when you upgrade from n8n 2.x
 layout:
   width: default
   title:
@@ -28,15 +28,15 @@ layout:
 # v3.0 Breaking changes
 
 
-n8n 3.0 comes with some important changes. This document highlights breaking changes and actions you should take to prepare for the transition. These updates improve security, simplify configuration, and remove legacy features.
+n8n 3.0 includes important changes. This page lists the breaking changes and the actions to take when you upgrade from n8n 2.x. These updates improve security, simplify configuration, and remove legacy features.
 
 {% hint style="info" %}
-**Early access release**
+**Feature availability**
 
-n8n 3.0.0 is currently available as an early access release.
+n8n 3.0 is the stable release from n8n 3.4.1, released on November 26, 2026. Earlier 3.x versions were beta releases.
 {% endhint %}
 
-Before you upgrade, use the [n8n 3.0 migration tool](v30-migration-tool.md) at **Settings > Migration Report**. It lists the workflows and instance settings on your own instance that need attention, so you don't have to check every change on this page by hand.
+Before you upgrade from n8n 2.x, use the [n8n 3.0 migration tool](v30-migration-tool.md) at **Settings > Migration Report** on your 2.x instance. From n8n 3.5.0, n8n 3.x instances don't show the migration report. The tool lists the workflows and instance settings on your own instance that need attention, so you don't have to check every change on this page by hand.
 
 ## Deployment <a href="#deployment" id="deployment"></a>
 
@@ -261,6 +261,19 @@ Requests to hosts in these ranges fail.
 The default `N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES` drops from 2 GiB to 256 MiB, and the default `N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES` drops from 5,000 to 1,000. The [Compression](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.compression) node fails on archives above either limit.
 
 **What to do:** If your workflows decompress archives larger than 256 MiB or with more than 1,000 entries, set these variables explicitly to their previous values (2147483648 and 5000) before upgrading to n8n 3.0. See the [node environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes) reference.
+
+### Content Security Policy enforced by default
+
+n8n 3.0 enforces a Content Security Policy by default. The default policy is `script-src <nonce> 'strict-dynamic' 'unsafe-eval'; object-src 'none'; base-uri 'none'`.
+
+- `N8N_CONTENT_SECURITY_POLICY` changes from unset to the default policy.
+- `N8N_CONTENT_SECURITY_POLICY_REPORT_ONLY` changes from the default policy to unset.
+
+Existing instances start enforcing the policy when they upgrade, unless you already set `N8N_CONTENT_SECURITY_POLICY`.
+
+The default policy blocks inline scripts without n8n's nonce and all inline event handlers, such as `onclick`. It also blocks scripts that a proxy or CDN injects, such as NGINX `sub_filter` or Cloudflare Rocket Loader. If your reverse proxy adds its own `Content-Security-Policy` header, browsers enforce both policies. The editor, webhooks, forms, and iframe embedding keep working.
+
+**What to do:** Before you upgrade, remove proxy-injected scripts and conflicting proxy `Content-Security-Policy` headers. To turn off enforcement, set `N8N_CONTENT_SECURITY_POLICY` to `{}`, or set it to your own policy. To test a policy first, set `N8N_CONTENT_SECURITY_POLICY` to `{}` and `N8N_CONTENT_SECURITY_POLICY_REPORT_ONLY` to your policy. Refer to [Security environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security).
 
 ## Configuration
 

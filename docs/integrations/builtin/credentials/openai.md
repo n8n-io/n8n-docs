@@ -43,6 +43,8 @@ You can use these credentials to authenticate the following nodes:
 * [Chat OpenAI](../cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatopenai/README.md)
 * [Embeddings OpenAI](../cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingsopenai.md)
 * [LM OpenAI](../cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatopenai/README.md)
+* [Custom Model Endpoint](../app-nodes/n8n-nodes-langchain.custommodelendpoint.md)
+* [Custom Endpoint Chat Model](../cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatcustomendpoint.md)
 
 ## Prerequisites <a href="#prerequisites" id="prerequisites"></a>
 
@@ -70,7 +72,7 @@ To generate your API Key:
 3. Select **Create new secret key** to create an API key, optionally naming the key.
 4. Copy your key and add it as the **API Key** in n8n.
 
-Refer to the [API Quickstart Account Setup documentation](https://platform.openai.com/docs/quickstart/account-setup) for more information.
+Refer to the [Developer quickstart documentation](https://platform.openai.com/docs/quickstart) for more information.
 
 To find your Organization ID:
 

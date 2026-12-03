@@ -127,6 +127,7 @@ Use this checklist for production deployments. Skip items that don't apply to yo
 - [ ] [Persistent volumes](#storage) available.
 - [ ] [Encryption key](../configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key.md) generated, stored securely, and set to the same value on every n8n instance. Run `openssl rand -hex 32` to generate one.
 - [ ] [Backup strategy](../keep-n8n-running/backup-and-restore.md) decided.
+- [ ] [Security checklist for production](../configure-n8n/security/security-checklist.md) completed.
 
 ## Related resources
 
@@ -134,6 +135,7 @@ Use this checklist for production deployments. Skip items that don't apply to yo
 * [One-line setup](one-line-setup.md)
 * [Install using Docker Compose](install-using-docker-compose.md)
 * [Install with npm](install-with-npm.md)
+* [Install with Helm](install-with-helm.md)
 * [Use a cloud provider](use-a-cloud-provider/README.md)
 * [Choose n8n's database](../configure-n8n/choose-n8ns-database.md)
 * [Enable queue mode](../configure-n8n/scaling/enable-queue-mode.md)

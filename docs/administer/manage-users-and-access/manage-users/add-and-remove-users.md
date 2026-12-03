@@ -26,6 +26,8 @@ You must be an instance owner or instance admin to add and remove users. On Ente
 
 The **Settings** > **Users** page shows all users, including ones with pending invitations.
 
+If you use SAML or OIDC single sign-on on an Enterprise plan with SCIM enabled, your identity provider can create, update, and deactivate n8n users for you. See [Provision users with SCIM](../verify-user-identity/provision-users-with-scim.md).
+
 ## Invite a user <a href="#invite-a-user" id="invite-a-user"></a>
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/8qoOEjsLz4RnydVBogNy/" %}

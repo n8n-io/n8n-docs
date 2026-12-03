@@ -92,7 +92,7 @@ Get detailed information about a specific workflow, including trigger details.
 | Name          | Type     | Required      | Default | Description                        |
 | ------------- | -------- | ------------- | ------- | ---------------------------------- |
 | `workflowId`  | `string` | Yes           |         | The ID of the workflow to retrieve |
-| `detailLevel` | \`"full" | "execution"\` | No      | `"full"`                           |
+| `detailLevel` | `"full" \| "execution"`  | No      | `"full"` | The level of detail to return: the full workflow or only the metadata and trigger information needed to run it. |
 
 {% hint style="info" %}
 **Feature availability**
@@ -278,6 +278,7 @@ Prepare test pin data for a workflow. Trigger nodes, nodes with credentials, and
 
 * Schemas should be used to generate realistic sample data for `test_workflow`.
 * Renamed from `prepare_test_pin_data` in n8n 2.34.0.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return the message in an `error` field.
 
 ***
 
@@ -519,6 +520,7 @@ Search for projects accessible to the current user. Use this to resolve a projec
 | `count`               | `integer`              | Total number of matching projects                                                                                                                                                                                                                                                                                                    |
 | `teamProjectsEnabled` | `boolean`              | Whether team projects are licensed on this instance. When `false`, `projectId` is omitted by default on `create_workflow_from_code`, so the workflow is created in the caller's personal project, unless the user explicitly selects one of the returned accessible projects. Omitted on error responses. Available from n8n 2.26.0. |
 | `hint`                | `string`               | Guidance for picking a result. Present when the match is ambiguous (for example, no exact match but multiple partial matches), or when team projects aren't licensed on this instance                                                                                                                                                |
+| `error`               | `string`               | Error message when the search fails. Present only on failure. `data` is then empty and `count` is `0`. `error` is available from n8n 3.6.0.                                                                                                                                                                                          |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -623,7 +625,7 @@ Get execution details by execution ID and workflow ID. By default returns metada
 | `executionId`  | `string`   | Yes      | The ID of the execution to retrieve                                                                       |
 | `includeData`  | `boolean`  | No       | Whether to include full execution result data. Defaults to false (metadata only).                         |
 | `nodeNames`    | `string[]` | No       | When `includeData` is true, return data only for these nodes. If omitted, data for all nodes is included. |
-| `truncateData` | `integer`  | No       | When `includeData` is true, limit the number of data items returned per node output.                      |
+| `truncateData` | `integer`  | No       | When `includeData` is true, limit the number of data items returned per node output. From n8n 3.6.0, this limit also applies to the pinned data of each node. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -639,13 +641,14 @@ Get execution details by execution ID and workflow ID. By default returns metada
 | `execution.retryOf`        | `string \| null` | ID of the execution this is a retry of                          |
 | `execution.retrySuccessId` | `string \| null` | ID of the successful retry execution                            |
 | `execution.waitTill`       | `string \| null` | ISO timestamp the execution is waiting until                    |
-| `data`                     | `unknown`        | Execution result data (only present when `includeData` is true) |
+| `data`                     | `unknown`        | Execution result data (only present when `includeData` is true). From n8n 3.6.0, `data` holds only `resultData` and `redactionInfo`. `resultData` holds `runData`, `pinData`, `error`, `redactedError`, `lastNodeExecuted`, `failedBeforeStart`, and `metadata`. Earlier versions return the full execution data, including engine state such as `executionData`. |
 | `error`                    | `string`         | Error message if the request failed                             |
 
 #### Notes <a href="#notes" id="notes"></a>
 
 * Use lightweight metadata queries (default) when full execution data isn't needed.
 * Filtering by `nodeNames` and truncating via `truncateData` helps manage large result sets.
+* From n8n 3.6.0, when you pass `nodeNames`, `data.resultData` doesn't include `metadata`. Nodes write this custom data without a node name, so n8n can't filter it by node.
 * Renamed from `get_execution` in n8n 2.34.0.
 
 ***
@@ -1330,7 +1333,7 @@ Update an existing workflow in n8n by applying an ordered batch of targeted part
 | ---------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `updateNodeParameters` | `nodeName`, `parameters`                                      | `replace`                                                                                        | Deep-merges `parameters` into an existing node's parameters. If `replace` is `true`, replaces the full parameters object.                                                                                           |
 | `setNodeParameter`     | `nodeName`, `path`, `value`                                   |                                                                                                  | Sets one parameter using an RFC 6901 JSON Pointer path, for example `/jsonSchema` or `/options/systemMessage`. Creates intermediate objects as needed. Array indices aren't supported; set the whole array instead. |
-| `addNode`              | `node.name`, `node.type`, `node.typeVersion`                  | `node.id`, `node.parameters`, `node.position`, `node.credentials`, `node.disabled`, `node.notes` | Adds a node. `position` is `[x, y]`. `id` is generated if omitted. Node names must be unique.                                                                                                                       |
+| `addNode`              | `node.name`, `node.type`, `node.typeVersion`                  | `node.id`, `node.parameters`, `node.position`, `node.credentials`, `node.disabled`, `node.notes`, `node.notesInFlow` | Adds a node. `position` is `[x, y]`. n8n generates `id` if you omit it. Node names must be unique. Set `node.notesInFlow` to `true` to show the note as a subtitle under the node on the canvas. From n8n 2.51.0, n8n doesn't save an empty `node.notes`. `node.notesInFlow` is available from n8n 2.51.0. |
 | `removeNode`           | `nodeName`                                                    |                                                                                                  | Removes a node and all inbound and outbound connections. Connected sub-nodes remain in the workflow but become disconnected.                                                                                        |
 | `renameNode`           | `oldName`, `newName`                                          |                                                                                                  | Renames a node and rewrites connection references. The new name must be unique.                                                                                                                                     |
 | `addConnection`        | `source`, `target`                                            | `sourceIndex`, `targetIndex`, `connectionType`                                                   | Adds a connection. `sourceIndex` and `targetIndex` default to `0`; `connectionType` defaults to `main`. Existing identical connections aren't duplicated.                                                           |
@@ -1338,6 +1341,7 @@ Update an existing workflow in n8n by applying an ordered batch of targeted part
 | `setNodeCredential`    | `nodeName`, `credentialKey`, `credentialId`, `credentialName` |                                                                                                  | Sets or replaces a node credential reference. The credential must be accessible and match the node type's accepted credential key.                                                                                  |
 | `setNodePosition`      | `nodeName`, `position`                                        |                                                                                                  | Updates a node's canvas position as `[x, y]`.                                                                                                                                                                       |
 | `setNodeDisabled`      | `nodeName`, `disabled`                                        |                                                                                                  | Enables or disables a node.                                                                                                                                                                                         |
+| `setNodeNotes`         | `nodeName`                                                    | `notes`, `notesInFlow`                                                                           | Sets the note on an existing node. The node keeps its ID, parameters, and connections. Pass at least one of `notes` or `notesInFlow`. n8n leaves an omitted field unchanged. `notes` replaces the existing note. Pass `""` to remove the note. If you also omit `notesInFlow`, n8n removes that setting too. Set `notesInFlow` to `true` to show the note as a subtitle under the node on the canvas. You can't use this operation on a sticky note. To change a sticky note's text, set its `content` parameter with `updateNodeParameters` or `setNodeParameter`. `setNodeNotes` is available from n8n 2.51.0. |
 | `setNodeSettings`      | `nodeName`, `settings`                                        |                                                                                                  | Updates node-level execution settings. `settings` must include at least one supported setting.                                                                                                                      |
 | `setWorkflowMetadata`  |                                                               | `name`, `description`                                                                            | Updates workflow metadata. `name` has a maximum length of 128 characters; `description` has a maximum length of 255 characters.                                                                                     |
 | `setNodeGroups`        | `nodeGroups`                                                  |                                                                                                  | Replaces all node groups. Pass `[]` to clear them. Each group has `name` and `nodeNames`, plus optional `id` and `description`. Group members are node names, not IDs. Available from n8n 2.41.0.                   |
@@ -1387,6 +1391,7 @@ Update an existing workflow in n8n by applying an ordered batch of targeted part
 #### Notes <a href="#notes" id="notes"></a>
 
 * Operations are applied in order and saved atomically, apart from node group operations, which n8n skips and reports in `skippedOperations`.
+* From n8n 2.51.0, each operation accepts only its own fields. A field that belongs to a different operation fails the call with an `operation <index>: Unrecognized key(s)` error, and n8n saves no changes. Earlier versions ignore the field and report success.
 * The node group operations must produce a valid, connected, trigger-free section of the graph. n8n checks this on save. A group `description` has a maximum length of 145 characters.
 * Other operations in the batch can make an existing node group invalid. n8n removes that group and reports it in `removedGroups`. The rest of the batch still saves.
 * Read `skippedOperations` and `removedGroups` after the call and repair any node group that the update skipped or removed.
@@ -1426,6 +1431,7 @@ Archive a workflow in n8n by its ID.
 #### Notes <a href="#notes" id="notes"></a>
 
 * Idempotent - skips already-archived workflows.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return the message in an `error` field.
 
 ***
 
@@ -1524,10 +1530,13 @@ Read an agent draft, its skills, tasks, custom tools, runnable state, and `confi
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
-| Name        | Type     | Required | Description                                                                                                                                                      |
-| ----------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `agentId`   | `string` | Yes      | The ID of the agent to retrieve                                                                                                                                  |
-| `versionId` | `string` | No       | Read a published version snapshot instead of the draft, for example the agent's `activeVersionId`. Snapshots are read-only, so the response has no `configHash`. |
+| Name              | Type     | Required | Description                                                                                                                                                                                                                                      |
+| ----------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `agentId`         | `string` | Yes      | The ID of the agent to retrieve                                                                                                                                                                                                                  |
+| `versionId`       | `string` | No       | Read a published version snapshot instead of the draft, for example the agent's `activeVersionId`. Snapshots are read-only, so the response has no `configHash`. From n8n 2.51.0, with `skillId`, n8n reads the skill from this version instead. |
+| `skillId`         | `string` | No       | Read bounded reference text from one skill attached to the agent, or to the version in `versionId`, instead of the full agent snapshot. `skillId` is available from n8n 2.51.0.                                                                  |
+| `referencePath`   | `string` | No       | With `skillId`, the path of one skill file to read. The response then holds the text of this file only. `referencePath` is available from n8n 2.51.0.                                                                                          |
+| `referenceOffset` | `number` | No       | With `skillId` and `referencePath`, the position in the file to read from. Pass `nextOffset` from the previous response to read the next part of a long file. `referenceOffset` is available from n8n 2.51.0.                                  |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -1548,7 +1557,7 @@ When `versionId` is omitted, the response describes the current draft:
 | `configHash`            | `string`         | Hash of the full persisted configuration. Pass this as `baseConfigHash` to `mutate_agent`.                                                         |
 | `isRunnable`            | `boolean`        | Whether the agent has everything it needs to run                                                                                                   |
 | `missing`               | `string[]`       | Config paths still needed before the agent is runnable                                                                                             |
-| `skills`                | `object`         | Map of skill ID to skill body (`name`, `description`, `instructions`, and optionally `allowedTools`, `references`)                                 |
+| `skills`                | `object`         | Map of skill ID to skill body (`name`, `description`, `instructions`, and optionally `allowedTools`, `references`). From n8n 2.51.0, each entry in `references` has `path` and `characterCount`, and `isBinary` for a binary file, but no `content`. Pass `skillId` to read the text. |
 | `skillHashes`           | `object`         | Map of skill ID to a hash of the skill body. Pass a skill's hash as `baseSkillHash` to `skill.upsert` in `mutate_agent`.                           |
 | `outdatedSkillIds`      | `string[]`       | IDs of the skills that the agent pins to a saved version that has a newer version. Available from n8n 2.46.0.                                      |
 | `tasks`                 | `array`          | Scheduled tasks, each with `id`, `name`, `objective`, `cronExpression`, and `enabled`                                                              |
@@ -1566,14 +1575,32 @@ When `versionId` is provided, the response describes that published snapshot ins
 | `version.createdAt` | `string`  | ISO timestamp when this version was published                                           |
 | `version.isActive`  | `boolean` | Whether this version is the currently published one                                     |
 | `config`            | `object`  | The editable agent configuration at that version                                        |
-| `skills`            | `object`  | Skills at that version                                                                  |
+| `skills`            | `object`  | Skills at that version. From n8n 2.51.0, each entry in `references` has `path` and `characterCount`, and `isBinary` for a binary file, but no `content`. |
 | `tasks`             | `array`   | Tasks at that version, each with `id`, `name`, `objective`, `cronExpression`, `enabled` |
 | `customTools`       | `array`   | Custom tools at that version                                                            |
+
+When `skillId` is provided, the response describes one attached skill instead:
+
+| Field       | Type      | Description                                                                                                   |
+| ----------- | --------- | ------------------------------------------------------------------------------------------------------------- |
+| `ok`        | `boolean` | `true`. `ok` is available from n8n 2.51.0.                                                                    |
+| `agentId`   | `string`  | The agent ID. `agentId` is available from n8n 2.51.0.                                                         |
+| `versionId` | `string`  | The version n8n read the skill from. Present only when you pass `versionId`. `versionId` is available from n8n 2.51.0. |
+| `skillId`   | `string`  | The skill ID. `skillId` is available from n8n 2.51.0.                                                         |
+| `skillHash` | `string`  | Hash of the skill body. Present only when you read the draft. `skillHash` is available from n8n 2.51.0.       |
+
+The response also has the `skill`, `truncated`, and `omittedReferencePaths` fields that [get\_skill](mcp-server-tools-reference.md#getskill) returns, with the same 40 KiB limit on the skill content.
 
 #### Notes <a href="#notes" id="notes"></a>
 
 * A version snapshot response has no `configHash` and can't be used as a `mutate_agent` baseline; mutations only ever apply to the draft.
 * Use `list_agent_versions` to find a `versionId` to inspect.
+* From n8n 2.51.0, `skills` lists the files of each skill with `path` and `characterCount`, without `content`. To read the text of a file of an attached skill, pass `skillId`, with optional `referencePath`, `referenceOffset`, and `versionId` for a published version.
+* Reading a skill with `skillId` uses the `agent:read` scope on the agent's project, so an MCP client with access to the agent can read the files of its attached skills.
+* If you pass `referencePath` or `referenceOffset` without `skillId`, the tool returns the error `Pass skillId with referencePath or referenceOffset.`
+* If you pass `referenceOffset` without `referencePath`, the tool returns the error `Pass referencePath with referenceOffset.`
+* If the skill isn't attached to the version in `versionId`, the tool returns the error `Skill "<skillId>" is not attached to version "<versionId>".`
+* If the skill has no file at `referencePath`, the tool returns the error `Skill reference not found: <path>`.
 
 ***
 
@@ -1723,6 +1750,7 @@ On a stale configuration:
 * Fetch [get\_agent\_builder\_reference](mcp-server-tools-reference.md#getagentbuilderreference) for the full configuration schema and worked examples before calling `config.replace` or `config.patch`.
 * From n8n 2.46.0, agents keep their skills in the [skills hub](mcp-server-tools-reference.md#skills). Agents can share a skill, so a new version from `skill.upsert` applies to every agent that uses the latest version of that skill. In earlier versions, `skill.upsert` with a `skillId` replaces the skill body, and `skill.delete` deletes the skill.
 * A skill ref with `versionId` in the agent config pins that saved version of the skill. `get_agent` lists pinned skills that have a newer version in `outdatedSkillIds`. To use the latest version, remove `versionId` from the ref with `config.patch`. Don't delete and add the skill again.
+* From n8n 2.51.0, when `skill.upsert` passes `references`, they replace the text files of the skill, so pass every text file that stays. A binary file that you don't name stays in the skill. Read the text of the current files with `get_agent` and `skillId` first.
 
 ***
 
@@ -2190,7 +2218,7 @@ A skill body has these fields and limits:
 | `name`         | `string` | Yes      | Up to 128 characters. Must be unique in the skill's scope.                                                                                                                  |
 | `description`  | `string` | Yes      | Up to 1,024 characters                                                                                                                                                       |
 | `instructions` | `string` | Yes      | Up to 65,536 characters. Can't be only white space.                                                                                                                         |
-| `references`   | `array`  | No       | Up to 20 reference files, each with `path` and `content`. `path` must be a Markdown file under `references/`, for example `references/api.md`. Each `content` holds up to 65,536 characters, and all references together hold up to 262,144 characters. |
+| `references`   | `array`  | No       | The other files of the skill, each with `path`, `content`, and optionally `isBinary`. From n8n 2.51.0, a skill holds up to 500 files. `path` is a relative path in the skill folder, for example `references/api.md` or `scripts/check.py`, of up to 512 characters, and can't be `SKILL.md`. A text file holds up to 1,048,576 characters. A binary file has `isBinary` set to `true` and holds up to 1 MiB of data as Base64 in `content`. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, a skill holds up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total. |
 
 When a skills tool fails with an error that its own section doesn't list, the response has `ok: false`, `code: "skill_tool_error"`, and the error message in `error`.
 
@@ -2236,13 +2264,15 @@ Search the skills the current user can access.
 
 ### get\_skill
 
-Read a skill with its instructions, references, `skillHash`, and the agents that use it.
+Read a skill with its instructions, reference paths, bounded text content, `skillHash`, and the agents that use it.
 
 #### Parameters
 
-| Name      | Type     | Required | Description                                  |
-| --------- | -------- | -------- | -------------------------------------------- |
-| `skillId` | `string` | Yes      | The skill ID, from `search_n8n_skills`       |
+| Name              | Type     | Required | Description                                                                                                                          |
+| ----------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `skillId`         | `string` | Yes      | The skill ID, from `search_n8n_skills`                                                                                               |
+| `referencePath`   | `string` | No       | The path of one skill file to read, for example a path from `omittedReferencePaths`. The response then holds the text of this file only. `referencePath` is available from n8n 2.51.0. |
+| `referenceOffset` | `number` | No       | The position in the file at `referencePath` to read from. Pass `nextOffset` from the previous response to read the next part of a long file. Requires `referencePath`. `referenceOffset` is available from n8n 2.51.0. |
 
 #### Output
 
@@ -2251,11 +2281,25 @@ The response has every `skills[]` field from `search_n8n_skills`, without the `s
 | Field                | Type      | Description                                                                                                         |
 | -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------- |
 | `skill`              | `object`  | The body of the latest version: `name`, `description`, `instructions`, and optionally `references`                  |
+| `skill.references`   | `array`   | One entry for each file of the skill. From n8n 2.51.0, an entry has these fields. In earlier versions, an entry has `path` and `content`. |
+| `skill.references[].path` | `string` | The path of the file in the skill folder |
+| `skill.references[].characterCount` | `number` | The length of the stored content, in characters. A binary file counts with its Base64 length. `characterCount` is available from n8n 2.51.0. |
+| `skill.references[].isBinary` | `boolean` | `true` for a binary file. A binary file never has `content`. `isBinary` is available from n8n 2.51.0. |
+| `skill.references[].content` | `string` | The text of the file, from `referenceOffset`. Present only for a text file that fits in the response. |
+| `skill.references[].contentTruncated` | `boolean` | `true` when `content` holds only part of the file. `contentTruncated` is available from n8n 2.51.0. |
+| `skill.references[].nextOffset` | `number` | Pass it as `referenceOffset`, with the same `referencePath`, to read the next part of the file. `nextOffset` is available from n8n 2.51.0. |
+| `truncated` | `boolean` | `true` when the response leaves out the text of some files. `truncated` is available from n8n 2.51.0. |
+| `omittedReferencePaths` | `string[]` | The text files whose content the response leaves out. Read each one with `referencePath`. `omittedReferencePaths` is available from n8n 2.51.0. |
+| `missingReferencePaths` | `string[]` | Present when the skill has no file at `referencePath`. `missingReferencePaths` is available from n8n 2.51.0. |
 | `skillHash`          | `string`  | Hash of the latest version. Pass it as `baseSkillHash` to `update_skill`.                                           |
 | `usedBy`             | `object`  | The agents that use the skill, limited to the agents you can read                                                   |
 | `usedBy.drafts`      | `array`   | Agents whose draft uses the skill, each with `agentId`, `agentName`, `projectId`, `version`, and `pinned`           |
 | `usedBy.pins`        | `array`   | Agents whose published version pins the skill, each with `agentId`, `agentName`, `projectId`, and `version`         |
 | `usedBy.hiddenAgents`| `number`  | Number of agents that use the skill in projects you can't read                                                      |
+
+From n8n 2.51.0, one response holds up to 40 KiB of skill content, measured as JSON. Without `referencePath`, the response holds the text of the files in order until it reaches the limit. In earlier versions, the response holds the full content of every file.
+
+If you pass `referenceOffset` without `referencePath`, the response has `ok: false`, `skillId`, and the error `Pass referencePath with referenceOffset.`
 
 ***
 
@@ -2303,7 +2347,7 @@ Update a skill. Pass only the fields to change. A change to the content saves th
 | `name`          | `string`                  | No       | The new name                                                                                                 |
 | `description`   | `string`                  | No       | The new description                                                                                          |
 | `instructions`  | `string`                  | No       | The new instructions                                                                                         |
-| `references`    | `array`                   | No       | The new reference files. Replaces all current reference files.                                               |
+| `references`    | `array`                   | No       | The new reference files. From n8n 2.51.0, replaces the text files of the skill, and a binary file that you don't name stays in the skill. Read all parts of the files you want to keep before you replace them. |
 | `scope`         | `"project" \| "instance"` | No       | Move the skill to this scope. n8n refuses the move if an agent that uses the skill can't use it in the new scope. |
 | `projectId`     | `string`                  | No       | The project to move the skill to. Required when `scope` is `"project"`.                                      |
 | `availableToAssistant` | `boolean`          | No       | Let n8n Assistant use the skill, or stop it. A change to only this setting doesn't save a new version. Available only when n8n Assistant can use skills on the instance. |
@@ -2567,9 +2611,9 @@ A skill has these limits:
 * Name: up to 128 characters. Two skills in one scope can't have the same name.
 * Description: up to 1,024 characters.
 * Instructions: up to 65,536 characters.
-* References: up to 20 Markdown files, each up to 65,536 characters, and up to 262,144 characters in total.
+* Files: from n8n 2.51.0, up to 500 files at relative paths in the skill folder, such as `references/api.md` or `scripts/check.py`. A text file holds up to 1,048,576 characters. A binary file, with `isBinary` set to `true`, holds up to 1 MiB of data as Base64. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total.
 
-Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it.
+Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
 
 The three skill source tools appear only when importing skills from GitHub is on for the current user (`136_skill_sync`).
 
@@ -2614,13 +2658,15 @@ Search the skills the current user can see.
 
 ### get\_skill
 
-Read one skill with its instructions, references, `skillHash`, and the agents that use it.
+Read one skill with its instructions, reference paths, bounded text content, `skillHash`, and the agents that use it.
 
 #### Parameters
 
-| Name      | Type     | Required | Description                         |
-| --------- | -------- | -------- | ----------------------------------- |
-| `skillId` | `string` | Yes      | The skill ID from `search_n8n_skills` |
+| Name              | Type     | Required | Description                                                                                                                          |
+| ----------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `skillId`         | `string` | Yes      | The skill ID from `search_n8n_skills`                                                                                                |
+| `referencePath`   | `string` | No       | The path of one skill file to read, for example a path from `omittedReferencePaths`. The response then holds the text of this file only. `referencePath` is available from n8n 2.51.0. |
+| `referenceOffset` | `number` | No       | The position in the file at `referencePath` to read from. Pass `nextOffset` from the previous response to read the next part of a long file. Requires `referencePath`. `referenceOffset` is available from n8n 2.51.0. |
 
 #### Output
 
@@ -2628,10 +2674,24 @@ The fields of one `search_n8n_skills` item, plus:
 
 | Field       | Type     | Description                                                                                                  |
 | ----------- | -------- | ------------------------------------------------------------------------------------------------------------ |
-| `skill`     | `object` | The content: `name`, `description`, `instructions`, and `references` (an array of `path` and `content`)     |
+| `skill`     | `object` | The content: `name`, `description`, `instructions`, and `references`                                         |
+| `skill.references` | `array` | One entry for each file of the skill. From n8n 2.51.0, an entry has these fields. In earlier versions, an entry has `path` and `content`. |
+| `skill.references[].path` | `string` | The path of the file in the skill folder |
+| `skill.references[].characterCount` | `number` | The length of the stored content, in characters. A binary file counts with its Base64 length. `characterCount` is available from n8n 2.51.0. |
+| `skill.references[].isBinary` | `boolean` | `true` for a binary file. A binary file never has `content`. `isBinary` is available from n8n 2.51.0. |
+| `skill.references[].content` | `string` | The text of the file, from `referenceOffset`. Present only for a text file that fits in the response. |
+| `skill.references[].contentTruncated` | `boolean` | `true` when `content` holds only part of the file. `contentTruncated` is available from n8n 2.51.0. |
+| `skill.references[].nextOffset` | `number` | Pass it as `referenceOffset`, with the same `referencePath`, to read the next part of the file. `nextOffset` is available from n8n 2.51.0. |
+| `truncated` | `boolean` | `true` when the response leaves out the text of some files. `truncated` is available from n8n 2.51.0. |
+| `omittedReferencePaths` | `string[]` | The text files whose content the response leaves out. Read each one with `referencePath`. `omittedReferencePaths` is available from n8n 2.51.0. |
+| `missingReferencePaths` | `string[]` | Present when the skill has no file at `referencePath`. `missingReferencePaths` is available from n8n 2.51.0. |
 | `skillHash` | `string` | Hash of the current content. Pass it to `update_skill` as `baseSkillHash`.                                   |
 | `usedBy`    | `object` | The agents that use the skill: `drafts`, `pins` (published versions), and `hiddenAgents` (agents in projects the user can't read) |
 | `syncedFrom` | `object \| null` | For a synced skill, where it comes from: `sourceId`, `type`, `label` (such as `owner/repository`), `ref` (the branch, or `null` for a source type that has no branches), `webUrl`, and `canStopSyncing`. `null` for a skill that isn't synced. |
+
+From n8n 2.51.0, one response holds up to 40 KiB of skill content, measured as JSON. Without `referencePath`, the response holds the text of the files in order until it reaches the limit. In earlier versions, the response holds the full content of every file.
+
+If you pass `referenceOffset` without `referencePath`, the response has `ok: false`, `skillId`, and the error `Pass referencePath with referenceOffset.`
 
 ***
 
@@ -2670,7 +2730,7 @@ Change a skill. Pass only the fields to change. A change to the content creates 
 | `name`                 | `string`  | No       | New name                                                                                      |
 | `description`          | `string`  | No       | New description                                                                               |
 | `instructions`         | `string`  | No       | New instructions                                                                              |
-| `references`           | `array`   | No       | New references. Replaces all references.                                                      |
+| `references`           | `array`   | No       | New references. From n8n 2.51.0, replaces the text files of the skill, and a binary file that you don't name stays in the skill. Read all parts of the files you want to keep before you replace them. |
 | `scope`                | `string`  | No       | Moves the skill. One of: `"project"`, `"instance"`. Refused if an agent that uses the skill can't use it in the new scope. |
 | `projectId`            | `string`  | No       | Required when `scope` is `"project"`                                                          |
 | `availableToAssistant` | `boolean` | No       | Only with `130_attach_skills_to_assistant`                                                    |
@@ -2861,6 +2921,7 @@ Search for data tables accessible to the current user. Use this to find a data t
 | `data[].columns[].type`  | `string`  | Column data type. One of: `"string"`, `"number"`, `"boolean"`, `"date"` |
 | `data[].columns[].index` | `integer` | Column position in the table                                            |
 | `count`                  | `integer` | Total number of matching data tables                                    |
+| `error`                  | `string`  | Error message when the search fails. Present only on failure. `data` is then empty and `count` is `0`. `error` is available from n8n 3.6.0. |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -2901,6 +2962,7 @@ Create a new data table with the specified columns.
 * At least one column is required.
 * Table name must be unique within the project.
 * Column names must match the pattern: `^[a-zA-Z][a-zA-Z0-9_]*$` (max 63 chars).
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return the message in an `error` field.
 
 ***
 
@@ -2938,6 +3000,7 @@ Add a new column to an existing data table.
 
 * Column names must match the pattern: `^[a-zA-Z][a-zA-Z0-9_]*$` (max 63 chars).
 * Column type is immutable (through MCP) after creation.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return `success: false` and the message in `message`.
 
 ***
 
@@ -2974,6 +3037,7 @@ Rename a column in a data table.
 #### Notes <a href="#notes" id="notes"></a>
 
 * New name must follow column naming rules: `^[a-zA-Z][a-zA-Z0-9_]*$` (max 63 chars).
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return `success: false` and the message in `message`.
 
 ***
 
@@ -3069,6 +3133,7 @@ Insert rows into an existing data table. Each row is an object mapping column na
 * Maximum 1000 rows per call.
 * Row values must be `string`, `number`, `boolean`, or `null`.
 * Column names in row objects must match existing column names in the data table.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return `success: false`, `insertedCount: 0`, and the message in `error`.
 
 ## Related resources
 

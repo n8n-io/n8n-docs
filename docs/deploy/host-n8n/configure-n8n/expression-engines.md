@@ -125,7 +125,7 @@ export N8N_EXPRESSION_ENGINE_COMPILE_CACHE=true
 If you hit a problem that you can't solve on `vm`, go back to the previous behavior:
 
 1. Set `N8N_EXPRESSION_ENGINE=legacy`.
-2. Set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=false`. Native evaluation is on by default from n8n 2.50.7, 3.4.4, and 3.5.3 and applies to every engine, so it stays on with `legacy` until you turn it off.
+2. Set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=false`. Native evaluation is on by default from n8n 2.50.7, 3.4.4, and 3.5.3. It applies to every engine, so it stays on with `legacy` until you turn it off.
 3. Restart every n8n process: main, worker, and webhook processes.
 
 No data changes. If the first setting alone solves your problem, you can turn native evaluation on again.

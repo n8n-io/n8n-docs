@@ -41,7 +41,7 @@ For usage examples and templates to help you get started, refer to n8n's [GitHub
 Choose where the node listens for events:
 
 * **Repository**: Receive events from one repository. Select the **Repository Owner** and the **Repository Name**.
-* **Organization**: Receive events from every repository in an organization. Select the organization as the **Repository Owner**.
+* **Organization**: Receive events from every repository in an organization. Select the **Organization**.
 
 {% hint style="info" %}
 **Feature availability**

@@ -44,6 +44,20 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/iFLUKG9zJaouigaM7IOo/" %}
 
+## See token usage and cost for each agent turn
+
+**Released:** 2026-11-24 in [n8n 3.4](release-notes.md#n8n34)
+
+You can now see how many tokens each turn of an agent session used, and what it cost. In an agent's session trace, every turn shows its token count. Open it to see input and output tokens, how much of the input came from the prompt cache, and the turn's cost where the model's pricing is known. The session header adds the same breakdown for the whole session. That makes it easier to spot an expensive turn, check whether prompt caching is working, and estimate what an agent costs to run.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
+
 ## Archive and restore agents
 
 **Released:** 2026-11-17 in [n8n 3.3](release-notes.md#n8n33)

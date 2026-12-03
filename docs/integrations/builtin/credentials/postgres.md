@@ -36,6 +36,7 @@ layout:
 You can use these credentials to authenticate the following nodes:
 
 * [Postgres](../app-nodes/n8n-nodes-base.postgres/README.md)
+* [Postgres Trigger](../trigger-nodes/n8n-nodes-base.postgrestrigger.md)
 * [Agent](../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/README.md)
 * [Postgres Chat Memory](../cluster-nodes/sub-nodes/n8n-nodes-langchain.memorypostgreschat.md)
 * [PGVector Vector Store](../cluster-nodes/root-nodes/n8n-nodes-langchain.vectorstorepgvector.md)
@@ -50,7 +51,7 @@ The Agent node doesn't support SSH tunnels.
 
 [Create a user account](https://www.postgresql.org/docs/current/sql-createuser.html) on a Postgres server.
 
-The Postgres node supports PostgreSQL 15 and later, up to the newest major version that the PostgreSQL project supports. When the PostgreSQL project ends support for a major version, n8n drops that version from the range. Refer to [Supported PostgreSQL versions](../app-nodes/n8n-nodes-base.postgres/README.md#supported-postgresql-versions) for details.
+If you use this credential with the **Postgres** node, run a PostgreSQL major version from 15 to 19 (as of December 2026). Refer to [Supported PostgreSQL versions](../app-nodes/n8n-nodes-base.postgres/README.md#supported-postgresql-versions) for how the range changes.
 
 ## Supported authentication methods <a href="#supported-authentication-methods" id="supported-authentication-methods"></a>
 

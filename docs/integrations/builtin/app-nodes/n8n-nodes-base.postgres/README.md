@@ -32,11 +32,13 @@ Refer to [Postgres credentials](../../credentials/postgres.md) for guidance on s
 
 ## Supported PostgreSQL versions
 
-The Postgres node supports PostgreSQL 15 and later, up to the newest major version that the PostgreSQL project supports.
+As of December 2026, the **Postgres** node supports PostgreSQL major versions from 15 to 19.
+
+This range covers the PostgreSQL servers the **Postgres** node connects to. For the database n8n itself uses, refer to [Supported PostgreSQL versions for the n8n database](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/choose-n8ns-database#supported-postgresql-versions).
 
 The range follows the [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/). When the PostgreSQL project ends support for a major version, n8n drops that version from the range.
 
-The node doesn't check the server version, so it doesn't block a connection to a version outside the range. n8n doesn't support those versions.
+If your server runs a version outside this range, the node still tries to connect and doesn't warn you, because it doesn't check the server version. n8n doesn't support those versions, so upgrade your server. To check your server's version, run `SHOW server_version;`, for example with the **Execute Query** operation.
 
 ## Operations <a href="#operations" id="operations"></a>
 

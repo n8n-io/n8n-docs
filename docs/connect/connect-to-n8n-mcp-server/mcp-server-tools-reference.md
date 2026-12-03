@@ -639,7 +639,7 @@ Get execution details by execution ID and workflow ID. By default returns metada
 | `execution.retryOf`        | `string \| null` | ID of the execution this is a retry of                          |
 | `execution.retrySuccessId` | `string \| null` | ID of the successful retry execution                            |
 | `execution.waitTill`       | `string \| null` | ISO timestamp the execution is waiting until                    |
-| `data`                     | `unknown`        | Execution result data (only present when `includeData` is true). From n8n 3.6.0, `data` holds only `resultData` and `redactionInfo`. `resultData` holds `runData`, `pinData`, `error`, `redactedError`, `lastNodeExecuted`, `failedBeforeStart`, and `metadata`. Earlier versions return the full execution data, including the engine state. |
+| `data`                     | `unknown`        | Execution result data (only present when `includeData` is true). From n8n 3.6.0, `data` holds only `resultData` and `redactionInfo`. `resultData` holds `runData`, `pinData`, `error`, `redactedError`, `lastNodeExecuted`, `failedBeforeStart`, and `metadata`. Earlier versions return the full execution data, including engine state such as `executionData`. |
 | `error`                    | `string`         | Error message if the request failed                             |
 
 #### Notes <a href="#notes" id="notes"></a>

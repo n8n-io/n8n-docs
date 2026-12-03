@@ -1,5 +1,5 @@
 ---
-description: Use node type policies to control which nodes users can add, publish, and run in an instance or a project.
+description: Use node and credential policies to control which nodes and credentials users can use in an instance or a project.
 status: preview
 tags:
   - tag: preview
@@ -9,30 +9,30 @@ layout:
     visible: false
 ---
 
-# Control node availability with node type policies
+# Node and credential policies
 
-Node type policies are rules that decide which nodes users can use, for the whole instance or for one project.
+Node and credential policies are rules that decide which nodes and credentials users can use, for the whole instance or for one project. Node type policies control nodes. Credential type policies control credential types.
 
 {% hint style="info" %}
 **Preview status**
 
-Node type policies are in Preview and may change in future releases. Avoid relying on them in production.
+Node and credential policies are in Preview and may change in future releases. Avoid relying on them in production.
 {% endhint %}
 
 {% hint style="info" %}
 **Feature availability**
 
-Node type policies are available on:
+Node and credential policies are available on:
 
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-Node type policies are available from n8n 2.45.0. The settings page is available from n8n 3.4.1.
+Node and credential policies are available from n8n 2.45.0. The settings page is available from n8n 3.4.1.
 {% endhint %}
 
 An instance owner or admin sets an instance policy. A project admin can then restrict their project further. You manage policies in **Settings** > **Policies** or with the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy).
 
-Credential type policies work the same way for credential types, such as `slackApi`. They share the settings page with node type policies. This page covers node type policies, and the places where a credential type policy changes what users see.
+Credential type policies work the same way for credential types, such as `slackApi`. This page covers node type policies, and the places where a credential type policy changes what users see.
 
 ## How node type policies work
 
@@ -89,7 +89,7 @@ The page has two parts:
 - **Global:** the instance policy, with a count of the restricted nodes and credentials.
 - **Projects:** the team projects that have their own policy.
 
-### Set the access of a node for the instance
+### Set node and credential access for the instance
 
 Under **Global**, select **Global instance policy**. The **Nodes** tab lists every node type, and the **Credentials** tab lists every credential type. Search the list, or filter it by access and by source (built-in or community).
 

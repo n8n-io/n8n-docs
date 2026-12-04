@@ -35,7 +35,7 @@ Type policies are available on:
 Node type policies are available from n8n 2.45.0. Credential type policies, with the restrictions that builders see in the editor, are available from n8n 2.50.0.
 {% endhint %}
 
-An instance owner or admin sets an instance policy. A project admin can then restrict their project further. You can manage policies with the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy).
+An instance owner or admin sets an instance policy. A project admin can then restrict their project further. You can manage [node type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) and [credential type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy) with the n8n public API.
 
 ## How type policies work
 
@@ -113,7 +113,7 @@ A node type policy that blocks only the **Slack** node doesn't have the second e
 
 Some nodes, such as **VirusTotal**, **Sysdig**, and **Zabbix**, are an **HTTP Request** node with one credential type attached. n8n shows such a node only if both the **HTTP Request** node and its credential type are available.
 
-To hide one of these nodes, write a credential type rule for its credential type. For example, a rule on `virusTotalApi` hides the **VirusTotal** node and leaves **HTTP Request** and **Sysdig** in place. A node type rule for these nodes is rejected.
+To hide one of these nodes, write a credential type rule for its credential type. For example, a rule on `virusTotalApi` hides the **VirusTotal** node and leaves **HTTP Request** and **Sysdig** in place. n8n rejects a node type rule on `n8n-creds-base.*` for these nodes. Write a credential type rule instead.
 
 ## Set a policy with the API
 

@@ -6,7 +6,7 @@ layout:
     visible: false
 ---
 
-# n8n 3.0 migration tool
+# v3.0 migration tool
 
 The migration tool scans your n8n instance and lists the workflows and instance settings that n8n 3.0 changes, so you can fix them before you upgrade. You open it in the editor as the migration report, at **Settings > Migration Report**.
 
@@ -102,6 +102,8 @@ To migrate a workflow:
 1. Select **Publish** to make the migrated version live, or **Skip publishing** to review it first.
 
 Test migrated workflows before you publish them. The automatic migration covers the node changes only, so check the workflow's output still matches what you expect.
+
+Sometimes the automatic migration can't rewrite a node, for example an **Item Lists** or **AI Transform** node it can't map. n8n then changes nothing in the workflow. If n8n Assistant is available on your instance, select **Continue in n8n Assistant** in the same dialog. Refer to [Fix issues with n8n Assistant](#fix-issues-with-n8n-assistant).
 
 ### Assign an owner
 

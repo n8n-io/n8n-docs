@@ -26,7 +26,7 @@ The codex filename must match the node base filename. For example, for a node ba
 | `subcategories` | No | The subcategories of your node within a category. See [AI subcategories](#ai-subcategories). |
 | `alias` | No | An array of extra search terms that find your node in the nodes panel, for example `["issues", "bug tracker"]` for the GitHub Issues node. |
 
-## Example codex file <a href="#example-codex-file" id="example-codex-file"></a>
+## Example codex file
 
 This codex file belongs to the GitHub Issues node from the n8n starter, a node named `githubIssues`, published in a package named `n8n-nodes-github`:
 
@@ -52,7 +52,7 @@ This codex file belongs to the GitHub Issues node from the n8n starter, a node n
 }
 ```
 
-## Node identifier <a href="#node-identifier" id="node-identifier"></a>
+## Node identifier
 
 The `node` field identifies your node, in the format `<package-name>.<node-name>`:
 
@@ -63,13 +63,13 @@ For example, if you publish the GitHub Issues node in a package named `n8n-nodes
 
 A package can contain more than one node, for example an action node and its trigger. The `<node-name>` part tells them apart, so each node's codex file has a different value, such as `n8n-nodes-github.githubIssues` and `n8n-nodes-github.githubIssuesTrigger`. n8n's built-in nodes use the same format, for example `n8n-nodes-base.github` and `n8n-nodes-base.githubTrigger`.
 
-## Node version <a href="#node-version" id="node-version"></a>
+## Node version
 
 The `nodeVersion` field should have the same value as the `version` parameter in your main node file, written as a string with a decimal, for example `"1.0"` or `"2.1"`. It's the version of your node, not the `version` in your `package.json`.
 
 If your node has more than one version, use its `defaultVersion`. If it doesn't set one, use the highest version. For example, for a node with `version: [1, 2]`, set `"nodeVersion": "2.0"`.
 
-## Documentation links <a href="#documentation-links" id="documentation-links"></a>
+## Documentation links
 
 The `resources` object holds the links to your node documentation:
 
@@ -104,7 +104,7 @@ Choose from these categories:
 
 You must match the syntax. For example, `Data & Storage` not `data and storage`.
 
-### AI subcategories <a href="#ai-subcategories" id="ai-subcategories"></a>
+### AI subcategories
 
 The `subcategories` field is an object with a category name as the key and an array of subcategories as the value. Community nodes use it for the `AI` category. If your node is in the `AI` category, set `subcategories.AI` to one or more of these subcategories:
 

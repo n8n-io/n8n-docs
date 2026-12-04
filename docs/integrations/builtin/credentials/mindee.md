@@ -52,6 +52,6 @@ If you still have access to the [Mindee V1 platform](https://platform.mindee.com
 - Invoice API key: For use with the [Invoice OCR API](https://docs.mindee.com/v1/off-the-shelf-products/invoice-ocr)
 - Receipt API key: For use with the [Receipt OCR API](https://docs.mindee.com/v1/off-the-shelf-products/receipt-ocr)
 
-To configure the above V1 credentials, you'll need:
+To configure V1 credentials, you'll need:
 
 - A **V1 API Key**: Refer to the Mindee V1 [Create & Manage API Keys documentation](https://docs.mindee.com/v1/get-started/create-api-key) for instructions on creating V1 API keys.

@@ -24,7 +24,7 @@ The codex filename must match the node base filename. For example, for a node ba
 | `resources` | Yes | Links to your node documentation. See [Documentation links](#documentation-links). |
 | `categories` | No | The categories n8n adds your node to in the nodes panel. See [Node categories](#node-categories). |
 | `subcategories` | No | The subcategories of your node within a category. See [AI subcategories](#ai-subcategories). |
-| `alias` | No | An array of extra search terms. Users find your node in the nodes panel when they search for any of them, for example `["issues", "bug tracker"]` for the GitHub Issues node. |
+| `alias` | No | An array of extra search terms that find your node in the nodes panel, for example `["issues", "bug tracker"]` for the GitHub Issues node. |
 
 ## Example codex file <a href="#example-codex-file" id="example-codex-file"></a>
 
@@ -116,7 +116,6 @@ The `subcategories` field is an object with a category name as the key and an ar
 * `Tools`
 * `Vector Stores`
 * `Retrievers`
-* `Rerankers`
 * `Embeddings`
 * `Document Loaders`
 * `Text Splitters`

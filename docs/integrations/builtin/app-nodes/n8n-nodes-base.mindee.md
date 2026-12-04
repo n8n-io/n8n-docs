@@ -44,7 +44,7 @@ Extract data from documents using any Mindee extraction model. You can use a mod
 
 The returned fields depend on the model. Refer to your Data Schema for the fields and their types.
 
-Data Extraction options:
+**Data Extraction** options:
 - **Enable Confidence Scores**: Improve extraction precision and accuracy. Add a confidence score to each extracted field.
 - **Enable Polygons (Location Data)**: Add the polygon coordinates of each extracted field to the response.
 - **Enable RAG**: Enhance extraction accuracy with Retrieval-Augmented Generation using your own documents.

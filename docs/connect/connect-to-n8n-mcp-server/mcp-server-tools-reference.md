@@ -161,7 +161,7 @@ Execute a workflow by ID. Returns the execution ID immediately without waiting f
 | `workflowId`      | `string`                   | Yes      |         | The ID of the workflow to execute                                                                                                                                                                                                                                                                    |
 | `executionMode`   | `"manual" \| "production"` | Yes      |         | `"manual"` tests the current version, `"production"` executes the published (active) version                                                                                                                                                                                                         |
 | `triggerNodeName` | `string`                   | No       |         | Name of the trigger node to execute. Required when providing `inputs`. If omitted, the workflow must have exactly one eligible trigger that doesn't require inputs, such as a **Schedule Trigger** or a **Manual Trigger** in manual mode. Use `get_workflow_details` to see available trigger names |
-| `inputs`          | `object`                   | No       |         | Inputs to provide to the workflow (discriminated union, see below)                                                                                                                                                                                                                                   |
+| `inputs`          | `object`                   | No       |         | Inputs to provide to the workflow, as a `chat`, `form`, or `webhook` variant selected by the `type` field                                                                                                                                                                                            |
 
 **`inputs` variants (discriminated by `type`):**
 
@@ -1800,10 +1800,10 @@ Test an agent draft through the built-in Preview chat. Start or continue a conve
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
-| Name      | Type     | Required | Description                                                                |
-| --------- | -------- | -------- | -------------------------------------------------------------------------- |
-| `agentId` | `string` | Yes      | The ID of the agent to test                                                |
-| `request` | `object` | Yes      | What to do, either a `message` request or an `approval` request. See below |
+| Name      | Type     | Required | Description                                                                                                                |
+| --------- | -------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `agentId` | `string` | Yes      | The ID of the agent to test                                                                                                |
+| `request` | `object` | Yes      | What to do: a `message` request to start or continue a conversation, or an `approval` request to resume a pending approval |
 
 To start or continue a conversation, pass a `message` request:
 

@@ -2,7 +2,7 @@
 title: n8n 3.0 breaking changes
 contentType: reference
 nodeTitle: n8n 3.0 breaking changes
-description: Breaking changes coming in n8n 3.0
+description: Breaking changes in n8n 3.0 and the actions to take when you upgrade from n8n 2.x
 layout:
   width: default
   title:
@@ -28,15 +28,15 @@ layout:
 # v3.0 Breaking changes
 
 
-n8n 3.0 comes with some important changes. This document highlights breaking changes and actions you should take to prepare for the transition. These updates improve security, simplify configuration, and remove legacy features.
+n8n 3.0 includes important changes. This page lists the breaking changes and the actions to take when you upgrade from n8n 2.x. These updates improve security, simplify configuration, and remove legacy features.
 
 {% hint style="info" %}
-**Early access release**
+**Feature availability**
 
-n8n 3.0.0 is currently available as an early access release.
+n8n 3.0 is the stable release from n8n 3.4.1, released on November 26, 2026. Earlier 3.x versions were beta releases.
 {% endhint %}
 
-Before you upgrade, use the [n8n 3.0 migration tool](v30-migration-tool.md) at **Settings > Migration Report**. It lists the workflows and instance settings on your own instance that need attention, so you don't have to check every change on this page by hand.
+Before you upgrade from n8n 2.x, use the [n8n 3.0 migration tool](v30-migration-tool.md) at **Settings > Migration Report** on your 2.x instance. From n8n 3.5.0, n8n 3.x instances don't show the migration report. The tool lists the workflows and instance settings on your own instance that need attention, so you don't have to check every change on this page by hand.
 
 ## Deployment <a href="#deployment" id="deployment"></a>
 

@@ -196,6 +196,7 @@ Execute a workflow by ID. Returns the execution ID immediately without waiting f
 * When `executionMode` is `"production"`, the workflow must have a published (active) version.
 * If a workflow has more than one eligible trigger, or its only eligible trigger requires input data (Webhook, Chat Trigger, or Form Trigger), `execute_workflow` returns an error listing the available trigger names instead of picking one. Pass `triggerNodeName` to specify which trigger to use.
 * `execute_workflow` only picks a trigger automatically when the workflow has exactly one eligible trigger that doesn't require inputs, such as a Schedule Trigger or a Manual Trigger in manual mode.
+* From n8n 3.6.0, when `execute_workflow` runs a Schedule Trigger, n8n builds the trigger's date and time output in the timezone from the workflow settings. If the workflow has no timezone set, n8n uses the instance timezone. Earlier versions use the timezone of the system that runs n8n.
 * `triggerNodeName` and the error-on-multiple-triggers behavior are available from n8n 2.36.0. Earlier versions execute a trigger without letting you specify which one when a workflow has more than one.
 * Executing workflows with multi-step forms or any kind of human-in-the-loop interactions isn't supported.
 * From n8n 2.47.0, on a protected (read-only) instance, `execute_workflow` runs only when `executionMode` is `"production"`. A `"manual"` execution returns the error `This instance is protected. Use read-only operations or production workflow executions.`

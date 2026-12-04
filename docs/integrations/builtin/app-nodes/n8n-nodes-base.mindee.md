@@ -36,7 +36,7 @@ Parameters common to all operations:
 - **Model ID**: Select a model from the list or enter a custom model ID.
 
 Options common to all operations:
-- **Polling Timeout (Seconds)**: How long to wait for Mindee to finish processing the document. Defaults to 180 seconds; the minimum is 5.
+- **Polling Timeout (Seconds)**: How long to wait for Mindee to finish processing the document. It defaults to 180 seconds. The minimum is 5 seconds.
 
 ### Data Extraction
 

@@ -38,9 +38,11 @@ Preferences are available on:
 * **n8n Cloud:** Starter, Pro, Enterprise
 * **Self-hosted:** Community, Registered Community, Business, Enterprise
 
-Preferences are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.50.0. On a new Enterprise instance, preferences start off until an instance owner or admin turns them on.
+Preferences are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.50.0.
 
 Preferences are available from n8n 2.40.0. Saving preferences from n8n Assistant, and the preferences tools on the n8n MCP server, are available from n8n 2.42.0.
+
+On a new Enterprise instance, preferences start off until an instance owner or admin turns them on.
 {% endhint %}
 
 {% hint style="info" %}

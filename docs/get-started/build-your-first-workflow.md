@@ -59,10 +59,8 @@ You need an n8n instance. Either:
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro
-- **Self-hosted:** Community, Registered Community, Business
-
-On n8n Cloud Enterprise and self-hosted Enterprise, contact your Customer Success Manager about preview access.
+- **n8n Cloud:** Starter, Pro, Enterprise
+- **Self-hosted:** Community, Registered Community, Business, Enterprise
 {% endhint %}
 
 {% hint style="info" %}

@@ -29,6 +29,16 @@ layout:
 Ask n8n AI helps you build, debug, and optimize your workflows. From answering questions about n8n to providing help with coding and expressions[^1], Ask n8n AI supports you as you navigate n8n's capabilities.
 
 {% hint style="info" %}
+**Feature availability**
+
+Ask n8n AI is available on:
+
+- **n8n Cloud:** All plans
+
+It isn't available on self-hosted.
+{% endhint %}
+
+{% hint style="info" %}
 Ask n8n AI is n8n's built-in help assistant and is no longer actively developed. To build, edit, and run workflows from a chat, see [Use n8n Assistant](n8n-assistant.md).
 {% endhint %}
 
@@ -87,7 +97,7 @@ Ask n8n AI has access to all elements displayed on your n8n screen, excluding ac
 
 ### Who can use the Assistant? <a href="#who-can-use-the-assistant" id="who-can-use-the-assistant"></a>
 
-The assistant is available on all n8n Cloud plans. It isn't available on self-hosted.
+Ask n8n AI is available on all n8n Cloud plans. It isn't available on self-hosted.
 
 ### How does the Assistant work? <a href="#how-does-the-assistant-work" id="how-does-the-assistant-work"></a>
 

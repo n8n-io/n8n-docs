@@ -45,7 +45,7 @@ The startup connectivity check for the `grpc` protocol uses the default TLS trus
 
 Check that:
 
-- You have an Enterprise license.
+- You have a self-hosted Enterprise license.
 - You set `N8N_OTEL_ENABLED` to `true`.
 - For node-level span attributes, `N8N_OTEL_TRACES_INCLUDE_NODE_SPANS` isn't set to `false`.
 - If you set `N8N_OTEL_TRACES_CUSTOM_ATTRIBUTE_PREFIXES`, search for the new key. n8n drops keys that match built-in attributes. Refer to [Change the attribute prefixes](add-custom-span-attributes.md#change-the-attribute-prefixes).

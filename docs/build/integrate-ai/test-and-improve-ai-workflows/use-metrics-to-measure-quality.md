@@ -25,7 +25,7 @@ Metric-based evaluation is available on:
 - **n8n Cloud:** Pro, Enterprise
 - **Self-hosted:** Enterprise
 
-Registered Community and Starter plan users can also use it for a single workflow.
+On n8n Cloud Starter and self-hosted Registered Community, metric-based evaluation is available for a single workflow.
 {% endhint %}
 
 ### What are metric-based evaluations? <a href="#what-are-metric-based-evaluations" id="what-are-metric-based-evaluations"></a>

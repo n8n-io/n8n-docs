@@ -80,10 +80,7 @@ Extract the raw text from each page of a document using OCR.
 It's [no longer possible](https://docs.mindee.com/v1/get-started/setup-your-account) to create new Mindee V1 accounts.
 {% endhint %}
 
-Users that still have access to the [Mindee V1 platform](https://platform.mindee.com/) can continue to use their existing APIs:
-
-- Invoice
-- Receipt
+If you still have access to the [Mindee V1 platform](https://platform.mindee.com/), Mindee nodes created before n8n 2.50.0 or 3.4.0 (node versions 1–3) keep working with these resources: **Invoice** (Predict) and **Receipt** (Predict). New Mindee nodes use the V2 API only.
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 

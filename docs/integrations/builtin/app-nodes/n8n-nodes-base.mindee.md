@@ -38,7 +38,7 @@ Parameters common to all operations:
 Options common to all operations:
 - **Polling Timeout (Seconds)**: How long to wait for Mindee to finish processing the document. Defaults to 180 seconds; the minimum is 5.
 
-### Data Extraction <a href="#data-extraction" id="data-extraction"></a>
+### Data Extraction
 
 Extract data from documents using any Mindee extraction model. You can use a model created either from a template or from scratch.
 
@@ -54,29 +54,29 @@ Each option defaults to **Use Model Default**, which uses the setting on your Mi
 
 Some parameters may consume additional credits. Check the model's [Credit Cost](https://docs.mindee.com/models/pricing) page on the platform.
 
-### Document Classification <a href="#document-classification" id="document-classification"></a>
+### Document Classification
 
 Attribute a class to a given document.
 
 Each file processed will return a single class.
 
-### Document Crop Operation <a href="#document-crop-operation" id="document-crop-operation"></a>
+### Document Crop Operation
 
 Identify the borders of documents on each page and match each document to a category.
 
 Each document identified contains its class, coordinates and 0-based page number.
 
-### Document Split Operation <a href="#document-split-operation" id="document-split-operation"></a>
+### Document Split Operation
 
 Split a multi-page source file into separate documents and associate a class to each one.
 
 Each document identified contains its class and 0-based page range. The first number is the first page, the second is the last page.
 
-### Document Raw Text Reading (OCR) <a href="#document-raw-text-reading-ocr" id="document-raw-text-reading-ocr"></a>
+### Document Raw Text Reading (OCR)
 
 Extract the raw text from each page of a document using OCR.
 
-## Using Mindee V1 <a href="#using-mindee-v1" id="using-mindee-v1"></a>
+## Using Mindee V1
 
 {% hint style="warning" %}
 It's [no longer possible](https://docs.mindee.com/v1/get-started/setup-your-account) to create new Mindee V1 accounts.

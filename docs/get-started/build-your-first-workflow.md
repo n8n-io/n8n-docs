@@ -63,6 +63,8 @@ n8n Assistant is available on:
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
 {% endhint %}
 
+n8n Assistant has Limited enterprise readiness. Refer to [n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant) for the Enterprise capabilities it supports.
+
 {% hint style="info" %}
 Your results may differ from the screenshots in this guide.
 {% endhint %}

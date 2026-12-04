@@ -34,4 +34,5 @@ n8n is a fair-code licensed workflow automation tool that combines AI features w
 * [Build your first workflow](build-your-first-workflow.md): create a workflow in n8n and learn some key concepts.
 * [Learning paths](learning-paths.md): interactive courses with hands-on exercises and quizzes.
 * [Key concept glossary](key-concept-glossary.md): definitions of the terms n8n uses for workflows, agents, AI, and hosting.
+* [Community license](https://app.gitbook.com/o/gkeAaBEvbwHB2NmepVHG/s/WcrJOYW6B9JlV5aiivMA/): the Sustainable Use License and n8n Enterprise License that n8n uses, and what they allow.
 * [Enterprise Hub](enterprise-hub.md): plan, deploy, and scale n8n Enterprise across your organization.

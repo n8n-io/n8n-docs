@@ -105,7 +105,7 @@ Refer to [Install using Docker Compose](install-using-docker-compose.md) for ins
 {% hint style="warning" %}
 **Feature availability**
 
-Bare metal installations with npm are removed from n8n 3.0. You can still install n8n 2.x with npm. From n8n 3.0, you need a Docker-based deployment.
+Bare metal installations with npm are removed from n8n 3.0. You can still install n8n 2.x with npm. From n8n 3.0, you need a Docker-based deployment. Refer to [v3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes#docker-based-deployment-required-for-self-hosted-n8n).
 {% endhint %}
 
 - A supported Node.js version. Refer to [Install with npm](install-with-npm.md).

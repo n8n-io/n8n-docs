@@ -47,7 +47,7 @@ It's [no longer possible](https://docs.mindee.com/v1/get-started/setup-your-acco
 Access to the [V1 platform](https://platform.mindee.com/) allows managing V1 API keys.
 {% endhint %}
 
-Users that still have access to the [Mindee V1 platform](https://platform.mindee.com/) can continue to use their existing API credentials:
+If you still have access to the [Mindee V1 platform](https://platform.mindee.com/), you can continue to use your existing API credentials with existing Mindee nodes on node versions 1–3:
 
 - Invoice API key: For use with the [Invoice OCR API](https://docs.mindee.com/v1/off-the-shelf-products/invoice-ocr)
 - Receipt API key: For use with the [Receipt OCR API](https://docs.mindee.com/v1/off-the-shelf-products/receipt-ocr)

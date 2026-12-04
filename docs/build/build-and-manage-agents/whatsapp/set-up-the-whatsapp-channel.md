@@ -52,7 +52,7 @@ Before you start, make sure you have:
 * An n8n instance that Meta can reach over HTTPS. On self-hosted n8n, set `N8N_WEBHOOK_URL` to the public HTTPS URL of your instance.
 * A [Meta developer account](https://developers.facebook.com/docs/development/register).
 * A business portfolio in [Meta Business Suite](https://business.facebook.com/), formerly called Business Manager.
-* A phone number that isn't in use with WhatsApp. If you use the number in the WhatsApp or WhatsApp Business app, delete that account first.
+* A phone number that isn't in use with WhatsApp. If you use the number in the WhatsApp or WhatsApp Business app, delete that account first. To try the channel before you get a number, you can use a test number from Meta.
 
 ## Steps to connect WhatsApp
 

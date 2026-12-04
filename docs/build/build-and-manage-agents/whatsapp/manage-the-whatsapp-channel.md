@@ -91,8 +91,8 @@ These problems stop the agent from sending messages, and some stop it from recei
 | **Your number can't send messages** | Meta shows the number as disconnected or banned. | Check the number in WhatsApp Manager. |
 | **Your number moved to another WhatsApp account** | The number now belongs to a different WhatsApp Business Account. | Select **Set up again** and use a credential for the new account. |
 | **Meta can't find your WhatsApp number** | Someone deleted or moved the number, or the credential lost access to it. | Select **Set up again**. |
-| **Your number is pending activation** | Meta hasn't activated the number yet. This can take a few days. | Wait for Meta to activate it. |
-| **The display name is in review** | Meta is reviewing the first display name of the number. The agent can't send messages until Meta approves it. | Wait for the review. This can take a few days. |
+| **Your number is pending activation** | Meta hasn't activated the number yet. This can take days. | Wait for Meta to activate it. |
+| **The display name is in review** | Meta is reviewing the first display name of the number. The agent can't send messages until Meta approves it. | Wait for the review. This can take days. |
 | **The display name wasn't approved** | Meta declined the first display name. The agent can't send messages. | Select **Submit a new name** and submit a name in WhatsApp Manager. |
 
 ### Problems that limit the agent
@@ -102,7 +102,7 @@ The agent can still reply to people with these problems:
 | Message | What it means | What to do |
 | --- | --- | --- |
 | **Your number reached its daily message limit** | Meta pauses messages the agent starts until the limit resets, within 24 hours. | Wait for the limit to reset. |
-| **The display name is in review** | Meta is reviewing a new display name. The agent keeps the current name. | Wait for the review. This can take a few days. |
+| **The display name is in review** | Meta is reviewing a new display name. The agent keeps the current name. | Wait for the review. This can take days. |
 | **The display name wasn't approved** | Meta declined a new display name. | Select **Submit a new name** to try again. |
 | **Your business isn't verified with Meta** | Messages the agent starts reach up to 250 people a day. | Select **Verify your business** and verify it in Meta Business Suite. |
 | **Your business is in review with Meta** | Messages the agent starts reach up to 250 people a day until Meta verifies your business. | Wait for the review. |
@@ -174,7 +174,7 @@ In a conversation someone started on WhatsApp, the agent can only message that p
 
 ### WhatsApp is rate-limiting messages
 
-Meta limits how many messages a number can send, based on its quality rating and daily limit. n8n retries up to four times. If the limit continues, n8n pauses sending for 15 minutes. Wait, then try again. If it keeps happening, check the number's quality rating in WhatsApp Manager.
+Meta limits how many messages a number can send, based on its quality rating and messaging limit. n8n retries up to four times. If the limit continues, n8n pauses sending for 15 minutes. Wait, then try again. If it keeps happening, check the number's quality rating in WhatsApp Manager.
 
 ### A file wasn't sent to the agent
 

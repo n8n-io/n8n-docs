@@ -130,7 +130,7 @@ If you don't plan to fix a workflow, for example because it's obsolete, set its 
 Besides fixing workflows by hand or with **Migrate**, you can use AI to work through the report:
 
 * **n8n Assistant**, from the migration report in the editor.
-* **An MCP client**, such as Claude or ChatGPT, connected to your instance through [instance-level MCP access](../connect/connect-to-n8n-mcp-server.md).
+* **An MCP client**, such as Claude or ChatGPT, connected to your instance through [instance-level MCP access](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server).
 
 Both options are available from n8n 2.48.0. They're part of the migration report, so use them on your n8n 2.x instance before you upgrade. n8n 3.0 doesn't include the migration report, so these options aren't available after the upgrade.
 
@@ -138,7 +138,7 @@ Both options only change workflows you can edit. Neither publishes a workflow wi
 
 ### Fix issues with n8n Assistant
 
-For some issues, a **Fix** or **Review** button appears on each row of the issue's detail page. Select it to open [n8n Assistant](../build/ways-of-building-workflows/n8n-assistant.md) on that workflow, with the issue already loaded.
+For some issues, a **Fix** or **Review** button appears on each row of the issue's detail page. Select it to open [n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant) on that workflow, with the issue already loaded.
 
 * **Fix:** The change lives in the workflow and has a clear replacement, for example a **Function** node that becomes a **Code** node. n8n Assistant makes the change for you to review.
 * **Review:** The right change depends on what the workflow should do, for example a setting whose default changes, or a removed node with no direct replacement. n8n Assistant explains what changes for the workflow and asks you what to do before it edits anything.
@@ -147,7 +147,7 @@ Issues where the fix is outside the workflow, such as instance settings, don't h
 
 If n8n Assistant fixes a published workflow, the published version keeps running until you publish the fix. n8n Assistant tells you this and offers to publish it.
 
-n8n Assistant needs to be available on your instance. On self-hosted instances, an admin needs to [set up n8n Assistant](../deploy/host-n8n/configure-n8n/set-up-n8n-assistant.md) first.
+n8n Assistant needs to be available on your instance. On self-hosted instances, an admin needs to [set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) first.
 
 ### Fix issues from an MCP client
 
@@ -173,7 +173,7 @@ For issues that **Migrate** doesn't support, the client follows the issue's reco
 
 An MCP client can read the report for every workflow you can edit, but it can only see the issues in a workflow, and change it, when the workflow has MCP access turned on. The client tells you when a workflow needs MCP access, but you need to turn it on yourself.
 
-To turn on MCP access for many workflows at once, use **Manage MCP access** on a project or folder. Refer to [Exposing workflows to MCP clients](../connect/connect-to-n8n-mcp-server.md#exposing-workflows-to-mcp-clients).
+To turn on MCP access for many workflows at once, use **Manage MCP access** on a project or folder. Refer to [Exposing workflows to MCP clients](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server#exposing-workflows-to-mcp-clients).
 {% endhint %}
 
 

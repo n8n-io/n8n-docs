@@ -103,7 +103,7 @@ To migrate a workflow:
 
 Test migrated workflows before you publish them. The automatic migration covers the node changes only, so check the workflow's output still matches what you expect.
 
-Sometimes the automatic migration can't rewrite a node, for example an **Item Lists** or **AI Transform** node it can't map. n8n then changes nothing in the workflow. If n8n Assistant is available on your instance, select **Continue in n8n Assistant** in the same dialog. Refer to [Fix issues with n8n Assistant](#fix-issues-with-n8n-assistant).
+Sometimes the automatic migration can't rewrite a node, for example an **Item Lists** or **AI Transform** node it can't map. n8n then changes nothing in the workflow. If n8n Assistant is available on your instance, select **Continue in n8n Assistant** in the same dialog. Otherwise, fix the workflow by hand or from an MCP client. Refer to [Fix issues with AI](#fix-issues-with-ai).
 
 ### Assign an owner
 
@@ -118,6 +118,59 @@ Notifications need email (SMTP) set up on your instance and an owner with an ema
 ### Mark a workflow as won't fix
 
 If you don't plan to fix a workflow, for example because it's obsolete, set its state to **Won't fix**. It then counts as resolved and no longer shows as open. Select **Reopen** to undo this. If you later fix the issue, n8n removes it from the report.
+
+## Fix issues with AI
+
+Besides fixing workflows by hand or with **Migrate**, you can use AI to work through the report:
+
+* **n8n Assistant**, from the migration report in the editor.
+* **An MCP client**, such as Claude or ChatGPT, connected to your instance through [instance-level MCP access](../connect/connect-to-n8n-mcp-server.md).
+
+Both options are available from n8n 2.48.0. They're part of the migration report, so use them on your n8n 2.x instance before you upgrade. n8n 3.0 doesn't include the migration report, so these options aren't available after the upgrade.
+
+Both options only change workflows you can edit. Neither publishes a workflow without asking you first, so review and test the changes before you publish them. If your instance requires workflow reviews, a fixed workflow may need an approved review before you can publish it.
+
+### Fix issues with n8n Assistant
+
+For some issues, a **Fix** or **Review** button appears on each row of the issue's detail page. Select it to open [n8n Assistant](../build/ways-of-building-workflows/n8n-assistant.md) on that workflow, with the issue already loaded.
+
+* **Fix:** The change lives in the workflow and has a clear replacement, for example a **Function** node that becomes a **Code** node. n8n Assistant makes the change for you to review.
+* **Review:** The right change depends on what the workflow should do, for example a setting whose default changes, or a removed node with no direct replacement. n8n Assistant explains what changes for the workflow and asks you what to do before it edits anything.
+
+Issues where the fix is outside the workflow, such as instance settings, don't have either button.
+
+If n8n Assistant fixes a published workflow, the published version keeps running until you publish the fix. n8n Assistant tells you this and offers to publish it.
+
+n8n Assistant needs to be available on your instance. On self-hosted instances, an admin needs to [set up n8n Assistant](../deploy/host-n8n/configure-n8n/set-up-n8n-assistant.md) first.
+
+### Fix issues from an MCP client
+
+The n8n MCP server includes tools to read the migration report and fix workflows. Connect a client to your instance, then ask it about the upgrade in plain language.
+
+| Tool                           | What it does                                                                                                                                                                                                          |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_migration_report`         | Lists the issues on your instance, highest impact first. Workflow issues can be fixed by editing workflows. Instance issues need configuration or deployment changes, and come with links to the documentation. |
+| `get_migration_findings`       | Lists the workflows and nodes an issue affects, or every issue that affects one workflow. |
+| `migrate_workflow`             | Applies the automatic migration to one workflow, for issues that support **Migrate**. Saves the result as a new version and never publishes it. |
+| `set_migration_finding_status` | Marks an issue on a workflow as won't fix, or reopens it. |
+
+For example, you can ask:
+
+* "What do I need to change on my n8n instance to upgrade to v3?"
+* "Migrate the Help Center Q&A workflow to v3."
+* "Migrate every workflow that uses the Cron node."
+
+For issues that **Migrate** doesn't support, the client follows the issue's recommendation and edits the workflow with the other workflow tools, such as `update_workflow`. If a workflow was published, the client asks before it publishes the fixed version.
+
+{% hint style="warning" %}
+**Turn on MCP access for each workflow you want to fix**
+
+An MCP client can read the report for every workflow you can edit, but it can only see the issues in a workflow, and change it, when the workflow has MCP access turned on. The client tells you when a workflow needs MCP access, but you need to turn it on yourself.
+
+To turn on MCP access for many workflows at once, use **Manage MCP access** on a project or folder. Refer to [Exposing workflows to MCP clients](../connect/connect-to-n8n-mcp-server.md#exposing-workflows-to-mcp-clients).
+{% endhint %}
+
+
 
 ## Export the report
 

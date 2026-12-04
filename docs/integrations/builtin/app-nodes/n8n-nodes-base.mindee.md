@@ -52,7 +52,7 @@ The returned fields depend on the model. Refer to your Data Schema for the field
 
 Each option defaults to **Use Model Default**, which uses the setting on your Mindee model. Choose **Enabled** or **Disabled** to override it for this node.
 
-Some parameters may consume additional credits. Check the model's [Credit Cost](https://docs.mindee.com/models/pricing) page on the platform.
+Some options may consume additional credits. Check the model's [Credit Cost](https://docs.mindee.com/models/pricing) page on the platform.
 
 ### Document Classification
 

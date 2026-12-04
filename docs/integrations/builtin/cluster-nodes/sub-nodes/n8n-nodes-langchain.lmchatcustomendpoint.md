@@ -18,7 +18,7 @@ The model streams on both API formats, so an agent built on it can stream its an
 {% hint style="info" %}
 **Feature availability**
 
-The Custom Endpoint Chat Model node is available from n8n 2.50.0 and n8n 3.4.0.
+The **Custom Endpoint Chat Model** node is available from n8n 2.50.0 and n8n 3.4.0.
 {% endhint %}
 
 On this page, you'll find the node parameters for the Custom Endpoint Chat Model node and links to more resources.

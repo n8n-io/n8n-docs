@@ -21,7 +21,7 @@ Use these credentials to reach any endpoint that speaks the OpenAI API, such as 
 {% hint style="info" %}
 **Feature availability**
 
-The Custom Model Endpoint credential is available from n8n 2.47.0 and n8n 3.1.0.
+The **Custom Model Endpoint** credential is available from n8n 2.47.0 and n8n 3.1.0.
 {% endhint %}
 
 The gateway's address, its login method, and the headers it needs on every call live on the credential, not on the node. When your company changes its gateway, you edit one credential rather than every node. A workflow can still need a change of its own: model names differ between gateways, and so can the per-request headers a node sends.

@@ -17,7 +17,7 @@ The node has one job, messaging a model, so there's no operation to choose.
 {% hint style="info" %}
 **Feature availability**
 
-The Custom Model Endpoint node is available from n8n 3.5.0. No n8n 2.x release includes it.
+The **Custom Model Endpoint** node is available from n8n 3.5.0. No n8n 2.x release includes it.
 {% endhint %}
 
 On this page, you'll find the node parameters for the Custom Model Endpoint node and links to more resources.

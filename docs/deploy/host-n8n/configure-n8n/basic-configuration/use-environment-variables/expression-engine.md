@@ -34,7 +34,7 @@ n8n reads these variables at startup. Restart n8n after you change one. In [queu
 The `legacy` engine runs expressions without isolation, so it gives less protection against malicious expressions than the sandboxed engines. The `legacy` engine is deprecated: n8n logs a deprecation warning at startup when the backend uses it, and plans to remove it in a future version. For the strongest security posture:
 
 * Keep `N8N_EXPRESSION_ENGINE` set to `vm`, the backend default.
-* Set `N8N_EXPRESSION_ENGINE_FRONTEND` to `quickjs`. The editor still uses `legacy` by default.
+* Keep `N8N_EXPRESSION_ENGINE_FRONTEND` set to `quickjs`, the editor default.
 {% endhint %}
 
 ## Choose the expression engine
@@ -49,7 +49,7 @@ The two settings are independent.
 | Variable | Type | Default | Description |
 | :------- | :--- | :------ | :---------- |
 | `N8N_EXPRESSION_ENGINE` | Enum string: `vm`, `quickjs`, `legacy` | `vm` | Which expression engine the backend uses. `vm` runs expressions in a sandboxed V8 isolate. `quickjs` runs them in a QuickJS sandbox compiled to WebAssembly. n8n doesn't support `quickjs` on the backend. `legacy` runs them without isolation, and is deprecated. `vm` is the default from n8n 2.35.0, and from n8n 1.123.73 on 1.x. Earlier n8n versions default to `legacy`. |
-| `N8N_EXPRESSION_ENGINE_FRONTEND` | Enum string: `legacy`, `quickjs` | `legacy` | Which expression engine the editor uses in the browser. `quickjs` runs expressions in a QuickJS sandbox compiled to WebAssembly, isolated from the rest of the page. `legacy` runs them without isolation. n8n strongly recommends `quickjs`. Available from n8n 2.41.0. |
+| `N8N_EXPRESSION_ENGINE_FRONTEND` | Enum string: `quickjs`, `legacy` | `quickjs` | Which expression engine the editor uses in the browser. `quickjs` runs expressions in a QuickJS sandbox compiled to WebAssembly, isolated from the rest of the page. `legacy` runs them without isolation, and n8n plans to deprecate it. Available from n8n 2.41.0. `quickjs` is the default from n8n 2.50.8, n8n 3.4.4, n8n 3.5.3, and n8n 3.6.0. Earlier n8n versions on these release lines, and n8n 3.0.x to 3.3.x, default to `legacy`. |
 
 The `quickjs` engine in the editor needs WebAssembly. If you set your own `N8N_CONTENT_SECURITY_POLICY`, its `script-src` directive, or `default-src` when there's no `script-src`, must allow WebAssembly with `'wasm-unsafe-eval'` or `'unsafe-eval'`. Refer to [Use the quickjs engine in the editor](../../expression-engines.md#use-the-quickjs-engine-in-the-editor).
 

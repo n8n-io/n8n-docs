@@ -159,7 +159,13 @@ When you enable enforcement:
 
 Redaction enforcement requires an Enterprise license with the data redaction feature. For details on what redaction covers, revealing data, and permissions, refer to [Execution data redaction](redact-execution-data.md).
 
-## Control which nodes and credentials users can use <a href="#control-which-nodes-and-credentials-users-can-use" id="control-which-nodes-and-credentials-users-can-use"></a>
+## Control which nodes and credentials users can use
+
+{% hint style="info" %}
+**Preview status**
+
+Node and credential policies are in Preview and may change in future releases. Avoid relying on them in production.
+{% endhint %}
 
 On Enterprise plans, you can block nodes and credential types for the whole instance or for one project. Go to **Settings** > **Policies**, then select **Node and credential policies** under **Access control**. Refer to [Node and credential policies](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
 

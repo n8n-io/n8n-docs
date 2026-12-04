@@ -32,7 +32,7 @@ Node and credential policies are available from n8n 2.45.0. The settings page is
 
 An instance owner or admin sets an instance policy. A project admin can then restrict their project further. You manage policies in **Settings** > **Policies** or with the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy).
 
-Credential type policies work the same way for credential types, such as `slackApi`. This page covers node type policies, and the places where a credential type policy changes what users see.
+Credential type policies work the same way for credential types, such as `slackApi`. This page covers both policy types, including the settings, API, and places where a credential type policy changes what users see.
 
 ## How node type policies work
 
@@ -109,7 +109,7 @@ A node and its trigger are separate node types, so each one has its own row. For
 
 Select a row on the **Nodes** tab to open the node's access dialog. The **Related nodes and credentials** tab lists:
 
-- The node's trigger, and other nodes that use the same product credential.
+- The node's trigger and other nodes that use the same product credential.
 - The credential types the node uses. General authentication types, such as **Header Auth**, aren't listed.
 
 Each item has its own **Access** setting, which also applies at once. Nothing cascades: restricting a node doesn't change its trigger or its credential types.
@@ -139,7 +139,7 @@ Send an API key in the `X-N8N-API-KEY` header. The key needs the `nodeTypePolicy
 
 To find a project ID, open the project in n8n. The ID is the part of the URL after `/projects/`.
 
-Credential type policies use matching endpoints under `/api/v1/credential-type-policies/`, and the `credentialTypePolicy:manage` scope.
+Credential type policies use matching endpoints under `/api/v1/credential-type-policies/`. The key needs the `credentialTypePolicy:manage` scope.
 
 ### Read, change, then write the policy
 
@@ -248,7 +248,7 @@ If the project has no project admin, n8n lists the instance owners and admins. P
 - **Save, preview, and publish:** n8n refuses to save an agent that adds a blocked tool. A blocked tool or MCP server shows a lock in the agent builder, and n8n blocks **Preview** and **Publish** until you remove it. This includes disabled tools. A rule on the **MCP Client Tool** node (`@n8n/n8n-nodes-langchain.mcpClientTool`) also blocks MCP servers.
 - **AI builders:** the **Agent Builder** can suggest a blocked node. n8n then refuses the save. The same applies to n8n Assistant, which has Limited enterprise readiness.
 
-Chat Hub tools work the same way. In **Manage tools**, a blocked tool has a lock and users can't turn it on. Its settings open read-only, and users can remove it.
+In **Manage tools**, a blocked Chat Hub tool has a lock and users can't turn it on. Its settings open read-only, and users can remove it.
 
 ## Workflows that already use a blocked node
 
@@ -260,7 +260,7 @@ A new policy doesn't change existing workflows, but it limits what users can do 
 | Save | Allowed, as long as the save doesn't add a new blocked node type. |
 | Publish | Refused. |
 | Run, including from a trigger or as a sub-workflow | Refused. n8n records the run as a failed execution. |
-| Move a workflow, folder, or credential to another project | Allowed. The **Move** dialog warns first if the target project blocks a node or credential type the content uses. If the target project blocks a published workflow, n8n moves it as unpublished and names it afterward. |
+| Move a workflow, folder, or credential to another project | Allowed. The **Move** dialog warns first if the target project blocks a node or credential type the content uses. If the target project blocks a published workflow, n8n moves it as unpublished and shows a notice that names it afterward. |
 | Delete a user or project and transfer their content | Refused if the target project blocks a node or credential type that any of the content uses. |
 
 Published workflows stay published, but their executions fail until you allow the node or remove it from the workflow.
@@ -269,7 +269,7 @@ A disabled node still counts. Users can't add a blocked node as disabled and tur
 
 ### Find workflows that won't run
 
-On the **Overview** page or a project's workflows list, open the filters and select **Won't execute**. The list shows the published workflows that a blocked node stops from running, across all folders. A workflow stays in this list until you publish it again.
+On the **Overview** page or a project's workflows list, open the filters and select **Won't execute**. The list shows the published workflows that a blocked node stops from running, across all folders. A workflow stays in this list until you allow the blocked node or remove it from the workflow, then publish it again.
 
 ### Source control pulls
 

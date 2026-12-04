@@ -115,9 +115,8 @@ If your instance sets `N8N_EXPRESSION_ENGINE=legacy`, n8n logs a deprecation war
 # Before: the legacy engine
 export N8N_EXPRESSION_ENGINE=legacy
 
-# After: the vm engine, with the optional setting for a busy instance
+# After: the vm engine
 export N8N_EXPRESSION_ENGINE=vm
-export N8N_EXPRESSION_ENGINE_COMPILE_CACHE=true
 ```
 
 ### Go back to the legacy engine
@@ -143,9 +142,9 @@ The defaults suit most instances. If your instance handles many items, webhook r
 1. Update to the latest stable n8n version. Recent versions made the `vm` engine faster and reduced the memory of each sandbox.
 2. Keep `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` at `true`. n8n then evaluates simple expressions without a sandbox. Available from n8n 2.43.0, and on by default from n8n 2.50.7, 3.4.4, and 3.5.3.
 3. Keep `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` at `true`. n8n then creates a sandbox only when an expression needs the engine. Available from n8n 2.40.0, and on by default from n8n 2.50.7, 3.4.4, and 3.5.3.
-4. Set `N8N_EXPRESSION_ENGINE_COMPILE_CACHE=true` to make sandbox creation faster on the `vm` engine. Available from n8n 2.40.0.
+4. Keep `N8N_EXPRESSION_ENGINE_COMPILE_CACHE` at `true`. n8n then creates sandboxes faster on the `vm` engine. Available from n8n 2.40.0, and on by default from n8n 2.50.7, 3.4.4, and 3.5.3.
 
-On earlier versions, set the first two to `true`. The compile cache is off by default. n8n reads these settings at startup. In [queue mode](scaling/enable-queue-mode.md), set the same values on main, worker, and webhook processes.
+These three settings are on by default from n8n 2.50.7, 3.4.4, and 3.5.3. On earlier versions that support them, set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION`, `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE`, and `N8N_EXPRESSION_ENGINE_COMPILE_CACHE` to `true`. n8n reads these settings at startup. In [queue mode](scaling/enable-queue-mode.md), set the same values on main, worker, and webhook processes.
 
 Two settings that don't help throughput:
 

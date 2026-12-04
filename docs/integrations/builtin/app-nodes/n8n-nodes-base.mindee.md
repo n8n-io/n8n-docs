@@ -34,7 +34,9 @@ Parameters common to all operations:
   - **Input Data Field Name**: Select the field containing the file data, from the previous node.
   - **Document URL**: Enter the URL of the document. It must use HTTPS.
 - **Model ID**: Select a model from the list or enter a custom model ID.
-- **Polling Timeout (Seconds)**: Maximum time to wait when processing the document, in seconds.
+
+Options common to all operations:
+- **Polling Timeout (Seconds)**: How long to wait for Mindee to finish processing the document. Defaults to 180 seconds; the minimum is 5.
 
 ### Data Extraction <a href="#data-extraction" id="data-extraction"></a>
 
@@ -42,13 +44,13 @@ Extract data from documents using any Mindee extraction model. You can use a mod
 
 The returned fields depend on the model. Refer to your Data Schema for the fields and their types.
 
-Specific Data Extraction parameters:
+Data Extraction options:
 - **Enable Confidence Scores**: Improve extraction precision and accuracy. Add a confidence score to each extracted field.
 - **Enable Polygons (Location Data)**: Add the polygon coordinates of each extracted field to the response.
 - **Enable RAG**: Enhance extraction accuracy with Retrieval-Augmented Generation using your own documents.
 - **Enable Raw Text**: Extract the raw text of the document.
 
-Setting these parameters in the n8n node will override their default values set in the platform.
+Each option defaults to **Use Model Default**, which uses the setting on your Mindee model. Choose **Enabled** or **Disabled** to override it for this node.
 
 Some parameters may consume additional credits. Check the model's [Credit Cost](https://docs.mindee.com/models/pricing) page on the platform.
 

@@ -18,15 +18,15 @@ The codex filename must match the node base filename. For example, for a node ba
 
 | Parameter | Required | Description |
 | -------- | -------- | ----------- |
-| `node`    | Yes | Identifies the node, in the format `<package-name>.<node-name>`. `<package-name>` is the `name` in your `package.json`, which starts with `n8n-nodes-` or `@<scope>/n8n-nodes-`. `<node-name>` is the `name` in your main node file. A package can contain more than one node, for example an action node and its trigger. The `<node-name>` part tells them apart, so each node's codex file has a different value, such as `n8n-nodes-github-issues.githubIssues` and `n8n-nodes-github-issues.githubIssuesTrigger`. n8n's built-in nodes use the same format, for example `n8n-nodes-base.github` and `n8n-nodes-base.githubTrigger`. | 
-| `nodeVersion` | Yes | The node version. This should have the same value as the `version` parameter in your main node file, not the `version` in your `package.json`. For example, `"1.0"`. If your node has more than one version, use its `defaultVersion`, or the highest version if it doesn't set one. |
+| `node`    | Yes | Identifies the node, in the format `<package-name>.<node-name>`. See [Node identifier](#node-identifier). |
+| `nodeVersion` | Yes | The version of your node, for example `"1.0"`. See [Node version](#node-version). |
 | `codexVersion` | Yes | The codex file version. The current version is `"1.0"`. |
 | `resources` | Yes | Links to your node documentation. See [Documentation links](#documentation-links). |
-| `categories` | No | The settings in the `categories` array determine which category n8n adds your node to in the GUI. See [Node categories](#node-categories) for more information. |
-| `subcategories` | No | The subcategories of your node within a category, as an object with the category name as the key and an array of subcategories as the value. Community nodes use it for the `AI` category. See [AI subcategories](#ai-subcategories). |
+| `categories` | No | The categories n8n adds your node to in the nodes panel. See [Node categories](#node-categories). |
+| `subcategories` | No | The subcategories of your node within a category. See [AI subcategories](#ai-subcategories). |
 | `alias` | No | An array of extra search terms. Users find your node in the nodes panel when they search for any of them, for example `["chat", "messages"]` for a messaging app. |
 
-## Example codex file
+## Example codex file <a href="#example-codex-file" id="example-codex-file"></a>
 
 This codex file belongs to a node named `slack` in a package named `n8n-nodes-example`:
 
@@ -52,7 +52,22 @@ This codex file belongs to a node named `slack` in a package named `n8n-nodes-ex
 }
 ```
 
-## Documentation links
+## Node identifier <a href="#node-identifier" id="node-identifier"></a>
+
+The `node` field identifies your node, in the format `<package-name>.<node-name>`:
+
+* `<package-name>` is the `name` in your `package.json`, which starts with `n8n-nodes-` or `@<scope>/n8n-nodes-`.
+* `<node-name>` is the `name` in your main node file.
+
+A package can contain more than one node, for example an action node and its trigger. The `<node-name>` part tells them apart, so each node's codex file has a different value, such as `n8n-nodes-github-issues.githubIssues` and `n8n-nodes-github-issues.githubIssuesTrigger`. n8n's built-in nodes use the same format, for example `n8n-nodes-base.github` and `n8n-nodes-base.githubTrigger`.
+
+## Node version <a href="#node-version" id="node-version"></a>
+
+The `nodeVersion` field should have the same value as the `version` parameter in your main node file, written as a string with a decimal, for example `"1.0"` or `"2.1"`. It's the version of your node, not the `version` in your `package.json`.
+
+If your node has more than one version, use its `defaultVersion`. If it doesn't set one, use the highest version. For example, for a node with `version: [1, 2]`, set `"nodeVersion": "2.0"`.
+
+## Documentation links <a href="#documentation-links" id="documentation-links"></a>
 
 The `resources` object holds the links to your node documentation:
 
@@ -64,7 +79,7 @@ The `resources` object holds the links to your node documentation:
 Each field is an array of objects with a `url`, for example `[{ "url": "https://github.com/<your-org>/n8n-nodes-example#readme" }]`.
 
 {% hint style="warning" %}
-Always include the `resources` object, even if your node has no documentation yet. If it's missing, n8n ignores the whole codex file, so your node also loses its categories, subcategories, and search terms.
+Always include the `resources` object in your codex file, even if your node has no documentation yet. If it's missing, n8n ignores the whole codex file, so your node also loses its categories, subcategories, and search terms.
 {% endhint %}
 
 ## Node categories <a href="#node-categories" id="node-categories"></a>
@@ -87,9 +102,9 @@ Choose from these categories:
 
 You must match the syntax. For example, `Data & Storage` not `data and storage`.
 
-## AI subcategories
+### AI subcategories <a href="#ai-subcategories" id="ai-subcategories"></a>
 
-If your node is in the `AI` category, set `subcategories.AI` to one or more of these subcategories:
+The `subcategories` field is an object with a category name as the key and an array of subcategories as the value. Community nodes use it for the `AI` category. If your node is in the `AI` category, set `subcategories.AI` to one or more of these subcategories:
 
 * `Agents`
 * `Chains`

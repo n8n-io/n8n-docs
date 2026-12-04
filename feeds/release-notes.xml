@@ -6,7 +6,79 @@
 <atom:link href="https://raw.githubusercontent.com/n8n-io/n8n-docs/main/feeds/release-notes.xml" rel="self" type="application/rss+xml"/>
 <description>Feature-level updates from n8n releases: what shipped in the editor and the integration nodes.</description>
 <language>en</language>
-<lastBuildDate>Wed, 25 Nov 2026 14:01:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 02 Dec 2026 14:00:59 GMT</lastBuildDate>
+<item>
+<title>Show thinking and tool calls in one shared activity trace</title>
+<link>https://github.com/n8n-io/n8n/pull/45370</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45370</guid>
+<pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 2.50.3</category>
+<description>The n8n Assistant and Agents chat now show thinking and tool calls in a single, unified activity trace instead of separate thinking blocks, tool step lists, status bars, and typing indicators. Adjacent tool calls are grouped together, giving both chats a consistent look and behavior when the AI reasons and calls tools.</description>
+</item>
+<item>
+<title>Add Talk to agent link to the n8n Chat modal</title>
+<link>https://github.com/n8n-io/n8n/pull/45072</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45072</guid>
+<pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4.1</category>
+<description>The n8n Chat channel setup modal in Agent Builder now shows a 'Talk to agent' link in its availability callout when the published agent has the n8n Chat channel enabled. Clicking it opens the agent's n8n Chat page in a new tab, making it easy to try the live chat experience. The link is hidden for unpublished agents or when the channel isn't enabled.</description>
+</item>
+<item>
+<title>Ask before an admin restricts a type that workflows use…</title>
+<link>https://github.com/n8n-io/n8n/pull/45031</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45031</guid>
+<pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4.1</category>
+<description>When an admin restricts a node or credential type that workflows use, n8n now shows a review dialog before applying the change. It lists how many workflows (and active workflows) use the type and warns that affected workflows can't be published and their runs will fail. Admins must confirm by selecting Restrict; cancelling, pressing Escape, or clicking outside keeps the previous access. Types with no usage still change instantly without a prompt. Requires an enterprise license with the node and credential policy feature.</description>
+</item>
+<item>
+<title>Show a warning on canvas nodes that use a restricted credential type</title>
+<link>https://github.com/n8n-io/n8n/pull/44989</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44989</guid>
+<pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4.1</category>
+<description>Canvas nodes now show an orange warning triangle when they use a credential type restricted by an instance policy. Hovering the icon reveals which credential type is blocked and at what scope. The warning checks both the node's requested credential types and the specific credential selected, updating instantly as credentials are chosen, without needing to save. Node-type restriction and disabled-node icons still take precedence over this new warning.</description>
+</item>
+<item>
+<title>Microsoft Teams Trigger Node: Keep changeType, resource and parsed ids in each item</title>
+<link>https://github.com/n8n-io/n8n/pull/44790</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44790</guid>
+<pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4.1</category>
+<description>The Microsoft Teams Trigger node now includes the notification's changeType, resource path, and IDs parsed from that path (such as teamId, channelId, messageId, parentMessageId or chatId) directly in each output item. Previously only resourceData was provided, forcing workflows to re-derive these IDs, which also broke under Watch All. No new permissions or API calls are required. Existing fields are unchanged; on naming conflicts, prior values take precedence.</description>
+</item>
+<item>
+<title>Kafka Node: Add TLS material to the Schema Registry credential</title>
+<link>https://github.com/n8n-io/n8n/pull/44611</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44611</guid>
+<pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4.1</category>
+<description>The Kafka Schema Registry credential now supports CA Certificate, Client Certificate, and Client Private Key fields, matching the broker credential. This allows connections to a Schema Registry behind a private certificate authority or requiring mutual TLS, for both the Kafka node and Kafka Trigger. Misconfigured or mismatched certificate/key pairs are now clearly rejected with an error naming the issue.</description>
+</item>
+<item>
+<title>Oracle Database Node: Add Start After keyset paging to Select</title>
+<link>https://github.com/n8n-io/n8n/pull/44245</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44245</guid>
+<pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4.1</category>
+<description>The Oracle Database node's Select operation now supports a Start After field for keyset paging, letting large tables be read page by page using a unique, non-null column. Available when Return All is off, it works alongside Sort and Limit, mirroring the Start After feature already in the Postgres and MySQL nodes. Invalid or unsupported cursor columns cause a clear node error, including guidance on NUMBER precision and Output Numbers As String.</description>
+</item>
+<item>
+<title>Show per-turn token usage in the agent session timeline</title>
+<link>https://github.com/n8n-io/n8n/pull/44870</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44870</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>The agent session timeline now shows token usage per turn, not just per session. Hovering the token count on a reply (or an approval-pending thinking step) reveals a breakdown of input, cached reads/writes, and output tokens plus cost. The session header shows the same breakdown for the whole thread. On Assistant credit instances, credits are shown instead of dollar cost.</description>
+</item>
+<item>
+<title>Show the session timeline for Assistant agent threads</title>
+<link>https://github.com/n8n-io/n8n/pull/44869</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44869</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>Assistant agent threads now have a &quot;View session trace&quot; button in the thread header, letting you open a timeline view showing each turn, token usage, and cost or credits spent. The button appears after the first message when running on the Assistant agent runtime. Instances using Assistant credits see credit totals instead of dollar cost.</description>
+</item>
 <item>
 <title>Remove the Preview badge from the SCIM provisioning section</title>
 <link>https://github.com/n8n-io/n8n/pull/44825</link>
@@ -56,12 +128,28 @@
 <description>In the Agents runtime, the Assistant's chat now displays results from list-based tools (workflows, executions, credentials, data tables, node search) as readable tables instead of raw JSON, matching the Assistant's previous runtime behavior. Each table includes a toggle to switch to the raw JSON view. Other agents continue to show tool outputs as JSON, and tool step input/output labels got a minor spacing update.</description>
 </item>
 <item>
+<title>Show images and files from tool results in the Agents chat</title>
+<link>https://github.com/n8n-io/n8n/pull/44557</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44557</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>Agent chat and session trace now render tool call results with images and files instead of raw base64 JSON. Text content shows as a code block, images display inline, and other files get a download button. Results with unrecognized content types still fall back to JSON display so no data is hidden. Applies to the new Assistant on Agents runtime.</description>
+</item>
+<item>
 <title>Show tool data as highlighted code blocks in the Assistant and Agents chats</title>
 <link>https://github.com/n8n-io/n8n/pull/44513</link>
 <guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44513</guid>
 <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
 <category>n8n 3.4</category>
 <description>Tool inputs and outputs in the Agents chat and n8n Assistant now display as highlighted, copyable code blocks instead of plain or inconsistently colored text. JSON values are pretty-printed and syntax-highlighted, while plain text like shell output shows without false JSON coloring. Very large outputs show a shortened preview with a download button for the full content. This also applies to agent session traces, matching the formatting used in chat markdown code blocks.</description>
+</item>
+<item>
+<title>Add the Nodes tab to the instance policy page</title>
+<link>https://github.com/n8n-io/n8n/pull/44454</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44454</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>The instance policy page now includes a Nodes tab alongside Credential types. Admins can allow or restrict individual node types instance-wide, with changes applying immediately. Node types and their triggers are listed separately since they have distinct names. Generated AI tool variants (like a Slack-derived tool) are hidden and follow their base node's access rule, while standalone tool nodes still get their own row.</description>
 </item>
 <item>
 <title>HTTP Request Node: Add support for the WebDAV SEARCH method</title>
@@ -104,12 +192,36 @@
 <description>The Postgres node's Insert operation now has a &quot;Load Rows With COPY&quot; option, which loads large batches of rows much faster using PostgreSQL's COPY command instead of individual INSERT statements. All rows are inserted or none. With this option enabled, Query Batching, Output Columns, and Skip on Conflict settings are hidden since they don't apply, and the node outputs a single summary item with the total row count instead of one item per row.</description>
 </item>
 <item>
+<title>Show source attribution for recommended skills</title>
+<link>https://github.com/n8n-io/n8n/pull/44334</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44334</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>Recommended skill cards in Settings → Skills and the agent skill picker now show a &quot;Based on&quot; link crediting the upstream GitHub project for the humanizer, cold-email, and research skills, visible before you select a skill. Links open in a new tab and don't trigger skill selection or preview. Card layouts were widened so the attribution fits cleanly on desktop and wraps on narrow screens.</description>
+</item>
+<item>
+<title>Show restricted credentials in the credentials list</title>
+<link>https://github.com/n8n-io/n8n/pull/44192</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44192</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>The credentials list now flags credentials that workflows cannot actually use. If an admin policy blocks a credential's type, or blocks every node (including HTTP Request) that could use it, the credential's card appears dimmed with a Restricted badge. Clicking the badge opens the existing restriction popover with scope details and a contact-admin action. A new &quot;Can't be used&quot; filter, reflected in the URL and persisted on reload, lets users isolate these restricted credentials. Requires an enterprise license with type availability policies enabled.</description>
+</item>
+<item>
 <title>Show the dependency pill in the credential modal</title>
 <link>https://github.com/n8n-io/n8n/pull/43846</link>
 <guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43846</guid>
 <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
 <category>n8n 3.4</category>
 <description>The credential edit modal now shows a dependency pill in its header, indicating how many workflows and agents use the credential. Clicking it opens a list of those dependents, matching the behavior already available on the Credentials page cards. The pill only appears for saved credentials with at least one dependent, and the dropdown now correctly opens above the dialog instead of behind it. Dependency counts are also kept more accurate after the last dependent is removed.</description>
+</item>
+<item>
+<title>Custom Endpoint Chat Model Node: Call the Responses API</title>
+<link>https://github.com/n8n-io/n8n/pull/43797</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43797</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>The Custom Endpoint Chat Model node now supports an API Format option, letting you choose Chat Completions or Responses when calling a gateway. Selecting Responses exposes relevant options such as max output tokens, reasoning summary, store response, and truncation, while hiding Chat Completions-only fields, enabling AI Agent workflows to run over gateways that implement the Responses API.</description>
 </item>
 <item>
 <title>Postgres Node: Add Start After paging to Select</title>
@@ -128,6 +240,30 @@
 <description>The MySQL node's Select operation now supports keyset pagination via a new Start After field, matching the Postgres node. When Return All is off, you can set a Column and Value to fetch the next page of rows after a given value, enabling efficient page-by-page reading of large tables. The column must be a primary key or have a unique index, be NOT NULL, and be an integer, DECIMAL, or text type; the node validates these rules and errors clearly if unmet.</description>
 </item>
 <item>
+<title>Add N8nAttachment to AIA and Agents</title>
+<link>https://github.com/n8n-io/n8n/pull/43184</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43184</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>Chat attachments in the Assistant and Agents now share a unified display and interaction model. Attachments show consistent previews for images, videos, and files, support keyboard navigation and removal (arrow keys, Backspace, Escape), meet accessibility hit-target guidelines, and include a removal animation. Long file names scroll via a marquee with a tooltip showing the full name. Sending a message is blocked while an attachment removal is in progress to avoid inconsistent content.</description>
+</item>
+<item>
+<title>Custom Endpoint Chat Model Node: Add the sub-node for the AI Agent</title>
+<link>https://github.com/n8n-io/n8n/pull/42743</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42743</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>Added a new Custom Endpoint Chat Model sub-node for the AI Agent, letting workflows talk to any OpenAI-compatible endpoint (e.g. an AI gateway or proxy) via a Custom Model Endpoint credential. Authentication, headers, and model listing are routed through the credential rather than hard-coded, headers support expressions, and optional n8n context headers (workflow/execution IDs) help gateways attribute cost. Existing OpenAI credentials still work.</description>
+</item>
+<item>
+<title>Add a generic resizable sidebar</title>
+<link>https://github.com/n8n-io/n8n/pull/42517</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42517</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>Added a new resizable sidebar component to n8n's design system, usable in pages or dialogs, supporting controlled or uncontrolled width, saved/restored width via local storage, custom scroll area with header/footer slots. Also fixed several listbox issues: row menus no longer close unexpectedly on hover, Tab navigation between items now moves focus more predictably, and long row labels now truncate with an ellipsis.</description>
+</item>
+<item>
 <title>Support accessible explanations for disabled buttons</title>
 <link>https://github.com/n8n-io/n8n/pull/41763</link>
 <guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/41763</guid>
@@ -142,6 +278,14 @@
 <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
 <category>n8n 3.4</category>
 <description>The Telegram node now exposes a &quot;Protect Content&quot; toggle under Additional Fields for all standard message operations (text, photos, documents, audio, video, animation, stickers), not just sendRichMessage. Enabling it prevents recipients from forwarding or saving the sent content, matching the Telegram Bot API's protect_content parameter.</description>
+</item>
+<item>
+<title>Mindee Node: Add support for Mindee API v2 and deprecate legacy API</title>
+<link>https://github.com/n8n-io/n8n/pull/18986</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/18986</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4</category>
+<description>The Mindee node now supports Mindee's new V2 API, adding a new API key credential, model selection, document enqueue and polling operations, and v2-exclusive options (RAG, polygon, confidence, raw text). Results are returned as raw JSON instead of sanitized data. The previous Receipts/Invoice API versions are deprecated in favor of V2, as Mindee plans to retire the legacy API by end of 2025.</description>
 </item>
 <item>
 <title>Explain the last run state of workflows in the migration report</title>
@@ -262,150 +406,6 @@
 <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
 <category>n8n 3.2</category>
 <description>You can now configure App bindings directly from the Configuration tab of an App. Add connections to workflows, data tables, and agents in the project, set permissions, and manage them from a new Connections section. The n8n Assistant can also propose and set up these bindings when building an app for you. This feature is currently in internal testing.</description>
-</item>
-<item>
-<title>Link Apps to n8n Assistant chats</title>
-<link>https://github.com/n8n-io/n8n/pull/42969</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42969</guid>
-<pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.2</category>
-<description>Apps are now linked to n8n Assistant chats. This feature is currently in internal alpha. Opening an app detail view takes you to its most recent linked chat (or creates one if none exists), and you can add apps as resources to existing chat threads. A new &quot;Create app&quot; button on the empty apps list opens an app-specific empty Assistant chat to get started.</description>
-</item>
-<item>
-<title>Show a restriction callout in the credential modal</title>
-<link>https://github.com/n8n-io/n8n/pull/42678</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42678</guid>
-<pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.2</category>
-<description>The credential edit modal now shows a warning callout when a credential type is restricted by an instance or project policy, or pending project admin approval. The callout names the credential type and the reason, and offers a button to view and contact the relevant admins. Fields remain editable and saving still works.</description>
-</item>
-<item>
-<title>Unify chat messages and Markdown rendering</title>
-<link>https://github.com/n8n-io/n8n/pull/42315</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42315</guid>
-<pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.2</category>
-<description>Agents chat and n8n Assistant (AIA) now share consistent Markdown rendering and message styling. Code blocks use the shared copy-enabled code component with syntax highlighting for more languages, tables and typography are tidied up, and resource links display icons for easier identification. Message bubbles and fonts are also unified across both chat interfaces for a more consistent experience.</description>
-</item>
-<item>
-<title>Open the migration report filtered to the recipient from notification emails</title>
-<link>https://github.com/n8n-io/n8n/pull/43095</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43095</guid>
-<pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 2.47.3</category>
-<description>Migration finding notification emails now link directly to the migration report pre-filtered to the recipient's own workflows, instead of the full unfiltered report. This saves owners from having to manually search for the workflows they need to fix after receiving a notification.</description>
-</item>
-<item>
-<title>Show a message when the migration report takes long to load</title>
-<link>https://github.com/n8n-io/n8n/pull/43001</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43001</guid>
-<pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 2.46.5</category>
-<description>In Settings &gt; Migration report, if loading or refreshing the report takes longer than 5 seconds, a message now appears over the loading skeleton: 'Still scanning your workflows…' with a note that this can take a while on instances with many workflows. The message disappears once the report finishes loading, so users on large instances get a clear signal the scan is still running rather than seeing an unexplained skeleton.</description>
-</item>
-<item>
-<title>Show app blueprint card before creating an app</title>
-<link>https://github.com/n8n-io/n8n/pull/42815</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42815</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>When asking the AI assistant to build an app, it now shows an editable blueprint card (name, namespace, visibility, theme, description, and optional notes) for review and approval before creating anything. Users can edit details or cancel. App creation and opening are now separate steps, so failures can be retried individually instead of restarting the whole flow.</description>
-</item>
-<item>
-<title>Open a resource from the Assistant header when no tabs are open</title>
-<link>https://github.com/n8n-io/n8n/pull/42671</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42671</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>In the Assistant thread view, when no preview tabs are open, the header now shows a button to open a workflow, data table, or agent directly from a resource picker, instead of a disabled toggle. Selecting a resource opens it in a new tab and shows the preview. Once tabs are open, the header reverts to the usual preview toggle. This applies to both the main Assistant view and the Assistant agent view.</description>
-</item>
-<item>
-<title>n8n Node: Add user get operation</title>
-<link>https://github.com/n8n-io/n8n/pull/42566</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42566</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>The n8n node now supports a User resource with a Get operation, letting workflows look up a user by ID or email via the n8n public API. An optional 'Include Role' toggle adds the user's global role to the output. This requires instance owner credentials with the user:read API scope, and returns a clear 'User not found' error for unknown IDs or emails.</description>
-</item>
-<item>
-<title>Venafi TLS Protect Cloud Trigger Node: Add webhook signature verification</title>
-<link>https://github.com/n8n-io/n8n/pull/42250</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42250</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>The Venafi TLS Protect Cloud Trigger now verifies incoming webhook signatures. When the node creates its connector, it generates a secret and checks each delivery's VaaS-Signature header against it, rejecting unsigned or mismatched requests with a 401. Previously any POST to the webhook URL was accepted. Connectors created before this update are unaffected until the workflow is republished. Also fixed a bug where checking for existing connectors could incorrectly error out instead of properly matching and cleaning up duplicates by name.</description>
-</item>
-<item>
-<title>Microsoft Agent 365 Node: Send spans to Microsoft through the OpenTelemetry setup</title>
-<link>https://github.com/n8n-io/n8n/pull/42174</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42174</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>The Microsoft Agent 365 node now reliably sends conversation spans to Microsoft's Agent 365 observability service through n8n's own OpenTelemetry setup. Previously this only worked on self-hosted instances without Sentry and with n8n's tracing off; it now also works on n8n Cloud and alongside Sentry or n8n OTel tracing. Export remains on by default and can be disabled via ENABLE_OBSERVABILITY=false or ENABLE_A365_OBSERVABILITY_EXPORTER=false; an opt-in env var also forwards these spans to the customer's own OTel endpoint.</description>
-</item>
-<item>
-<title>Add an on/off switch and env var for the n8n Assistant</title>
-<link>https://github.com/n8n-io/n8n/pull/42121</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42121</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>The n8n Assistant now has an on/off switch in Settings &gt; Assistant, similar to Agents and Chat. On Enterprise plans it's off by default until an admin enables it; other plans keep it on by default. Self-hosted admins can set the default via N8N_INSTANCE_AI_ENABLED, with a saved Settings choice taking precedence. Enterprise instances already using the Assistant remain enabled after upgrading. Turning it on guides admins through remaining setup steps.</description>
-</item>
-<item>
-<title>Show skills created or edited by the n8n Assistant as artifacts</title>
-<link>https://github.com/n8n-io/n8n/pull/41631</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/41631</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>When the n8n Assistant creates or updates a skill, it now automatically opens a preview artifact alongside the chat, showing the skill's name, scope, and files in read-only mode with an 'Open in Skills' link for editing. Previews refresh on later saves and keep your selected reference file. Reads, lists, deletes, and denied or refused actions do not trigger a preview. Saved skill tabs persist across conversation reloads.</description>
-</item>
-<item>
-<title>Postgres Node: Add custom SSL certificate support</title>
-<link>https://github.com/n8n-io/n8n/pull/41593</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/41593</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>Postgres credentials now support custom SSL certificates: a CA certificate, client certificate, and client private key, shown when SSL mode is set to Allow or Require. This enables connections to databases requiring custom TLS trust or client authentication. SSH-tunneled connections now correctly verify the database hostname for TLS. Credential testing also gives a clearer error message suggesting adding a CA certificate when trust errors occur and none is set.</description>
-</item>
-<item>
-<title>Mailchimp Trigger Node: Add webhook signature verification</title>
-<link>https://github.com/n8n-io/n8n/pull/41561</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/41561</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>The Mailchimp Trigger node now verifies the X-Mailchimp-Signature header on incoming webhook deliveries, checking both the HMAC signature and timestamp freshness, and rejects invalid requests with a 401 response. This prevents unauthorized requests from triggering workflows. Existing workflows are unaffected until reactivated, since Mailchimp only provides the signing secret when a webhook is created; deactivating and reactivating the workflow enables verification.</description>
-</item>
-<item>
-<title>Redesign the agent session trace</title>
-<link>https://github.com/n8n-io/n8n/pull/41536</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/41536</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>The agent session timeline has been redesigned for clarity. User and agent messages now appear as distinct, Markdown-rendered transcript items with expand/collapse for long content, and agent avatars. Tool calls and skills show name, status, and expandable input/output. Approvals, errors, background tasks, and job results each have clearer displays, plus a link to pending approvals. The old 'Open test' action and dock close button are replaced with breadcrumb navigation and an 'Edit in builder' option.</description>
-</item>
-<item>
-<title>Zendesk Node: Default new nodes to OAuth2 authentication</title>
-<link>https://github.com/n8n-io/n8n/pull/39310</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/39310</guid>
-<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.1</category>
-<description>New Zendesk and Zendesk Trigger nodes now default to OAuth2 authentication instead of API Token, since Zendesk is retiring API token support. API Token remains available as an option. Existing workflows using API Token are unaffected and keep their current authentication. The Zendesk API credential also now shows a notice recommending migration to OAuth2, with a link to Zendesk's migration guide.</description>
-</item>
-<item>
-<title>Add resolution guidance to the migration rule detail page</title>
-<link>https://github.com/n8n-io/n8n/pull/42615</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42615</guid>
-<pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-<category>n8n 2.46.3</category>
-<description>The migration report rule detail page now includes a &quot;How to fix&quot; panel below the header, showing recommended resolution steps for the rule. If no recommendations exist, it links to the rule's documentation or, failing that, to the general breaking-changes docs. For migratable rules, it also points users to the Migrate action in the table.</description>
-</item>
-<item>
-<title>Show the project of each workflow in the migration report</title>
-<link>https://github.com/n8n-io/n8n/pull/42455</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42455</guid>
-<pubDate>Thu, 29 Oct 2026 00:00:00 GMT</pubDate>
-<category>n8n 2.46.2</category>
-<description>The migration report now shows which project each affected workflow belongs to. A new Project column displays team project names, while personal projects show as &quot;Personal&quot;. The column supports sorting by this label and truncates long names, making it easier for admins to identify and assign migration work without opening each workflow individually.</description>
 </item>
 </channel>
 </rss>

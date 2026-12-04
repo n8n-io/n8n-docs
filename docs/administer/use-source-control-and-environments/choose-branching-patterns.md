@@ -46,7 +46,7 @@ You can use this pattern for environments. For example, create two n8n instances
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/O5AqRfApNuiINXZOe5j1/" %}
 
-![Development and production n8n instances, each connected to its own Git branch, with a pull request moving work between the branches](../.gitbook/assets/vc-multi-multi.png)
+![Development and production n8n instances, each on its own Git branch, with a pull request moving work between them](../.gitbook/assets/vc-multi-multi.png)
 
 ## Multiple instances, one branch <a href="#multiple-instances-one-branch" id="multiple-instances-one-branch"></a>
 

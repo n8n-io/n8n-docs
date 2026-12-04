@@ -79,7 +79,7 @@ AI usage settings control what data n8n sends to Ask n8n AI and to [n8n Assistan
 
 These settings are only available to the instance owners and administrators, and apply to all users on the instance.
 
-![The Data sent to the model section on the Assistant settings page, with the Send field names and types and Send actual data values switches](../.gitbook/assets/ai_usage_settings.png)
+![Data sent to the model settings, with switches for sending field names and types, and actual data values](../.gitbook/assets/ai_usage_settings.png)
 
 n8n always sends field names and types (the schema) of your data. **Send actual data values** controls whether n8n also sends real values from your workflows and executions (like node parameters). While it's off, Ask n8n AI can't give context-aware help based on your workflows.
 

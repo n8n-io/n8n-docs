@@ -56,9 +56,9 @@ Evaluations use data tables or Google Sheets to store the test dataset. To use G
 
 Follow the [setup instructions](run-quick-evaluations.md) to create a dataset and wire it up to your workflow, writing outputs back to the dataset.
 
-The following steps use the same support ticket classification workflow from the light evaluation docs:
+The following steps use the same support ticket classification workflow from the light evaluation docs. A Webhook trigger, or an Evaluation Trigger that fetches a dataset row, passes the ticket to an AI Agent that calculates the message category and priority. An Evaluation node then writes the outputs back to the dataset:
 
-![Light evaluation workflow](../../.gitbook/assets/light-evaluation-workflow.png)
+![Support ticket classification workflow with a Webhook and dataset trigger, AI Agent, and Set outputs evaluation node](../../.gitbook/assets/light-evaluation-workflow.png)
 
 ### 2. Add metrics to workflow <a href="#2-add-metrics-to-workflow" id="2-add-metrics-to-workflow"></a>
 

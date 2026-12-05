@@ -2916,7 +2916,7 @@ The consent screen shows both scopes in the **Custom MCP servers** group.
 
 Each tool also checks that your role in the project of the server allows the action on custom MCP servers. When it doesn't, the tool fails with the error `You do not have permission to perform this action on custom MCP servers in this project.`
 
-Tools that take a `projectId` use your personal project when you omit it. Get a project ID from `search_projects` or `list_custom_mcp_servers`.
+When you omit `projectId`, `list_custom_mcp_servers` lists servers across every project you can access. The other tools use your personal project. Get a project ID from `search_projects` or `list_custom_mcp_servers`.
 
 When a custom MCP server tool fails, the response has `ok: false`, `code: "custom_mcp_server_tool_error"`, and the error message in `error`.
 

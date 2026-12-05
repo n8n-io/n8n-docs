@@ -82,6 +82,9 @@ If your workflows use any of these nodes, update them to use an alternative or r
 |------|:-----------:|
 | Automizy | 2.0 |
 | crowd.dev | 2.0 |
+| Embeddings Google PaLM | 1.61.0 |
+| Google PaLM Chat Model | 1.61.0 |
+| Google PaLM Language Model | 1.61.0 |
 | Kitemaker | 2.0 |
 | Spontit | 2.0 |
 

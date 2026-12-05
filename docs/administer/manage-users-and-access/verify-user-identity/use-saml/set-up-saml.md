@@ -24,7 +24,7 @@ Configuring SAML using environment variables instead of the UI is available from
 
 ## Enable SAML <a href="#enable-saml" id="enable-saml"></a>
 
-1. In n8n, go to **Settings** > **Authentication** > **Single sign-on (SSO)**.
+1. In n8n, go to **Instance settings** > **Authentication** > **Single sign-on (SSO)**.
 1. Make a note of the n8n **Redirect URL** and **Entity ID**.
 	* **Optional**: If your IdP allows you to set up SAML from imported metadata, navigate to the **Entity ID** URL and save the XML. 
 	* **Optional**: If you are running n8n behind a load balancer make sure you have `N8N_EDITOR_BASE_URL` configured. 
@@ -42,6 +42,23 @@ Configuring SAML using environment variables instead of the UI is available from
 By default, n8n sends the login request to your IdP using the HTTP Redirect binding. n8n also supports the HTTP POST binding, which you turn on with the `loginBinding` setting in the SAML configuration API. Configure your IdP to accept the binding n8n uses.
 
 With POST binding, n8n sends the request through an auto-submitting form. If you set a custom Content Security Policy, don't include `form-action 'self'`, because it blocks that form.
+{% endhint %}
+
+{% hint style="warning" %}
+**Upgrade note: n8n validates SAML responses**
+
+n8n checks that each SAML response is for your instance in these versions and later releases on the same major version: 1.123.102, 2.50.5, and 3.4.1:
+
+* The audience in the response must match the n8n **Entity ID URL**.
+* The destination and the recipient in the response must match the n8n **Redirect URL**.
+* n8n accepts each SAML response only once.
+* The IdP metadata must contain a signing certificate.
+
+If your IdP uses different values, for example because you configured it with a different domain, SSO sign-in fails after you upgrade. Copy the **Entity ID URL** and **Redirect URL** from **Instance settings** > **Authentication** > **Single sign-on (SSO)** into your IdP. Use the IdP fields that hold the audience and the destination, for example **Audience URI** and **Single sign-on URL** in Okta, or **Identifier** and **Reply URL** in Microsoft Entra.
+
+If n8n shows the wrong domain in these fields, set `N8N_EDITOR_BASE_URL` to the public URL of your n8n instance.
+
+The instance owner can still sign in with email and password if SSO sign-in fails. For error codes, see [Troubleshooting SAML SSO](troubleshoot-saml.md#sign-in-errors).
 {% endhint %}
 
 ## Generic IdP setup <a href="#generic-idp-setup" id="generic-idp-setup"></a>
@@ -72,7 +89,7 @@ Role provisioning is available from n8n 1.122.2.
 
 #### Choose how roles are assigned <a href="#choose-how-roles-are-assigned" id="choose-how-roles-are-assigned"></a>
 
-In n8n, go to **Settings** > **Authentication** > **Single sign-on (SSO)**. Use the **Role assignment** dropdown to choose how n8n assigns roles to users who sign in via SSO. The default is **Assigned manually in n8n**.
+In n8n, go to **Instance settings** > **Authentication** > **Single sign-on (SSO)**. Use the **Role assignment** dropdown to choose how n8n assigns roles to users who sign in via SSO. The default is **Assigned manually in n8n**.
 
 The options are:
 

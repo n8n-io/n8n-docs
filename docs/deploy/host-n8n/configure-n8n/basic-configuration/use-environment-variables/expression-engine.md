@@ -59,8 +59,8 @@ n8n can evaluate simple expressions directly, without a sandbox. n8n does this o
 
 | Variable | Type | Default | Description |
 | :------- | :--- | :------ | :---------- |
-| `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` | Boolean | `false` | Whether n8n evaluates simple expressions directly instead of sending them to the expression engine. Applies to every backend engine, including `legacy`. Available from n8n 2.43.0. |
-| `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION_VERIFY_SAMPLE` | Number | `0` | Share of simple expressions, from `0` to `1`, that n8n evaluates both natively and with the engine to compare the results. n8n always uses the engine's result and reports differences to Sentry. Each n8n process reports each difference once, up to 1000 differences. A difference is the masked expression, the engine, and the type of each result. The report contains a masked form of the expression and the workflow ID, but no workflow data. Doesn't work with the `legacy` engine. Only works when you set `N8N_SENTRY_DSN` and leave `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` at `false`. Available from n8n 2.46.0. |
+| `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` | Boolean | `true` | Whether n8n evaluates simple expressions directly instead of sending them to the expression engine. Applies to every backend engine, including `legacy`. Set to `false` to send every expression to the engine. Available from n8n 2.43.0. The default is `true` from n8n 2.50.7, 3.4.4, and 3.5.3, and `false` in earlier versions. |
+| `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION_VERIFY_SAMPLE` | Number | `0` | Share of simple expressions, from `0` to `1`, that n8n evaluates both natively and with the engine to compare the results. n8n always uses the engine's result and reports differences to Sentry. Each n8n process reports each difference once, up to 1000 differences. A difference is the masked expression, the engine, and the type of each result. The report contains a masked form of the expression and the workflow ID, but no workflow data. Doesn't work with the `legacy` engine. Only works when you set `N8N_SENTRY_DSN` and set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` to `false`. Available from n8n 2.46.0. |
 
 ## Configure the sandboxed backend engines
 
@@ -68,8 +68,8 @@ These variables configure the backend `vm` and `quickjs` engines. They have no e
 
 | Variable | Type | Default | Description |
 | :------- | :--- | :------ | :---------- |
-| `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` | Boolean | `false` | Whether n8n creates a sandbox only when an expression needs the engine. When `false`, n8n usually takes a sandbox when an execution, trigger, or webhook request starts, before it knows whether an expression needs one. Available from n8n 2.40.0. |
-| `N8N_EXPRESSION_ENGINE_COMPILE_CACHE` | Boolean | `false` | Whether n8n reuses V8's compile cache when it creates a sandbox, which makes creation faster. Only affects the `vm` engine. Available from n8n 2.40.0. |
+| `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` | Boolean | `true` | Whether n8n creates a sandbox only when an expression needs the engine. Set to `false` to usually take a sandbox when an execution, trigger, or webhook request starts, before it knows whether an expression needs one. Available from n8n 2.40.0. The default is `true` from n8n 2.50.7, 3.4.4, and 3.5.3, and `false` in earlier versions. |
+| `N8N_EXPRESSION_ENGINE_COMPILE_CACHE` | Boolean | `true` | Whether n8n reuses V8's compile cache when it creates a sandbox, which makes creation faster. Set to `false` to compile the expression runtime again for each sandbox. Only affects the `vm` engine. Available from n8n 2.40.0. The default is `true` from n8n 2.50.7, 3.4.4, and 3.5.3, and `false` in earlier versions. |
 | `N8N_EXPRESSION_ENGINE_POOL_SIZE` | Number | `1` | Number of sandboxes kept warm in the pool. The pool absorbs short bursts. It doesn't limit how many sandboxes can exist at the same time. |
 | `N8N_EXPRESSION_ENGINE_MAX_CODE_CACHE_SIZE` | Number | `1024` | Maximum number of compiled expressions to cache. |
 | `N8N_EXPRESSION_ENGINE_TIMEOUT` | Number | `5000` | Execution timeout in milliseconds for each expression evaluation. Must be a positive integer. An expression that takes longer fails with `Expression timed out`. |

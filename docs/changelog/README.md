@@ -147,6 +147,26 @@ Both variables are now deprecated, and n8n logs a warning at startup if you set 
 
 Poll triggers and system tasks stay on their current schedulers. Learn more in the [durable scheduler documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/durable-scheduler).
 
+## Control how agents fill workflow tool inputs
+
+**Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)
+
+You can now decide, input by input, how an agent fills a workflow tool. Until now, the agent supplied every input itself, and the only way to steer it was to describe each parameter in the tool's overall description. When you add or edit a workflow tool on an agent, open the **Advanced** section to see the workflow's inputs. For each one, choose where its value comes from:
+
+* **Let the agent fill it:** the default, as before. Add an optional description to tell the agent what belongs there.
+* **Set a fixed value:** the input always gets the value you enter, such as a sheet ID or a team name.
+* **Use an expression:** the value is worked out on each call, with the same expression editor you use in nodes.
+
+Existing tools keep working, because inputs default to the agent filling them. The Return all node outputs option has moved into the same section. Your settings are checked when you save, and they're kept across reopens, version restores, and runs that resume after a Wait.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+Learn more in [Add tools](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#add-tools).
+
 ## Control which nodes users can add and run, per instance or per project
 
 **Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)

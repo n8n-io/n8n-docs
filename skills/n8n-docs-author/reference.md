@@ -423,13 +423,16 @@ Rules for the `Available on:` bullets:
 - Write "n8n Cloud", not bare "Cloud".
 - Whole platform: write `All plans` or `All editions` instead of listing every
   tier. "All plans" already includes the free trial. Never list the trial itself.
+  If the feature works differently during the free trial, say so in a caveat
+  line below the bullets ("It isn't available on the free trial.").
 - Below the bullets, in order: the absence/caveat line, then the version
   sentence, then any other feature-specific caveat.
 - Version-only, deprecation, or removal: skip the bullets, just the title and
   the sentence.
 - **Don't link to "Compare plans and editions" or the release notes** from
   inside the hint. State the fact in the sentence and let the reader search
-  for the source if they need it.
+  for the source if they need it. Exception: a deprecation or removal hint can
+  link to the matching migration guide or breaking-changes entry (see below).
 
 **Deprecation and removal.** Same `**Feature availability**` title, but a
 `warning` hint, and use "from" for both, never "removed in":
@@ -475,15 +478,21 @@ specific thing (never "this feature" or "this option"; the sentence must
 stand on its own out of context):
 
 ```markdown
-The **Scopes** option is available on n8n Cloud Pro, Enterprise, and self-hosted Enterprise.
+The **Scopes** option is available on n8n Cloud Pro and Enterprise, and self-hosted Enterprise.
 ```
 
 ```markdown
 The **Legacy format** field is deprecated from n8n 2.30.0.
 ```
 
-Two sentences max, plan/platform first. More than two sentences, or both
-platform bullets: promote it to a scoped hint instead.
+If both plan/platform and version apply, give plan/platform first, then
+version, in the same sentence ("Environments are available on n8n Cloud
+Enterprise and self-hosted Enterprise from n8n 2.47.0."). Split into two
+sentences only if one would be hard to read. Group tiers by platform and join
+tiers within a platform with "and" ("n8n Cloud Pro and Enterprise, and
+self-hosted Business and Enterprise"); the comma-only rule is for hint bullets.
+More than two sentences, or both platform bullets: promote it to a scoped hint
+instead.
 
 **Node status.** Deprecated, removed, and versioned nodes are tracked on one page:
 [Deprecated and versioned nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes).
@@ -586,8 +595,16 @@ Other Enterprise capabilities either don't apply to the Example feature or it do
 {% endhint %}
 ```
 
+**Inline or passing mention**: when a page mentions the feature in passing,
+such as a tutorial that uses it, write one sentence that names the feature,
+then link to the page with the full hint:
+
+```markdown
+n8n Assistant has Limited enterprise readiness. Refer to [n8n Assistant](link) for the Enterprise capabilities it supports.
+```
+
 - Keep it separate from Preview status and Feature availability. If more than
-  one applies, stack the hints rather than folding one into another.
+  one applies, stack the hints (or sentences) rather than folding one into another.
 - No visual tag or frontmatter. Limited enterprise readiness isn't one of the
   three allowed visual tags (see [Tags](#tags)), and there's no `status:` value
   for it, even when the whole page covers the feature.

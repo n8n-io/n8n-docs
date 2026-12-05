@@ -97,3 +97,11 @@ With governance and measurable results in place, expand n8n with confidence. Bri
 * [n8n YouTube channel](https://www.youtube.com/c/n8n-io) shares product tutorials, workflow examples, and webinars.
 * [n8n documentation](https://docs.n8n.io/) explains n8n features and configuration. Use **Ask AI** to get answers to any questions about how n8n works.
 * [n8n community forum](https://community.n8n.io/?tl=en) connects you with other n8n users and the n8n team.
+
+## Related resources
+
+* [n8n Docs](./)
+* [Choose how to use n8n](choose-how-to-use-n8n.md)
+* [Build your first workflow](build-your-first-workflow.md)
+* [Learning paths](learning-paths.md)
+* [Key concept glossary](key-concept-glossary.md)

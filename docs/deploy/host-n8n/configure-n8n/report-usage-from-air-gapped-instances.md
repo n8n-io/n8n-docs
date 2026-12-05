@@ -21,7 +21,7 @@ Air-gapped usage reporting is available on:
 
 It isn't available on n8n Cloud.
 
-Air-gapped usage reporting is available from n8n 2.42.0, and from the patch releases n8n 2.40.6 and 2.41.2.
+Air-gapped usage reporting is available from n8n 2.42.0, and from the patch releases n8n 2.40.6 and n8n 2.41.2.
 
 Air-gapped licenses cost more than standard licenses.
 {% endhint %}

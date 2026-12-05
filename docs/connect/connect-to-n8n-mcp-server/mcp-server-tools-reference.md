@@ -1266,7 +1266,7 @@ Create a workflow in n8n from validated SDK code. Parses the code into a workflo
 #### Output <a href="#output" id="output"></a>
 
 | Field                                      | Type                   | Description                                                                                                                                                                                                                                                                                                                                                        |
-| ------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `workflowId`                               | `string`               | The ID of the created workflow                                                                                                                                                                                                                                                                                                                                     |
 | `name`                                     | `string`               | The name of the created workflow                                                                                                                                                                                                                                                                                                                                   |
 | `nodeCount`                                | `number`               | The number of nodes in the workflow                                                                                                                                                                                                                                                                                                                                |
@@ -2885,7 +2885,7 @@ If n8n refuses a preview or an import, the result has `ok: false`, a `code`, and
 
 ***
 
-## Custom MCP servers <a href="#custom-mcp-servers" id="custom-mcp-servers"></a>
+## Custom MCP servers
 
 {% hint style="info" %}
 **Feature availability**
@@ -2893,26 +2893,67 @@ If n8n refuses a preview or an import, the result has `ok: false`, a `code`, and
 Custom MCP server tools are available from n8n 3.6.0.
 {% endhint %}
 
-{% hint style="info" %}
-**Configuration**
+A custom MCP server belongs to a project. It exposes selected workflows, published agents, or nodes as MCP tools at `<instance>/mcp-servers/<slug>`, with n8n sign-in. These tools let an MCP client list, read, create, change, and delete custom MCP servers. They also let the client add, change, or remove the tools that a server exposes.
 
-n8n registers these tools only when the `mcp-servers` module is active and the `155_custom_mcp_servers` PostHog flag is on. n8n evaluates the flag per instance, not per user. When either condition isn't met, n8n doesn't register the tools and doesn't offer the `mcpServer:read` and `mcpServer:write` OAuth scopes in discovery metadata or on the consent screen.
-{% endhint %}
+n8n registers these tools only when these conditions are true:
 
-A custom MCP server belongs to a project. It exposes selected workflows, published agents, or nodes as MCP tools at `<instance>/mcp-servers/<slug>`, with n8n sign-in. These tools let an MCP client list, read, create, change, and delete custom MCP servers, and add, change, or remove the tools a server exposes.
+* The `mcp-servers` module is active. Setting `N8N_DISABLED_MODULES=mcp-servers` turns it off.
+* The `155_custom_mcp_servers` feature flag gives the instance the `test` variant. n8n evaluates the flag for each instance, not for each user. To turn it on for a self-hosted instance, set `N8N_FEATURE_FLAG_OVERRIDES` to `{"155_custom_mcp_servers":"test"}`, keeping any other entries in the JSON object.
+* An instance admin turns on **Enable MCP servers** in **Settings** > **MCP servers**. Without a saved value, this setting is off on the Enterprise plan and on for other plans.
 
-When the tools are available and in scope, the server instructions tell clients to use them when the user asks to work with an MCP server, or to expose workflows, agents, or nodes as MCP tools. Clients use them instead of building a workflow with an MCP Server Trigger node, unless the user asks for that node.
+When a condition isn't met, n8n doesn't register the tools. It also doesn't offer the `mcpServer:read` and `mcpServer:write` OAuth scopes in the OAuth discovery metadata or on the consent screen.
+
+When the tools are available and in scope, the server instructions tell clients to use them when the user asks to work with an MCP server, or to expose workflows, agents, or nodes as MCP tools. Clients use these tools instead of building a workflow with an MCP Server Trigger node, unless the user asks for that node.
 
 Two OAuth scopes cover these tools:
 
-| OAuth scope       | Tools                                                                                                                                                                                                                                                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mcpServer:read`  | `list_custom_mcp_servers`, `get_custom_mcp_server`                                                                                                                                                                                                                                                            |
-| `mcpServer:write` | `list_custom_mcp_servers`, `get_custom_mcp_server`, `list_custom_mcp_server_tool_candidates`, `create_custom_mcp_server`, `update_custom_mcp_server`, `delete_custom_mcp_server`, `add_custom_mcp_server_workflow_tools`, `add_custom_mcp_server_agent_tool`, `add_custom_mcp_server_node_tool`, `update_custom_mcp_server_tool`, `remove_custom_mcp_server_tool` |
+| OAuth scope       | Consent screen label                              | Tools |
+| ----------------- | ------------------------------------------------- | ----- |
+| `mcpServer:read`  | **List and read custom MCP servers**              | `list_custom_mcp_servers`, `get_custom_mcp_server` |
+| `mcpServer:write` | **Create, update and delete custom MCP servers**  | `list_custom_mcp_servers`, `get_custom_mcp_server`, `list_custom_mcp_server_tool_candidates`, `create_custom_mcp_server`, `update_custom_mcp_server`, `delete_custom_mcp_server`, `add_custom_mcp_server_workflow_tools`, `add_custom_mcp_server_agent_tool`, `add_custom_mcp_server_node_tool`, `update_custom_mcp_server_tool`, `remove_custom_mcp_server_tool` |
+
+The consent screen shows both scopes in the **Custom MCP servers** group.
+
+Each tool also checks that your role in the project of the server allows the action on custom MCP servers. When it doesn't, the tool fails with the error `You do not have permission to perform this action on custom MCP servers in this project.`
 
 Tools that take a `projectId` use your personal project when you omit it. Get a project ID from `search_projects` or `list_custom_mcp_servers`.
 
-### list\_custom\_mcp\_servers <a href="#listcustommcpservers" id="listcustommcpservers"></a>
+When a custom MCP server tool fails, the response has `ok: false`, `code: "custom_mcp_server_tool_error"`, and the error message in `error`.
+
+A server in the output of these tools has these fields:
+
+| Field         | Type     | Description |
+| ------------- | -------- | ----------- |
+| `id`          | `string` | The server ID |
+| `projectId`   | `string` | The project of the server |
+| `projectName` | `string` | The name of the project |
+| `projectType` | `string` | The project type, for example `"personal"` or `"team"` |
+| `name`        | `string` | The display name of the server |
+| `slug`        | `string` | The URL slug of the server |
+| `description` | `string` | The server description |
+| `serverUrl`   | `string` | The MCP endpoint of the server: `<instance>/mcp-servers/<slug>` |
+| `shareUrl`    | `string` | The share page of the server: `<instance>/mcp-share/<slug>` |
+| `editorUrl`   | `string` | The page of the server in the n8n editor |
+| `createdAt`   | `string` | Time of creation |
+| `updatedAt`   | `string` | Time of the last change |
+
+A tool of a server in the output has these fields:
+
+| Field          | Type             | Description |
+| -------------- | ---------------- | ----------- |
+| `id`           | `string`         | The tool ID. Pass it as `toolId`. |
+| `kind`         | `string`         | One of: `"workflow"`, `"node"`, `"agent"`, `"skill"` |
+| `targetId`     | `string`         | The ID of the workflow, agent, or skill behind the tool |
+| `toolName`     | `string`         | The name that AI clients call |
+| `description`  | `string`         | The tool description for AI clients |
+| `position`     | `number`         | The position of the tool on the server |
+| `brokenReason` | `string \| null` | Why the tool doesn't work, for example `"deleted"`, `"needs_approval"`, `"node_unavailable"`, or `"credential_unavailable"`. `null` for a tool that works. |
+| `nodeName`     | `string`         | The name of the node. Only for a node tool. |
+| `nodeType`     | `string`         | The node type. Only for a node tool. |
+| `createdAt`    | `string`         | Time of creation |
+| `updatedAt`    | `string`         | Time of the last change |
+
+### list\_custom\_mcp\_servers
 
 {% hint style="info" %}
 **Feature availability**
@@ -2920,17 +2961,27 @@ Tools that take a `projectId` use your personal project when you omit it. Get a 
 `list_custom_mcp_servers` is available from n8n 3.6.0.
 {% endhint %}
 
-List the custom MCP servers you can access.
+List the custom MCP servers you can access, with their URLs and tool counts.
 
-#### Parameters <a href="#parameters" id="parameters"></a>
+#### Parameters
 
-| Name        | Type     | Required | Description                                                                                                       |
-| ----------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
-| `projectId` | `string` | No       | Only list the servers of this project. Get it from `search_projects`. Omit it to list servers across every project you can access |
+| Name        | Type     | Required | Description |
+| ----------- | -------- | -------- | ----------- |
+| `projectId` | `string` | No       | Only list the servers of this project. Get it from `search_projects`. Omit it to list servers across every project you can access. |
+
+#### Output
+
+| Field                       | Type      | Description |
+| --------------------------- | --------- | ----------- |
+| `ok`                        | `boolean` | `true` |
+| `count`                     | `number`  | Number of servers |
+| `servers`                   | `array`   | The servers, each with the server fields |
+| `servers[].toolCount`       | `number`  | Number of tools on the server |
+| `servers[].connectionCount` | `number`  | Number of connections to the server |
 
 ***
 
-### get\_custom\_mcp\_server <a href="#getcustommcpserver" id="getcustommcpserver"></a>
+### get\_custom\_mcp\_server
 
 {% hint style="info" %}
 **Feature availability**
@@ -2938,19 +2989,32 @@ List the custom MCP servers you can access.
 `get_custom_mcp_server` is available from n8n 3.6.0.
 {% endhint %}
 
-Read a custom MCP server, or the full details of one of its tools.
+Read a custom MCP server with its tools, or the full details of one of its tools.
 
-#### Parameters <a href="#parameters" id="parameters"></a>
+#### Parameters
 
-| Name        | Type     | Required | Description                                                                                                                                                         |
-| ----------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `serverId`  | `string` | Yes      | The server ID, a UUID, from `list_custom_mcp_servers` or `create_custom_mcp_server`                                                                                 |
-| `projectId` | `string` | No       | The project of the server. Omit it to use your personal project                                                                                                     |
-| `toolId`    | `string` | No       | The ID, a UUID, of one tool on this server. When set, the tool returns the full details of that tool: the source name, trigger inputs and settings, output fields, or node configuration |
+| Name        | Type     | Required | Description |
+| ----------- | -------- | -------- | ----------- |
+| `serverId`  | `string` | Yes      | The server ID, a UUID, from `list_custom_mcp_servers` or `create_custom_mcp_server` |
+| `projectId` | `string` | No       | The project of the server. Omit it to use your personal project. |
+| `toolId`    | `string` | No       | The ID, a UUID, of one tool on this server. When set, the response has the full details of that tool instead of the tool list. |
+
+#### Output
+
+| Field           | Type      | Description |
+| --------------- | --------- | ----------- |
+| `ok`            | `boolean` | `true` |
+| `server`        | `object`  | The server fields |
+| `tools`         | `array`   | The tools of the server, each with the tool fields. Only without `toolId`. |
+| `tool`          | `object`  | The tool fields of the tool in `toolId`, plus `sourceName`, `inputs`, `outputs`, and, for a node tool, `node`. Only with `toolId`. |
+| `tool.sourceName` | `string \| null` | The name of the workflow, agent, or node behind the tool |
+| `tool.inputs`   | `array`   | The trigger inputs of the tool and their settings |
+| `tool.outputs`  | `array \| null` | The output fields of the tool. `null` when n8n has no readable successful execution to read them from. |
+| `tool.node`     | `object`  | The node configuration. Only for a node tool. |
 
 ***
 
-### create\_custom\_mcp\_server <a href="#createcustommcpserver" id="createcustommcpserver"></a>
+### create\_custom\_mcp\_server
 
 {% hint style="info" %}
 **Feature availability**
@@ -2960,18 +3024,29 @@ Read a custom MCP server, or the full details of one of its tools.
 
 Create a custom MCP server in a project.
 
-#### Parameters <a href="#parameters" id="parameters"></a>
+#### Parameters
 
-| Name          | Type     | Required | Description                                                                                                                          |
-| ------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `name`        | `string` | Yes      | The display name of the server                                                                                                       |
-| `projectId`   | `string` | No       | The project to create the server in. Omit it to use your personal project                                                            |
-| `slug`        | `string` | No       | The URL slug in `/mcp-servers/<slug>`. Must be unique on the instance. Omit it to derive the slug from `name`                       |
-| `description` | `string` | No       | The server description. Connected AI clients receive this text as the MCP server instructions                                       |
+| Name          | Type     | Required | Description |
+| ------------- | -------- | -------- | ----------- |
+| `name`        | `string` | Yes      | The display name of the server, up to 128 characters |
+| `projectId`   | `string` | No       | The project to create the server in. Omit it to use your personal project. |
+| `slug`        | `string` | No       | The URL slug in `/mcp-servers/<slug>`, up to 64 characters. Use lowercase letters, numbers, and single hyphens between them. Must be unique on the instance. Omit it to derive the slug from `name`. |
+| `description` | `string` | No       | The server description, up to 2,000 characters. Connected AI clients receive this text as the MCP server instructions. |
+
+#### Output
+
+| Field    | Type      | Description |
+| -------- | --------- | ----------- |
+| `ok`     | `boolean` | `true` |
+| `server` | `object`  | The server fields of the new server |
+
+#### Notes
+
+* When you omit `slug` and `name` has no letters or digits that a URL can use, the tool fails. Pass a `slug`, for example `sales-tools`.
 
 ***
 
-### update\_custom\_mcp\_server <a href="#updatecustommcpserver" id="updatecustommcpserver"></a>
+### update\_custom\_mcp\_server
 
 {% hint style="info" %}
 **Feature availability**
@@ -2981,20 +3056,27 @@ Create a custom MCP server in a project.
 
 Change the name, description, or URL slug of a custom MCP server.
 
-#### Parameters <a href="#parameters" id="parameters"></a>
+#### Parameters
 
-| Name           | Type     | Required | Description                                                                                                                                                           |
-| -------------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `serverId`     | `string` | Yes      | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server`                                                                                           |
-| `projectId`    | `string` | No       | The project of the server. Omit it to use your personal project                                                                                                       |
-| `name`         | `string` | No       | The new display name                                                                                                                                                  |
-| `description`  | `string` | No       | The new description. n8n sends it to connected AI clients as the MCP server instructions                                                                              |
-| `slug`         | `string` | No       | The new URL slug in `/mcp-servers/<slug>`. Changing it ends active connections and reserves the old slug permanently. Only set it when the user asks to change the server URL |
-| `expectedSlug` | `string` | No       | The current slug, as a guard when you change `slug`                                                                                                                   |
+| Name           | Type     | Required | Description |
+| -------------- | -------- | -------- | ----------- |
+| `serverId`     | `string` | Yes      | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server` |
+| `projectId`    | `string` | No       | The project of the server. Omit it to use your personal project. |
+| `name`         | `string` | No       | The new display name, up to 128 characters |
+| `description`  | `string` | No       | The new description, up to 2,000 characters. n8n sends it to connected AI clients as the MCP server instructions. |
+| `slug`         | `string` | No       | The new URL slug in `/mcp-servers/<slug>`. A new slug changes the server URL, ends all active client connections, and reserves the old slug permanently. |
+| `expectedSlug` | `string` | No       | The current slug, as a guard when you change `slug` |
+
+#### Output
+
+| Field    | Type      | Description |
+| -------- | --------- | ----------- |
+| `ok`     | `boolean` | `true` |
+| `server` | `object`  | The server fields after the change |
 
 ***
 
-### delete\_custom\_mcp\_server <a href="#deletecustommcpserver" id="deletecustommcpserver"></a>
+### delete\_custom\_mcp\_server
 
 {% hint style="info" %}
 **Feature availability**
@@ -3002,18 +3084,27 @@ Change the name, description, or URL slug of a custom MCP server.
 `delete_custom_mcp_server` is available from n8n 3.6.0.
 {% endhint %}
 
-Delete a custom MCP server.
+Delete a custom MCP server. Connected AI clients lose access at once, and the URL slug of the server stays reserved permanently.
 
-#### Parameters <a href="#parameters" id="parameters"></a>
+#### Parameters
 
-| Name        | Type     | Required | Description                                                                 |
-| ----------- | -------- | -------- | --------------------------------------------------------------------------- |
+| Name        | Type     | Required | Description |
+| ----------- | -------- | -------- | ----------- |
 | `serverId`  | `string` | Yes      | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server` |
-| `projectId` | `string` | No       | The project of the server. Omit it to use your personal project             |
+| `projectId` | `string` | No       | The project of the server. Omit it to use your personal project. |
+
+#### Output
+
+| Field       | Type      | Description |
+| ----------- | --------- | ----------- |
+| `ok`        | `boolean` | `true` |
+| `deleted`   | `boolean` | `true` |
+| `serverId`  | `string`  | The ID of the deleted server |
+| `projectId` | `string`  | The project of the deleted server |
 
 ***
 
-### list\_custom\_mcp\_server\_tool\_candidates <a href="#listcustommcpservertoolcandidates" id="listcustommcpservertoolcandidates"></a>
+### list\_custom\_mcp\_server\_tool\_candidates
 
 {% hint style="info" %}
 **Feature availability**
@@ -3021,22 +3112,41 @@ Delete a custom MCP server.
 `list_custom_mcp_server_tool_candidates` is available from n8n 3.6.0.
 {% endhint %}
 
-List the workflows or agents you can add to a custom MCP server as tools.
+List the workflows or agents in the project of a custom MCP server that you can add to the server as tools.
 
-#### Parameters <a href="#parameters" id="parameters"></a>
+#### Parameters
 
-| Name              | Type                    | Required | Default      | Description                                                                                       |
-| ----------------- | ----------------------- | -------- | ------------ | ------------------------------------------------------------------------------------------------- |
-| `serverId`        | `string`                | Yes      |              | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server`                       |
-| `projectId`       | `string`                | No       |              | The project of the server. Omit it to use your personal project                                   |
-| `kind`            | `"workflow" \| "agent"` | No       | `"workflow"` | The type of candidate to list                                                                     |
-| `query`           | `string`                | No       |              | Only list candidates whose name or description contains this text, ignoring case                 |
-| `limit`           | `integer`               | No       | `50`         | Limit the number of results (min 1, max 100)                                                      |
-| `includeUnusable` | `boolean`               | No       | `false`      | When `true`, also lists items you can't add, or that the server already has, with the reason      |
+| Name              | Type                    | Required | Default      | Description |
+| ----------------- | ----------------------- | -------- | ------------ | ----------- |
+| `serverId`        | `string`                | Yes      |              | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server` |
+| `projectId`       | `string`                | No       |              | The project of the server. Omit it to use your personal project. |
+| `kind`            | `"workflow" \| "agent"` | No       | `"workflow"` | The kind of candidate to list |
+| `query`           | `string`                | No       |              | Only list candidates whose name or description contains this text, ignoring case |
+| `limit`           | `integer`               | No       | `50`         | Limit the number of results (min 1, max 100) |
+| `includeUnusable` | `boolean`               | No       | `false`      | When `true`, also lists the items that you can't add, with the reason |
+
+#### Output
+
+| Field                      | Type             | Description |
+| -------------------------- | ---------------- | ----------- |
+| `ok`                       | `boolean`        | `true` |
+| `kind`                     | `string`         | `"workflow"` or `"agent"` |
+| `candidates`               | `array`          | The candidates |
+| `candidates[].workflowId`  | `string`         | The workflow ID. Only for `kind: "workflow"`. |
+| `candidates[].agentId`     | `string`         | The agent ID. Only for `kind: "agent"`. |
+| `candidates[].name`        | `string`         | The name of the workflow or agent |
+| `candidates[].description` | `string \| null` | The description of the workflow or agent |
+| `candidates[].reason`      | `string \| null` | Why you can't add the item. `null` for an item that you can add. For a workflow, one of: `"not_published"`, `"missing_trigger"`, `"incompatible_nodes"`, `"caller_policy"`, `"already_added"`. For an agent, one of: `"not_published"`, `"needs_approval"`, `"already_added"`. |
+| `more`                     | `boolean`        | Whether more candidates match than the list holds |
+| `unusableLeftOut`          | `number`         | Number of items that you can't add and that the list leaves out |
+
+#### Notes
+
+* You can add a workflow that you published, that starts with a supported trigger, and that allows calls from other workflows. The supported triggers are **When Executed by Another Workflow**, **Webhook**, **Form Trigger**, **Chat Trigger**, and **Schedule Trigger**.
 
 ***
 
-### add\_custom\_mcp\_server\_workflow\_tools <a href="#addcustommcpserverworkflowtools" id="addcustommcpserverworkflowtools"></a>
+### add\_custom\_mcp\_server\_workflow\_tools
 
 {% hint style="info" %}
 **Feature availability**
@@ -3046,26 +3156,33 @@ List the workflows or agents you can add to a custom MCP server as tools.
 
 Add one or more workflows to a custom MCP server as tools.
 
-#### Parameters <a href="#parameters" id="parameters"></a>
+#### Parameters
 
-| Name                | Type                     | Required          | Default | Description                                                                                                                                              |
-| ------------------- | ------------------------ | ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `serverId`          | `string`                 | Yes               |         | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server`                                                                              |
-| `projectId`         | `string`                 | No                |         | The project of the server. Omit it to use your personal project                                                                                          |
-| `workflowIds`       | `string[]`               | Yes (min 1, max 100) |      | IDs of workflows in the server's project, from `list_custom_mcp_server_tool_candidates` or `search_workflows`                                           |
-| `toolName`          | `string`                 | No                |         | The tool name: lowercase letters, digits, and underscores. Only allowed when you add one workflow                                                        |
-| `description`       | `string`                 | No                |         | The tool description for AI clients. Only allowed when you add one workflow                                                                              |
-| `inputDescriptions` | `Record<string, string>` | No                |         | Map of trigger input name to description. Only allowed when you add one workflow                                                                         |
-| `allowDraft`        | `boolean`                | No                | `false` | When `true`, lets you add an unpublished workflow that has a valid trigger. The tool doesn't work until you publish the workflow                         |
+| Name                | Type                     | Required | Default | Description |
+| ------------------- | ------------------------ | -------- | ------- | ----------- |
+| `serverId`          | `string`                 | Yes      |         | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server` |
+| `projectId`         | `string`                 | No       |         | The project of the server. Omit it to use your personal project. |
+| `workflowIds`       | `string[]`               | Yes      |         | From 1 to 100 IDs of workflows in the project of the server, from `list_custom_mcp_server_tool_candidates` or `search_workflows` |
+| `toolName`          | `string`                 | No       |         | The tool name, up to 64 characters: lowercase letters, numbers, and underscores. You can't use `list_skills` or `read_skill`. Only allowed when you add one workflow. |
+| `description`       | `string`                 | No       |         | The tool description for AI clients, up to 2,000 characters. Only allowed when you add one workflow. |
+| `inputDescriptions` | `Record<string, string>` | No       |         | Map of trigger input name to description, up to 1,000 characters each. Only allowed when you add one workflow. |
+| `allowDraft`        | `boolean`                | No       | `false` | When `true`, lets you add an unpublished workflow that has a supported trigger. The tool doesn't work until you publish the workflow. |
 
-#### Notes <a href="#notes" id="notes"></a>
+#### Output
 
-* The workflow must start with a supported trigger: When Executed by Another Workflow, Webhook, Form Trigger, Chat Trigger, or Schedule Trigger. It must also allow calls from other workflows.
+| Field   | Type      | Description |
+| ------- | --------- | ----------- |
+| `ok`    | `boolean` | `true` |
+| `tools` | `array`   | The new tools, each with the tool fields |
+
+#### Notes
+
+* Each workflow must belong to the project of the server, start with a supported trigger, and allow calls from other workflows. The supported triggers are **When Executed by Another Workflow**, **Webhook**, **Form Trigger**, **Chat Trigger**, and **Schedule Trigger**.
 * The server instructions tell clients to publish the workflow by default, and to pass `allowDraft: true` only when the user asks for an unpublished draft.
 
 ***
 
-### add\_custom\_mcp\_server\_agent\_tool <a href="#addcustommcpserveragenttool" id="addcustommcpserveragenttool"></a>
+### add\_custom\_mcp\_server\_agent\_tool
 
 {% hint style="info" %}
 **Feature availability**
@@ -3073,11 +3190,34 @@ Add one or more workflows to a custom MCP server as tools.
 `add_custom_mcp_server_agent_tool` is available from n8n 3.6.0.
 {% endhint %}
 
-Add a published agent to a custom MCP server as a tool.
+Add an agent to a custom MCP server as a tool.
+
+#### Parameters
+
+| Name          | Type      | Required | Default | Description |
+| ------------- | --------- | -------- | ------- | ----------- |
+| `serverId`    | `string`  | Yes      |         | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server` |
+| `projectId`   | `string`  | No       |         | The project of the server. Omit it to use your personal project. |
+| `agentId`     | `string`  | Yes      |         | The ID of an agent in the project of the server, from `list_custom_mcp_server_tool_candidates` with `kind: "agent"`, or from `search_agents` |
+| `toolName`    | `string`  | No       |         | The tool name, up to 64 characters: lowercase letters, numbers, and underscores. You can't use `list_skills` or `read_skill`. |
+| `description` | `string`  | No       |         | The tool description for AI clients, up to 2,000 characters |
+| `allowDraft`  | `boolean` | No       | `false` | When `true`, lets you add an unpublished agent. The tool doesn't work until you publish the agent. |
+
+#### Output
+
+| Field  | Type      | Description |
+| ------ | --------- | ----------- |
+| `ok`   | `boolean` | `true` |
+| `tool` | `object`  | The tool fields of the new tool |
+
+#### Notes
+
+* The agent must belong to the project of the server and must not require human approvals.
+* An agent tool has two fixed inputs: `message` (required) and `sessionId` (optional).
 
 ***
 
-### add\_custom\_mcp\_server\_node\_tool <a href="#addcustommcpservernodetool" id="addcustommcpservernodetool"></a>
+### add\_custom\_mcp\_server\_node\_tool
 
 {% hint style="info" %}
 **Feature availability**
@@ -3085,11 +3225,30 @@ Add a published agent to a custom MCP server as a tool.
 `add_custom_mcp_server_node_tool` is available from n8n 3.6.0.
 {% endhint %}
 
-Add a node to a custom MCP server as a tool.
+Add a single node to a custom MCP server as a tool.
+
+#### Parameters
+
+| Name        | Type     | Required | Description |
+| ----------- | -------- | -------- | ----------- |
+| `serverId`  | `string` | Yes      | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server` |
+| `projectId` | `string` | No       | The project of the server. Omit it to use your personal project. |
+| `node`      | `object` | Yes      | The node configuration: `name` (up to 128 characters), `nodeType`, `nodeTypeVersion`, `nodeParameters` (optional), and `credentials` (optional). Each entry in `credentials` has the `id` and `name` of a credential in the project of the server. |
+
+#### Output
+
+| Field  | Type      | Description |
+| ------ | --------- | ----------- |
+| `ok`   | `boolean` | `true` |
+| `tool` | `object`  | The tool fields of the new tool |
+
+#### Notes
+
+* To build the node configuration, use `search_nodes` with `usage: "agentTool"`, `get_node_types`, and `list_credentials`. Use `$fromAI()` expressions for the parameters that the AI client fills.
 
 ***
 
-### update\_custom\_mcp\_server\_tool <a href="#updatecustommcpservertool" id="updatecustommcpservertool"></a>
+### update\_custom\_mcp\_server\_tool
 
 {% hint style="info" %}
 **Feature availability**
@@ -3097,11 +3256,35 @@ Add a node to a custom MCP server as a tool.
 `update_custom_mcp_server_tool` is available from n8n 3.6.0.
 {% endhint %}
 
-Change a tool on a custom MCP server. Get the tool ID from `get_custom_mcp_server`.
+Change a tool on a custom MCP server.
+
+#### Parameters
+
+| Name          | Type     | Required | Description |
+| ------------- | -------- | -------- | ----------- |
+| `serverId`    | `string` | Yes      | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server` |
+| `projectId`   | `string` | No       | The project of the server. Omit it to use your personal project. |
+| `toolId`      | `string` | Yes      | The tool ID, a UUID, from `get_custom_mcp_server` |
+| `toolName`    | `string` | No       | The new tool name, up to 64 characters: lowercase letters, numbers, and underscores. For workflow and agent tools. |
+| `description` | `string` | No       | The new tool description for AI clients, up to 2,000 characters. For workflow and agent tools. |
+| `inputs`      | `object` | No       | Trigger input settings, keyed by input name, up to 200 inputs. For workflow tools. Each setting is either `{ "mode": "ai", "description": "<text>", "required": <true-or-false> }`, where the AI client fills the input, or `{ "mode": "fixed", "value": <json-value> }`, with a fixed JSON value that matches the input type, or `null`. |
+| `node`        | `object` | No       | The new node configuration, in the same shape as `node` in `add_custom_mcp_server_node_tool`. For node tools. |
+
+#### Output
+
+| Field  | Type      | Description |
+| ------ | --------- | ----------- |
+| `ok`   | `boolean` | `true` |
+| `tool` | `object`  | The tool fields after the change |
+
+#### Notes
+
+* Pass at least one of `toolName`, `description`, `inputs`, or `node`.
+* Don't combine `node` with `toolName`, `description`, or `inputs`. The tool fails when you do.
 
 ***
 
-### remove\_custom\_mcp\_server\_tool <a href="#removecustommcpservertool" id="removecustommcpservertool"></a>
+### remove\_custom\_mcp\_server\_tool
 
 {% hint style="info" %}
 **Feature availability**
@@ -3109,7 +3292,24 @@ Change a tool on a custom MCP server. Get the tool ID from `get_custom_mcp_serve
 `remove_custom_mcp_server_tool` is available from n8n 3.6.0.
 {% endhint %}
 
-Remove a tool from a custom MCP server. Get the tool ID from `get_custom_mcp_server`.
+Remove a tool from a custom MCP server. The workflow or agent behind the tool doesn't change.
+
+#### Parameters
+
+| Name        | Type     | Required | Description |
+| ----------- | -------- | -------- | ----------- |
+| `serverId`  | `string` | Yes      | The server ID, from `list_custom_mcp_servers` or `create_custom_mcp_server` |
+| `projectId` | `string` | No       | The project of the server. Omit it to use your personal project. |
+| `toolId`    | `string` | Yes      | The tool ID, a UUID, from `get_custom_mcp_server` |
+
+#### Output
+
+| Field      | Type      | Description |
+| ---------- | --------- | ----------- |
+| `ok`       | `boolean` | `true` |
+| `removed`  | `boolean` | `true` |
+| `serverId` | `string`  | The server ID |
+| `toolId`   | `string`  | The ID of the removed tool |
 
 ***
 

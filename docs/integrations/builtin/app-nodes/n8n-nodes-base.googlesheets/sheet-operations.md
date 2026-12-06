@@ -82,7 +82,7 @@ Enter these parameters:
   * Select **From list** to choose the sheet title from the dropdown list, **By URL** to enter the url of the sheet, **By ID** to enter the `sheetId`, or **By Name** to enter the sheet title.
   * You can find the `sheetId` in a Google Sheets URL: `https://docs.google.com/spreadsheets/d/aBC-123_xYz/edit#gid=sheetId`.
 * **Mapping Column Mode**:
-  * **Map Each Column Manually**: Select the **Column to Match On** when finding the rows to update. Enter **Values to Send** for each column.
+  * **Map Each Column Manually**: Enter **Values to Send** for each column.
   * **Map Automatically**: n8n looks for incoming data that matches the columns in Google Sheets automatically. In this mode, make sure the incoming data fields are the same as the columns in Google Sheets. (Use an [Edit Fields](../../core-nodes/n8n-nodes-base.set.md) node before this node to change them if required.)
   * **Nothing**: Don't map any data.
 

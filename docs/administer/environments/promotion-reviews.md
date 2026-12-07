@@ -31,7 +31,7 @@ Environments are in Preview and may change in future releases. Try them on test 
 
 You turn on promotion reviews on the environment you promote to. Each promote then opens a review instead of changing the environment's branch directly. Reviews appear in **Inbox** in the left menu of the source instance, where you inspect the changes and approve them.
 
-You can't add changes to an open review. If n8n finds an open review that includes your project in the target environment, **Changes to promote** shows **A review is open** instead of the changes. Once someone merges or closes the review, you can promote the project again.
+You can't add changes to an open review. If n8n finds an open review that includes your project in the target environment, **Changes to promote** shows **A review is open** instead of the changes. Once someone merges or closes the review, you can promote the project again. If you close the review in n8n, close its merge request on GitLab too, so it doesn't compete with the next promote.
 
 Promoting the whole instance doesn't check for open reviews.
 

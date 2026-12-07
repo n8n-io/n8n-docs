@@ -47,7 +47,7 @@ n8n keeps spans from every other source away from your OTLP endpoint, including 
 
 ## Sampling <a href="#sampling" id="sampling"></a>
 
-By default, n8n exports every trace. To reduce volume in busy instances, set `N8N_OTEL_TRACES_SAMPLE_RATE` to a value between `0` and `1`:
+By default, n8n exports every trace, unless a caller's `traceparent` header marks it as not sampled. To reduce volume in busy instances, set `N8N_OTEL_TRACES_SAMPLE_RATE` to a value between `0` and `1`:
 
 ```bash
 # Export 10% of traces <a href="#export-10percent-of-traces" id="export-10percent-of-traces"></a>
@@ -78,7 +78,7 @@ To use another sampler, set the standard `OTEL_TRACES_SAMPLER` variable on every
 - When the sampler doesn't use the sample rate, n8n disables **Trace sample rate** in **Settings > OpenTelemetry** and logs that the rate has no effect.
 - `always_on` and `traceidratio` ignore the caller's sampled flag, so your trace backend can show the n8n span without its parent.
 
-To export a trace for every execution, including webhook calls with a `traceparent` header that ends in `-00`, set:
+To export a trace for a webhook call even when its `traceparent` header ends in `-00`, set:
 
 ```bash
 export OTEL_TRACES_SAMPLER=always_on

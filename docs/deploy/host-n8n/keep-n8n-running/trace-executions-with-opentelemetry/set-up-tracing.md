@@ -177,7 +177,7 @@ For these options, n8n ignores the standard `OTEL_*` variable, even when you set
 | `OTEL_EXPORTER_OTLP_CERTIFICATE`, `OTEL_EXPORTER_OTLP_CLIENT_CERTIFICATE`, `OTEL_EXPORTER_OTLP_CLIENT_KEY`, and their `_TRACES_` versions | Set a custom certificate authority and mutual TLS. Refer to [TLS](#tls). |
 | `OTEL_BSP_*` | Tunes the batch span processor for your OTLP endpoint, for example `OTEL_BSP_MAX_QUEUE_SIZE`. |
 | `OTEL_PROPAGATORS` | Chooses which trace headers n8n adds to outbound requests. Refer to [Outbound trace headers](propagate-trace-context.md#outbound-trace-headers). |
-| `OTEL_TRACES_SAMPLER` | Chooses the sampler. The ratio comes from `N8N_OTEL_TRACES_SAMPLE_RATE`. Refer to [Choose the sampler](choose-which-spans-n8n-exports.md#choose-the-sampler). |
+| `OTEL_TRACES_SAMPLER` | Chooses the sampler, from n8n 2.50.9 and n8n 3.6.0. The ratio comes from `N8N_OTEL_TRACES_SAMPLE_RATE` or **Trace sample rate** in **Settings > OpenTelemetry**. Refer to [Choose the sampler](choose-which-spans-n8n-exports.md#choose-the-sampler). |
 | `OTEL_LOG_LEVEL` | Sets the level of OpenTelemetry diagnostics in the n8n log. The default is `warn`. |
 
 ### Variables n8n ignores

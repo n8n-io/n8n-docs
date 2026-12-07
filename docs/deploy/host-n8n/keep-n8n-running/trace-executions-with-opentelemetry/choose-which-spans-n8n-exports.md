@@ -47,27 +47,35 @@ n8n keeps spans from every other source away from your OTLP endpoint, including 
 
 ## Sampling <a href="#sampling" id="sampling"></a>
 
-By default, n8n exports every trace. To reduce volume in busy instances, set `N8N_OTEL_TRACES_SAMPLE_RATE` to a value between `0` and `1`:
+By default, n8n exports every trace. To reduce volume in busy instances, set `N8N_OTEL_TRACES_SAMPLE_RATE` or **Trace sample rate** in **Settings > OpenTelemetry** to a value between `0` and `1`:
 
 ```bash
 # Export 10% of traces <a href="#export-10percent-of-traces" id="export-10percent-of-traces"></a>
 export N8N_OTEL_TRACES_SAMPLE_RATE=0.1
 ```
 
-When a webhook call has a `traceparent` header, the caller's sampled flag decides instead of the rate. n8n drops the trace when the header ends in `-00`.
+With the default sampler, when a webhook call has a `traceparent` header, the caller's sampled flag decides instead of the rate. n8n drops the trace when the header ends in `-00`.
 
 ### Choose the sampler
 
-To use another [standard sampler](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/#general-sdk-configuration), set `OTEL_TRACES_SAMPLER` on every main, worker, and webhook process. n8n supports `always_on`, `always_off`, `traceidratio`, `parentbased_always_on`, `parentbased_always_off`, and `parentbased_traceidratio`, the default. Unlike the OpenTelemetry SDK:
+{% hint style="info" %}
+**Feature availability**
 
-- The ratio comes from `N8N_OTEL_TRACES_SAMPLE_RATE`. n8n ignores `OTEL_TRACES_SAMPLER_ARG`.
+`OTEL_TRACES_SAMPLER` is available from n8n 2.50.9 and n8n 3.6.0.
+{% endhint %}
+
+To use another [standard sampler](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/#general-sdk-configuration), set `OTEL_TRACES_SAMPLER` on every main, worker, and webhook process, then restart n8n. n8n supports `always_on`, `always_off`, `traceidratio`, `parentbased_always_on`, `parentbased_always_off`, and `parentbased_traceidratio`, the default. Unlike the OpenTelemetry SDK:
+
+- The ratio comes from `N8N_OTEL_TRACES_SAMPLE_RATE` or **Trace sample rate** in **Settings > OpenTelemetry**. n8n ignores `OTEL_TRACES_SAMPLER_ARG` and logs a warning when you set it.
 - For any other value, including uppercase names, n8n logs a warning and uses the default.
 
-For example, to export a trace even when the `traceparent` header ends in `-00`:
+For example, to apply the sample rate even when the `traceparent` header ends in `-00`:
 
 ```bash
-export OTEL_TRACES_SAMPLER=always_on
+export OTEL_TRACES_SAMPLER=traceidratio
 ```
+
+`traceidratio` and `always_on` ignore the caller's sampled flag, so your trace backend can show the n8n span without its parent. `always_on` also ignores the sample rate and exports every trace.
 
 {% hint style="info" %}
 By default, n8n only outputs traces for [production executions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/understand-executions/types-of-executions). To output traces for all workflow executions, set `N8N_OTEL_TRACES_PRODUCTION_ONLY=false`.

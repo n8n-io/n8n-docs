@@ -71,6 +71,62 @@ openid offline_access Team.ReadBasic.All Channel.ReadBasic.All Chat.Read Channel
 
 The **Service Principal (App-Only)** credential uses application permissions instead. Refer to [Required application permissions by node](../credentials/microsoftentraserviceprincipal.md#required-application-permissions-by-node) in the Microsoft Entra Service Principal credentials documentation for the permission each event needs. Chat events aren't available with this credential.
 
+## Output
+
+{% hint style="info" %}
+**Feature availability**
+
+The `changeType`, `resource`, and parsed ID fields in the **Microsoft Teams Trigger** node are available from n8n 3.4.1. No n8n 2.x release includes them.
+{% endhint %}
+
+The Microsoft Teams Trigger node outputs one item for each change notification from Microsoft Graph. Each item has the fields of the notification's `resourceData`, plus these string fields:
+
+| Field | Description |
+|---|---|
+| `changeType` | The change that Microsoft Graph reports, for example `created`. |
+| `resource` | The Microsoft Graph path of the resource that changed, for example `teams('<team-id>')/channels('<channel-id>')/messages('<message-id>')`. |
+| ID fields | The IDs that the trigger reads from `resource`. The table in [IDs parsed from the resource path](#ids-parsed-from-the-resource-path) lists them. |
+
+If `resourceData` already has a field with the same name as one of these fields, the item keeps the `resourceData` value.
+
+Before n8n 3.4.1, each item has only the fields of `resourceData`.
+
+### IDs parsed from the resource path
+
+The Microsoft Teams Trigger node reads the IDs in the `resource` path of each notification and adds them to the item as string fields. The fields depend on the resource path:
+
+| Resource path | Event | ID fields |
+|---|---|---|
+| `chats` | **New Chat** | `chatId` |
+| `chats/messages` | **New Chat Message** | `chatId`, `messageId` |
+| `teams/channels` | **New Channel** | `teamId`, `channelId` |
+| `teams/channels/messages` | **New Channel Message** | `teamId`, `channelId`, `messageId` |
+| `teams/channels/messages/replies` | **New Channel Message**, for a reply | `teamId`, `channelId`, `parentMessageId`, `messageId` |
+| `teams/members` | **New Team Member** | `teamId` |
+
+For a reply in a channel, `messageId` is the ID of the reply and `parentMessageId` is the ID of the message it replies to. For example, a reply gives an item like this:
+
+```json
+{
+	"changeType": "created",
+	"resource": "teams('<team-id>')/channels('<channel-id>')/messages('<parent-message-id>')/replies('<message-id>')",
+	"teamId": "<team-id>",
+	"channelId": "<channel-id>",
+	"parentMessageId": "<parent-message-id>",
+	"messageId": "<message-id>"
+}
+```
+
+The item also has the fields of `resourceData`, which the example leaves out. If `resource` has another path, the item has no ID fields, but it still has `resource`.
+
+The new fields reach every node that reads all the fields of the item. For example, a **Postgres** node that inserts the items with automatic mapping fails if the table has no `changeType` column:
+
+```
+Column 'changeType' does not exist in selected table
+```
+
+To fix it, map the columns manually, or remove the fields you don't need with an [Edit Fields (Set)](../core-nodes/n8n-nodes-base.set.md) node before the **Postgres** node.
+
 ## Subscription renewal
 
 {% hint style="info" %}

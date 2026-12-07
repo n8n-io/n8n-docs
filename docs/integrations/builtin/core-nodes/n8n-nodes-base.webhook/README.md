@@ -45,13 +45,45 @@ You can use the Webhook node as a trigger for a workflow when you want to receiv
 
 The webhook allows you to trigger workflows from services that don't have a dedicated app trigger node.
 
+{% hint style="info" %}
+**Credentials**
+
+Refer to [Webhook credentials](../../credentials/webhook.md) for guidance on setting up authentication.
+{% endhint %}
+
+## Node versions
+
+This page describes **node version 2.2**, the default for new Webhook nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [2.2](#node-version-2.2) | Default | n8n 2.42.0 | Default changed | With n8n User Auth (OAuth2), a browser without a token goes to sign-in. |
+| [2.1](#node-version-2.1) | Supported | n8n 1.102.0 | Added | Adds **Streaming** to **Respond**. |
+| [2](#node-version-2) | Supported | n8n 1.36.0 | Breaking, Behavior changed, Renamed | **Response Code** moves to **Options**. A misplaced Respond to Webhook node causes an error. |
+| [1.1](#node-version-1.1) | Supported | n8n 1.21.0 | Behavior changed, Removed | Receives binary data without the **Binary File** option. |
+| [1](#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
+
+Status values:
+
+* **Default**: new nodes get this version. Use it unless you have a reason not to.
+* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
+* **Removed**: the node version no longer exists in current n8n releases.
+
+### Choose a node version
+
+* **New workflows**: use node version 2.2.
+* **Existing workflows on node version 2 or 2.1**: upgrade to 2.2. There are no **Security** or **Breaking** entries on the way. If you use **n8n User Auth (OAuth2)**, check the **Default changed** entry for node version 2.2.
+* **Existing workflows on node version 1 or 1.1**: node version 2 has a **Breaking** change. Set **Response Code** again in **Options**, and check that **Respond** matches the Respond to Webhook nodes in your workflow. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
+* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
+
 ## Workflow development process <a href="#workflow-development-process" id="workflow-development-process"></a>
 
 n8n provides different **Webhook URL**s for testing and production. The testing URL includes an option to **Listen for test event**. Refer to [Workflow development](workflow-development.md) for more information on building, testing, and shifting your Webhook node to production.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
 
-Use these parameters to configure your node.
+These parameters apply to node version 2.2. Where a parameter or behavior only exists from a certain node version, its description says so.
 
 ### Webhook URLs <a href="#webhook-urls" id="webhook-urls"></a>
 
@@ -73,9 +105,13 @@ The Webhook node supports standard [HTTP Request Methods](https://developer.mozi
 * HEAD
 * PATCH
 * POST
-*   PUT<br>
+* PUT
 
-    <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Webhook max payload</strong></p><p>The webhook maximum payload size is 16MB. If you're self-hosting n8n, you can change this using the <a href="https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints">endpoint environment variable</a> <code>N8N_PAYLOAD_SIZE_MAX</code>.</p></div>
+{% hint style="info" %}
+**Webhook max payload**
+
+The webhook maximum payload size is 16MB. If you're self-hosting n8n, you can change this using the [endpoint environment variable](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints) `N8N_PAYLOAD_SIZE_MAX`.
+{% endhint %}
 
 ### Path <a href="#path" id="path"></a>
 
@@ -112,7 +148,7 @@ Requests without a bearer token are handled as follows:
 * A GET request from a browser is redirected to the n8n sign-in page. After the user signs in and gives consent, n8n redirects the browser back to the webhook URL and runs the workflow.
 * Any other request receives a 401 response. Only GET requests can be redirected.
 
-The **OAuth2 Client** option in [Node options](#node-options) controls this behavior.
+The **OAuth2 Client** option in [Node options](#node-options) controls this behavior. From node version 2.2, browser requests are redirected by default. Earlier node versions answer every request without a bearer token with a 401 response, unless you set **OAuth2 Client**.
 
 When you select **n8n User Auth (OAuth2)**, a **Require Workflow Execute Permission** toggle appears. It is on by default. When it is on, the calling user must also have permission to execute the workflow in the project it belongs to. Users who are logged in but lack execute permission on the workflow can't trigger it. A request with a bearer token from such a user receives a 403 response.
 
@@ -136,11 +172,12 @@ A token is bound to the webhook trigger it was issued for. A token issued for an
 * **Immediately**: The Webhook node returns the response code and the message **Workflow got started**.
 * **When Last Node Finishes**: The Webhook node returns the response code and the data output from the last node executed in the workflow.
 * **Using 'Respond to Webhook' Node**: The Webhook node responds as defined in the [Respond to Webhook](../n8n-nodes-base.respondtowebhook.md) node.
-* **Streaming response**: Enables real-time data streaming back to the user as the workflow processes. Requires nodes with streaming support in the workflow (for example, the [AI agent](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/README.md) node).
+* **Streaming response**: Enables real-time data streaming back to the user as the workflow processes. Requires nodes with streaming support in the workflow (for example, the [AI agent](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/README.md) node). From node version 2.1.
 
-### Response Code <a href="#response-code" id="response-code"></a>
+From node version 2, the workflow stops with an error if **Respond** and the workflow don't match:
 
-Customize the [HTTP response code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) that the Webhook node returns upon successful execution. Select from common response codes or create a custom code.
+* **Respond** is **Using 'Respond to Webhook' Node**, but the workflow has no Respond to Webhook node after the Webhook node: "No Respond to Webhook node found in the workflow".
+* A Respond to Webhook node follows the Webhook node, but **Respond** is another value: "Unused Respond to Webhook node found in the workflow". A Respond to Webhook node that answers a later Wait node doesn't count.
 
 ### Response Data <a href="#response-data" id="response-data"></a>
 
@@ -158,33 +195,34 @@ Applies only to **Respond > When Last Node Finishes**.
 Select **Add Option** to view more configuration options. The available options depend on your node parameters. Refer to the table for option availability.
 
 * **Allowed Origins (CORS)**: Set the permitted cross-origin domains. Enter a comma-separated list of URLs allowed for cross-origin non-preflight requests. Use `*` (default) to allow all origins.
-* **Binary Property**: Enabling this setting allows the Webhook node to receive binary data, such as an image or audio file. Enter the name of the binary property to write the data of the received file to.
+* **Field Name for Binary Data**: The name of the field the node writes a received file to. From node version 1.1, the node receives binary data, such as an image or audio file, without extra settings.
 * **Ignore Bots**: Ignore requests from bots like link previewers and web crawlers.
 * **IP(s) Allowlist**: Enable this to limit who (or what) can invoke a Webhook trigger URL. Enter a comma-separated list of allowed IP addresses. Access from IP addresses outside the allowlist throws a 403 error. If left blank, all IP addresses can invoke the webhook trigger URL.
 * **No Response Body**: Enable this to prevent n8n sending a body with the response.
-* **OAuth2 Client**: How n8n handles a request without a bearer token when **Authentication** is **n8n User Auth (OAuth2)**. **Auto-Detect** (default) redirects browser navigations through the n8n sign-in page and requires a bearer token from everything else. **Bearer Token Only** always requires a bearer token and never redirects. **Browser (Virtual Client)** always redirects GET requests without a bearer token through the n8n sign-in page. Only GET requests can be redirected. Webhook nodes with a version below 2.2 keep the **Bearer Token Only** behavior until you set this option.
+* **OAuth2 Client**: How n8n handles a request without a bearer token when **Authentication** is **n8n User Auth (OAuth2)**. **Auto-Detect** (default) redirects browser navigations through the n8n sign-in page and requires a bearer token from everything else. **Bearer Token Only** always requires a bearer token and never redirects. **Browser (Virtual Client)** always redirects GET requests without a bearer token through the n8n sign-in page. Only GET requests can be redirected. From node version 2.2, **Auto-Detect** applies when you don't set this option. Earlier node versions behave like **Bearer Token Only** until you set it.
 * **Only Run If**: An expression evaluated against the incoming request. The workflow only runs if the expression returns `true`. Use `$json` to access the request as `{ body, headers, params, query }`. For example, `{{ $json.body.campaign_id === 'user-research-invite' }}`. Requests that don't match receive a 200 response without creating an execution. If the expression fails to evaluate, n8n logs a warning and lets the request through rather than blocking it. This runs after IP allowlist and authentication checks, and applies to both test and production webhook URLs.
 * **Raw Body**: Specify that the Webhook node will receive data in a raw format, such as JSON or XML.
+* **Response Code**: Customize the [HTTP response code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) that the Webhook node returns upon successful execution. Select from common response codes or create a custom code. From node version 2. Earlier node versions show **Response Code** as a main parameter.
 * **Response Content-Type**: Choose the format for the webhook body.
 * **Response Data**: Send custom data with the response.
 * **Response Headers**: Send extra headers in the Webhook response. Refer to [MDN Web Docs | Response header](https://developer.mozilla.org/en-US/docs/Glossary/Response_header) to learn more about response headers.
 * **Property Name**: by default, n8n returns all available data. You can choose to return a specific JSON key, so that n8n returns the value.
 
-| Option                 | Required node configuration                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------- |
-| Allowed Origins (CORS) | Any                                                                                   |
-| Binary Property        | <p>Either:<br>HTTP Method > POST<br>HTTP Method > PATCH<br>HTTP Method > PUT</p>      |
-| Ignore Bots            | Any                                                                                   |
-| IP(s) Allowlist        | Any                                                                                   |
-| Only Run If           | Any                                                                                   |
-| Property Name          | <p>Both:<br>Respond > When Last Node Finishes<br>Response Data > First Entry JSON</p> |
-| No Response Body       | Respond > Immediately                                                                 |
-| OAuth2 Client          | Authentication > n8n User Auth (OAuth2)                                               |
-| Raw Body               | Any                                                                                   |
-| Response Code          | Any except Respond > Using 'Respond to Webhook' Node                                  |
-| Response Content-Type  | <p>Both:<br>Respond > When Last Node Finishes<br>Response Data > First Entry JSON</p> |
-| Response Data          | Respond > Immediately                                                                 |
-| Response Headers       | Any                                                                                   |
+| Option | Required node configuration |
+| --- | --- |
+| Allowed Origins (CORS) | Any |
+| Field Name for Binary Data | Any |
+| Ignore Bots | Any |
+| IP(s) Allowlist | Any |
+| Only Run If | Any |
+| Property Name | <p>Both:<br>Respond > When Last Node Finishes<br>Response Data > First Entry JSON</p> |
+| No Response Body | Respond > Immediately |
+| OAuth2 Client | Authentication > n8n User Auth (OAuth2) |
+| Raw Body | Any |
+| Response Code | Any except Respond > Using 'Respond to Webhook' Node |
+| Response Content-Type | <p>Both:<br>Respond > When Last Node Finishes<br>Response Data > First Entry JSON</p> |
+| Response Data | Respond > Immediately |
+| Response Headers | Any |
 
 ## How n8n secures HTML responses <a href="#how-n8n-secures-html-responses" id="how-n8n-secures-html-responses"></a>
 
@@ -205,7 +243,7 @@ This has the following implications:
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 
-[Browse n8n-nodes-base.webhook integration templates](https://n8n.io/integrations/webhook) or [search all templates](https://n8n.io/workflows/)
+[Browse n8n-nodes-base.webhook integration templates](https://n8n.io/integrations/webhook) or [search all templates](https://n8n.io/workflows/).
 
 ## FAQ
 
@@ -224,3 +262,62 @@ Require authentication in [Supported authentication methods](#supported-authenti
 ## Common issues <a href="#common-issues" id="common-issues"></a>
 
 For common questions or issues and suggested solutions, refer to [Common issues](common-issues.md).
+
+## Version history
+
+Newest node version first. Each entry lists only what changed from the previous node version.
+
+### Node version 2.2
+
+Available from n8n 2.42.0. Default for new nodes.
+
+* **Default changed**: with **Authentication** set to **n8n User Auth (OAuth2)** and **OAuth2 Client** not set, a browser GET request without a bearer token goes to the n8n sign-in page, then back to the webhook. Earlier node versions answer it with a 401 response.
+
+**Upgrade from 2.1**: if you use **n8n User Auth (OAuth2)** and want to keep the 401 response, set **OAuth2 Client** to **Bearer Token Only**.
+
+### Node version 2.1
+
+Available from n8n 1.102.0. Default for new nodes from n8n 1.105.0.
+
+* **Added**: **Streaming response** in **Respond**, to stream data back to the caller while the workflow runs.
+
+### Node version 2
+
+Available from n8n 1.36.0.
+
+* **Breaking**: **Response Code** moves into **Options**, so a code you set in node version 1.1 doesn't carry over.
+* **Behavior changed**: the workflow stops with an error if **Respond** doesn't match the Respond to Webhook nodes in the workflow. Earlier node versions ignore the mismatch.
+* **Renamed**: **Response Code** is now **Options** > **Response Code**, with a list of common codes and a custom code.
+
+**Upgrade from 1.1**: set **Response Code** again in **Options** if you don't use 200. If a Respond to Webhook node follows the Webhook node, set **Respond** to **Using 'Respond to Webhook' Node**, or remove that node.
+
+#### Parameter changes in node version 2
+
+| Node version 1.1 | Node version 2 and later |
+| --- | --- |
+| **Response Code** | **Options** > **Response Code** |
+
+### Node version 1.1
+
+Available from n8n 1.21.0.
+
+* **Behavior changed**: when n8n can't parse a request body, for example an image or a PDF, the node stores it as binary data. Node version 1 needs the **Binary File** option for this.
+* **Behavior changed**: the node always reads JSON and text bodies as data. Node version 1 with **Binary File** on stores every body, also JSON, as binary data.
+* **Behavior changed**: for a multipart form, the node names the files with **Field Name for Binary Data** plus a number, for example `data0`. Node version 1 without **Binary File** uses the form field names.
+* **Removed**: **Binary File**.
+* **Renamed**: **Put Output File in Field** becomes **Field Name for Binary Data**, and it applies to every HTTP method.
+
+### Node version 1
+
+Available from n8n 0.2.0.
+
+* **Initial**: the first node version.
+
+### Changes without a new node version
+
+These changes apply to every node version:
+
+* **Added** from n8n 2.42.0: the **OAuth2 Client** option.
+* **Authentication changed** from n8n 2.34.0: **n8n User Auth (OAuth2)** in **Authentication**.
+* **Added** from n8n 2.28.0: the **Only Run If** option.
+* **Added** from n8n 1.36.0: the **IP(s) Allowlist** option.

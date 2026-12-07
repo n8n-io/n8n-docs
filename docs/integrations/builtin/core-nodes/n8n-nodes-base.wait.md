@@ -35,7 +35,31 @@ layout:
 
 Use the Wait node pause your workflow's execution. When the workflow pauses it offloads the execution data to the database. When the resume condition is met, the workflow reloads the data and the execution continues.
 
+## Node versions
+
+This page describes **node version 1.1**, the default for new Wait nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [1.1](#node-version-1.1) | Default | n8n 1.32.0 | Behavior changed, Default changed, Removed | Waits 5 seconds by default. Receives files on webhook resume automatically. |
+| [1](#node-version-1) | Supported | n8n 0.135.0 | Initial | First node version. |
+
+Status values:
+
+* **Default**: new nodes get this version. Use it unless you have a reason not to.
+* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
+* **Removed**: the node version no longer exists in current n8n releases.
+
+### Choose a node version
+
+* **New workflows**: use node version 1.1.
+* **Existing workflows on node version 1**: upgrade to 1.1. There are no **Security** or **Breaking** entries. If you never set **Wait Amount** and **Wait Unit**, check them after you switch, because the defaults change from 1 hour to 5 seconds.
+* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
+
 ## Operations <a href="#operations" id="operations"></a>
+
+These parameters apply to node version 1.1.
 
 The Wait node can **Resume** on the following conditions:
 
@@ -52,12 +76,14 @@ Wait for a certain amount of time.
 
 This parameter includes two more fields:
 
-* **Wait Amount**: Enter the amount of time to wait.
-* **Wait Unit**: Select the unit of measure for the **Wait Amount**. Choose from:
+* **Wait Amount**: Enter the amount of time to wait. The default is 5.
+* **Wait Unit**: Select the unit of measure for the **Wait Amount**. The default is **Seconds**. Choose from:
   * **Seconds**
   * **Minutes**
   * **Hours**
   * **Days**
+
+From node version 1.1, a new node waits 5 seconds. Node version 1 defaults to 1 hour.
 
 Refer to [Time-based operations](n8n-nodes-base.wait.md#time-based-operations) for more detail on how these intervals work and the timezone used.
 
@@ -126,9 +152,9 @@ Set whether the workflow will automatically resume execution after a specific li
 
 #### On Webhook Call options <a href="#on-webhook-call-options" id="on-webhook-call-options"></a>
 
-* **Binary Property**: Enter the name of the binary property to write the data of the received file to. This option's only relevant if binary data is received.
+* **Field Name for Binary Data**: Enter the name of the binary property to write the data of the received file to. This option's only relevant if binary data is received. From node version 1.1, the node receives files without extra settings.
 * **Ignore Bots**: Set whether to ignore requests from bots like link previewers and web crawlers (turned on) or not (turned off).
-* **IP(s) Whitelist**: Enter IP addresses here to limit who (or what) can invoke the webhook URL. Enter a comma-separated list of allowed IP addresses. Access from IPs outside the whitelist throws a 403 error. If left blank, all IP addresses can invoke the webhook URL.
+* **IP(s) Allowlist**: Enter IP addresses here to limit who (or what) can invoke the webhook URL. Enter a comma-separated list of allowed IP addresses. Access from IPs outside the allowlist throws a 403 error. If left blank, all IP addresses can invoke the webhook URL.
 * **No Response Body**: Set whether n8n should send a body in the response (turned off) or prevent n8n from sending a body in the response (turned on).
 * **Raw Body**: Set whether to return the body in a raw format like JSON or XML (turned on) or not (turned off).
 * **Response Data**: Enter any custom data you want to send in the response.
@@ -198,7 +224,7 @@ If turned on, also set:
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 
-[Browse Wait integration templates](https://n8n.io/integrations/wait) or [search all templates](https://n8n.io/workflows/)
+[Browse Wait integration templates](https://n8n.io/integrations/wait) or [search all templates](https://n8n.io/workflows/).
 
 ## Time-based operations <a href="#time-based-operations" id="time-based-operations"></a>
 
@@ -206,3 +232,25 @@ For the time-based resume operations, note that:
 
 * For wait times less than 65 seconds, the workflow doesn't offload execution data to the database. Instead, the process continues to run and the execution resumes after the specified interval passes.
 * The n8n server time is always used regardless of the timezone setting. Workflow timezone settings, and any changes made to them, don't affect the Wait node interval or specified time.
+
+## Version history
+
+Newest node version first. Each entry lists only what changed from the previous node version.
+
+### Node version 1.1
+
+Available from n8n 1.32.0. Default for new nodes.
+
+* **Default changed**: **Wait Amount** defaults to 5 and **Wait Unit** to **Seconds**. Node version 1 defaults to 1 hour.
+* **Behavior changed**: with **Resume** set to **On Webhook Call**, when n8n can't parse the request body, for example an image or a PDF, the node stores it as binary data. Node version 1 needs the **Binary File** option for this.
+* **Behavior changed**: with **Resume** set to **On Webhook Call**, the node reads a text body as data. Node version 1 with **Binary File** on stores it as binary data.
+* **Removed**: the **Binary File** option.
+* **Renamed**: **Put Output File in Field** becomes **Field Name for Binary Data**, for every HTTP method.
+
+**Upgrade from 1**: if you kept the default wait time of 1 hour without setting it, set **Wait Amount** to 1 and **Wait Unit** to **Hours** after you switch.
+
+### Node version 1
+
+Available from n8n 0.135.0.
+
+* **Initial**: the first node version.

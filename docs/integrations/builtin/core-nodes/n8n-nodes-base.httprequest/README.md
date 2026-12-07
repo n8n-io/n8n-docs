@@ -18,9 +18,9 @@ layout:
 
 # HTTP Request node <a href="#http-request-node" id="http-request-node"></a>
 
-The HTTP Request node is one of the most versatile nodes in n8n. It allows you to make HTTP requests to query data from any app or service with a REST API. You can use the HTTP Request node as a regular node or attached to an [AI agent](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) to use as a [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/understand-ai-components/how-tools-work){ data-preview }.
+The HTTP Request node calls any REST API, so you can query data from an app or service that doesn't have a dedicated n8n node.
 
-When using this node, you're creating a REST API call. You need some understanding of basic API terminology and concepts.
+You can use the HTTP Request node as a regular node or attached to an [AI agent](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) to use as a [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/understand-ai-components/how-tools-work). When using this node, you're creating a REST API call. You need some understanding of basic API terminology and concepts.
 
 You can create an HTTP request two ways: configure the [node parameters](#node-parameters) or [import a curl command](#import-curl-command).
 
@@ -30,19 +30,51 @@ You can create an HTTP request two ways: configure the [node parameters](#node-p
 Refer to [HTTP Request credentials](../../credentials/httprequest.md) for guidance on setting up authentication.
 {% endhint %}
 
+## Node versions
+
+This page describes **node version 4.5**, the default for new HTTP Request nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [4.5](version-history.md#node-version-4.5) | Default | n8n 2.33.0 | Output changed | With **On Error** set to continue, error items include the response body. |
+| [4.4](version-history.md#node-version-4.4) | Supported | n8n 2.5.0 | Security, Default changed | Credentials aren't sent when a redirect goes to another domain. |
+| [4.3](version-history.md#node-version-4.3) | Supported | n8n 1.117.0 | Behavior changed | A repeated query parameter, header, or form field name keeps every value. |
+| [4.2](version-history.md#node-version-4.2) | Supported | n8n 1.37.0 | Behavior changed | Form-Data bodies keep fields that share a name. |
+| [4.1](version-history.md#node-version-4.1) | Supported | n8n 0.228.0 | Behavior changed | With redirects turned off, non-GET requests don't follow redirects. |
+| [4](version-history.md#node-version-4) | Supported | n8n 0.223.0 | Default changed, Behavior changed | The node follows redirects by default. JSON body field names support dot notation. |
+| [3](version-history.md#node-version-3) | Supported | n8n 0.196.0 | Breaking, Added | Redesigned parameters. Adds cURL import. |
+| [2](version-history.md#node-version-2) | Supported | n8n 0.178.0 | Breaking, Authentication changed | Reuse credentials from other n8n integrations. |
+| [1](version-history.md#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
+
+Status values:
+
+* **Default**: new nodes get this version. Use it unless you have a reason not to.
+* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
+* **Removed**: the node version no longer exists in current n8n releases.
+
+### Choose a node version
+
+* **New workflows**: use node version 4.5.
+* **Existing workflows on node version 3 to 4.4**: upgrade to 4.5. Node version 4.4 has a **Security** change: the node stops sending credentials when a redirect goes to another domain. Also check the **Behavior changed** entries between your node version and 4.5, because they can change the request the node sends.
+* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. It renames, moves, or removes most parameters, so check every setting after you switch. Refer to [Parameter changes in node version 3](version-history.md#parameter-changes-in-node-version-3).
+* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
+
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
+
+These parameters apply to node version 4.5. Where a parameter or behavior only exists from a certain node version, its description says so.
 
 ### Method <a href="#method" id="method"></a>
 
 Select the method to use for the request:
 
-- DELETE
-- GET
-- HEAD
-- OPTIONS
-- PATCH
-- POST
-- PUT
+* DELETE
+* GET
+* HEAD
+* OPTIONS
+* PATCH
+* POST
+* PUT
 
 To use WebDAV methods, select **Add Option**, then turn on [**Enable WebDAV Methods**](#enable-webdav-methods). It adds these methods to **Method**:
 
@@ -59,6 +91,8 @@ To use WebDAV methods, select **Add Option**, then turn on [**Enable WebDAV Meth
 The SEARCH method is available from n8n 2.50.0 and n8n 3.4.0.
 {% endhint %}
 
+Earlier node versions call this parameter **Request Method**.
+
 ### URL <a href="#url" id="url"></a>
 
 Enter the endpoint you want to use.
@@ -67,13 +101,15 @@ Enter the endpoint you want to use.
 
 n8n recommends using the **Predefined Credential Type** option when it's available. It offers an easier way to set up and manage credentials, compared to configuring generic credentials.
 
+From node version 2, **Authentication** offers **Predefined Credential Type** and **Generic Credential Type**. Node version 1 lists each authentication method as its own option.
+
 #### Predefined credentials <a href="#predefined-credentials" id="predefined-credentials"></a>
 
 Credentials for integrations supported by n8n, including both built-in and community nodes. Use **Predefined Credential Type** for custom operations without extra setup. Refer to [Custom API operations](../../custom-api-actions-for-existing-nodes.md) for more information.
 
 #### Generic credentials <a href="#generic-credentials" id="generic-credentials"></a>
 
-Credentials for integrations not supported by n8n. You'll need to manually configure the authentication process, including specifying the required API endpoints, necessary parameters, and the authentication method. 
+Credentials for integrations not supported by n8n. You'll need to manually configure the authentication process, including specifying the required API endpoints, necessary parameters, and the authentication method.
 
 You can select one of the following methods:
 
@@ -88,6 +124,10 @@ You can select one of the following methods:
 
 Refer to [HTTP request credentials](../../credentials/httprequest.md) for more information on setting up each credential type.
 
+### SSL Certificates
+
+Turn on to send client SSL certificates with the request. Select or create the certificates in **SSL Certificate**, an SSL Certificates credential.
+
 ### Send Query Parameters <a href="#send-query-parameters" id="send-query-parameters"></a>
 
 Query parameters act as filters on HTTP requests. If the API you're interacting with supports them and the request you're making needs a filter, turn this option on.
@@ -96,6 +136,8 @@ Query parameters act as filters on HTTP requests. If the API you're interacting 
 
 * **Using Fields Below**: Enter **Name**/**Value** pairs of **Query Parameters**. To enter more query parameter name/value pairs, select **Add Parameter**. The name is the name of the field you're filtering on, and the value is the filter value.
 * **Using JSON**: Enter **JSON** to define your query parameters.
+
+From node version 4.3, if you enter the same name more than once in **Using Fields Below**, the node sends all the values as an array. Use the [Array Format in Query Parameters](#array-format-in-query-parameters) option to choose how the node writes the array in the URL.
 
 Refer to your service's API documentation for detailed guidance.
 
@@ -108,6 +150,8 @@ Use this parameter to send headers with your request. Headers contain metadata o
 * **Using Fields Below**: Enter **Name**/**Value** pairs of **Header Parameters**. To enter more header parameter name/value pairs, select **Add Parameter**. The name is the header you wish to set, and the value is the value you want to pass for that header.
 * **Using JSON**: Enter **JSON** to define your header parameters.
 
+From node version 4.3, if you enter the same header name more than once in **Using Fields Below**, the node keeps all the values.
+
 Refer to your service's API documentation for detailed guidance.
 
 ### Send Body <a href="#send-body" id="send-body"></a>
@@ -116,9 +160,7 @@ If you need to send a body with your API request, turn this option on.
 
 Then select the **Body Content Type** that best matches the format for the body content you wish to send.
 
-
 #### Form URLencoded <a href="#form-urlencoded" id="form-urlencoded"></a>
-
 
 Use this option to send your body as `application/x-www-form-urlencoded`.
 
@@ -126,6 +168,8 @@ Use this option to send your body as `application/x-www-form-urlencoded`.
 
 * **Using Fields Below**: Enter **Name**/**Value** pairs of **Body Parameters**. To enter more body parameter name/value pairs, select **Add Parameter**. The name should be the form field name, and the value is what you wish to set that field to.
 * **Using Single Field**: Enter your name/value pairs in a single **Body** parameter with format `fieldname1=value1&fieldname2=value2`.
+
+From node version 4.3, if you enter the same field name more than once in **Using Fields Below**, the node sends all the values.
 
 Refer to your service's API documentation for detailed guidance.
 
@@ -142,6 +186,8 @@ Configure your **Body Parameters** by selecting the **Parameter Type**:
 
 Select **Add Parameter** to enter more parameters.
 
+From node version 4.2, the node sends every field, also when two fields share a name.
+
 Refer to your service's API documentation for detailed guidance.
 
 #### JSON <a href="#json" id="json"></a>
@@ -152,6 +198,8 @@ Use this option to send your body as JSON.
 
 * **Using Fields Below**: Enter **Name**/**Value** pairs of **Body Parameters**. To enter more body parameter name/value pairs, select **Add Parameter**.
 * **Using JSON**: Enter **JSON** to define your body.
+
+From node version 4, a field name with dots in **Using Fields Below** creates a nested object. For example, the name `user.name` with the value `Ana` sends `{"user": {"name": "Ana"}}`.
 
 Refer to your service's API documentation for detailed guidance.
 
@@ -215,7 +263,15 @@ Choose whether to lowercase header names (turned on, default) or not (turned off
 
 ### Redirects <a href="#redirects" id="redirects"></a>
 
-Choose whether to follow redirects (turned on by default) or not (turned off). If turned on, enter the maximum number of redirects the request should follow in **Max Redirects**.
+Choose whether to follow redirects or not. If turned on, enter the maximum number of redirects the request should follow in **Max Redirects**.
+
+From node version 4, the node follows redirects by default. From node version 4.1, requests that don't use GET don't follow redirects when you turn this option off.
+
+### Send Credentials on Cross-Origin Redirect
+
+Choose whether to send credentials, like the `Authorization` header, when a redirect points to a different domain.
+
+From node version 4.4, the node doesn't send credentials to another domain unless you turn this option on.
 
 ### Response <a href="#response" id="response"></a>
 
@@ -238,13 +294,14 @@ Use this option to paginate results, useful for handling query results that are 
 
 Some options for pagination require knowledge of the data returned by the API you're using. Before setting up pagination, either check the API documentation, or do an API call without pagination, to see the data it returns.
 {% endhint %}
+
 <details>
 
 <summary>Understand pagination</summary>
 
 Pagination means splitting a large set of data into multiple pages. The amount of data on each page depends on the limit you set.
 
-For example, you make an API call to an endpoint called `/users`. The API wants to send back information on 300 users, but this is too much data for the API to send in one response. 
+For example, you make an API call to an endpoint called `/users`. The API wants to send back information on 300 users, but this is too much data for the API to send in one response.
 
 If the API supports pagination, you can incrementally fetch the data. To do this, you call `/users` with a pagination limit, and a page number or URL to tell the API which page to send. In this example, say you use a limit of 10, and start from page 0. The API sends the first 10 users in its response. You then call the API again, increasing the page number by 1, to get the next 10 results.
 
@@ -277,9 +334,15 @@ Use this option to set how long the node should wait for the server to send resp
 
 Enter the **Timeout** time to wait in milliseconds.
 
+## Error output
+
+When **On Error** in the node **Settings** is set to **Continue** or **Continue (using error output)**, the node returns an item for each failed request instead of stopping the workflow. The item has an `error` field.
+
+From node version 4.5, the item also has a `details` object with the error `message`, the `httpCode`, and the response `body`. If the response body is JSON, `body` is an object, so you can read its fields in later nodes.
+
 ## Tool-only options <a href="#tool-only-options" id="tool-only-options"></a>
 
-The following options are only available when attached to an [AI agent](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) as a [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/understand-ai-components/how-tools-work){ data-preview }.
+The following options are only available when attached to an [AI agent](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) as a [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/understand-ai-components/how-tools-work). Node versions 3 to 4.5 work as a tool.
 
 ### Optimize Response <a href="#optimize-response" id="optimize-response"></a>
 
@@ -287,7 +350,7 @@ Whether to optimize the tool response to reduce the amount of data passed to the
 
 When optimizing responses, you select an expected response type, which determines other options you can configure. The supported response types are:
 
-#### JSON <a href="#json" id="json"></a>
+#### JSON response
 
 When expecting a **JSON** response, you can configure which parts of the JSON data to use as a response with the following choices:
 
@@ -299,7 +362,7 @@ When expecting a **JSON** response, you can configure which parts of the JSON da
 	* **Exclude**: Include all fields *except* the fields specified below.
 		* **Fields**: A comma-separated list of fields to exclude from the response. You can use dot notation to specify nested fields. You can drag fields from the Input panel to add them to the field list.
 
-#### HTML <a href="#html" id="html"></a>
+#### HTML response
 
 When expecting **HTML**, you can identify the part of an HTML document relevant to the LLM and optimize the response with the following options:
 
@@ -309,7 +372,7 @@ When expecting **HTML**, you can identify the part of an HTML document relevant 
 * **Truncate Response**: Whether to limit the response size to save tokens.
 	* **Max Response Characters**: The maximum number of characters to include in the HTML response. The default value is 1000.
 
-#### Text <a href="#text" id="text"></a>
+#### Text response
 
 When expecting a generic **Text** response, you can optimize the results with the following options:
 
@@ -322,7 +385,7 @@ When expecting a generic **Text** response, you can optimize the results with th
 
 You can use curl to call REST APIs. If the API documentation of the service you want to use provides curl examples, you can copy them out of the documentation and into n8n to configure the HTTP Request node.
 
-Import a curl command:
+From node version 3, you can import a curl command:
 
 {% hint style="info" %}
 **Import format**
@@ -336,8 +399,7 @@ This option always imports any parameter values as strings. To keep numbers and 
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 
-
-[Browse HTTP Request integration templates](https://n8n.io/integrations/http-request) or [search all templates](https://n8n.io/workflows/)
+[Browse HTTP Request integration templates](https://n8n.io/integrations/http-request) or [search all templates](https://n8n.io/workflows/).
 
 ## FAQ
 
@@ -356,3 +418,7 @@ Turn on the [Pagination](#pagination) option. Set a **Pagination Mode** to updat
 ## Common issues <a href="#common-issues" id="common-issues"></a>
 
 For common questions or issues and suggested solutions, refer to [Common Issues](common-issues.md).
+
+## Version history
+
+The version history for each node version is on its own page: [HTTP Request node version history](version-history.md).

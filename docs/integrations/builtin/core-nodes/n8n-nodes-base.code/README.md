@@ -27,8 +27,82 @@ layout:
 
 The Code node lets you run your own JavaScript or Python inside a workflow, so you can transform data or add logic the built-in nodes don't cover.
 
+## Node versions
+
+This page describes **node version 2**, the default for new Code nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [2](#node-version-2) | Default | n8n 0.228.0 | Added | Adds **Language**, so you can write Python as well as JavaScript. |
+| [1](#node-version-1) | Supported | n8n 0.198.0 | Initial | JavaScript only. |
+
+Status values:
+
+* **Default**: new nodes get this version. Use it unless you have a reason not to.
+* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
+* **Removed**: the node version no longer exists in current n8n releases.
+
+### Choose a node version
+
+* **New workflows**: use node version 2.
+* **Existing workflows on node version 1**: your JavaScript code works the same in node version 2. Switch if you want to use Python. Node version 2 has no **Security** or **Breaking** changes.
+* **Existing workflows with Python code**: the Python options changed in n8n releases without a new node version. Check [Changes without a new node version](#changes-without-a-new-node-version) before you update n8n.
+* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
+
+## Node parameters
+
+These parameters apply to node version 2.
+
+### Mode
+
+* **Run Once for All Items**: the default. The code runs once, no matter how many input items there are.
+* **Run Once for Each Item**: the code runs once for every input item.
+
+### Language
+
+From node version 2, choose **JavaScript** or **Python**. Node version 1 always runs JavaScript.
+
+Python runs on the native Python task runner. It needs a running Python task runner, and it doesn't run if your instance sets `N8N_PYTHON_ENABLED` to `false`.
+
+### JavaScript or Python
+
+Enter the code to run. The editor matches the **Language** you chose.
+
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/A6AUEJWQnhjgrypgRNwY/" %}
+
+## Templates and examples
+
+[Browse Code integration templates](https://n8n.io/integrations/code/) or [search all templates](https://n8n.io/workflows/).
 
 ## Common issues <a href="#common-issues" id="common-issues"></a>
 
 For common questions or issues and suggested solutions, refer to [Common Issues](common-issues.md).
+
+## Version history
+
+Newest node version first. Each entry lists only what changed from the previous node version.
+
+### Node version 2
+
+Available from n8n 0.228.0. Default for new nodes from n8n 1.0.0.
+
+* **Added**: **Language**, with **JavaScript** and **Python**. Node version 1 has no language choice and always runs JavaScript.
+
+**Upgrade from 1**: your **Mode** and JavaScript code carry over. **Language** is set to **JavaScript**.
+
+### Node version 1
+
+Available from n8n 0.198.0.
+
+* **Initial**: the first node version. It replaced the Function and Function Item nodes.
+
+### Changes without a new node version
+
+These changes apply to node version 2, because they didn't need a new node version:
+
+* **Added** from n8n 0.228.0: **Python (Beta)**, which ran Python in the browser-based Pyodide runtime.
+* **Added** from n8n 1.111.0: **Python (Native) (Beta)**, which runs Python on a native Python task runner.
+* **Behavior changed** from n8n 2.0.0: the native option is called **Python (Native)**. When the native Python runner is on, nodes set to **Python (Beta)** also run on the native runner.
+* **Removed** from n8n 2.3.0: **Python (Beta)** and Pyodide. The list has one **Python** option, which runs on the native runner. In n8n 2.3.0, a node saved with **Python (Beta)** fails with the error `Could not get parameter`.
+* **Behavior changed** from n8n 2.5.0: a node saved with **Python (Beta)** runs on the native Python runner. Native Python doesn't support every Pyodide feature, so check the code of these nodes. Refer to [Python (Native)](#python-native) for the differences.

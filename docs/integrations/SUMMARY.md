@@ -41,6 +41,7 @@
     * [HTML](builtin/core-nodes/n8n-nodes-base.html.md)
     * [HTTP Request](builtin/core-nodes/n8n-nodes-base.httprequest/README.md)
       * [Common Issues](builtin/core-nodes/n8n-nodes-base.httprequest/common-issues.md)
+      * [Version history](builtin/core-nodes/n8n-nodes-base.httprequest/version-history.md)
     * [If](builtin/core-nodes/n8n-nodes-base.if.md)
     * [JWT](builtin/core-nodes/n8n-nodes-base.jwt.md)
     * [LDAP](builtin/core-nodes/n8n-nodes-base.ldap.md)

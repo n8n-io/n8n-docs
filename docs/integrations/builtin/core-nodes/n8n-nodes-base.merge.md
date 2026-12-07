@@ -20,21 +20,43 @@ layout:
 
 Use the Merge node to combine data from multiple streams, once data of all streams is available.
 
-{% hint style="info" %}
-**Feature availability**
+## Node versions
 
-The Merge node was overhauled in n8n 0.194.0. This document reflects the latest version of the node. Documentation for older versions of n8n is available in the [pre-overhaul Merge node docs](https://github.com/n8n-io/n8n-docs/blob/4ff688642cc9ee7ca7d00987847bf4e4515da59d/docs/integrations/builtin/core-nodes/n8n-nodes-base.merge.md).
+This page describes **node version 3.2**, the default for new Merge nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
 
-Using the Merge node with more than two inputs, and the **Mode > SQL Query** feature, are both available from n8n 1.49.0. Older versions only support up to two inputs and don't include **Mode > SQL Query**. If you're running an older version and want to combine multiple inputs, use the [Code node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code/).
-{% endhint %}
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [3.2](#node-version-3.2) | Default | n8n 1.95.0 | Added, Default changed | A SQL query with no rows outputs no items by default. |
+| [3.1](#node-version-3.1) | Supported | n8n 1.84.0 | Behavior changed | SELECT queries link each output item to its input items. |
+| [3](#node-version-3) | Supported | n8n 1.49.0 | Renamed, Added, Connections changed | Up to 10 inputs and a **SQL Query** mode. |
+| [2.1](#node-version-2.1) | Supported | n8n 0.227.0 | Behavior changed | A missing match field no longer stops the node. |
+| [2](#node-version-2) | Supported | n8n 0.194.0 | Breaking, Added, Removed | New modes: **Append**, **Combine**, and **Choose Branch**. |
+| [1](#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
+
+Status values:
+
+* **Default**: new nodes get this version. Use it unless you have a reason not to.
+* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
+* **Removed**: the node version no longer exists in current n8n releases.
+
+### Choose a node version
+
+* **New workflows**: use node version 3.2.
+* **Existing workflows on node version 3 or 3.1**: upgrade to 3.2. There are no **Security** or **Breaking** entries on the way. If you use **SQL Query** and a later node expects `{ "success": true }` when the query returns no rows, set **Empty Query Result** to **Success**.
+* **Existing workflows on node version 2 or 2.1**: node version 3 renames some settings. Check **Combine By** and **Choose Branch** after you switch. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
+* **Existing workflows on node version 1**: node version 2 has a **Breaking** change. Rebuild the node with the new modes. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
+* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
 
-You can specify how the Merge node should combine data from different data streams by choosing a **Mode**: 
+These parameters apply to node version 3.2. Where a parameter or behavior only exists from a certain node version, its description says so.
+
+You can specify how the Merge node should combine data from different data streams by choosing a **Mode**:
 
 ### Append <a href="#append" id="append"></a>
 
-Keep data from all inputs. Choose a **Number of Inputs** to output items of each input, one after another. The node waits for the execution of all connected inputs. 
+Keep data from all inputs. Choose a **Number of Inputs** to output items of each input, one after another. The node waits for the execution of all connected inputs. From node version 3, you can have up to 10 inputs. Earlier node versions have two.
 
 <figure>
 <img src="../../.gitbook/assets/append-diagram.png" alt="">
@@ -47,7 +69,7 @@ Combine data from two inputs. Select an option in **Combine By** to determine ho
 
 #### Matching Fields <a href="#matching-fields" id="matching-fields"></a>
 
-Compare items by field values. Enter the fields you want to compare in **Fields to Match**. 
+Compare items by field values. Enter the fields you want to compare in **Fields to Match**. If the fields have different names in each input, turn on **Fields To Match Have Different Names** and enter the field for each input.
 
 n8n's default behavior is to keep matching items. You can change this using the **Output Type** setting:
 
@@ -62,7 +84,6 @@ n8n's default behavior is to keep matching items. You can change this using the 
 <figcaption>Combine by Matching Fields mode inputs and output</figcaption>
 </figure>
 
-
 #### Position <a href="#position" id="position"></a>
 
 Combine items based on their order. The item at index 0 in Input 1 merges with the item at index 0 in Input 2, and so on.
@@ -71,7 +92,6 @@ Combine items based on their order. The item at index 0 in Input 1 merges with t
 <img src="../../.gitbook/assets/merge-by-position-diagram.png" alt="">
 <figcaption>Combine by Position mode inputs and output</figcaption>
 </figure>
-
 
 #### All Possible Combinations <a href="#all-possible-combinations" id="all-possible-combinations"></a>
 
@@ -92,22 +112,25 @@ When merging data by **Mode > Combine**, you can set these **Options**:
 * **Multiple Matches**: Choose how n8n handles multiple matches when comparing data streams.
     * **Include All Matches**: Output multiple items if there are multiple matches, one for each match.
     * **Include First Match Only**: Keep the first item per match and discard the remaining multiple matches.
-* **Include Any Unpaired Items**: Choose whether to keep or discard unpaired items when merging by position. The default behavior is to leave out the items without a match. 
+* **Include Any Unpaired Items**: Choose whether to keep or discard unpaired items when merging by position. The default behavior is to leave out the items without a match.
 
-##### Clash Handling <a href="#clash-handling" id="clash-handling"></a>
+#### Clash Handling <a href="#clash-handling" id="clash-handling"></a>
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/VJPiDgC5Bx5FmuGODmCq/" %}
 
 ### SQL Query <a href="#sql-query" id="sql-query"></a>
 
-Write a custom SQL Query to merge the data. 
+Write a custom SQL Query to merge the data. From node version 3.
 
-Example: 
+Example:
+
 ```sql
 SELECT * FROM input1 LEFT JOIN input2 ON input1.name = input2.id
 ```
 
-Data from previous nodes are available as tables and you can use them in the SQL query as input1, input2, input3, and so on, based on their order. Refer to [AlaSQL GitHub page](https://github.com/alasql/alasql/wiki/Supported-SQL-statements) for a full list of supported SQL statements. 
+Data from previous nodes are available as tables and you can use them in the SQL query as input1, input2, input3, and so on, based on their order. Refer to [AlaSQL GitHub page](https://github.com/alasql/alasql/wiki/Supported-SQL-statements) for a full list of supported SQL statements.
+
+From node version 3.1, the output items of a query that starts with `SELECT` link back to the input items they came from. This lets later nodes reference the matching input data.
 
 #### Use query parameters <a href="#use-query-parameters" id="use-query-parameters"></a>
 
@@ -142,31 +165,25 @@ Then in **Query Parameters**, provide the values to use. You can provide comma-s
 
 #### Handle queries that return no rows
 
-{% hint style="info" %}
-**Feature availability**
-
-The **Empty Query Result** option is available from n8n 1.95.0, on Merge node version 3.2. Merge nodes created before that use an older node version, don't show the option, and always output `{ "success": true }` when the query returns no rows. To use the option, add a new Merge node, then copy over your query and options.
-{% endhint %}
-
 Use **Options > Empty Query Result** to choose what the node outputs when the query runs without errors but returns no rows:
 
 * **Empty Result** (default): the node outputs no items.
 * **Success**: the node outputs a single item, `{ "success": true }`.
 
+From node version 3.2. Earlier node versions always output `{ "success": true }` when the query returns no rows.
+
 ### Choose Branch <a href="#choose-branch" id="choose-branch"></a>
 
-Choose which input to keep. This option always waits until the data from both inputs is available. You can choose to **Output**:
+Choose which input to keep. This option always waits until the data from all inputs is available. You can choose to **Output**:
 
-* The **Input 1 Data**
-* The **Input 2 Data**
+* **Data of Specified Input**: then pick the input in **Use Data of Input**.
 * **A Single, Empty Item**
 
-The node outputs the data from the chosen input, without changing it.
+The node outputs the data from the chosen input, without changing it. From node version 3, you can have up to 10 inputs.
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 
-
-[Browse Merge integration templates](https://n8n.io/integrations/merge) or [search all templates](https://n8n.io/workflows/)
+[Browse Merge integration templates](https://n8n.io/integrations/merge) or [search all templates](https://n8n.io/workflows/).
 
 ## Merging data streams with uneven numbers of items <a href="#merging-data-streams-with-uneven-numbers-of-items" id="merging-data-streams-with-uneven-numbers-of-items"></a>
 
@@ -175,7 +192,6 @@ The items passed into Input 1 of the Merge node will take precedence. For exampl
 ## Branch execution with If and Merge nodes <a href="#branch-execution-with-if-and-merge-nodes" id="branch-execution-with-if-and-merge-nodes"></a>
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/o5sVhTw0cyO5aAAkAVDj/" %}
-
 
 ## Try it out: A step by step example <a href="#try-it-out-a-step-by-step-example" id="try-it-out-a-step-by-step-example"></a>
 
@@ -250,7 +266,6 @@ Your output in table view should look like this:
 |   | en | Hello |
 |   | de | Hallo |
 
-
 #### Combine by Matching Fields <a href="#combine-by-matching-fields" id="combine-by-matching-fields"></a>
 
 You can merge these two data inputs so that each person gets the correct greeting for their language.
@@ -262,13 +277,11 @@ You can merge these two data inputs so that each person gets the correct greetin
 
 Your output in table view should look like this:
 
-
 | **name** | **language** | **greeting** |
 | --- | --- | --- |
 | Stefan | de | Hallo |
 | Jim | en | Hello  |
 | Hans | de | Hallo |
-
 
 #### Combine by Position <a href="#combine-by-position" id="combine-by-position"></a>
 
@@ -281,8 +294,7 @@ Your output in table view should look like this:
 | Stefan | en | Hello |
 | Jim | de | Hallo  |
 
-
-##### Keep unpaired items <a href="#keep-unpaired-items" id="keep-unpaired-items"></a>
+#### Keep unpaired items <a href="#keep-unpaired-items" id="keep-unpaired-items"></a>
 
 If you want to keep all items, select **Add Option** > **Include Any Unpaired Items**, then turn on **Include Any Unpaired Items**.
 
@@ -293,7 +305,6 @@ Your output in table view should look like this:
 | Stefan | en | Hello |
 | Jim | de | Hallo  |
 | Hans | de |  |
-
 
 #### Combine by All Possible Combinations <a href="#combine-by-all-possible-combinations" id="combine-by-all-possible-combinations"></a>
 
@@ -310,3 +321,87 @@ Your output in table view should look like this:
 | Hans | en | Hello |
 | Hans | de | Hallo |
 
+## Version history
+
+Newest node version first. Each entry lists only what changed from the previous node version.
+
+### Node version 3.2
+
+Available from n8n 1.95.0. Default for new nodes.
+
+* **Added**: **Empty Query Result** in the **SQL Query** options.
+* **Default changed**: when a query returns no rows, the node outputs no items. Node versions 3 and 3.1 output one item, `{ "success": true }`.
+
+**Upgrade from 3.1**: if a later node needs the success item, set **Empty Query Result** to **Success**.
+
+### Node version 3.1
+
+Available from n8n 1.84.0.
+
+* **Behavior changed**: in **SQL Query** mode, the output items of a `SELECT` query link back to the input items they came from. In node version 3, each output item links to every input item. A later node with an expression like `$('Node name').item` then fails with the error "Multiple matches found".
+
+### Node version 3
+
+Available from n8n 1.49.0.
+
+* **Renamed**: some settings from node version 2 have new names or places. Refer to the table below.
+* **Added**: **SQL Query** mode.
+* **Connections changed**: **Append**, **Combine by Position**, **SQL Query**, and **Choose Branch** can have up to 10 inputs, set with **Number of Inputs**. Node version 2 has two inputs.
+* **Added**: **Fields To Match Have Different Names**, so you can enter one field name for both inputs.
+
+#### Parameter changes in node version 3
+
+| Node version 2.1 | Node version 3 and later |
+| --- | --- |
+| **Combination Mode**: **Merge By Fields** | **Combine By**: **Matching Fields** |
+| **Combination Mode**: **Merge By Position** | **Combine By**: **Position** |
+| **Combination Mode**: **Multiplex** | **Combine By**: **All Possible Combinations** |
+| **Fields to Match** with **Input 1 Field** and **Input 2 Field** | **Fields to Match**, or **Fields To Match Have Different Names** with **Input 1 Field** and **Input 2 Field** |
+| Choose Branch **Output Type**: **Wait for Both Inputs to Arrive** | Choose Branch **Output Type**: **Wait for All Inputs to Arrive** |
+| Choose Branch **Output**: **Input 1 Data** or **Input 2 Data** | **Output**: **Data of Specified Input**, and **Use Data of Input** |
+
+### Node version 2.1
+
+Available from n8n 0.227.0.
+
+* **Behavior changed**: when you combine by fields and a field in **Fields to Match** isn't in any item of an input, the node keeps running. Node version 2 stops with an error that says the field isn't in any item of that input.
+
+### Node version 2
+
+Available from n8n 0.194.0.
+
+* **Breaking**: n8n redesigned the node. Most node version 1 modes don't exist in node version 2.
+* **Added**: **Combine** mode, with merge by fields, by position, and all possible combinations, and **Choose Branch** mode.
+* **Added**: **Options**, with **Clash Handling**, **Fuzzy Compare**, **Disable Dot Notation**, **Multiple Matches**, and **Include Any Unpaired Items**.
+* **Removed**: the modes **Keep Key Matches**, **Merge By Index**, **Merge By Key**, **Multiplex**, **Pass-Through**, **Remove Key Matches**, and **Wait**.
+
+#### Parameter changes in node version 2
+
+| Node version 1 | Node version 2 |
+| --- | --- |
+| **Mode**: **Append** | **Mode**: **Append** |
+| **Mode**: **Merge By Key**, **Keep Key Matches**, or **Remove Key Matches**, with **Property Input 1** and **Property Input 2** | **Mode**: **Combine**, **Combination Mode**: **Merge By Fields**, with **Fields to Match** and **Output Type** |
+| **Mode**: **Merge By Index**, with **Join** | **Mode**: **Combine**, **Combination Mode**: **Merge By Position** |
+| **Mode**: **Multiplex** | **Mode**: **Combine**, **Combination Mode**: **Multiplex** |
+| **Mode**: **Pass-Through**, with **Output Data** | **Mode**: **Choose Branch**, with **Output** |
+| **Mode**: **Wait** | **Mode**: **Choose Branch**, **Output**: **A Single, Empty Item** |
+
+How the old key modes and **Join** values map:
+
+* **Merge By Key** is **Output Type** set to **Enrich Input 1**.
+* **Keep Key Matches** is **Output Type** set to **Keep Matches**, with **Output Data From** set to **Input 1**.
+* **Remove Key Matches** is **Output Type** set to **Keep Non-Matches**, with **Output Data From** set to **Input 1**.
+* **Join** set to **Inner Join** is **Merge By Position**. **Outer Join** is **Merge By Position** with **Include Any Unpaired Items** turned on.
+* **Join** set to **Left Join**, the default in node version 1, has no match in node version 2. It keeps every item of input 1 and drops the extra items of input 2.
+
+The [pre-overhaul Merge node docs](https://github.com/n8n-io/n8n-docs/blob/4ff688642cc9ee7ca7d00987847bf4e4515da59d/docs/integrations/builtin/core-nodes/n8n-nodes-base.merge.md) describe node version 1.
+
+### Node version 1
+
+Available from n8n 0.2.0.
+
+* **Initial**: the first node version.
+
+### Changes without a new node version
+
+* **Added** from n8n 2.31.0: the **Query Parameters** option in **SQL Query** mode, for node versions 3 to 3.2.

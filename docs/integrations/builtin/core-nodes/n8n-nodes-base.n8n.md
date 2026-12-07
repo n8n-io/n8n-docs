@@ -37,13 +37,13 @@ The n8n node calls the n8n public API from a workflow, so you can manage workflo
 
 The node can call the instance it runs on or any other n8n instance you have an API key for.
 
-## How the node maps to the n8n API
+## Operations and parameters
 
-Each operation in the node calls one endpoint of the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api). The node's **Resource** matches the API resource, such as workflows or executions, and the **Operation** matches the endpoint's action. The parameters match the endpoint's path, query, and body parameters.
+Each operation in the node calls one endpoint of the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api). The node takes its names from the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference): the **Resource** is the endpoint group, the **Operation** is the endpoint's summary, and each field is one of the endpoint's parameters, in title case. For example, the `workflowVersionId` parameter is the **Workflow Version ID** field.
 
-For the parameters of each operation and the data it returns, refer to the matching endpoint in the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference).
+Optional parameters are in **Options**. To get every result of a list, turn on **Return All**.
 
-## Which API endpoints the node supports
+## Supported endpoints
 
 n8n aims to cover the stable endpoints of the n8n public API in the node. The node doesn't include endpoints that the API reference marks as not yet stable. These endpoints can still change in ways that break workflows.
 
@@ -65,17 +65,6 @@ Refer to [API authentication](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n
 If you create a scoped API key, give it a scope for each resource and action your workflow uses. Scopes follow the `<resource>:<action>` pattern. For example, a workflow that lists workflows and then publishes them needs `workflow:list` and `workflow:activate`.
 
 If the key is missing a scope, the operation fails with a `403` response. Choose the minimum scopes your workflow needs. For the full list, refer to [API scopes](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/authentication#api-scopes).
-
-## Shared parameters
-
-Some parameters work the same way in every operation that has them:
-
-* **Workflow**: operations that act on one workflow let you select it in three ways:
-  * **From list**: select the workflow from the list of workflows on the instance.
-  * **By URL**: enter the workflow's URL, for example `https://<your-instance-url>/workflow/<workflow-id>`.
-  * **By ID**: enter the workflow's ID.
-* **Return All** and **Limit**: operations that return a list let you choose how many results to get. Turn on **Return All** to get every result. The node requests all pages for you. Turn it off to get the number of results you enter in **Limit**.
-* **JSON fields**: operations that create or update an object, such as a workflow or a credential, take the object as JSON. The JSON follows the request body schema of the matching endpoint in the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference).
 
 {% hint style="warning" %}
 **Custom SSL certificates**

@@ -33,20 +33,54 @@ layout:
 
 # n8n
 
-A node to integrate with n8n itself. This node allows you to consume the [n8n API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api) in your workflows.
+The n8n node calls the n8n public API from a workflow, so you can manage workflows, executions, and other resources on an n8n instance without writing HTTP requests.
 
-Refer to the [n8n REST API documentation](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api) for more information on using the n8n API. Refer to [API endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference) for working with the API endpoints directly.
+The node can call the instance it runs on or any other n8n instance you have an API key for.
 
-{% hint style="info" %}
-**Credentials**
+## How the node maps to the n8n API
 
-Refer to the [API authentication documentation](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/authentication) for authentication information for this node.
-{% endhint %}
+Each operation in the node calls one endpoint of the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api). The node's **Resource** matches the API resource, such as workflows or executions, and the **Operation** matches the endpoint's action. The parameters match the endpoint's path, query, and body parameters.
+
+For the parameters of each operation and the data it returns, refer to the matching endpoint in the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference).
+
+## Which API endpoints the node supports
+
+n8n aims to cover the stable endpoints of the n8n public API in the node. The node doesn't include endpoints that the API reference marks as not yet stable. These endpoints can still change in ways that break workflows.
+
+n8n adds new stable endpoints to the node over time, so the node might not have an operation for every endpoint yet.
+
+If the operation you need isn't in the node, use the [HTTP Request node](n8n-nodes-base.httprequest/README.md) to call the endpoint directly.
+
+## Credentials
+
+The node uses an **n8n API** credential with two fields:
+
+* **API Key**: an API key you create in **Settings** > **n8n API** on the instance you want to call.
+* **Base URL**: the instance's API root, for example `https://<your-subdomain>.app.n8n.cloud/api/v1` on n8n Cloud or `https://<your-instance-url>/api/v1` on a self-hosted instance.
+
+Refer to [API authentication](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/authentication) for how to create and delete API keys.
+
+## API key scopes
+
+If you create a scoped API key, give it a scope for each resource and action your workflow uses. Scopes follow the `<resource>:<action>` pattern. For example, a workflow that lists executions and then retries failed ones needs `execution:list` and `execution:retry`.
+
+If the key is missing a scope, the operation fails with a `403` response. Choose the minimum scopes your workflow needs. For the full list, refer to [API scopes](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/authentication#api-scopes).
+
+## Parameters shared by many operations
+
+Some parameters work the same way in every operation that has them:
+
+* **Workflow**: operations that act on one workflow let you select it in three ways:
+  * **From list**: select the workflow from the list of workflows on the instance.
+  * **By URL**: enter the workflow's URL, for example `https://<your-instance-url>/workflow/<workflow-id>`.
+  * **By ID**: enter the workflow's ID.
+* **Return All** and **Limit**: operations that return a list let you choose how many results to get. Turn on **Return All** to get every result. The node requests all pages for you. Turn it off to get the number of results you enter in **Limit**.
+* **JSON fields**: operations that create or update an object, such as a workflow or a credential, take the object as JSON. The JSON follows the request body schema of the matching endpoint in the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference).
 
 {% hint style="warning" %}
-**SSL**
+**Custom SSL certificates**
 
-This node doesn't support SSL. If your server requires an SSL connection, use the [HTTP Request node](n8n-nodes-base.httprequest/README.md) to call the [n8n API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api). The HTTP Request node has options to [provide the SSL certificate](../credentials/httprequest.md#provide-an-ssl-certificate).
+You can't add a client certificate or a custom certificate authority (CA) to the n8n node. If the instance you call needs either of them, use the [HTTP Request node](n8n-nodes-base.httprequest/README.md) to call the n8n API and [provide the SSL certificate](../credentials/httprequest.md#provide-an-ssl-certificate) there.
 {% endhint %}
 
 {% hint style="info" %}
@@ -54,153 +88,6 @@ This node doesn't support SSL. If your server requires an SSL connection, use th
 
 From n8n 2.47.0, your instance can limit requests to the n8n public API. When the limits are on and your workflow sends too many requests, this node fails with a `429` response. To send fewer requests at a time, add **Batching** in **Request Options**. Refer to [API rate limits](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/rate-limits#calls-from-an-n8n-workflow).
 {% endhint %}
-
-## Operations <a href="#operations" id="operations"></a>
-
-* Audit
-  * [**Generate** a security audit](n8n-nodes-base.n8n.md#generate-audit)
-* Credential
-  * [**Create** a credential](n8n-nodes-base.n8n.md#create-credential)
-  * [**Delete** a credential](n8n-nodes-base.n8n.md#delete-credential)
-  * [**Get Schema**](n8n-nodes-base.n8n.md#get-credential-schema): Use this operation to get credential data schema for type
-* Execution
-  * [**Get** an execution](n8n-nodes-base.n8n.md#get-execution)
-  * [**Get Many** executions](n8n-nodes-base.n8n.md#get-many-executions)
-  * [**Delete** an execution](n8n-nodes-base.n8n.md#delete-execution)
-* Workflow
-  * [**Publish** a workflow](n8n-nodes-base.n8n.md#activate-deactivate-delete-and-get-workflow)
-  * [**Create** a workflow](n8n-nodes-base.n8n.md#create-workflow)
-  * [**Unpublish** a workflow](n8n-nodes-base.n8n.md#activate-deactivate-delete-and-get-workflow)
-  * [**Delete** a workflow](n8n-nodes-base.n8n.md#activate-deactivate-delete-and-get-workflow)
-  * [**Get** a workflow](n8n-nodes-base.n8n.md#activate-deactivate-delete-and-get-workflow)
-  * [**Get Many** workflows](n8n-nodes-base.n8n.md#get-many-workflows)
-  * [**Update** a workflow](n8n-nodes-base.n8n.md#update-workflow)
-
-## Generate audit <a href="#generate-audit" id="generate-audit"></a>
-
-This operation has no parameters. Configure it with these options:
-
-* **Categories**: Select the risk categories you want the audit to include. Options include:
-  * **Credentials**
-  * **Database**
-  * **Filesystem**
-  * **Instance**
-  * **Nodes**
-* **Days Abandoned Workflow**: Use this option to set the number of days without execution after which a workflow should be considered abandoned. Enter a number of days. The default is `90`.
-
-## Create credential <a href="#create-credential" id="create-credential"></a>
-
-Configure this operation with these parameters:
-
-* **Name**: Enter the name of the credential you'd like to create.
-* **Credential Type**: Enter the credential's type. The available types depend on nodes installed on the n8n instance. Some built-in types include `githubApi`, `notionApi`, and `slackApi`.
-* **Data**: Enter a valid JSON object with the required properties for this **Credential Type**. To see the expected format, use the **Get Schema** operation.
-
-## Delete credential <a href="#delete-credential" id="delete-credential"></a>
-
-Configure this operation with this parameter:
-
-* **Credential ID**: Enter the ID of the credential you want to delete.
-
-## Get credential schema <a href="#get-credential-schema" id="get-credential-schema"></a>
-
-Configure this operation with this parameter:
-
-* **Credential Type**: Enter the credential's type. The available types depend on nodes installed on the n8n instance. Some built-in types include `githubApi`, `notionApi`, and `slackApi`.
-
-## Get execution <a href="#get-execution" id="get-execution"></a>
-
-Configure this operation with this parameter:
-
-* **Execution ID**: Enter the ID of the execution you want to retrieve.
-
-### Get execution option <a href="#get-execution-option" id="get-execution-option"></a>
-
-You can further configure this operation with this **Option**:
-
-* **Include Execution Details**: Use this control to set whether to include the detailed execution data (turned on) or not (turned off).
-
-## Get many executions <a href="#get-many-executions" id="get-many-executions"></a>
-
-Configure this operation with these parameters:
-
-* **Return All**: Set whether to return all results (turned on) or whether to limit the results to the entered **Limit** (turned on).
-* **Limit**: Set the number of results to return if the **Return All** control is turned off.
-
-### Get many executions filters <a href="#get-many-executions-filters" id="get-many-executions-filters"></a>
-
-You can further configure this operation with these **Filters**:
-
-* **Workflow**: Filter the executions by workflow. Options include:
-  * **From list**: Select a workflow to use as a filter.
-  * **By URL**: Enter a workflow URL to use as a filter.
-  * **By ID**: Enter a workflow ID to use as a filter.
-* **Status**: Filter the executions by status. Options include:
-  * **Error**
-  * **Success**
-  * **Waiting**
-
-### Get many execution options <a href="#get-many-execution-options" id="get-many-execution-options"></a>
-
-You can further configure this operation with this **Option**:
-
-* **Include Execution Details**: Use this control to set whether to include the detailed execution data (turned on) or not (turned off).
-
-## Delete execution <a href="#delete-execution" id="delete-execution"></a>
-
-Configure this operation with this parameter:
-
-* **Execution ID**: Enter the ID of the execution you want to delete.
-
-## Publish, unpublish, delete, and get workflow <a href="#activate-deactivate-delete-and-get-workflow" id="activate-deactivate-delete-and-get-workflow"></a>
-
-The **Publish**, **Unpublish**, **Delete**, and **Get** workflow operations all include the same parameter for you to select the **Workflow** you want to perform the operation on. Options include:
-
-* **From list**: Select the workflow from the list.
-* **By URL**: Enter the URL of the workflow.
-* **By ID**: Enter the ID of the workflow.
-
-## Create workflow <a href="#create-workflow" id="create-workflow"></a>
-
-Configure this operation with this parameter:
-
-* **Workflow Object**: Enter a valid JSON object with the new workflow's details. The object requires these fields:
-  * `name`
-  * `nodes`
-  * `connections`
-  * `settings`
-
-Refer to [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference) for more information.
-
-## Get many workflows <a href="#get-many-workflows" id="get-many-workflows"></a>
-
-Configure this operation with these parameters:
-
-* **Return All**: Set whether to return all results (turned on) or whether to limit the results to the entered **Limit** (turned on).
-* **Limit**: Set the number of results to return if the **Return All** control is turned off.
-
-### Get many workflows filters <a href="#get-many-workflows-filters" id="get-many-workflows-filters"></a>
-
-You can further configure this operation with these **Filters**:
-
-* **Return Only Published Workflows**: Select whether to return only published workflows (turned on) or published and unpublished workflows (turned off).
-* **Tags**: Enter a comma-separated list of tags the returned workflows must have.
-
-## Update workflow <a href="#update-workflow" id="update-workflow"></a>
-
-Configure this operation with these parameters:
-
-* **Workflow**: Select the workflow you want to update. Options include:
-  * **From list**: Select the workflow from the list.
-  * **By URL**: Enter the URL of the workflow.
-  * **By ID**: Enter the ID of the workflow.
-* **Workflow Object**: Enter a valid JSON object to update the workflow with. The object requires these fields:
-  * `name`
-  * `nodes`
-  * `connections`
-  * `settings`
-
-Refer to the [n8n API | Update a workflow documentation](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/build-and-run/workflows) for more information.
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 

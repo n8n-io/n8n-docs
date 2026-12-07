@@ -58,7 +58,7 @@ To call the n8n API from within a workflow, use the [n8n node](https://app.gitbo
 	- Cloud: `https://<name>.app.n8n.cloud/api/v1`, where `<name>` is your Cloud subdomain.
 	- Self-hosted: `https://<your-instance-url>/api/v1`.
 
-For the available operations and parameters, refer to the [n8n node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.n8n) documentation.
+Each operation in the node calls one endpoint of the API. For the endpoints and their parameters, refer to the [API reference](api-reference.md). If the key uses scopes, give it the scopes for the operations your workflow uses.
 
 ## Delete an API key <a href="#delete-an-api-key" id="delete-an-api-key"></a>
 

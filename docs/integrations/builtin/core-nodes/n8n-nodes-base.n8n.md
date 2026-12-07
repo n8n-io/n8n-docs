@@ -49,7 +49,7 @@ n8n aims to cover the stable endpoints of the n8n public API in the node. The no
 
 n8n adds new stable endpoints to the node over time, so the node might not have an operation for every endpoint yet.
 
-If the operation you need isn't in the node, use the [HTTP Request node](n8n-nodes-base.httprequest/README.md) to call the endpoint directly.
+If the operation you need isn't in the node, use the [**HTTP Request**](n8n-nodes-base.httprequest/README.md) node to call the endpoint directly.
 
 ## Credentials
 
@@ -80,7 +80,7 @@ Some parameters work the same way in every operation that has them:
 {% hint style="warning" %}
 **Custom SSL certificates**
 
-You can't add a client certificate or a custom certificate authority (CA) to the n8n node. If the instance you call needs either of them, use the [HTTP Request node](n8n-nodes-base.httprequest/README.md) to call the n8n API and [provide the SSL certificate](../credentials/httprequest.md#provide-an-ssl-certificate) there.
+You can't add a client certificate or a custom certificate authority (CA) to the n8n node. If the instance you call needs either of them, use the [**HTTP Request**](n8n-nodes-base.httprequest/README.md) node to call the n8n API and [provide the SSL certificate](../credentials/httprequest.md#provide-an-ssl-certificate) there.
 {% endhint %}
 
 {% hint style="info" %}

@@ -104,6 +104,22 @@ The AI wants to use {{ $tool.name }} with the following parameters:
 
 This helps reviewers understand exactly what action the AI is attempting before they approve or deny the request.
 
+### Showing source context and policy version <a href="#showing-source-context-and-policy-version" id="showing-source-context-and-policy-version"></a>
+
+When an AI agent acts on an interpretation of a rule or document (for example, approving a payment or updating a record under a changing policy), include the source text, policy version, and any pending review condition alongside the proposed tool call:
+
+```
+Proposed action: {{ $tool.name }}
+Parameters:
+{{ JSON.stringify($tool.parameters, null, 2) }}
+
+Policy version: {{ $json.policyVersion }}
+Source clause: {{ $json.sourceClause }}
+Review required: {{ $json.reviewRequired }}
+```
+
+Before executing a write action, verify that the approval matches both the proposed tool parameters and the current policy version. If the policy version changed or a required review condition isn't verified, hold or deny the action instead of proceeding.
+
 ### Using $fromAI() in human review tools <a href="#using-dollarfromai-in-human-review-tools" id="using-dollarfromai-in-human-review-tools"></a>
 
 The [`$fromAI()` function](use-ai-for-parameters.md) works with tools connected to human review steps. This means the AI can dynamically specify tool parameters, and those AI-determined values are what the human reviewer sees and approves.

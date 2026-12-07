@@ -29,15 +29,15 @@ Environments are in Preview and may change in future releases. Try them on test 
 
 ## How promotion reviews work
 
-You turn on promotion reviews on the environment you promote to. Each promote then opens a review instead of changing the environment's branch directly. Reviews appear in **Reviews** in the left menu of the source instance, where you inspect the changes and approve them.
+You turn on promotion reviews on the environment you promote to. Each promote then opens a review instead of changing the environment's branch directly. Reviews appear in **Inbox** in the left menu of the source instance, where you inspect the changes and approve them.
 
-While a review for a project is open, you can't promote that project again, and you can't add changes to the open review. This prevents merge conflicts between reviews. Approve or close the review, then promote again.
+You can't add changes to an open review. n8n doesn't stop you from promoting the same project again while its review is open: the new promote opens a second review with the same changes. To avoid merge conflicts between reviews, approve or close the open review before you promote that project again.
 
 Only instance owners and instance admins can see and approve promotion reviews.
 
 ## Supported providers
 
-Only GitLab supports promotion reviews at the moment. n8n opens a merge request and syncs it to **Reviews**, where you see a visual diff of the changed workflows instead of the raw files. Support for more Git providers is planned, as well as promotion reviews that don't depend on a Git host. With [Generic Git](git-based-promotion/generic-git.md), n8n can push each promote to a feature branch, and someone merges it on the Git host manually.
+Only GitLab supports promotion reviews at the moment. n8n opens a merge request and syncs it to **Inbox**, where you see a visual diff of the changed workflows instead of the raw files. Support for more Git providers is planned, as well as promotion reviews that don't depend on a Git host. With [Generic Git](git-based-promotion/generic-git.md), n8n can push each promote to a feature branch, and someone merges it on the Git host manually.
 
 ## Promotion reviews with GitLab
 
@@ -45,11 +45,11 @@ Only GitLab supports promotion reviews at the moment. n8n opens a merge request 
 
 On the instance that promotes, edit the environment you promote to and turn on **Open a merge request in GitLab**.
 
-Each promote then pushes a feature branch and opens a merge request into the environment's branch. The merge request appears as a promotion review in **Reviews**. **Reviews** lists only merge requests that n8n opened.
+Each promote then pushes a feature branch and opens a merge request into the environment's branch. The merge request appears as a promotion review in **Inbox**. **Inbox** lists only merge requests that n8n opened.
 
 ### Review and approve a promotion
 
-1. On the instance that promoted the changes, select **Reviews** in the left menu. Promotion reviews have a **Promotion** badge.
+1. On the instance that promoted the changes, select **Inbox** in the left menu. Promotion reviews have a **Promotion** badge.
 2. Open the review. The **Changes** tab shows each changed workflow and dependency. **Before** is the environment's branch, and **After** is the review.
 3. Select **Approve and merge**. n8n approves the merge request on GitLab, merges it, and deletes its branch. You can't undo this.
 
@@ -61,7 +61,11 @@ n8n disables **Approve and merge** when:
 - The merge request has conflicts.
 - Someone pushed new commits since you loaded the review.
 
-GitLab can also reject the merge, for example when a required pipeline hasn't passed. n8n then shows GitLab's message. Resolve the cause on GitLab, then reload **Reviews**.
+GitLab can also reject the merge, for example when a required pipeline hasn't passed. n8n then shows GitLab's message. Resolve the cause on GitLab, then reload **Inbox**.
+
+### Close a promotion review
+
+To discard a promotion without merging it, open the review in **Inbox**, select **Close review**, and confirm. n8n closes the review in n8n only. The merge request stays open on GitLab, so close it there too.
 
 ### n8n acts as the token's user
 

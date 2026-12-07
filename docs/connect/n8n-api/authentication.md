@@ -17,7 +17,12 @@ n8n uses API keys to authenticate API calls.
 {% hint style="info" %}
 **Feature availability**
 
-The n8n API isn't available during the free trial. Please upgrade to access this feature.
+The n8n API is available on:
+
+- **n8n Cloud:** Starter, Pro, Enterprise
+- **Self-hosted:** All editions
+
+It isn't available on the free trial.
 {% endhint %}
 
 ## Create an API key <a href="#create-an-api-key" id="create-an-api-key"></a>
@@ -55,7 +60,7 @@ To call the n8n API from within a workflow, use the [n8n node](https://app.gitbo
 
 - **API Key**: paste the key you created in [Create an API key](#create-an-api-key).
 - **Base URL**: enter your instance's API root in one of these formats:
-	- Cloud: `https://<name>.app.n8n.cloud/api/v1`, where `<name>` is your Cloud subdomain.
+	- n8n Cloud: `https://<name>.app.n8n.cloud/api/v1`, where `<name>` is your n8n Cloud subdomain.
 	- Self-hosted: `https://<your-instance-url>/api/v1`.
 
 For the available operations and parameters, refer to the [n8n node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.n8n) documentation.

@@ -75,7 +75,7 @@ For the full breakdown of what each self-hosted edition includes, see [Compare p
 
 A feature that needs a higher plan or edition still shows up in the n8n interface, but is blocked, with a note about the required plan to access it.
 
-![The Environments settings page on an instance without Enterprise, showing a message saying it is available on the Enterprise plan](.gitbook/assets/n8n-enterprise-only.png)
+![Environments settings page on an instance without Enterprise, with a message that it's available on the Enterprise plan](.gitbook/assets/n8n-enterprise-only.png)
 
 ## Feature maturity: Preview, GA, deprecated, and removed
 

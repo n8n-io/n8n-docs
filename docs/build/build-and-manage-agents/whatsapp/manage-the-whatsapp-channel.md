@@ -174,7 +174,7 @@ In a conversation someone started on WhatsApp, the agent can only message that p
 
 ### WhatsApp is rate-limiting messages
 
-Meta limits how many messages a number can send, based on its quality rating and messaging limit. n8n retries up to four times. If the limit continues, n8n pauses sending for 15 minutes. Wait, then try again. If it keeps happening, check the number's quality rating in WhatsApp Manager.
+Meta limits how many messages a number can send, based on its quality rating and messaging limit. n8n tries to send the message up to four times. If WhatsApp still limits it, n8n pauses sending for 15 minutes. Wait, then try again. If it keeps happening, check the number's quality rating in WhatsApp Manager.
 
 ### A file wasn't sent to the agent
 

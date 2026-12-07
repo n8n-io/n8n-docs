@@ -56,13 +56,14 @@ Before you start, make sure you have:
 
 ## Steps to connect WhatsApp
 
-Open the agent, go to **Channels**, and select **Add channel**. Then select **Connect** next to **WhatsApp**. The setup has five steps:
+Open the agent, go to **Channels**, and select **Add channel**. Select **Connect** next to **WhatsApp**, then follow these steps:
 
 1. [Create the Meta app](#create-the-meta-app).
-2. [Create the credential](#create-the-credential).
-3. [Configure the webhook](#configure-the-webhook).
-4. [Verify the webhook in Meta](#verify-the-webhook-in-meta).
-5. [Connect the agent](#connect-the-agent).
+2. [Create a permanent access token](#create-a-permanent-access-token).
+3. [Create the credential](#create-the-credential).
+4. [Configure the webhook](#configure-the-webhook).
+5. [Verify the webhook in Meta](#verify-the-webhook-in-meta).
+6. [Connect the agent](#connect-the-agent).
 
 ### Create the Meta app
 

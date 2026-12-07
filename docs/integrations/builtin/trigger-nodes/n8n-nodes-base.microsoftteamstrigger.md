@@ -79,7 +79,7 @@ The **Service Principal (App-Only)** credential uses application permissions ins
 The `changeType`, `resource`, and parsed ID fields in the **Microsoft Teams Trigger** node are available from n8n 3.4.1. No n8n 2.x release includes them.
 {% endhint %}
 
-The Microsoft Teams Trigger node outputs one item for each change notification from Microsoft Graph. Each item has the fields of the notification's `resourceData`, plus these string fields:
+The **Microsoft Teams Trigger** node outputs one item for each change notification from Microsoft Graph. Each item has the fields of the notification's `resourceData`, plus these fields:
 
 | Field | Description |
 |---|---|
@@ -89,13 +89,11 @@ The Microsoft Teams Trigger node outputs one item for each change notification f
 
 If `resourceData` already has a field with the same name as one of these fields, the item keeps the `resourceData` value.
 
-Before n8n 3.4.1, each item has only the fields of `resourceData`.
-
 ### IDs parsed from the resource path
 
-The Microsoft Teams Trigger node reads the IDs in the `resource` path of each notification and adds them to the item as string fields. The fields depend on the resource path:
+The **Microsoft Teams Trigger** node reads the IDs in the `resource` path of each notification and adds them to the item. The fields depend on the segments in the path. The table lists the segment names and leaves out the IDs. For example, `chats/messages` stands for `chats('<chat-id>')/messages('<message-id>')`.
 
-| Resource path | Event | ID fields |
+| Segments in resource | Event | ID fields |
 |---|---|---|
 | `chats` | **New Chat** | `chatId` |
 | `chats/messages` | **New Chat Message** | `chatId`, `messageId` |
@@ -119,13 +117,25 @@ For a reply in a channel, `messageId` is the ID of the reply and `parentMessageI
 
 The item also has the fields of `resourceData`, which the example leaves out. If `resource` has another path, the item has no ID fields, but it still has `resource`.
 
-The new fields reach every node that reads all the fields of the item. For example, a **Postgres** node that inserts the items with automatic mapping fails if the table has no `changeType` column:
+### New output fields after an upgrade
+
+From n8n 3.4.1, a published workflow with a **Microsoft Teams Trigger** node gets the `changeType`, `resource`, and parsed ID fields in each item, even if you published it before the upgrade. The node has no setting to turn them off. The new fields reach every node that reads all the fields of the item.
+
+A **Postgres** node with the **Insert**, **Insert or Update**, or **Update** operation and **Mapping Column Mode** set to **Map Automatically** fails if the table has no `changeType` column. In node versions 2 and 2.1, the setting is **Data Mode** set to **Auto-Map Input Data to Columns**. The node shows this error:
 
 ```
 Column 'changeType' does not exist in selected table
 ```
 
-To fix it, map the columns manually, or remove the fields you don't need with an [Edit Fields (Set)](../core-nodes/n8n-nodes-base.set.md) node before the **Postgres** node.
+To fix the error, set **Mapping Column Mode** to **Map Each Column Manually**, or remove the new fields before the **Postgres** node.
+
+A **Google Sheets** node with the **Append Row**, **Append or Update Row**, or **Update Row** operation and **Mapping Column Mode** set to **Map Automatically** doesn't fail. With the default **Handling extra fields in input** option, **Insert in New Column(s)**, it adds the new fields to the sheet as new columns. To keep the columns of the sheet as they are, set **Handling extra fields in input** to **Ignore Them**, or remove the new fields before the **Google Sheets** node.
+
+To remove the new fields, add an [**Edit Fields (Set)**](../core-nodes/n8n-nodes-base.set.md) node before the node that reads them:
+
+1. Turn on **Include Other Input Fields**.
+2. Set **Input Fields to Include** to **All Except**.
+3. In **Fields to Exclude**, enter the fields to remove as a comma-separated list, for example `changeType, resource, teamId, channelId, messageId`.
 
 ## Subscription renewal
 

@@ -38,14 +38,14 @@ This page describes **node version 1.4**, the default for new Schedule Trigger n
 | --- | --- | --- | --- | --- |
 | [1.4](#node-version-1.4) | Default | n8n 2.36.0 | Added | Adds settings for executions missed while the instance is down. |
 | [1.3](#node-version-1.3) | Supported | n8n 1.121.0 | Behavior changed | An interval out of range stops the trigger with an error. |
-| [1.2](#node-version-1.2) | Supported | n8n 1.39.0 | Behavior changed | Changes how the node handles an empty **Trigger at Minute**. |
+| [1.2](#node-version-1.2) | Supported | n8n 1.39.0 | Behavior changed | An empty **Trigger at Minute** counts as 0. |
 | [1.1](#node-version-1.1) | Supported | n8n 0.233.0 | Behavior changed | Cron expressions use standard month and weekday numbers. |
 | [1](#node-version-1) | Supported | n8n 0.199.0 | Initial | First node version. |
 
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
@@ -207,9 +207,9 @@ Available from n8n 1.121.0.
 
 Available from n8n 1.39.0.
 
-* **Behavior changed**: changes how the node handles an empty **Trigger at Minute**.
+* **Behavior changed**: an empty **Trigger at Minute** counts as minute 0.
 
-From n8n 1.51.0, node versions 1 to 1.2 run the same scheduling code, so this difference no longer exists.
+From n8n 1.51.0, node versions 1 to 1.2 run the same scheduling code, so this difference no longer exists. In current releases (tested on n8n 2.49.9), if you clear **Trigger at Minute** in the editor, it goes back to 0 and the node runs at minute 0. If the workflow JSON sets the minute to `null`, for example in a workflow built through the API, every node version picks a fixed minute that differs per workflow.
 
 ### Node version 1.1
 

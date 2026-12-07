@@ -49,7 +49,7 @@ This page describes **node version 4.5**, the default for new HTTP Request nodes
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
@@ -57,7 +57,7 @@ Status values:
 
 * **New workflows**: use node version 4.5.
 * **Existing workflows on node version 3 to 4.4**: upgrade to 4.5. Node version 4.4 has a **Security** change: the node stops sending credentials when a redirect goes to another domain. Also check the **Behavior changed** entries between your node version and 4.5, because they can change the request the node sends.
-* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. It renames, moves, or removes most parameters, so check every setting after you switch. Refer to [Parameter changes in node version 3](version-history.md#parameter-changes-in-node-version-3).
+* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. It renames, moves, or removes most parameters, so add a new HTTP Request node and set it up again. If you paste the node JSON with node version 3, the node keeps only settings with the same name, like **URL** and **Timeout**, and **Method** falls back to GET. Refer to [Parameter changes in node version 3](version-history.md#parameter-changes-in-node-version-3).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>

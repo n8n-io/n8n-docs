@@ -28,7 +28,7 @@ This page describes **node version 3.2**, the default for new Merge nodes. A wor
 | --- | --- | --- | --- | --- |
 | [3.2](#node-version-3.2) | Default | n8n 1.95.0 | Added, Default changed | A SQL query with no rows outputs no items by default. |
 | [3.1](#node-version-3.1) | Supported | n8n 1.84.0 | Behavior changed | SELECT queries link each output item to its input items. |
-| [3](#node-version-3) | Supported | n8n 1.49.0 | Renamed, Added, Connections changed | Up to 10 inputs and a **SQL Query** mode. |
+| [3](#node-version-3) | Supported | n8n 1.49.0 | Breaking, Added, Connections changed | Up to 10 inputs and a **SQL Query** mode. |
 | [2.1](#node-version-2.1) | Supported | n8n 0.227.0 | Behavior changed | A missing match field no longer stops the node. |
 | [2](#node-version-2) | Supported | n8n 0.194.0 | Breaking, Added, Removed | New modes: **Append**, **Combine**, and **Choose Branch**. |
 | [1](#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
@@ -36,7 +36,7 @@ This page describes **node version 3.2**, the default for new Merge nodes. A wor
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
@@ -44,7 +44,7 @@ Status values:
 
 * **New workflows**: use node version 3.2.
 * **Existing workflows on node version 3 or 3.1**: upgrade to 3.2. There are no **Security** or **Breaking** entries on the way. If you use **SQL Query** and a later node expects `{ "success": true }` when the query returns no rows, set **Empty Query Result** to **Success**.
-* **Existing workflows on node version 2 or 2.1**: node version 3 renames some settings. Check **Combine By** and **Choose Branch** after you switch. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
+* **Existing workflows on node version 2 or 2.1**: node version 3 has a **Breaking** change. To upgrade, add a new Merge node and set it up again. If you paste the node JSON with node version 3 instead, **Output Type**, **Clash Handling**, and **Fuzzy Compare** carry over, but **Combination Mode**, **Fields to Match**, and **Include Any Unpaired Items** don't, so set them again. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
 * **Existing workflows on node version 1**: node version 2 has a **Breaking** change. Rebuild the node with the new modes. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
@@ -344,7 +344,7 @@ Available from n8n 1.84.0.
 
 Available from n8n 1.49.0.
 
-* **Renamed**: some settings from node version 2 have new names or places. Refer to the table below.
+* **Breaking**: some settings from node version 2 have new names or places, so they don't carry over. Refer to the table below.
 * **Added**: **SQL Query** mode.
 * **Connections changed**: **Append**, **Combine by Position**, **SQL Query**, and **Choose Branch** can have up to 10 inputs, set with **Number of Inputs**. Node version 2 has two inputs.
 * **Added**: **Fields To Match Have Different Names**, so you can enter one field name for both inputs.

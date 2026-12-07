@@ -47,7 +47,7 @@ This page describes **node version 1.1**, the default for new Wait nodes. A work
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 

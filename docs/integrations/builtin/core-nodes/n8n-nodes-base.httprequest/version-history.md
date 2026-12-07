@@ -52,7 +52,7 @@ Available from n8n 0.228.0.
 
 * **Behavior changed**: when you turn off **Redirects** > **Follow Redirects**, requests that don't use GET, like POST, don't follow redirects. In node version 4, they could still follow redirects.
 
-In current releases (tested on n8n 2.48.7 and 2.49.7), node version 4 doesn't follow these redirects either, so node versions 4 and 4.1 behave the same.
+From n8n 1.30.1, node versions 3 and 4 don't follow these redirects either, so node versions 3, 4, and 4.1 behave the same. In n8n 1.30.0 and earlier, node versions 3 and 4 follow them.
 
 ## Node version 4
 
@@ -67,7 +67,7 @@ Available from n8n 0.223.0.
 
 Available from n8n 0.196.0.
 
-* **Breaking**: n8n redesigned the node's parameters. Node version 3 renames most parameters from node version 2, moves them into **Options**, or removes them. Check your settings after you switch a node to node version 3.
+* **Breaking**: n8n redesigned the node's parameters. Node version 3 renames most parameters from node version 2, moves them into **Options**, or removes them. Only settings with the same name and place, like **URL** and **Timeout**, carry over to node version 3.
 * **Added**: **Import cURL**, to fill in the node from a curl command.
 * **Added**: **Send Query Parameters**, **Send Headers**, and **Send Body**, each with a choice between fields and JSON.
 * **Added**: the **Batching**, **Array Format in Query Parameters**, **Redirects**, and **Response** options.

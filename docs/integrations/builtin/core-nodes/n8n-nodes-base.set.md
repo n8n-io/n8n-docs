@@ -53,7 +53,7 @@ This page describes **node version 3.5**, the default for new Edit Fields nodes.
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
@@ -61,8 +61,8 @@ Status values:
 
 * **New workflows**: use node version 3.5.
 * **Existing workflows on node version 3.3 or 3.4**: upgrade to 3.5. There are no **Security** or **Breaking** entries on the way. Check the **Output changed** entry if later nodes use date values.
-* **Existing workflows on node version 3 to 3.2**: node version 3.3 has a **Breaking** change. **Fields to Set** uses a new list, so check your fields after you switch. The node leaves out other input fields unless you turn on **Include Other Input Fields**. Refer to [Parameter changes in node version 3.3](#parameter-changes-in-node-version-3.3).
-* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. Rebuild your values in the new node. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
+* **Existing workflows on node version 3 to 3.2**: node version 3.3 has a **Breaking** change. To upgrade, add a new Edit Fields (Set) node and set the fields again. If you paste the node JSON with the new node version, the node keeps only **Options** and drops **Fields to Set** without a warning. The new node leaves out other input fields unless you turn on **Include Other Input Fields**. Refer to [Parameter changes in node version 3.3](#parameter-changes-in-node-version-3.3).
+* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. Rebuild your values in the new node. If you paste the node JSON with node version 3 or later, the node drops **Values to Set** and **Keep Only Set** without a warning. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
@@ -326,7 +326,7 @@ Available from n8n 1.47.0.
 
 Available from n8n 1.28.0.
 
-* **Breaking**: **Fields to Set** uses a new drag-and-drop list. Check your fields after you switch.
+* **Breaking**: **Fields to Set** uses a new drag-and-drop list. Fields from earlier node versions don't carry over.
 * **Default changed**: the output only has the fields you set, unless you turn on **Include Other Input Fields**. In earlier node versions, **Include in Output** keeps all input fields by default.
 * **Renamed**: **Include in Output** is replaced by **Include Other Input Fields** and **Input Fields to Include**.
 
@@ -356,7 +356,7 @@ Available from n8n 1.10.0.
 
 Available from n8n 1.8.0.
 
-* **Breaking**: n8n redesigned the node and renamed it from Set to Edit Fields (Set). Check your values after you switch.
+* **Breaking**: n8n redesigned the node and renamed it from Set to Edit Fields (Set). Values from node version 2 don't carry over.
 * **Added**: **Mode**, with **Manual Mapping** and **JSON**.
 * **Added**: types for each field: string, number, boolean, array, and object, with **Ignore Type Conversion Errors**.
 * **Added**: **Include in Output**, to choose which input fields to keep, and the **Include Binary File** option.

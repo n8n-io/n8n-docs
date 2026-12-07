@@ -66,7 +66,7 @@ This page describes **node version 2.2**, the default for new Webhook nodes. A w
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
@@ -74,7 +74,7 @@ Status values:
 
 * **New workflows**: use node version 2.2.
 * **Existing workflows on node version 2 or 2.1**: upgrade to 2.2. There are no **Security** or **Breaking** entries on the way. If you use **n8n User Auth (OAuth2)**, check the **Default changed** entry for node version 2.2.
-* **Existing workflows on node version 1 or 1.1**: node version 2 has a **Breaking** change. Set **Response Code** again in **Options**, and check that **Respond** matches the Respond to Webhook nodes in your workflow. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
+* **Existing workflows on node version 1 or 1.1**: node version 2 has a **Breaking** change. Set **Response Code** again in **Options**, and check that **Respond** matches the Respond to Webhook nodes in your workflow. If you paste the node JSON with node version 2, n8n drops the old **Response Code** value. It doesn't move it into **Options**. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Workflow development process <a href="#workflow-development-process" id="workflow-development-process"></a>
@@ -285,7 +285,7 @@ Available from n8n 1.102.0. Default for new nodes from n8n 1.105.0.
 
 Available from n8n 1.36.0.
 
-* **Breaking**: **Response Code** moves into **Options**, so check the response code after you switch.
+* **Breaking**: **Response Code** moves into **Options**, so a code you set in node version 1.1 doesn't carry over.
 * **Behavior changed**: the workflow stops with an error if **Respond** doesn't match the Respond to Webhook nodes in the workflow. Earlier node versions ignore the mismatch.
 * **Renamed**: **Response Code** is now **Options** > **Response Code**, with a list of common codes and a custom code.
 

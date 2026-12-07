@@ -43,14 +43,14 @@ This page describes **node version 2.4**, the default for new If nodes. A workfl
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
 ### Choose a node version
 
 * **New workflows**: use node version 2.4.
-* **Existing workflows on node version 2 to 2.3**: upgrade to 2.4. There are no **Security** or **Breaking** entries on the way. Before you switch, read the **Behavior changed** entries for the node versions after yours, because they change how the node checks some conditions.
+* **Existing workflows on node version 2 to 2.3**: upgrade to 2.4. There are no **Security** or **Breaking** entries on the way, but the **Behavior changed** entries can send an item to the other branch. To upgrade, add a new If node and set the conditions again. If you used **Convert types where required** on node version 2, turn it on again. If you change `typeVersion` in the workflow JSON instead, the node keeps the condition behavior of its old node version until you open it in the editor. Opening the node applies the behavior of the new node version.
 * **Existing workflows on node version 1**: node version 2 has a **Breaking** change: it uses a new conditions builder. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
@@ -116,7 +116,7 @@ Available from n8n 2.44.0. Default for new nodes.
 
 * **Behavior changed**: with **Ignore Case** on, **matches regex** and **does not match regex** ignore case in the pattern too. Earlier node versions lowercase the value but not the pattern, so a pattern like `[A-Z]` never matches.
 
-**Upgrade from 2.3**: check regex conditions with **Ignore Case** on.
+**Upgrade from 2.3**: check regex conditions with **Ignore Case** on. Items that went to the false branch can now go to the true branch.
 
 ### Node version 2.3
 
@@ -138,7 +138,7 @@ Available from n8n 1.56.0.
 
 * **Renamed**: **Convert types where required** moves from **Options** to the main parameters. It's off by default.
 
-**Upgrade from 2**: if you turned on **Convert types where required** in **Options**, check that the new main parameter is on.
+**Upgrade from 2**: if you turned on **Convert types where required** in **Options**, turn on the new main parameter. If you paste the node JSON with a later node version, n8n drops the old option.
 
 ### Node version 2
 

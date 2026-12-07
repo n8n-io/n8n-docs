@@ -59,7 +59,7 @@ This page describes **node version 1.5**, the default for new Respond to Webhook
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run, and you can switch a node to this version.
+* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
@@ -201,7 +201,9 @@ Available from n8n 1.90.0.
 
 Available from n8n 1.36.0.
 
-* **Behavior changed**: the node stops with the error "No Webhook node found in the workflow" if no Webhook node, or another node that receives webhook calls, comes before it. Node version 1 runs without a response. For the nodes that count in current releases, refer to [How to use Respond to Webhook](#how-to-use-respond-to-webhook).
+* **Behavior changed**: the node stops with the error "No Webhook node found in the workflow" if no Webhook, Form Trigger, Chat Trigger, or Wait node comes before it. Node version 1 runs without a response.
+
+The Form Trigger counts from n8n 1.39.0, the Chat Trigger from n8n 1.56.0, and the Wait node from n8n 1.62.1. In earlier releases, the node stops with this error after those nodes too.
 
 ### Node version 1
 

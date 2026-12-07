@@ -54,7 +54,35 @@ By default, n8n exports every trace. To reduce volume in busy instances, set `N8
 export N8N_OTEL_TRACES_SAMPLE_RATE=0.1
 ```
 
-n8n uses a trace ID ratio sampler, so the same trace ID is either fully sampled or fully dropped across all spans in the trace.
+By default, n8n uses a parent-based sampler:
+
+- When a webhook call has no `traceparent` header, the sample rate decides. The same trace ID is either fully sampled or fully dropped across all spans in the trace.
+- When a webhook call has a `traceparent` header, the caller's sampled flag decides, whatever the sample rate. A header that ends in `-01` exports the trace. A header that ends in `-00` exports nothing.
+
+### Choose the sampler
+
+To use another sampler, set the standard `OTEL_TRACES_SAMPLER` variable on every main, worker, and webhook process. n8n reads it at startup, so restart n8n after you change it.
+
+| `OTEL_TRACES_SAMPLER` | Sampler | Uses the sample rate |
+| :-------------------- | :------ | :------------------- |
+| Not set | Parent-based, with a trace ID ratio for traces without a parent. This is the default. | Yes |
+| `parentbased_traceidratio` | The same as the default. | Yes |
+| `traceidratio` | Trace ID ratio. The caller's sampled flag has no effect. | Yes |
+| `always_on` | Exports every trace. | No |
+| `always_off` | Exports no traces. | No |
+| `parentbased_always_on` | Follows the caller's sampled flag, and exports every trace without a parent. | No |
+| `parentbased_always_off` | Follows the caller's sampled flag, and exports no trace without a parent. | No |
+
+- Write the value in lowercase. For any other value, such as `ALWAYS_ON`, `jaeger_remote`, or `xray`, n8n logs a warning and uses the default sampler.
+- The ratio always comes from `N8N_OTEL_TRACES_SAMPLE_RATE` or **Trace sample rate** in **Settings > OpenTelemetry**. n8n ignores `OTEL_TRACES_SAMPLER_ARG` and logs a warning when you set it.
+- When the sampler doesn't use the sample rate, n8n disables **Trace sample rate** in **Settings > OpenTelemetry** and logs that the rate has no effect.
+- `always_on` and `traceidratio` ignore the caller's sampled flag, so your trace backend can show the n8n span without its parent.
+
+To export a trace for every execution, including webhook calls with a `traceparent` header that ends in `-00`, set:
+
+```bash
+export OTEL_TRACES_SAMPLER=always_on
+```
 
 {% hint style="info" %}
 By default, n8n only outputs traces for [production executions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/understand-executions/types-of-executions). To output traces for all workflow executions, set `N8N_OTEL_TRACES_PRODUCTION_ONLY=false`.

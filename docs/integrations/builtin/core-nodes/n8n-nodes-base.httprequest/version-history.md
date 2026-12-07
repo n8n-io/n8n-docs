@@ -118,7 +118,7 @@ Available from n8n 0.2.0.
 
 These changes apply to the listed node versions, because they didn't need a new node version:
 
-* **Added** from n8n 2.50.0: the SEARCH method in **Enable WebDAV Methods**. Node versions 3 to 4.5.
+* **Added** from n8n 2.50.0 and n8n 3.4.0: the SEARCH method in **Enable WebDAV Methods**. Node versions 3 to 4.5.
 * **Added** from n8n 2.40.0: **Enable WebDAV Methods**, which adds COPY, MKCOL, MOVE, PROPFIND, and REPORT to **Method**. Node versions 3 to 4.5.
 * **Added** from n8n 2.5.0: **Send Credentials on Cross-Origin Redirect**. Node versions 3 to 4.5. In node versions 3 to 4.3, credentials are still sent to another domain unless you turn this option off.
 * **Added** from n8n 1.90.0: you can attach node versions 3 to 4.5 to an AI agent as a tool, with the tool-only **Optimize Response** options. This replaced the separate HTTP Request Tool node.

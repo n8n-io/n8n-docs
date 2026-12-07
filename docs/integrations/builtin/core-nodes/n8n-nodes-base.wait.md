@@ -37,11 +37,12 @@ Use the Wait node pause your workflow's execution. When the workflow pauses it o
 
 ## Node versions
 
-This page describes **node version 1.1**, the default for new Wait nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 1.2**, the default for new Wait nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
-| [1.1](#node-version-1.1) | Default | n8n 1.32.0 | Behavior changed, Default changed, Removed | Waits 5 seconds by default. Receives files on webhook resume automatically. |
+| [1.2](#node-version-1.2) | Default | n8n 2.50.0 and n8n 3.4.0 | Behavior changed | A **Custom HTML** form element shows expression values unchanged. |
+| [1.1](#node-version-1.1) | Supported | n8n 1.32.0 | Behavior changed, Default changed, Removed | Waits 5 seconds by default. Receives files on webhook resume automatically. |
 | [1](#node-version-1) | Supported | n8n 0.135.0 | Initial | First node version. |
 
 Status values:
@@ -53,13 +54,14 @@ Status values:
 
 ### Choose a node version
 
-* **New workflows**: use node version 1.1.
-* **Existing workflows on node version 1**: upgrade to 1.1. There are no **Security** or **Breaking** entries. If you never set **Wait Amount** and **Wait Unit**, check them after you switch, because the defaults change from 1 hour to 5 seconds.
+* **New workflows**: use node version 1.2.
+* **Existing workflows on node version 1.1**: upgrade to 1.2 if a **Custom HTML** form element uses an expression whose value can contain `$`. There are no **Security** or **Breaking** entries.
+* **Existing workflows on node version 1**: upgrade to 1.2. There are no **Security** or **Breaking** entries. If you never set **Wait Amount** and **Wait Unit**, check them after you switch, because the defaults change from 1 hour to 5 seconds.
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Operations <a href="#operations" id="operations"></a>
 
-These parameters apply to node version 1.1.
+These parameters apply to node version 1.2.
 
 The Wait node can **Resume** on the following conditions:
 
@@ -237,9 +239,17 @@ For the time-based resume operations, note that:
 
 Newest node version first. Each entry lists only what changed from the previous node version.
 
+### Node version 1.2
+
+Available from n8n 2.50.0 and n8n 3.4.0. Default for new nodes.
+
+* **Behavior changed**: with **Resume** set to **On Form Submitted**, a **Custom HTML** form element shows the value of each `{{ }}` expression unchanged. In earlier node versions, `$&`, `$$`, `$'`, and `` $` `` in a value change the text. For example, `$$` shows as `$`, and `$&` shows the expression itself.
+
+**Upgrade from 1.1**: if you doubled `$` signs in an expression value to work around this, remove the extra `$` signs.
+
 ### Node version 1.1
 
-Available from n8n 1.32.0. Default for new nodes.
+Available from n8n 1.32.0.
 
 * **Default changed**: **Wait Amount** defaults to 5 and **Wait Unit** to **Seconds**. Node version 1 defaults to 1 hour.
 * **Behavior changed**: with **Resume** set to **On Webhook Call**, when n8n can't parse the request body, for example an image or a PDF, the node stores it as binary data. Node version 1 needs the **Binary File** option for this.

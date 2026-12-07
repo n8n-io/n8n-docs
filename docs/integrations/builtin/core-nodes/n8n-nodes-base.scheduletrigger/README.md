@@ -209,7 +209,7 @@ Available from n8n 1.39.0.
 
 * **Behavior changed**: an empty **Trigger at Minute** counts as minute 0.
 
-From n8n 1.51.0, node versions 1 to 1.2 run the same scheduling code, so this difference no longer exists. In current releases (tested on n8n 2.49.9), if you clear **Trigger at Minute** in the editor, it goes back to 0 and the node runs at minute 0. If the workflow JSON sets the minute to `null`, for example in a workflow built through the API, every node version picks a fixed minute that differs per workflow.
+From n8n 1.51.0, node versions 1 to 1.2 run the same scheduling code, so this difference no longer exists. In current releases (tested on n8n 3.4.5), if you clear **Trigger at Minute** in the editor, it goes back to 0 and the node runs at minute 0. If the workflow JSON sets the minute to `null`, for example in a workflow built through the API, every node version picks a fixed minute that differs per workflow.
 
 ### Node version 1.1
 

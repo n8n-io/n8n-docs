@@ -50,7 +50,7 @@ Agents are in Preview. They can make mistakes, and their behavior may change whi
 
 Agents are on by default on all plans, including Enterprise. Instance owners and admins can change this setting for the whole instance:
 
-1. Open **Settings > Agents**.
+1. Open **Instance settings > Agents**.
 2. Turn **Enable Agents** on or off.
 
 n8n saves your choice across restarts and license changes. The setting is separate from the n8n Assistant setting.
@@ -72,7 +72,7 @@ Agents and n8n Assistant share the same sandbox connection. Changes apply to bot
 
 On self-hosted instances, an instance owner or admin can configure the connection:
 
-1. Open **Settings > Agents**.
+1. Open **Instance settings > Agents**.
 2. Under **Shared sandbox**, select **Add sandbox**. To edit an existing connection, select the **Code sandbox** row.
 3. Choose a sandbox provider and enter its connection details.
 4. Select **Save**. n8n checks the connection before saving it.
@@ -301,7 +301,7 @@ You can also build and manage agents from an MCP client, such as Claude Desktop 
 {% hint style="info" %}
 **Reconnect existing MCP clients**
 
-If you connected an MCP client to your n8n instance before agents were available, you'll need to reconnect the client to access the agent management tools. Go to **Settings > Instance-level MCP** and reconnect your client to get the new permissions for managing agents through MCP.
+If you connected an MCP client to your n8n instance before agents were available, you'll need to reconnect the client to access the agent management tools. Go to **Instance settings > Instance-level MCP** and reconnect your client to get the new permissions for managing agents through MCP.
 {% endhint %}
 
 ### Run agents on a schedule
@@ -341,7 +341,7 @@ To let an agent hand work to another agent, connect **Message an Agent Tool** to
 
 There are two ways to set up agents on self-hosted n8n:
 
-* **Build manually**: Agents are on by default. You pick the model, write the instructions, and attach tools and skills yourself. An instance owner or admin can turn agents on or off in **Settings > Agents**.
+* **Build manually**: Agents are on by default. You pick the model, write the instructions, and attach tools and skills yourself. An instance owner or admin can turn agents on or off in **Instance settings > Agents**.
 * **Full experience**: also set up [n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) (`instance-ai`) for AI-assisted building, where you describe an agent and n8n scaffolds it. The knowledge base needs a configured sandbox, and connecting channels needs a public `WEBHOOK_URL`.
 
 {% hint style="info" %}

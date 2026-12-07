@@ -163,7 +163,7 @@ Viewing running workers is available on:
 On n8n Cloud Enterprise, [contact n8n](https://n8n-community.typeform.com/to/y9X2YuGa) to enable it.
 {% endhint %}
 
-You can view running workers and their performance metrics in n8n by selecting **Settings** > **Workers**.
+You can view running workers and their performance metrics in n8n by selecting **Instance settings** > **Workers**.
 
 ## Running n8n with queues <a href="#running-n8n-with-queues" id="running-n8n-with-queues"></a>
 

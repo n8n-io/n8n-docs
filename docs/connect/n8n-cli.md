@@ -58,7 +58,7 @@ n8n-cli config show
 ```
 
 * The configuration is saved to `~/.n8n-cli/config.json` with restricted file permissions (`0600`).
-* Get your API key from **n8n > Settings > n8n API** 
+* Get your API key from **n8n > Instance settings > n8n API** 
 
 Alternatively, skip the configuration file and use environment variables:
 

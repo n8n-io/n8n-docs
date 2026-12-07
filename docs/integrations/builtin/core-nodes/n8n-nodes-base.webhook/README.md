@@ -285,7 +285,7 @@ Available from n8n 1.102.0. Default for new nodes from n8n 1.105.0.
 
 Available from n8n 1.36.0.
 
-* **Breaking**: **Response Code** moves into **Options**, so a code you set in node version 1.1 doesn't carry over.
+* **Breaking**: **Response Code** moves into **Options**, so check the response code after you switch.
 * **Behavior changed**: the workflow stops with an error if **Respond** doesn't match the Respond to Webhook nodes in the workflow. Earlier node versions ignore the mismatch.
 * **Renamed**: **Response Code** is now **Options** > **Response Code**, with a list of common codes and a custom code.
 

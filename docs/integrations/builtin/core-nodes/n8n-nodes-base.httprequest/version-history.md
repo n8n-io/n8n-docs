@@ -67,7 +67,7 @@ Available from n8n 0.223.0.
 
 Available from n8n 0.196.0.
 
-* **Breaking**: n8n redesigned the node's parameters. Node version 3 renames most parameters from node version 2, moves them into **Options**, or removes them. Settings don't all carry over when you switch a node to node version 3.
+* **Breaking**: n8n redesigned the node's parameters. Node version 3 renames most parameters from node version 2, moves them into **Options**, or removes them. Check your settings after you switch a node to node version 3.
 * **Added**: **Import cURL**, to fill in the node from a curl command.
 * **Added**: **Send Query Parameters**, **Send Headers**, and **Send Body**, each with a choice between fields and JSON.
 * **Added**: the **Batching**, **Array Format in Query Parameters**, **Redirects**, and **Response** options.
@@ -96,7 +96,7 @@ Available from n8n 0.196.0.
 
 **Proxy** and **Timeout** stay in **Options** with the same names.
 
-Two settings carry over but give a different result:
+Two settings keep their names but give a different result:
 
 * **Response Format**: **String** in node version 2 turns a JSON response into an object. **Text** in node version 3 keeps the response as a string.
 * **Send Binary File**: node version 2 needs **Body Content Type** set to **RAW/Custom** or **Form-Data Multipart**, and doesn't send the file's MIME type as the `Content-Type` header. Node version 3 sends the file's MIME type.

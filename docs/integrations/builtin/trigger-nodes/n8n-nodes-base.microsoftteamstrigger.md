@@ -129,13 +129,13 @@ Column 'changeType' does not exist in selected table
 
 To fix the error, set **Mapping Column Mode** to **Map Each Column Manually**, or remove the new fields before the **Postgres** node.
 
-A **Google Sheets** node with the **Append Row**, **Append or Update Row**, or **Update Row** operation and **Mapping Column Mode** set to **Map Automatically** doesn't fail. With the default **Handling extra fields in input** option, **Insert in New Column(s)**, it adds the new fields to the sheet as new columns. To keep the columns of the sheet as they are, set **Handling extra fields in input** to **Ignore Them**, or remove the new fields before the **Google Sheets** node.
+A **Google Sheets** node with the **Append Row**, **Append or Update Row**, or **Update Row** operation and **Mapping Column Mode** set to **Map Automatically** doesn't fail. With the default **Handling extra fields in input** option, **Insert in New Column(s)**, it adds the new fields to the sheet as new columns. To keep the columns of the sheet as they are, select **Add option** > **Handling extra fields in input** and set it to **Ignore Them**, or remove the new fields before the **Google Sheets** node.
 
 To remove the new fields, add an [**Edit Fields (Set)**](../core-nodes/n8n-nodes-base.set.md) node before the node that reads them:
 
 1. Turn on **Include Other Input Fields**.
 2. Set **Input Fields to Include** to **All Except**.
-3. In **Fields to Exclude**, enter the fields to remove as a comma-separated list, for example `changeType, resource, teamId, channelId, messageId`.
+3. In **Fields to Exclude**, enter the fields to remove as a comma-separated list. To remove all the new fields, enter `changeType, resource, chatId, teamId, channelId, parentMessageId, messageId`.
 
 ## Subscription renewal
 

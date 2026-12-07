@@ -37,9 +37,11 @@ Configuring SAML using environment variables instead of the UI is available from
 1. Set SAML 2.0 to **Activated**.
 
 {% hint style="info" %}
-**SAML Request Type**
+**SAML request type**
 
-n8n doesn't support `POST` binding. Configure your IdP to use `HTTP` request binding instead.
+By default, n8n sends the login request to your IdP using the HTTP Redirect binding. n8n also supports the HTTP POST binding, which you turn on with the `loginBinding` setting in the SAML configuration API. Configure your IdP to accept the binding n8n uses.
+
+With POST binding, n8n sends the request through an auto-submitting form. If you set a custom Content Security Policy, don't include `form-action 'self'`, because it blocks that form.
 {% endhint %}
 
 ## Generic IdP setup <a href="#generic-idp-setup" id="generic-idp-setup"></a>

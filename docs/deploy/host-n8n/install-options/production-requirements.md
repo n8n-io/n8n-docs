@@ -102,10 +102,10 @@ Refer to [Install using Docker Compose](install-using-docker-compose.md) for ins
 
 ### Bare metal
 
-{% hint style="info" %}
+{% hint style="warning" %}
 **Feature availability**
 
-Bare metal installations with npm are available in n8n 2.x. From n8n 3.0, n8n no longer supports npm installations, so you need a Docker-based deployment. Refer to [v3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes#docker-based-deployment-required-for-self-hosted-n8n).
+Bare metal installations with npm are removed from n8n 3.0. You can still install n8n 2.x with npm. From n8n 3.0, you need a Docker-based deployment. Refer to [v3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes#docker-based-deployment-required-for-self-hosted-n8n).
 {% endhint %}
 
 - A supported Node.js version. Refer to [Install with npm](install-with-npm.md).
@@ -127,6 +127,7 @@ Use this checklist for production deployments. Skip items that don't apply to yo
 - [ ] [Persistent volumes](#storage) available.
 - [ ] [Encryption key](../configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key.md) generated, stored securely, and set to the same value on every n8n instance. Run `openssl rand -hex 32` to generate one.
 - [ ] [Backup strategy](../keep-n8n-running/backup-and-restore.md) decided.
+- [ ] [Security checklist for production](../configure-n8n/security/security-checklist.md) completed.
 
 ## Related resources
 

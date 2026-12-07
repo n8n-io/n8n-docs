@@ -27,21 +27,21 @@ layout:
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro
-- **Self-hosted:** Community, Registered Community, Business
+- **n8n Cloud:** Starter, Pro, Enterprise
+- **Self-hosted:** Community, Registered Community, Business, Enterprise
 {% endhint %}
 
 {% hint style="info" %}
 **Limited enterprise readiness**
 
-n8n Assistant has **Limited enterprise readiness**. It partially supports the following Enterprise capabilities:
+n8n Assistant has Limited enterprise readiness. It partially supports the following Enterprise capabilities:
 
 - **RBAC and project scoping**
 - **Data residency**
 - **Queue mode and multi-main**
 - **Environments and source control**
 
-It doesn't yet support all other relevant Enterprise capabilities.
+Other Enterprise capabilities either don't apply to n8n Assistant or it doesn't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 
 ## What n8n Assistant needs

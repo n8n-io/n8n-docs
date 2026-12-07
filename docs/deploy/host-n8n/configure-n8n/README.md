@@ -34,6 +34,7 @@ Configure a self-hosted n8n instance, including database, security, scaling, and
 * [Change instance owner email](change-instance-owner-email.md): update the email address of the instance owner.
 * [Manage settings using environment variables](manage-settings-using-environment-variables.md): configure instance settings without the UI.
 * [Set up task runners](set-up-task-runners.md): run Code node executions in external processes.
+* [Expression engines](expression-engines.md): how n8n evaluates expressions, and how to move from the legacy engine to the sandboxed engine.
 * [Durable scheduler](durable-scheduler.md): make scheduled triggers resilient to restarts.
 * [System tasks](system-tasks.md): the Prometheus metrics n8n's system tasks expose.
 * [Set up n8n Assistant](set-up-n8n-assistant.md): configure AI-assisted building for self-hosted n8n.

@@ -62,7 +62,7 @@ Refer to [API authentication](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n
 
 ## API key scopes
 
-If you create a scoped API key, give it a scope for each resource and action your workflow uses. Scopes follow the `<resource>:<action>` pattern. For example, a workflow that lists executions and then retries failed ones needs `execution:list` and `execution:retry`.
+If you create a scoped API key, give it a scope for each resource and action your workflow uses. Scopes follow the `<resource>:<action>` pattern. For example, a workflow that lists workflows and then publishes them needs `workflow:list` and `workflow:activate`.
 
 If the key is missing a scope, the operation fails with a `403` response. Choose the minimum scopes your workflow needs. For the full list, refer to [API scopes](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/authentication#api-scopes).
 

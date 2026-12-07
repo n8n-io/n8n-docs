@@ -39,7 +39,7 @@ The node can call the instance it runs on or any other n8n instance you have an 
 
 ## Operations and parameters
 
-Each operation in the node calls one endpoint of the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api). The node takes its names from the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference): the **Resource** is the endpoint group, the **Operation** is the endpoint's summary, and each field is one of the endpoint's parameters, in title case. For example, the `workflowVersionId` parameter is the **Workflow Version ID** field.
+Each operation in the node calls one endpoint of the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api). The node takes its names from the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference): the **Resource** is the endpoint group, the **Operation** is the endpoint's summary, and most fields are the endpoint's parameters, in title case. For example, the `workflowVersionId` parameter is the **Workflow Version ID** field.
 
 Optional parameters are in **Options**. To get every result of a list, turn on **Return All**.
 

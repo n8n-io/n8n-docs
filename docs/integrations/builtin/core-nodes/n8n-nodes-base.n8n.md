@@ -66,7 +66,7 @@ If you create a scoped API key, give it a scope for each resource and action you
 
 If the key is missing a scope, the operation fails with a `403` response. Choose the minimum scopes your workflow needs. For the full list, refer to [API scopes](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/authentication#api-scopes).
 
-## Parameters shared by many operations
+## Shared parameters
 
 Some parameters work the same way in every operation that has them:
 

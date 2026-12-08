@@ -94,7 +94,13 @@ Both claims must always be included in the ID Token from your authorization serv
 
 **Configuring the `n8n_instance_role` claim**
 
-`n8n_instance_role` is a string configured for a group or user on your IdP. If no value is set, n8n falls back to `global:member`.
+`n8n_instance_role` is a string configured for a group or user on your IdP.
+
+If the claim is missing, empty, or doesn't match an n8n instance role, n8n uses the **Default condition** setting below **Role mapping method**. The setting is available from n8n 2.34.0:
+
+- **Never changed**: the setting shows **Member**, but n8n doesn't change the role of existing users. Removing the value on your IdP doesn't remove the role in n8n. New users get the Member role.
+- **A role**: n8n assigns that role.
+- **Block access**: n8n blocks the sign-in and doesn't create an account for new users.
 
 Supported instance roles:
 

@@ -25,10 +25,10 @@ Configuring SAML using environment variables instead of the UI is available from
 ## Enable SAML <a href="#enable-saml" id="enable-saml"></a>
 
 1. In n8n, go to **Instance settings** > **Authentication** > **Single sign-on (SSO)**.
-1. Make a note of the n8n **Redirect URL** and **Entity ID**.
-	* **Optional**: If your IdP allows you to set up SAML from imported metadata, navigate to the **Entity ID** URL and save the XML. 
+1. Make a note of the n8n **Redirect URL** and **Entity ID URL**.
+	* **Optional**: If your IdP allows you to set up SAML from imported metadata, navigate to the **Entity ID URL** and save the XML. 
 	* **Optional**: If you are running n8n behind a load balancer make sure you have `N8N_EDITOR_BASE_URL` configured. 
-1. Set up SAML with your identity provider (IdP). You need the **Redirect URL** and **Entity ID**. You may also need an email address and name for the IdP user.
+1. Set up SAML with your identity provider (IdP). You need the **Redirect URL** and **Entity ID URL**. You may also need an email address and name for the IdP user.
 1. After completing setup in your IdP, load the metadata XML into n8n. You can use a metadata URL or raw XML:
 	* **Metadata URL**: Copy the metadata URL from your IdP into the **Identity Provider Settings** field in n8n.
 	* **Raw XML**: Download the metadata XML from your IdP, toggle **Identiy Provider Settings** to **XML**, and then copy the raw XML into **Identity Provider Settings**.

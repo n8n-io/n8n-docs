@@ -34,7 +34,7 @@ When n8n rejects a SAML response, the error page shows an error code. The n8n lo
 | ---------- | ------- | --- |
 | `ERR_AUDIENCE_MISMATCH` | The audience in the response isn't the n8n **Entity ID URL**. | Copy the **Entity ID URL** from **Instance settings** > **Authentication** > **Single sign-on (SSO)** into the IdP, for example **Audience URI** (Okta) or **Identifier** (Microsoft Entra). |
 | `ERR_RECIPIENT_MISMATCH` | The destination or the recipient in the response isn't the n8n **Redirect URL**. | Copy the **Redirect URL** from **Instance settings** > **Authentication** > **Single sign-on (SSO)** into the IdP, for example **Single sign-on URL** (Okta) or **Reply URL** (Microsoft Entra). If Okta shows separate **Recipient URL** and **Destination URL** fields, put the **Redirect URL** in both. |
-| `NO_SELECTED_CERTIFICATE` | The IdP metadata in n8n has no signing certificate. | Make sure the IdP metadata contains a signing certificate. Then save the metadata in **Instance settings** > **Authentication** > **Single sign-on (SSO)** again. |
+| `NO_SELECTED_CERTIFICATE` | The IdP metadata in n8n has no signing certificate. | Make sure the IdP metadata contains a signing certificate. Then load the updated metadata into **Instance settings** > **Authentication** > **Single sign-on (SSO)** and select **Save settings**. |
 | `ERR_SUBJECT_UNCONFIRMED` | The response expired, or it has no valid subject confirmation. | Check the server clocks and the SAML settings of the n8n app in the IdP. |
 | `ERR_INRESPONSETO_MISMATCH` | The request ID is only on the unsigned outer response. | Turn on response signing in the IdP. |
 | `ERR_REPLAYED_ASSERTION` | The browser sent the same response twice. | Sign in again. |

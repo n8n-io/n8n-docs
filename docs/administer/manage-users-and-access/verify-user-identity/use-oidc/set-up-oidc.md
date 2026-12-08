@@ -98,9 +98,11 @@ Both claims must always be included in the ID Token from your authorization serv
 
 If the claim is missing, empty, or doesn't match an n8n instance role, n8n uses the **Default condition** setting below **Role mapping method**. The setting is available from n8n 2.34.0:
 
-- **Never changed**: the setting shows **Member**, but n8n doesn't change the role of existing users. Removing the value on your IdP doesn't remove the role in n8n. New users get the Member role.
-- **A role**: n8n assigns that role.
-- **Block access**: n8n blocks the sign-in and doesn't create an account for new users.
+- If you never saved the setting: the setting shows **Member**, but n8n doesn't change the role of existing users. Removing the value on your IdP doesn't remove the role in n8n. New users get the Member role.
+- If you set a role: n8n assigns that role.
+- If you set **Block access**: n8n blocks the sign-in and doesn't create an account for new users.
+
+After you save a value, you can't return to the first behavior from the settings page.
 
 Supported instance roles:
 

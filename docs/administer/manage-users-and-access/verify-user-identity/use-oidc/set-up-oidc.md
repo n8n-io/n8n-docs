@@ -71,6 +71,8 @@ Roles are re-evaluated on every login, so changes in the IdP take effect at the 
 
 When you enable one of the SSO provisioning modes, any access granted inside n8n that isn't reflected in the IdP response is removed from users on their next login.
 
+One exception: with **Map rules on your IdP**, if the `n8n_instance_role` claim is missing and you never changed the **Default condition**, existing users keep their instance role. Refer to [Map rules on your IdP](#map-rules-on-your-idp).
+
 Before saving this change, n8n asks you to download two CSV files containing your current access settings. Keep these for reference.
 {% endhint %}
 
@@ -98,11 +100,11 @@ Both claims must always be included in the ID Token from your authorization serv
 
 If the claim is missing, empty, or doesn't match an n8n instance role, n8n uses the **Default condition** setting below **Role mapping method**. The setting is available from n8n 2.34.0:
 
-- If you never saved the setting: the setting shows **Member**, but n8n doesn't change the role of existing users. Removing the value on your IdP doesn't remove the role in n8n. New users get the Member role.
-- If you set a role: n8n assigns that role.
-- If you set **Block access**: n8n blocks the sign-in and doesn't create an account for new users.
+- If you never changed the setting: it shows **Member**, but n8n doesn't change the role of existing users. Removing the value on your IdP doesn't remove the role in n8n. New users get the Member role.
+- If you changed it to a role and saved: n8n assigns that role.
+- If you changed it to **Block access** and saved: n8n blocks the sign-in and doesn't create an account for new users.
 
-After you save a value, you can't return to the first behavior from the settings page.
+Saving the settings page without changing this setting doesn't count as a change. After you change and save it, you can't return to the first behavior from the settings page.
 
 Supported instance roles:
 

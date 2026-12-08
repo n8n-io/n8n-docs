@@ -14,7 +14,7 @@ layout:
 
 ## Change instance ownership <a href="#change-instance-ownership" id="change-instance-ownership"></a>
 
-You can change the ownership of an instance by opening **Personal settings** in the owner's account and editing the **Email** field. After making the changes, scroll down and press **Save**.
+You can change the ownership of an instance by selecting the owner's name or avatar at the bottom of the left menu, then selecting **Personal settings** and editing the **Email** field. After making the changes, select **Save**.
 Note that for the change to be effective, the new email address must not be associated with any other n8n account, as each instance can have only one **unique owner email**. If the intended email is already linked to an existing user, change or delete that user first so the email becomes available.
 
 Changing emails will change the owner of the instance, the email you log in with, and the email your invoices and general communication gets sent to.

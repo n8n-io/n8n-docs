@@ -91,7 +91,7 @@ You can do this for both the name and value of the field.
 
 ![A field being dragged from INPUT into Fields to Set, then its Value toggled from Expression to Fixed](<../../.gitbook/assets/drag-drop-fixed-toggle (1).gif>)
 
-If a value is empty (`null` or undefined), the node sets the field to `null`. From node version 3.5, the node writes date and time values as text in ISO 8601 format, also inside objects and arrays.
+If a value is empty (`null` or undefined), the node sets the field to `null`. From node version 3.5, the node writes date and time values as text in ISO 8601 format, including inside objects and arrays.
 
 ### Include Other Input Fields <a href="#include-in-output" id="include-in-output"></a>
 
@@ -309,7 +309,7 @@ Newest node version first. Each entry lists only what changed from the previous 
 
 Available from n8n 2.32.0. Default for new nodes.
 
-* **Output changed**: the node writes date and time values as text in ISO 8601 format, also when they're inside an object or array. Earlier node versions pass a date object to the next node, which turns into text only when n8n saves or sends the data.
+* **Output changed**: the node writes date and time values as text in ISO 8601 format, even when they're inside an object or array. Earlier node versions pass a date object to the next node, which turns into text only when n8n saves or sends the data.
 
 **Upgrade from node version 3.4**: if a later node uses date methods on these fields, for example in a **Code** node, convert the text back to a date first.
 

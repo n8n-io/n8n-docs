@@ -306,7 +306,7 @@ Available from n8n 1.36.0.
 Available from n8n 1.21.0.
 
 * **Behavior changed**: when n8n can't parse a request body, for example an image or a PDF, the node stores it as binary data. Node version 1 needs the **Binary File** option for this.
-* **Behavior changed**: the node always reads JSON and text bodies as data. Node version 1 with **Binary File** on stores every body, also JSON, as binary data.
+* **Behavior changed**: the node always reads JSON and text bodies as data. Node version 1 with **Binary File** on stores every body as binary data, including JSON.
 * **Behavior changed**: for a multipart form, the node names the files with **Field Name for Binary Data** plus a number, for example `data0`. Node version 1 without **Binary File** uses the form field names.
 * **Removed**: **Binary File**.
 * **Renamed**: **Put Output File in Field** becomes **Field Name for Binary Data**, and it applies to every HTTP method.

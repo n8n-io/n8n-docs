@@ -75,7 +75,7 @@ To configure the node with this operation, use these parameters:
 
 Select **Add Routing Rule** to add more rules. Each rule has its own output.
 
-From node version 3.4, a **Number** condition treats an empty string or an empty array as an empty value, not as 0. From node version 3.5, a **matches regex** or **does not match regex** condition with **Ignore Case** on also matches patterns that contain uppercase letters, like `[A-Z]`.
+From node version 3.4, a **Number** condition treats an empty string or an empty array as an empty value, not as 0. From node version 3.5, with **Ignore Case** on, a **matches regex** or **does not match regex** condition ignores case in the pattern as well as in the value. For example, `[A-Z]` matches lowercase letters.
 
 #### Rule options <a href="#rule-options" id="rule-options"></a>
 

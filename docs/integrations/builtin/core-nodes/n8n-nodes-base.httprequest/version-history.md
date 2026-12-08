@@ -46,7 +46,7 @@ Available from n8n 1.117.0.
 
 Available from n8n 1.37.0.
 
-* **Behavior changed**: **Form-Data** bodies send every field, also when two fields share a name. Earlier node versions send only the last of those fields.
+* **Behavior changed**: **Form-Data** bodies send every field, even when two fields share a name. Earlier node versions send only the last of those fields.
 
 ## Node version 4.1
 

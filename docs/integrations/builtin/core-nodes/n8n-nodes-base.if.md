@@ -72,7 +72,7 @@ Select **Add condition** to create more conditions.
 
 Items that meet the conditions go to the **true** output. All other items go to the **false** output.
 
-From node version 2.3, a **Number** condition treats an empty string or an empty array as an empty value, not as 0. From node version 2.4, a **matches regex** or **does not match regex** condition with **Ignore Case** on also matches patterns that contain uppercase letters, like `[A-Z]`.
+From node version 2.3, a **Number** condition treats an empty string or an empty array as an empty value, not as 0. From node version 2.4, with **Ignore Case** on, a **matches regex** or **does not match regex** condition ignores case in the pattern as well as in the value. For example, `[A-Z]` matches lowercase letters.
 
 #### Combining conditions <a href="#combining-conditions" id="combining-conditions"></a>
 

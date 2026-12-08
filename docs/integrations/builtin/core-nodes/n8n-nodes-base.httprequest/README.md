@@ -186,7 +186,7 @@ Configure your **Body Parameters** by selecting the **Parameter Type**:
 
 Select **Add Parameter** to enter more parameters.
 
-From node version 4.2, the node sends every field, also when two fields share a name.
+From node version 4.2, the node sends every field, even when two fields share a name.
 
 Refer to your service's API documentation for detailed guidance.
 

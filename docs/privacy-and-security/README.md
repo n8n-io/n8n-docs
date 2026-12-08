@@ -150,9 +150,11 @@ Everything above applies to n8n Cloud as well, with three differences.
 
 ## AI features
 
+### n8n Assistant
+
 When you use [n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant), it sends your prompts and relevant workflow information to the configured model provider. This can include workflow configuration, code, and selected execution outputs or error details. Your data-sharing and [execution-redaction settings](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/redact-execution-data) apply. n8n doesn't send stored credential values to the model. Don't paste secrets into prompts, code, or node parameters.
 
-If you configure external sandbox, search, or Model Context Protocol (MCP) services, those services may also receive data needed for the task.
+When n8n Assistant uses external sandbox, search, or Model Context Protocol (MCP) services, those services may receive data needed for the task.
 
 On self-hosted instances, you use your own model provider credentials (bring your own key, or BYOK). Your provider's terms and account settings govern data retention and use for model training.
 

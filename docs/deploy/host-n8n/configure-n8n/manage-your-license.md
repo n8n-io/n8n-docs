@@ -63,6 +63,12 @@ There's no setting to turn this header off.
 
 ## Install ID
 
+{% hint style="info" %}
+**Feature availability**
+
+The install ID is available from n8n 2.50.0.
+{% endhint %}
+
 From n8n 2.50.0, your instance sends an install ID to the n8n license server when it activates or renews its license.
 
 n8n generates the install ID at random the first time it starts with a new database, and stores it there. Every main and worker process that shares that database sends the same install ID. It isn't derived from your license key, your encryption key, or your hardware. You can't set it with an environment variable.

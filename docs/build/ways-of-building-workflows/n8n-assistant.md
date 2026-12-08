@@ -38,8 +38,12 @@ The result is a normal n8n workflow. You can open it, inspect it, edit it, test 
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro, Enterprise
+- **n8n Cloud:** Starter, Pro
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
+
+n8n plans to support n8n Cloud Enterprise in Q1 2027.
+
+On self-hosted Business and Enterprise, use n8n 3.6.0 or later. Refer to [Set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) for the setup steps.
 {% endhint %}
 
 {% hint style="info" %}

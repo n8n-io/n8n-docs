@@ -102,6 +102,8 @@ n8n works fully without n8n Assistant, which is an optional extra. Once n8n is r
 2. Add your AI provider key to the `N8N_INSTANCE_AI_MODEL_API_KEY` line.
 3. Restart n8n: `docker compose -f ./n8n/compose.yml up -d`
 
+On Enterprise, an instance owner or admin must also [enable n8n Assistant](../configure-n8n/set-up-n8n-assistant.md#enable-n8n-assistant-on-enterprise). On self-hosted Business and Enterprise, use n8n 3.6.0 or later.
+
 Full setup steps, including the supported providers, are in [Set up n8n Assistant](../configure-n8n/set-up-n8n-assistant.md).
 
 By default, n8n Assistant's web search runs through a bundled search tool with no setup needed. If you'd rather use Brave Search, add your Brave API key to `INSTANCE_AI_BRAVE_SEARCH_API_KEY` in the same `.env` file. It's used automatically once it's set.

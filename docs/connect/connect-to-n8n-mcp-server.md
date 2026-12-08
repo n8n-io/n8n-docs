@@ -256,6 +256,27 @@ To help MCP clients identify workflows, you can add free-text descriptions as fo
 
     ![Workflow's main menu open, with Edit description highlighted](.gitbook/assets/mcp_workflow_description.png)
 
+### Showing Form Trigger workflows as forms <a href="#showing-form-trigger-workflows-as-forms" id="showing-form-trigger-workflows-as-forms"></a>
+
+{% hint style="info" %}
+**Feature availability**
+
+Showing Form Trigger workflows as forms in MCP clients is available from n8n 3.6.0.
+{% endhint %}
+
+Chat clients that support MCP Apps, such as Claude and ChatGPT, can show the form of a published Form Trigger workflow inside the chat. The client opens the form with the `open_workflow_form` tool and sends it with the `submit_workflow_form` tool. Both tools belong to the `workflow:execute` scope. Sending the form runs the published workflow, so you need permission to run that workflow.
+
+n8n only offers a form for a workflow that has:
+
+* A published Form Trigger with at least one field
+* No required file or password fields
+* No expressions in the form fields
+* No further form pages, in other words no n8n Form nodes and no Wait nodes that resume on a form
+
+After you send the form, n8n waits up to 45 seconds for the execution result. If the execution takes longer, n8n lets it keep running and the form reports that the workflow is still running.
+
+On self-hosted instances, forms need both `N8N_MCP_WORKFLOW_FORMS_ENABLED` (default `true`) and `N8N_MCP_APPS_ENABLED` turned on. Set `N8N_MCP_WORKFLOW_FORMS_ENABLED=false` to turn forms off.
+
 ## Exposing agents to MCP clients <a href="#exposing-agents-to-mcp-clients" id="exposing-agents-to-mcp-clients"></a>
 
 {% hint style="info" %}

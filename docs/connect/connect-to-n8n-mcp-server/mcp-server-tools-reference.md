@@ -728,7 +728,7 @@ List credentials the current user can access. Use this to find a credential ID b
 | `data[].id`               | `string`         | The unique identifier of the credential                                                                                                                                                                                                                                       |
 | `data[].name`             | `string`         | The name of the credential                                                                                                                                                                                                                                                    |
 | `data[].type`             | `string`         | The credential type, for example `"slackApi"`                                                                                                                                                                                                                                 |
-| `data[].description`      | `string \| null` | A preview of the credential's description, up to 256 characters including the `...` marker. Returns `null` when unset. The `data[].description` field is available from n8n 2.41.0. From n8n 2.42.0, n8n omits this field on instances with credential descriptions disabled. |
+| `data[].description`      | `string \| null` | A preview of the credential's description, up to 256 characters including the `...` marker. Returns `null` when unset. The `data[].description` field is available from n8n 2.41.0. From n8n 2.42.0, n8n omits this field on instances with credential descriptions disabled. From n8n 3.6.0, n8n returns this field on every instance. |
 | `data[].scopes`           | `string[]`       | User permissions for this credential, for example `"credential:read"`                                                                                                                                                                                                         |
 | `data[].isManaged`        | `boolean`        | Whether the credential is managed by n8n and can't be edited by the user                                                                                                                                                                                                      |
 | `data[].isGlobal`         | `boolean`        | Whether the credential is available to all users                                                                                                                                                                                                                              |
@@ -777,7 +777,7 @@ Update the description of a credential. Use `list_credentials` to find the crede
 #### Notes <a href="#notes" id="notes"></a>
 
 * Requires the `credential:update` scope.
-* Only available when credential descriptions are enabled on the instance. On instances with credential descriptions disabled, n8n doesn't expose this tool.
+* From n8n 3.6.0, n8n exposes this tool on every instance. Earlier versions expose it only when credential descriptions are enabled on the instance.
 * The tool replaces the credential's existing description. Calling it again with the same description gives the same result.
 * If the update fails, the tool returns `success: false` and the reason in `error`.
 * The MCP client can read credential descriptions with `list_credentials`. Don't include API keys, passwords, or tokens in a description.

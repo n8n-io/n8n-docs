@@ -1,0 +1,21 @@
+docs/integrations/builtin/core-nodes/n8n-nodes-base.n8n.md
+  s_2c1182be10eabf::t_9514b8b7d5ee46 46
+  s_2c1182be10eabf::t_f21b31d0454a56 12-13,42,47,51-52
+  s_2c1182be10eabf::t_ad16ff1b373c86 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "299fd81ae045da178c77203e028bc694e5581b76",
+  "prompts": {},
+  "sessions": {
+    "s_2c1182be10eabf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d5f4eb7-f316-40ce-b343-2c16e330c9fb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Kulikov <dmitrii.kulikov@n8n.io>"
+    }
+  }
+}

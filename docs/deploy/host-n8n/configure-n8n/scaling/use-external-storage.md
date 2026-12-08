@@ -266,6 +266,7 @@ With versioning on, objects that expire or that n8n deletes stay as older versio
 * [Measure performance](measure-performance.md)
 * [Enable queue mode](enable-queue-mode.md)
 * [Control concurrency](control-concurrency.md)
+* [Use worker pools](use-worker-pools.md)
 * [Manage execution data](manage-execution-data.md)
 * [Handle binary data](handle-binary-data.md)
 * [Fix memory issues](fix-memory-issues.md)

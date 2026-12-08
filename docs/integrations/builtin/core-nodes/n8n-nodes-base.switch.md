@@ -122,7 +122,7 @@ Available from n8n 2.44.0. Default for new nodes.
 
 Available from n8n 1.123.0.
 
-* **Behavior changed**: in **Number** conditions, an empty string or an empty array counts as an empty value. Earlier node versions convert them to 0, so **is empty** is false and **is equal to** 0 is true. With **Convert types where required** off, earlier node versions stop with a "Wrong type" error for these values instead.
+* **Behavior changed**: in **Number** conditions, an empty string or an empty array counts as an empty value. Earlier node versions convert them to 0, so **is empty** is false and **is equal to** 0 is true. With **Convert types where required** off, earlier node versions stop with a `Wrong type` error for these values instead.
 
 ### Node version 3.3
 

@@ -176,8 +176,8 @@ A token is bound to the webhook trigger it was issued for. A token issued for an
 
 From node version 2, the workflow stops with an error if **Respond** and the workflow don't match:
 
-* **Respond** is **Using 'Respond to Webhook' Node**, but the workflow has no **Respond to Webhook** node after the **Webhook** node: "No Respond to Webhook node found in the workflow".
-* A **Respond to Webhook** node follows the **Webhook** node, but **Respond** is another value: "Unused Respond to Webhook node found in the workflow". A **Respond to Webhook** node that answers a later **Wait** node doesn't count.
+* **Respond** is **Using 'Respond to Webhook' Node**, but the workflow has no **Respond to Webhook** node after the **Webhook** node: `No Respond to Webhook node found in the workflow`.
+* A **Respond to Webhook** node follows the **Webhook** node, but **Respond** is another value: `Unused Respond to Webhook node found in the workflow`. A **Respond to Webhook** node that answers a later **Wait** node doesn't count.
 
 ### Response Code <a href="#response-code" id="response-code"></a>
 

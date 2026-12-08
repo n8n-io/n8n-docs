@@ -77,7 +77,7 @@ You can add multiple **Trigger Rules** to run the node on different schedules.
 
 Refer to the sections below for more detail on configuring each **Trigger Interval**. Refer to [Templates and examples](#templates-and-examples) for further examples.
 
-From node version 1.3, the node checks each interval when you publish the workflow. If a value is out of range, the trigger stops with an **Invalid interval** error. The ranges are: seconds 1 to 59, minutes 1 to 59, hours 1 to 23, days 1 to 31, and months 1 or more.
+From node version 1.3, the node checks each interval when you publish the workflow. If a value is out of range, the trigger stops with the error `Invalid interval`. The ranges are: seconds 1 to 59, minutes 1 to 59, hours 1 to 23, days 1 to 31, and months 1 or more.
 
 {% hint style="info" %}
 **Default timing from n8n 2.45.0**

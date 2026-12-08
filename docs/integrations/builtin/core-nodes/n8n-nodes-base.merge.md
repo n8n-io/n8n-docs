@@ -353,7 +353,7 @@ Available from n8n 1.95.0.
 
 Available from n8n 1.84.0.
 
-* **Behavior changed**: in **SQL Query** mode, the output items of a `SELECT` query link back to the input items they came from. In node version 3, each output item links to every input item. A later node with an expression like `$('Node name').item` then fails with the error "Multiple matches found".
+* **Behavior changed**: in **SQL Query** mode, the output items of a `SELECT` query link back to the input items they came from. In node version 3, each output item links to every input item. A later node with an expression like `$('Node name').item` then fails with the error `Multiple matches found`.
 
 ### Node version 3
 

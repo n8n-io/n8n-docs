@@ -79,7 +79,7 @@ To use the Respond to Webhook node:
 2. In the Webhook node, set **Respond** to **Using 'Respond to Webhook' node**.
 3. Add the Respond to Webhook node anywhere in your workflow. If you want it to return data from other nodes, place it after those nodes.
 
-From node version 1.1, the node stops with the error "No Webhook node found in the workflow" if no **Webhook**, **Form Trigger**, **Chat Trigger**, or **Wait** node comes before it.
+From node version 1.1, the node stops with the error `No Webhook node found in the workflow` if no **Webhook**, **Form Trigger**, **Chat Trigger**, or **Wait** node comes before it.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
 
@@ -203,7 +203,7 @@ Available from n8n 1.90.0.
 
 Available from n8n 1.36.0.
 
-* **Behavior changed**: the node stops with the error "No Webhook node found in the workflow" if no **Webhook**, **Form Trigger**, **Chat Trigger**, or **Wait** node comes before it. Node version 1 runs without a response.
+* **Behavior changed**: the node stops with the error `No Webhook node found in the workflow` if no **Webhook**, **Form Trigger**, **Chat Trigger**, or **Wait** node comes before it. Node version 1 runs without a response.
 
 The **Form Trigger** node counts from n8n 1.39.0, the **Chat Trigger** node from n8n 1.56.0, and the **Wait** node from n8n 1.62.1. In earlier releases, the node stops with this error even when one of those nodes comes before it.
 

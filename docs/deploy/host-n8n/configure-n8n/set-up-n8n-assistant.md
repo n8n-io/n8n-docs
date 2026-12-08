@@ -430,18 +430,18 @@ n8n Assistant itself runs on the agents runtime, so it needs the `agents` module
 To change the instance setting:
 
 1. Sign in as an instance owner or admin.
-2. Open **Settings > Agents**.
+2. Open **Instance settings > Agents**.
 3. Turn **Enable Agents** on or off.
 
-n8n saves this choice across restarts and license changes. The setting is separate from **Settings > Assistant**. Turning agents off blocks new runs and cancels queued messages for future runs. Active runs can finish. See [Enable or disable agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#enable-or-disable-agents) for details.
+n8n saves this choice across restarts and license changes. The setting is separate from **Instance settings > Assistant**. Turning agents off blocks new runs and cancels queued messages for future runs. Active runs can finish. See [Enable or disable agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#enable-or-disable-agents) for details.
 
 The `agents` module loads by default. If you disabled it with `N8N_DISABLED_MODULES`, remove `agents` from that list and restart n8n to restore the settings page and n8n Assistant. Module environment variables don't override the saved agents setting.
 
 ### Shared sandbox and optional features
 
-Use **Settings > Agents > Shared sandbox** to [configure the sandbox connection](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#configure-the-shared-sandbox). Agents and n8n Assistant use the same connection. Changes affect both features. You can configure it while either feature is off.
+Use **Instance settings > Agents > Shared sandbox** to [configure the sandbox connection](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#configure-the-shared-sandbox). Agents and n8n Assistant use the same connection. Changes affect both features. You can configure it while either feature is off.
 
-The shared sandbox editor requires the `instance-ai` module, which also loads by default. If you excluded it with `N8N_DISABLED_MODULES`, remove it from that list and restart n8n. You can keep n8n Assistant off in **Settings > Assistant**. You can also configure the sandbox with environment variables.
+The shared sandbox editor requires the `instance-ai` module, which also loads by default. If you excluded it with `N8N_DISABLED_MODULES`, remove it from that list and restart n8n. You can keep n8n Assistant off in **Instance settings > Assistant**. You can also configure the sandbox with environment variables.
 
 Enabling the shared sandbox also enables the agent knowledge base. For an environment-based setup, use these optional settings:
 
@@ -476,13 +476,13 @@ For a full deployment example, see [Installation options](../install-options/REA
 
 ## Disable n8n Assistant
 
-To turn n8n Assistant off, use **Settings > Assistant**. To unload its module, add `instance-ai` to `N8N_DISABLED_MODULES` and restart n8n:
+To turn n8n Assistant off, use **Instance settings > Assistant**. To unload its module, add `instance-ai` to `N8N_DISABLED_MODULES` and restart n8n:
 
 ```bash
 N8N_DISABLED_MODULES=instance-ai
 ```
 
-Unloading `instance-ai` also removes the shared sandbox editor from **Settings > Agents**. You can still configure the sandbox with environment variables.
+Unloading `instance-ai` also removes the shared sandbox editor from **Instance settings > Agents**. You can still configure the sandbox with environment variables.
 
 Adding `agents` to `N8N_DISABLED_MODULES` also stops n8n Assistant, because it runs on the agents runtime. To turn off only agents, use **Settings > Agents** instead.
 

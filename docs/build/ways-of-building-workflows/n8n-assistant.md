@@ -142,9 +142,9 @@ In a conversation, n8n Assistant applies the **Global** preferences, your own pr
 
 To see which preferences n8n Assistant applied to its latest reply, open the **+** menu in the chat input, then select **Preferences**.
 
-When you state a lasting rule in the chat, for example "From now on, always add an error workflow", n8n Assistant saves it as a preference that applies only to you, in every project. It shows a card with the saved text. Select **Edit** on the card to change the text or the scope, or to remove the preference. Instance owners and admins can stop n8n Assistant from saving preferences with the **Save preferences from chat** permission in **Settings** > **Assistant** > **Permissions**.
+When you state a lasting rule in the chat, for example "From now on, always add an error workflow", n8n Assistant saves it as a preference that applies only to you, in every project. It shows a card with the saved text. Select **Edit** on the card to change the text or the scope, or to remove the preference. Instance owners and admins can stop n8n Assistant from saving preferences with the **Save preferences from chat** permission in **Instance settings** > **Assistant** > **Permissions**.
 
-To manage all your preferences, go to **Settings** > **Context** > **Preferences**.
+To manage all your preferences, go to **Instance settings** > **Context** > **Preferences**.
 
 From n8n 2.50.0, instance owners and admins can turn preferences off for the whole instance. With preferences off, n8n Assistant doesn't read or save preferences, and doesn't show the preference card. n8n keeps the saved preferences. Refer to [Turn preferences on or off for your instance](../agentic-context-management/preferences.md#turn-preferences-on-or-off-for-your-instance).
 

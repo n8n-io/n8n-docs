@@ -1,7 +1,7 @@
 ---
 title: configure-git-in-n8n
 ---
-1. Go to **Settings** > **Environments**.
+1. Go to **Instance settings** > **Environments**.
 1. Choose your connection method:
 	- **SSH**: In **Git repository URL**, enter the SSH URL for your repository (for example, `git@github.com:username/repo.git`).
 	- **HTTPS**: In **Git repository URL** enter the HTTPS URL for your repository (for example, `https://github.com/username/repo.git`).

@@ -10,7 +10,7 @@ status: preview
 
 # Set up OpenTelemetry tracing
 
-Turn on tracing in **Settings > OpenTelemetry** or with environment variables, then point n8n at your OpenTelemetry collector.
+Turn on tracing in **Instance settings > OpenTelemetry** or with environment variables, then point n8n at your OpenTelemetry collector.
 
 {% hint style="info" %}
 **Preview status**
@@ -26,11 +26,11 @@ OpenTelemetry tracing is in Preview and may change in future releases. Avoid rel
 Configuring OpenTelemetry tracing from the UI is available from n8n 2.27.0. You need to be an instance owner or admin to configure OpenTelemetry in the UI.
 {% endhint %}
 
-Instead of setting environment variables, you can configure tracing from **Settings > OpenTelemetry**. n8n applies your changes without a restart, and reloads them across workers and webhook processors in [queue mode](../../configure-n8n/scaling/enable-queue-mode.md).
+Instead of setting environment variables, you can configure tracing from **Instance settings > OpenTelemetry**. n8n applies your changes without a restart, and reloads them across workers and webhook processors in [queue mode](../../configure-n8n/scaling/enable-queue-mode.md).
 
 To configure tracing:
 
-1. Select **Settings > OpenTelemetry**.
+1. Select **Instance settings > OpenTelemetry**.
 1. Turn on **Enable OpenTelemetry**.
 1. Under **Collector connection**, enter your **OTLP endpoint** and any other connection details.
 1. Under **Tracing**, set your sampling and span options.
@@ -123,13 +123,13 @@ n8n can export traces over two OTLP transports:
 
 Keep the default `http/protobuf` unless your collector only accepts gRPC, or you export a high trace volume through infrastructure that supports HTTP/2.
 
-To select the protocol, set the **Protocol** field in **Settings > OpenTelemetry**, or set the environment variable:
+To select the protocol, set the **Protocol** field in **Instance settings > OpenTelemetry**, or set the environment variable:
 
 ```bash
 export N8N_OTEL_EXPORTER_OTLP_PROTOCOL=grpc
 ```
 
-The variable name and its values (`http/protobuf` and `grpc`) match the upstream [`OTEL_EXPORTER_OTLP_PROTOCOL`](https://opentelemetry.io/docs/specs/otel/protocol/exporter/) specification. As with the other fields in **Settings > OpenTelemetry**, n8n disables the **Protocol** field when you set the environment variable.
+The variable name and its values (`http/protobuf` and `grpc`) match the upstream [`OTEL_EXPORTER_OTLP_PROTOCOL`](https://opentelemetry.io/docs/specs/otel/protocol/exporter/) specification. As with the other fields in **Instance settings > OpenTelemetry**, n8n disables the **Protocol** field when you set the environment variable.
 
 ### TLS
 
@@ -144,7 +144,7 @@ The `grpc` protocol differs from `http/protobuf` in these ways:
 - **Include the port in the endpoint.** A gRPC endpoint without an explicit port connects to port 443, the gRPC default, not 4317. Write `http://<your-collector-host>:4317`.
 - **gRPC endpoints take no URL path.** n8n ignores the **Trace path** setting (`N8N_OTEL_EXPORTER_OTLP_TRACING_PATH`) and hides its row in the UI. n8n keeps the saved value and applies it again if you switch back to `http/protobuf`.
 - **Custom headers become gRPC metadata.** n8n converts the keys to lowercase. It skips entries that gRPC rejects, including `-bin`-suffixed keys with text values, and logs a warning instead of failing startup.
-- **The startup connectivity check waits for the gRPC channel to become ready.** A ready channel proves that n8n can open a TCP connection, complete the TLS handshake for `https://`, and establish an HTTP/2 connection. It doesn't prove that the endpoint serves OTLP. Use **Send test trace** in **Settings > OpenTelemetry** to confirm that the collector receives spans. The check doesn't block startup.
+- **The startup connectivity check waits for the gRPC channel to become ready.** A ready channel proves that n8n can open a TCP connection, complete the TLS handshake for `https://`, and establish an HTTP/2 connection. It doesn't prove that the endpoint serves OTLP. Use **Send test trace** in **Instance settings > OpenTelemetry** to confirm that the collector receives spans. The check doesn't block startup.
 
 ## Standard OpenTelemetry environment variables
 
@@ -158,8 +158,8 @@ OpenTelemetry defines standard `OTEL_*` environment variables. n8n has its own s
 
 For each option that has an n8n setting, n8n uses the first value it finds:
 
-1. The `N8N_OTEL_*` environment variable, or its `_FILE` variant. n8n then disables the matching field in **Settings > OpenTelemetry**.
-1. The value saved in **Settings > OpenTelemetry**.
+1. The `N8N_OTEL_*` environment variable, or its `_FILE` variant. n8n then disables the matching field in **Instance settings > OpenTelemetry**.
+1. The value saved in **Instance settings > OpenTelemetry**.
 1. n8n's default.
 
 For these options, n8n ignores the standard `OTEL_*` variable, even when you set nothing else. The one exception is headers: n8n adds the keys from `OTEL_EXPORTER_OTLP_HEADERS` to its own. For options n8n has no setting for, such as timeouts and compression, n8n applies the standard variable.
@@ -203,7 +203,7 @@ n8n sets up OpenTelemetry once, when it starts. Some libraries that n8n uses hav
 | :------- | :------------------------- | :---------- |
 | `DAYTONA_OTEL_ENABLED`, `DAYTONA_EXPERIMENTAL_OTEL_ENABLED` | The Daytona client starts its own OpenTelemetry setup and exporter, and replaces n8n's OpenTelemetry diagnostics logging with console output. | `N8N_DAYTONA_TRACING_ENABLED` |
 | `MISTRAL_SDK_TELEMETRY` | The Mistral client can start its own exporter and send spans to Mistral. | None. n8n doesn't export Mistral spans. |
-| `NODE_OPTIONS=--require @opentelemetry/auto-instrumentations-node/register`, or any other OpenTelemetry setup loaded before n8n | n8n finds an existing setup and steps aside. Workflow spans go to that setup, n8n ignores its own OpenTelemetry settings, and n8n sends no Microsoft Agent 365 spans to Microsoft. | `N8N_OTEL_*` variables or **Settings > OpenTelemetry** |
+| `NODE_OPTIONS=--require @opentelemetry/auto-instrumentations-node/register`, or any other OpenTelemetry setup loaded before n8n | n8n finds an existing setup and steps aside. Workflow spans go to that setup, n8n ignores its own OpenTelemetry settings, and n8n sends no Microsoft Agent 365 spans to Microsoft. | `N8N_OTEL_*` variables or **Instance settings > OpenTelemetry** |
 
 ## Related resources
 

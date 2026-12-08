@@ -37,7 +37,7 @@ Use the Edit Fields node to set workflow data. This node can set new data as wel
 
 ## Node versions
 
-This page describes **node version 3.5**, the default for new **Edit Fields** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 3.5**, the default for new **Edit Fields** nodes.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ This page describes **node version 3.5**, the default for new **Edit Fields** no
 | [2](#node-version-2) | Supported | n8n 0.223.0 | Data handling | The node writes number values given as text as numbers. |
 | [1](#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
 
-{% include "../../.gitbook/includes/node-version-status-values.md" %}
+For what each status means and how to move to a newer node version, refer to [Node versions](../node-versions.md).
 
 ### Choose a node version
 
@@ -58,7 +58,6 @@ This page describes **node version 3.5**, the default for new **Edit Fields** no
 * **Existing workflows on node version 3.3 or 3.4**: to use node version 3.5, add a new **Edit Fields (Set)** node and set the fields again. There are no **Security** or **Breaking** entries on the way. Check the **Output changed** entry if later nodes use date values.
 * **Existing workflows on node version 3 to 3.2**: node version 3.3 has a **Breaking** change. Add a new **Edit Fields (Set)** node and set the fields again. If you paste the node JSON with the new node version, the node keeps only **Options** and drops **Fields to Set** without a warning. The new node leaves out other input fields unless you turn on **Include Other Input Fields**. Refer to [Parameter changes in node version 3.3](#parameter-changes-in-node-version-3.3).
 * **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. Add a new **Edit Fields (Set)** node and set your values again. If you paste the node JSON with node version 3 or later, the node drops **Values to Set** and **Keep Only Set** without a warning. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
-* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
 
@@ -298,7 +297,7 @@ You get this output:
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
+Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](../node-versions.md#move-to-a-newer-node-version).
 
 ### Node version 3.5
 

@@ -32,7 +32,7 @@ If a workflow uses the Schedule node as a trigger, make sure that you save and p
 
 ## Node versions
 
-This page describes **node version 1.4**, the default for new **Schedule Trigger** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 1.4**, the default for new **Schedule Trigger** nodes.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ This page describes **node version 1.4**, the default for new **Schedule Trigger
 | [1.1](#node-version-1.1) | Supported | n8n 0.233.0 | Behavior changed | Cron expressions use standard month and weekday numbers. |
 | [1](#node-version-1) | Supported | n8n 0.199.0 | Initial | First node version. |
 
-{% include "../../../.gitbook/includes/node-version-status-values.md" %}
+For what each status means and how to move to a newer node version, refer to [Node versions](../../node-versions.md).
 
 ### Choose a node version
 
@@ -50,7 +50,6 @@ This page describes **node version 1.4**, the default for new **Schedule Trigger
 * **Existing workflows on node version 1 to 1.3**: to choose what happens with missed executions, add a new **Schedule Trigger** node on node version 1.4 and set the rules again. There are no **Security** or **Breaking** entries on the way.
     * Check that each interval is in range. From node version 1.3, a value out of range stops the trigger with an error when you publish the workflow.
     * The **Behavior changed** entries for node versions 1.1 and 1.2 don't apply from n8n 1.51.0, because all node versions run the same scheduling code. On an older n8n release, read them before you move a node version 1 workflow, because a **Custom (Cron)** month like `11` changes meaning.
-* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
 
@@ -182,7 +181,7 @@ For common questions or issues and suggested solutions, refer to [Common Issues]
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
+Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](../../node-versions.md#move-to-a-newer-node-version).
 
 ### Node version 1.4
 

@@ -29,7 +29,7 @@ Use the **If** node to split a workflow into a true branch and a false branch, b
 
 ## Node versions
 
-This page describes **node version 2.4**, the default for new **If** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 2.4**, the default for new **If** nodes.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ This page describes **node version 2.4**, the default for new **If** nodes. Each
 | [2](#node-version-2) | Supported | n8n 1.21.0 | Breaking, Added, Removed | New conditions builder with more data types and AND/OR between conditions. |
 | [1](#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
 
-{% include "../../.gitbook/includes/node-version-status-values.md" %}
+For what each status means and how to move to a newer node version, refer to [Node versions](../node-versions.md).
 
 ### Choose a node version
 
@@ -50,7 +50,6 @@ This page describes **node version 2.4**, the default for new **If** nodes. Each
     * If you used **Convert types where required** on node version 2, turn it on again in the new node.
     * If you change `typeVersion` in the workflow JSON instead, the node keeps the condition behavior of its old node version until you open it in the editor. Opening the node applies the behavior of the new node version.
 * **Existing workflows on node version 1**: node version 2 has a **Breaking** change: it uses a new conditions builder. Add a new **If** node and set the conditions again. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
-* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters
 
@@ -106,7 +105,7 @@ If you need more than two conditional outputs, use the [Switch node](n8n-nodes-b
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
+Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](../node-versions.md#move-to-a-newer-node-version).
 
 ### Node version 2.4
 

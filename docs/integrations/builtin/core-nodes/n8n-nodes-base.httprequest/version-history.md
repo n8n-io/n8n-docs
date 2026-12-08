@@ -15,7 +15,7 @@ layout:
 
 This page lists what changed in each node version of the [**HTTP Request**](./) node. Newest node version first. Each entry lists only what changed from the previous node version.
 
-You can't change the node version of an existing node in the editor. To move to a newer node version, add a new **HTTP Request** node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
+Each **Upgrade from** note says what to check in the new **HTTP Request** node when you [move to a newer node version](../../node-versions.md#move-to-a-newer-node-version).
 
 ## Node version 4.5
 

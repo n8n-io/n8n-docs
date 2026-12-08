@@ -37,7 +37,7 @@ Use the Wait node pause your workflow's execution. When the workflow pauses it o
 
 ## Node versions
 
-This page describes **node version 1.2**, the default for new **Wait** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 1.2**, the default for new **Wait** nodes.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -45,14 +45,13 @@ This page describes **node version 1.2**, the default for new **Wait** nodes. Ea
 | [1.1](#node-version-1.1) | Supported | n8n 1.32.0 | Behavior changed, Default changed, Removed | Waits 5 seconds by default. Receives files on webhook resume automatically. |
 | [1](#node-version-1) | Supported | n8n 0.135.0 | Initial | First node version. |
 
-{% include "../../.gitbook/includes/node-version-status-values.md" %}
+For what each status means and how to move to a newer node version, refer to [Node versions](../node-versions.md).
 
 ### Choose a node version
 
 * **New workflows**: use node version 1.2.
 * **Existing workflows on node version 1.1**: add a new **Wait** node on node version 1.2 if a **Custom HTML** form element uses an expression whose value can contain `$`. There are no **Security** or **Breaking** entries.
 * **Existing workflows on node version 1**: to use node version 1.2, add a new **Wait** node and set it up again. There are no **Security** or **Breaking** entries. If the old node waits for the default of 1 hour, set **Wait Amount** and **Wait Unit** in the new node, because its default is 5 seconds.
-* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Operations <a href="#operations" id="operations"></a>
 
@@ -232,7 +231,7 @@ For the time-based resume operations, note that:
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
+Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](../node-versions.md#move-to-a-newer-node-version).
 
 ### Node version 1.2
 

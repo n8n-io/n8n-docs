@@ -32,7 +32,7 @@ Refer to [HTTP Request credentials](../../credentials/httprequest.md) for guidan
 
 ## Node versions
 
-This page describes **node version 4.5**, the default for new **HTTP Request** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 4.5**, the default for new **HTTP Request** nodes.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -46,14 +46,13 @@ This page describes **node version 4.5**, the default for new **HTTP Request** n
 | [2](version-history.md#node-version-2) | Supported | n8n 0.178.0 | Breaking, Authentication changed | Reuse credentials from other n8n integrations. |
 | [1](version-history.md#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
 
-{% include "../../../.gitbook/includes/node-version-status-values.md" %}
+For what each status means and how to move to a newer node version, refer to [Node versions](../../node-versions.md).
 
 ### Choose a node version
 
 * **New workflows**: use node version 4.5.
 * **Existing workflows on node version 3 to 4.4**: to use node version 4.5, add a new **HTTP Request** node and set it up again. Node version 4.4 has a **Security** change: the node stops sending credentials when a redirect goes to another domain. Also check the **Behavior changed** entries between your node version and 4.5, because they can change the request the node sends.
 * **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. It renames, moves, or removes most parameters, so add a new **HTTP Request** node and set it up again. If you paste the node JSON with node version 3, n8n drops renamed and moved settings without a warning. **Method** falls back to GET. Check every setting after the change. Refer to [Parameter changes in node version 3](version-history.md#parameter-changes-in-node-version-3).
-* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
 

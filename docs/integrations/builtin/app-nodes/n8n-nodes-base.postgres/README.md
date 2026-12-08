@@ -131,7 +131,7 @@ Enter these parameters:
 	- The node inserts all rows, or none.
 	- The output is one item with the number of inserted rows.
 	- The node hides the **Query Batching**, **Output Columns**, and **Skip on Conflict** options.
-	- Each item needs at least one column value. An item with no column value fails with the error "Load Rows With COPY needs at least one column value in each item".
+	- Each item needs at least one column value. If any item has none, the node inserts no rows and fails with the error `Load Rows With COPY needs at least one column value in each item`.
 - **Query Batching**: The way to send queries to the database:
 	- **Single Query**: A single query for all incoming items.
 	- **Independent**: Execute one query for each incoming item.

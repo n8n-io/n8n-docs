@@ -1,0 +1,296 @@
+skills/n8n-docs-author/reference.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 426-427,434-435,481,488-495,598-605,607
+docs/build/integrate-ai/ai-examples/use-ai-for-parameters.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 34
+docs/changelog/v30-breaking-changes.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 5,31,34,36,39,265-276
+  s_16bce64334dcb7::t_c9ebe1e2a4052e 277
+docs/reusable-content/.gitbook/includes/flow-logic/subworkflow-usage.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 30
+REUSABLE_CONTENT_INDEX.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 54,70,95
+docs/reusable-content/.gitbook/includes/integrations/builtin/credentials/cloud-oauth-button.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 7
+docs/administer/use-source-control-and-environments/use-environments-via-api.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 15,24
+docs/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/troubleshoot-tracing.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 48
+.github/scripts/check_version_snippet_pr.py
+  s_16bce64334dcb7::t_24e20b1f6cf559 8-9,13-14,20-24,28-34,36-37,111-165,171,175,189,191,194,204,207,210,224-227,237-238
+docs/administer/manage-users-and-access/verify-user-identity/connect-ldap.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 107
+docs/administer/understand-feature-availability.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 78
+docs/build/agentic-context-management/preferences.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 41,44-45
+docs/administer/use-source-control-and-environments/move-work-between-environments.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 33
+docs/administer/use-source-control-and-environments/use-git-in-n8n.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 33
+docs/integrations/builtin/app-nodes/n8n-nodes-base.mysql/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 36-40,60,113,125-126,145,173,177,182-221,247,267-294
+  s_16bce64334dcb7::t_ad230822ac3628 295
+docs/deploy/host-n8n/configure-n8n/scaling/handle-binary-data.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 20,22,24
+docs/administer/use-source-control-and-environments/push-and-pull-changes.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 33
+docs/build/manage-workflows/workflow-reviews.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 38,63,73-96,129-130,143-148,154-155,162
+docs/deploy/host-n8n/configure-n8n/security/block-specific-nodes.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 37-46
+docs/administer/manage-users-and-access/verify-user-identity/use-oidc/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 30
+docs/changelog/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 47-73,96-116
+  s_16bce64334dcb7::t_f817eb75d07300 117
+docs/deploy/host-n8n/configure-n8n/security/security-checklist.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 1-67
+docs/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 37
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/ssrf-protection.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 34,50-51,84
+docs/deploy/SUMMARY.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 99,107
+docs/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 47-61,202-206
+  s_16bce64334dcb7::t_f3d3ac1f347a12 207
+docs/integrations/builtin/app-nodes/n8n-nodes-base.telegram/message-operations.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 535
+docs/changelog/release-notes.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 38-51,69,72,74-82,162-166,168
+  s_16bce64334dcb7::t_7dfd456d8accc9 167,169
+docs/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatcustomendpoint.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 1-184
+.github/scripts/tests/fixtures/docker_hub/tags-2026-12-03.json
+  s_16bce64334dcb7::t_24e20b1f6cf559 1-623
+skills/n8n-docs-author/SKILL.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 76-77,210-215,222-226,255-258,264-266
+docs/deploy/host-n8n/install-options/install-with-npm.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 15
+.github/scripts/tests/test_docops_auto_merge.py
+  s_16bce64334dcb7::t_24e20b1f6cf559 4,6-7,12,15,31-88,213-324
+  s_16bce64334dcb7::t_6bb827f3f9f501 325
+docs/integrations/builtin/trigger-nodes/n8n-nodes-base.githubtrigger.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 37-64,67-68,71,74,76,80-81,88-90,99,108,110,113,115,117-119,121,124,128-131
+docs/deploy/host-n8n/configure-n8n/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 37
+.github/scripts/tests/test_check_version_snippet_pr.py
+  s_16bce64334dcb7::t_24e20b1f6cf559 4,6-8,12,14,24-26,54,58,62-69,76,80,86,88,92,124-172
+docs/deploy/host-n8n/configure-n8n/manage-your-license.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 54
+  s_16bce64334dcb7::t_5cbc8b8062ec99 55-63
+docs/integrations/SUMMARY.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 144,564,681
+docs/reusable-content/.gitbook/includes/self-hosting/installation/latest-next-version.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 9-10
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 61
+docs/connect/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 79-87
+docs/integrations/builtin/app-nodes/n8n-nodes-base.oracledb.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 151,162-206,210
+docs/deploy/host-n8n/configure-n8n/expression-engines.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 1-302
+docs/changelog/v30-migration-tool.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 2,13-17
+  s_16bce64334dcb7::t_effa28b3662f04 18
+docs/deploy/host-n8n/configure-n8n/security/enable-ssrf-protection.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 49-50,53
+docs/administer/manage-users-and-access/manage-users/add-and-remove-users.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 29-30
+docs/deploy/host-n8n/configure-n8n/set-up-n8n-assistant.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 30-31,37,44
+docs/deploy/host-n8n/configure-n8n/use-the-command-line.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 213,503
+docs/administer/use-source-control-and-environments/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 38
+docs/deploy/host-n8n/configure-n8n/durable-scheduler.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 51-56,65,67
+docs/integrations/builtin/trigger-nodes/n8n-nodes-base.microsoftteamstrigger.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 97,108-153
+  s_16bce64334dcb7::t_c9996704e6817f 154
+docs/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 259
+docs/deploy/host-n8n/install-options/install-with-helm/upgrade-to-helm-chart-20.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 12,67
+docs/deploy/host-n8n/configure-n8n/security/manage-security-policies.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 35-43,87,119,124-126,166
+docs/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/deploy-your-first-instance.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 23-24
+docs/administer/manage-users-and-access/verify-user-identity/use-saml/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 33
+docs/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 12-21,24
+docs/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.text-classifier.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 23
+docs/connect/n8n-api/authentication.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 20-25,63
+docs/get-started/enterprise-hub.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 55-67,73,100-107
+docs/administer/use-source-control-and-environments/choose-branching-patterns.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 35,49
+docs/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 40,42-44
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 39
+docs/deploy/host-n8n/configure-n8n/external-hooks.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 50
+docs/deploy/host-n8n/install-options/install-with-helm.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 12,14,91,94,282,397,450-456,460,466,469
+docs/deploy/host-n8n/configure-n8n/choose-n8ns-database.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 45-48,55
+docs/deploy/host-n8n/deploy-as-an-oem-integration/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 24,26,28-30,32
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 38
+docs/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 13-22,27
+docs/administer/use-source-control-and-environments/understand-source-control.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 39
+docs/integrations/builtin/credentials/custommodelendpoint.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 1-213
+docs/integrations/builtin/credentials/mcp.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 31
+docs/integrations/builtin/credentials/openai.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 46-47
+docs/integrations/builtin/app-nodes/n8n-nodes-langchain.openai/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 34,36,85
+  s_16bce64334dcb7::t_1a1a8904a40399 86
+docs/connect/workflow-sdk/quickstart.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 205-209
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/expression-engine.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 5,27-29,34,37,51-63,67,71-73,75-76,90-91,94
+docs/deploy/host-n8n/configure-n8n/manage-settings-using-environment-variables.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 116,119,186
+.github/workflows/auto-handle-on-label.yml
+  s_16bce64334dcb7::t_24e20b1f6cf559 23-31,35,37-38,42,44,48,50-53,56-57,61,63,67,69-72,75-76,80,82-85,88-89,92-93,96-97,110
+docs/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 39,119-175
+  s_16bce64334dcb7::t_678ed4dfeb6fe6 176
+docs/connect/create-nodes/test-your-node/troubleshooting.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 50
+docs/deploy/host-n8n/install-options/production-requirements.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 105,108,130
+docs/integrations/builtin/app-nodes/n8n-nodes-langchain.custommodelendpoint.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 1-192
+docs/administer/use-source-control-and-environments/compare-versions.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 33
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/binary-data.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 26,33-34
+docs/administer/use-source-control-and-environments/work-with-environments.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 33
+docs/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 41
+styles/config/vocabularies/default/accept.txt
+  s_16bce64334dcb7::t_24e20b1f6cf559 230,352
+docs/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 28,59,61
+docs/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 72,254,256,259,267-268,276,397-403
+docs/deploy/host-n8n/configure-n8n/security.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 21
+docs/integrations/builtin/credentials/github.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 70
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/database.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 35
+docs/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 49,51
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/task-runners.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 42
+docs/integrations/builtin/credentials/microsoftagent365.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 27
+docs/build/work-with-data/transform-data/expression-reference/string.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 170
+docs/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflow.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 51,53-55
+docs/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatopenai/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 166-167
+docs/deploy/host-n8n/configure-n8n/report-usage-from-air-gapped-instances.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 24,48-88,110-120,122
+docs/administer/manage-users-and-access/verify-user-identity/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 38
+docs/build/manage-workflows/export-and-import.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 48-50
+  s_16bce64334dcb7::t_f29ce2811ac230 51
+docs/administer/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 63-71
+docs/administer/use-source-control-and-environments/set-up-source-control.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 33
+docs/deploy/host-n8n/configure-n8n/security/set-up-ssl.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 24-73
+docs/build/work-with-data/transform-data/expression-reference/datetime.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 407,412,521
+docs/deploy/host-n8n/understand-the-architecture/understand-the-database.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 133
+feeds/release-notes.xml
+  s_16bce64334dcb7::t_24e20b1f6cf559 9-81,131-138,147-154,195-210,219-226,243-266,283-290
+docs/integrations/builtin/app-nodes/n8n-nodes-base.postgres/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 33-42,49-50,79,93,101,104-106,122,124,132,151,153,161,169-238,251,256-305,312,329,331,339,390
+  s_16bce64334dcb7::t_4dff994148ca8a 391
+docs/reusable-content/.gitbook/includes/self-hosting/configuration/environment-variables/settings-env-vars/security-policy.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 10
+docs/administer/environments/upgrade-from-environments-classic.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 86
+docs/administer/SUMMARY.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 29
+docs/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 95,164,281,523,628,644,651,1336,1344,1394,1434,1533-1539,1560,1578,1582-1593,1598-1603,1753,1803-1806,2221,2267,2271-2275,2284-2293,2300-2303,2350,2614,2616,2661,2665-2669,2677-2687,2692-2695,2733,2924,2965,3003,3040,3136
+docs/integrations/builtin/app-nodes/n8n-nodes-base.postgres/common-issues.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 131-147
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 28,33-34
+.github/scripts/docops_automations.py
+  s_16bce64334dcb7::t_24e20b1f6cf559 24-26,71-74,76-78,106-107
+docs/build/build-and-manage-agents/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 225-227,231-232,292
+docs/connect/workflow-sdk/build-with-ai.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 29-35
+docs/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 1-139
+docs/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-gcp-with-terraform.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 83,85,87
+docs/get-started/build-your-first-workflow.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 62-63,66
+  s_16bce64334dcb7::t_1d96f6fac1f2b4 67
+docs/integrations/builtin/app-nodes/n8n-nodes-base.mindee.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 20,30,32-63,65-87
+docs/integrations/builtin/handle-rate-limits.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 70-76
+docs/build/agentic-context-management/skills.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 66,75,140
+docs/administer/manage-users-and-access/manage-users/set-up-user-management.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 31
+docs/get-started/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 31-38
+docs/integrations/builtin/credentials/mindee.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 30,34,36,40,42,44-53,55,57
+docs/integrations/builtin/credentials/postgres.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 39,47,54-55,62,72-73,75,89-98,103-115
+docs/build/ways-of-building-workflows/use-the-ai-assistant.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 32-40,82,100
+  s_16bce64334dcb7::t_313f318675a367 31
+docs/administer/environments/README.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 50
+docs/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 31-40
+.github/scripts/docops_auto_merge.py
+  s_16bce64334dcb7::t_24e20b1f6cf559 36,45-56,154-212,269,271-274,336-338,342,357
+docs/integrations/builtin/credentials/schemaregistry.md
+  s_16bce64334dcb7::t_24e20b1f6cf559 26,28,44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "28bf527477f8506b267e52e080258203377ab856",
+  "prompts": {},
+  "sessions": {
+    "s_16bce64334dcb7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32fdc9e6-5c10-453e-a8af-574cec8cc1e7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jessie Auguste <jessie.auguste@n8n.io>"
+    }
+  }
+}

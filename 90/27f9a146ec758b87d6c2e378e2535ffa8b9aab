@@ -1,0 +1,19 @@
+docs/deploy/host-n8n/configure-n8n/report-usage-from-air-gapped-instances.md
+  s_297193799ec921::t_51f97ea0b75d54 103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9027f9a146ec758b87d6c2e378e2535ffa8b9aab",
+  "prompts": {},
+  "sessions": {
+    "s_297193799ec921": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e45c0e48-8c6c-41ac-96cb-d6437e16aa51",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "konstantintieber <konstantin.tieber@n8n.io>"
+    }
+  }
+}

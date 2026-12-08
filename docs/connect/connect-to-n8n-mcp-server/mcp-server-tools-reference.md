@@ -35,7 +35,7 @@ layout:
 
 This page describes all tools exposed by the instance-level MCP server.
 
-From n8n 2.47.0, if the instance is protected (read-only), n8n blocks every tool that n8n doesn't annotate with `readOnlyHint: true`. The one exception is `execute_workflow` with `executionMode` set to `"production"`. A blocked call returns an error result with the message `This instance is protected. Use read-only operations or production workflow executions.`
+From n8n 2.47.0, if the instance is protected (read-only), n8n blocks every tool that n8n doesn't annotate with `readOnlyHint: true`. The one exception is `execute_workflow` with `executionMode` set to `"production"`. A blocked call returns an error result with the message `This instance is protected. Use read-only operations or production workflow executions.` From n8n 3.6.0, n8n also allows `submit_workflow_form` on a protected instance, because it runs the published workflow.
 
 ***
 
@@ -279,6 +279,93 @@ Prepare test pin data for a workflow. Trigger nodes, nodes with credentials, and
 * Schemas should be used to generate realistic sample data for `test_workflow`.
 * Renamed from `prepare_test_pin_data` in n8n 2.34.0.
 * From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return the message in an `error` field.
+
+***
+
+### open\_workflow\_form <a href="#openworkflowform" id="openworkflowform"></a>
+
+{% hint style="info" %}
+**Feature availability**
+
+`open_workflow_form` is available from n8n 3.6.0.
+{% endhint %}
+
+Open the form of a published workflow that starts with a Form Trigger. MCP clients that support MCP Apps, such as Claude and ChatGPT, show the form in the chat. The user fills it in and selects **Send** to run the workflow.
+
+#### Parameters <a href="#parameters" id="parameters"></a>
+
+| Name         | Type     | Required | Description                                  |
+| ------------ | -------- | -------- | -------------------------------------------- |
+| `workflowId` | `string` | Yes      | The ID of the workflow whose form to open    |
+
+#### Output <a href="#output" id="output"></a>
+
+| Field                    | Type       | Description                                                                                                  |
+| ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------ |
+| `workflowId`             | `string`   | The workflow ID                                                                                              |
+| `title`                  | `string`   | The form title                                                                                               |
+| `description`            | `string`   | The form description, when the form has one                                                                  |
+| `fields`                 | `array`    | The fields the form shows, in order                                                                          |
+| `fields[].key`           | `string`   | Identifies the field between the form and n8n. `submit_workflow_form` takes values under this key            |
+| `fields[].label`         | `string`   | The field label                                                                                              |
+| `fields[].type`          | `string`   | One of: `"text"`, `"textarea"`, `"number"`, `"email"`, `"date"`, `"select"`, `"multiselect"`                 |
+| `fields[].required`      | `boolean`  | Whether the user must fill in the field                                                                      |
+| `fields[].options`       | `string[]` | The options of a `"select"` or `"multiselect"` field                                                         |
+| `fields[].placeholder`   | `string`   | Placeholder text, when the field has one                                                                     |
+| `fields[].minSelections` | `number`   | The fewest options the user must pick in a checkbox field with a selection limit                             |
+| `fields[].maxSelections` | `number`   | The most options the user can pick in a checkbox field with a selection limit                                |
+| `values`                 | `object`   | The values the form starts with, keyed by field `key`. The form drops a value that doesn't fit its field     |
+
+The form shows each Form Trigger field type as follows:
+
+| Form Trigger field type                          | Form field type   |
+| ------------------------------------------------ | ----------------- |
+| Text, or no type                                 | `"text"`          |
+| Textarea                                         | `"textarea"`      |
+| Number                                           | `"number"`        |
+| Email                                            | `"email"`         |
+| Date                                             | `"date"`          |
+| Radio, dropdown                                  | `"select"`        |
+| Checkbox, dropdown with multiple choice          | `"multiselect"`   |
+
+#### Notes <a href="#notes" id="notes"></a>
+
+* Requires the `workflow:execute` scope, and permission to execute the workflow.
+* n8n registers `open_workflow_form` and `submit_workflow_form` only when both `N8N_MCP_WORKFLOW_FORMS_ENABLED` and `N8N_MCP_APPS_ENABLED` are on. `N8N_MCP_WORKFLOW_FORMS_ENABLED` defaults to `true`. With either setting off, the consent screen doesn't list these tools.
+* The form comes from the published version of the workflow, the same version that production executions run.
+* A form works in a chat only when the published workflow has a Form Trigger with at least one field, no required file or password fields, and no expressions in form fields. The workflow also can't have further form pages, such as n8n Form nodes or Wait nodes that resume on a form. Otherwise, the tool returns `This workflow has no form that works in a chat. A form needs a published Form Trigger with at least one field, no required file or password fields, no expressions in form fields, and no further form pages (n8n Form nodes or Wait nodes that resume on a form).`
+* The form doesn't show hidden fields or HTML fields with an element name. n8n sends their set value with every submission.
+* The form doesn't show optional file or password fields. n8n sends the value a browser form sends for them when they're empty.
+* After the user sends the form, it shows the result and posts the message `I submitted the "<title>" form. Result: <result>` to the chat, so the conversation can continue.
+
+***
+
+### submit\_workflow\_form <a href="#submitworkflowform" id="submitworkflowform"></a>
+
+{% hint style="info" %}
+**Feature availability**
+
+`submit_workflow_form` is available from n8n 3.6.0.
+{% endhint %}
+
+Send the values a user entered in a workflow form, and run the published workflow with them. The form that `open_workflow_form` opens calls this tool when the user selects **Send**. n8n registers it as an app-only tool for the form to use.
+
+#### Parameters <a href="#parameters" id="parameters"></a>
+
+| Name         | Type                                         | Required | Description                                                                                                          |
+| ------------ | -------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
+| `workflowId` | `string`                                     | Yes      | The ID of the workflow whose form the user sent                                                                      |
+| `values`     | `Record<string, string \| number \| string[]>` | Yes      | The values the user entered, keyed by field `key`. The form leaves out empty fields and sends number fields as numbers |
+
+#### Notes <a href="#notes" id="notes"></a>
+
+* Requires the `workflow:execute` scope, and permission to execute the workflow.
+* n8n checks the values. If a value isn't valid, the tool returns an error that tells the user what to fix, and the form stays open.
+* n8n runs the published version of the workflow from its Form Trigger, as a production execution.
+* The tool waits up to 45 seconds for the execution to finish. If it doesn't finish in that time, n8n lets it keep running and the tool reports that the workflow is still running.
+* An execution that a Wait node pauses counts as finished. It continues by itself later.
+* If the workflow doesn't start, the tool returns the error `The workflow did not start.`
+* On a protected (read-only) instance, n8n allows this tool, the same as `execute_workflow` with `executionMode` set to `"production"`.
 
 ***
 

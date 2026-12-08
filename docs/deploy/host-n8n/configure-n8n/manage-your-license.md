@@ -61,6 +61,22 @@ n8n uses it to match a single activation or renewal with the matching entry in t
 
 There's no setting to turn this header off.
 
+## Install ID
+
+{% hint style="info" %}
+**Feature availability**
+
+The install ID is available from n8n 2.50.0.
+{% endhint %}
+
+Your instance sends an install ID to the n8n license server when it activates or renews its license.
+
+n8n generates the install ID at random the first time it starts with a new database, and stores it there. Every main and worker process that shares that database sends the same install ID. It isn't derived from your license key, your encryption key, or your hardware. You can't set it with an environment variable.
+
+By default, n8n derives your instance ID from your encryption key, so two installs that share an encryption key also share an instance ID. They still get different install IDs. The license server stores the install ID with your license activation. n8n uses it to tell those installs apart and attribute the usage each one reports to the install that sent it.
+
+The install ID stays the same for as long as you keep the database, so it identifies your install across activations and renewals. There's no setting to stop sending it.
+
 ## Related resources
 
 * [Configure n8n](./)

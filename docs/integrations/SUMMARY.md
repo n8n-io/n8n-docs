@@ -956,6 +956,7 @@
     * [Zulip credentials](builtin/credentials/zulip.md)
   * [Custom API actions for existing nodes](builtin/custom-api-actions-for-existing-nodes.md)
   * [Handle rate limits](builtin/handle-rate-limits.md)
+  * [Node versions](builtin/node-versions.md)
   * [Deprecated nodes](builtin/deprecated-nodes.md)
 * [Community nodes](community-nodes/README.md)
   * [Installation and management](community-nodes/installation-and-management/README.md)

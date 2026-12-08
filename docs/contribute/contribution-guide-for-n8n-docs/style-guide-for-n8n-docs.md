@@ -305,6 +305,61 @@ Or add a dedicated column if several rows differ:
 | `N8N_LDAP_ENABLED` | Self-hosted Business, Enterprise | Whether LDAP sign-in is enabled. |
 | `N8N_SMTP_HOST` | All editions | SMTP server hostname for outgoing email. |
 
+### Deprecated and removed nodes
+
+A node's status decides what happens to its reference page. n8n deprecates a node first, either because a newer node replaces it or because the external service it connects to shut down. n8n removes most deprecated nodes in a later major release. People on earlier versions of n8n can still run a removed node, so its page stays for one more major release.
+
+| Node status | Reference page | Sidebar |
+| :--- | :--- | :--- |
+| Deprecated | Keep it. Add a deprecation hint and the `deprecated` tag. | Keep it. |
+| Removed | Keep it. Change the hint to give the removal version. | Hide it. |
+| Removed in an earlier major release, or its service shut down | Delete it, and ask for a redirect. | Remove it. |
+
+An automation updates the node lists on [Deprecated and versioned nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes) from the n8n codebase. Don't add, move, or remove nodes in those lists by hand. You can edit the page's explanatory text.
+
+#### Deprecated nodes
+
+People still use deprecated nodes, so keep the page up to date and in the sidebar.
+
+* Add a `warning` hint titled **Feature availability** under the page title. Give the version, and name the node to use instead:
+
+```
+{% hint style="warning" %}
+**Feature availability**
+
+The Function node is deprecated from n8n 0.198.0. Use the Code node instead.
+{% endhint %}
+```
+
+* Add a primary `deprecated` tag. Refer to [Feature availability hints](#feature-availability-hints).
+
+#### Removed nodes
+
+When n8n removes a node, keep its page until the next major release. For example, keep the page of a node that n8n 3.0 removes until n8n 4.0 is out.
+
+* Change the hint to give the removal version:
+
+```
+{% hint style="warning" %}
+**Feature availability**
+
+The Function node is removed from n8n 3.0. Use the Code node instead.
+{% endhint %}
+```
+
+* Keep the primary `deprecated` tag.
+* Set `hidden: true` in the frontmatter, so that new users don't find the page in the sidebar. Refer to [Frontmatter](#frontmatter).
+
+#### Delete a removed node's page
+
+Delete the page after the next major release. If the node's external service shut down, delete the page when n8n removes the node, because the node can't work on any version of n8n.
+
+1. Delete the page's `.md` file and its entry in the space's `SUMMARY.md`. Refer to [Page navigation](#page-navigation).
+2. Remove links to the page from other pages, such as the node's credentials page. To find them, search the `docs/` folder for the page's file name.
+3. Ask the docs team for a redirect from the page's URL to `/integrations/builtin/deprecated-nodes#removed-nodes`. You can't add a redirect from the repository. Give the old URL in the PR description.
+
+Don't delete the page of a node that people can still install. Don't delete a page without a redirect, because old links and bookmarks break.
+
 ### Versioning wording
 
 #### Two version types

@@ -100,7 +100,7 @@ No data leaves your network unless you send the report to n8n yourself. The repo
 
 You need:
 
-- n8n instances on n8n 2.49.0 or above in the 2.x release line, or n8n 3.3.0 or above in the 3.x release line. Each instance needs an Enterprise license certificate set in `N8N_LICENSE_CERT`.
+- n8n instances from n8n version 2.49.0 or 3.3.0. Each instance needs an Enterprise license certificate set in `N8N_LICENSE_CERT`.
 - The `insights` module enabled on every instance. It's enabled by default.
 - A place to run one container with a persistent volume, such as Docker or Kubernetes.
 - A private network path from every n8n instance to the monitoring service.

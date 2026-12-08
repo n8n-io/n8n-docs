@@ -55,6 +55,8 @@ n8n Assistant has Limited enterprise readiness. It partially supports the follow
 - **Queue mode and multi-main**
 - **Environments and source control**
 
+n8n Assistant conversations run on the main process, even in queue mode. Workers can run workflow executions started by n8n Assistant.
+
 Other Enterprise capabilities either don't apply to n8n Assistant or it doesn't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 

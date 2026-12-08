@@ -18,16 +18,16 @@ layout:
 
 # Switch <a href="#switch" id="switch"></a>
 
-Use the Switch node to route a workflow conditionally based on comparison operations. It's similar to the [If](n8n-nodes-base.if.md) node, but supports multiple output routes.
+Use the **Switch** node to route a workflow conditionally based on comparison operations. It's similar to the [**If**](n8n-nodes-base.if.md) node, but supports multiple output routes.
 
 ## Node versions
 
-This page describes **node version 3.5**, the default for new Switch nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 3.5**, the default for new **Switch** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
 | [3.5](#node-version-3.5) | Default | n8n 2.44.0 | Behavior changed | With **Ignore Case** on, regex conditions match uppercase patterns too. |
-| [3.4](#node-version-3.4) | Supported | n8n 1.123.0 | Behavior changed | Number conditions treat an empty string or empty array as empty, not 0. |
+| [3.4](#node-version-3.4) | Supported | n8n 1.123.0 | Behavior changed | **Number** conditions treat an empty string or empty array as empty, not 0. |
 | [3.3](#node-version-3.3) | Supported | n8n 1.112.0 | Behavior changed | **Number of Outputs** can't be an expression. |
 | [3.2](#node-version-3.2) | Supported | n8n 1.59.0 | Behavior changed | With type conversion on, the string "false" counts as false. |
 | [3.1](#node-version-3.1) | Supported | n8n 1.56.0 | Renamed | **Convert types where required** moves out of **Options**. |
@@ -38,15 +38,18 @@ This page describes **node version 3.5**, the default for new Switch nodes. A wo
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
+* **Supported**: existing workflows run. You can't change the node version of an existing node in the editor. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
 ### Choose a node version
 
 * **New workflows**: use node version 3.5.
-* **Existing workflows on node version 3 to 3.4**: upgrade to 3.5. There are no **Security** or **Breaking** entries on the way, but the **Behavior changed** entries can send an item to another output. To upgrade, add a new Switch node and set the rules again. If you used **Convert types where required** on node version 3, turn it on again. If you change `typeVersion` in the workflow JSON instead, the node keeps the condition behavior of its old node version until you open it in the editor. Opening the node applies the behavior of the new node version.
-* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change: rules use a new conditions builder. Check your rules and the connections on each output. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
+* **Existing workflows on node version 3 to 3.4**: there are no **Security** or **Breaking** entries on the way to node version 3.5, but the **Behavior changed** entries can send an item to another output.
+    * To use node version 3.5, add a new **Switch** node and set the rules again. Connect each output where the old node's matching output went, then delete the old node.
+    * If you used **Convert types where required** on node version 3, turn it on again in the new node.
+    * If you change `typeVersion` in the workflow JSON instead, the node keeps the condition behavior of its old node version until you open it in the editor. Opening the node applies the behavior of the new node version.
+* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change: rules use a new conditions builder. Add a new **Switch** node, set the rules again, and check the connections on each output. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
@@ -72,7 +75,7 @@ To configure the node with this operation, use these parameters:
 
 Select **Add Routing Rule** to add more rules. Each rule has its own output.
 
-From node version 3.4, a Number condition treats an empty string or an empty array as an empty value, not as 0. From node version 3.5, a **matches regex** or **does not match regex** condition with **Ignore Case** on also matches patterns that contain uppercase letters, like `[A-Z]`.
+From node version 3.4, a **Number** condition treats an empty string or an empty array as an empty value, not as 0. From node version 3.5, a **matches regex** or **does not match regex** condition with **Ignore Case** on also matches patterns that contain uppercase letters, like `[A-Z]`.
 
 #### Rule options <a href="#rule-options" id="rule-options"></a>
 
@@ -105,7 +108,7 @@ Refer to [Splitting with conditionals](https://app.gitbook.com/s/rPN1zU5jaYNvwH7
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version.
+Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
 
 ### Node version 3.5
 
@@ -113,13 +116,13 @@ Available from n8n 2.44.0. Default for new nodes.
 
 * **Behavior changed**: with **Ignore Case** on, **matches regex** and **does not match regex** ignore case in the pattern too. Earlier node versions lowercase the value but not the pattern, so a pattern like `[A-Z]` never matches.
 
-**Upgrade from 3.4**: check regex rules with **Ignore Case** on. Items can go to another output.
+**Upgrade from node version 3.4**: check regex rules with **Ignore Case** on. Items can go to another output.
 
 ### Node version 3.4
 
 Available from n8n 1.123.0.
 
-* **Behavior changed**: in Number conditions, an empty string or an empty array counts as an empty value. Earlier node versions convert them to 0, so **is empty** is false and **is equal to** 0 is true. With **Convert types where required** off, earlier node versions stop with a "Wrong type" error for these values instead.
+* **Behavior changed**: in **Number** conditions, an empty string or an empty array counts as an empty value. Earlier node versions convert them to 0, so **is empty** is false and **is equal to** 0 is true. With **Convert types where required** off, earlier node versions stop with a "Wrong type" error for these values instead.
 
 ### Node version 3.3
 
@@ -127,7 +130,7 @@ Available from n8n 1.112.0.
 
 * **Behavior changed**: in **Expression** mode, **Number of Outputs** only accepts a fixed number. Earlier node versions accept an expression.
 
-**Upgrade from 3.2**: if **Number of Outputs** uses an expression, replace it with a number.
+**Upgrade from node version 3.2**: if **Number of Outputs** uses an expression, replace it with a number.
 
 ### Node version 3.2
 
@@ -141,14 +144,14 @@ Available from n8n 1.56.0.
 
 * **Renamed**: **Convert types where required** moves from **Options** to the main parameters. It's off by default.
 
-**Upgrade from 3**: if you turned it on in **Options**, turn on the new main parameter. If you paste the node JSON with a later node version, n8n drops the old option.
+**Upgrade from node version 3**: if you turned it on in **Options**, turn on the new main parameter. If you paste the node JSON with a later node version, n8n drops the old option.
 
 ### Node version 3
 
 Available from n8n 1.24.0.
 
-* **Breaking**: rules use a new conditions builder, like the If node. Use the table below to map node version 2 rules.
-* **Added**: **Options** with **Fallback Output**, **Rename Fallback Output**, **Ignore Case**, **Convert types where required**, and **Send data to all matching outputs**.
+* **Breaking**: rules use a new conditions builder, like the **If** node. To map node version 2 rules, refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
+* **Added**: **Options** with **Fallback Output**, **Rename Fallback Output**, **Ignore Case**, **Less Strict Type Validation**, and **Send data to all matching outputs**. **Less Strict Type Validation** is the earlier label of **Convert types where required**. Refer to [Changes without a new node version](#changes-without-a-new-node-version).
 * **Added**: **Rename Output** for each rule.
 
 #### Parameter changes in node version 3
@@ -173,3 +176,7 @@ Available from n8n 1.14.0.
 Available from n8n 0.40.0.
 
 * **Initial**: the first node version. It has four outputs, numbered 0 to 3.
+
+### Changes without a new node version
+
+* **Renamed** from n8n 1.59.0: the type conversion setting has the label **Convert types where required** in node versions 3 to 3.5. In n8n 1.58.x and earlier, its label is **Less Strict Type Validation**.

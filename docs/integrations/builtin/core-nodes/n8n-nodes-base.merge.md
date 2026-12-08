@@ -18,11 +18,11 @@ layout:
 
 # Merge <a href="#merge" id="merge"></a>
 
-Use the Merge node to combine data from multiple streams, once data of all streams is available.
+Use the **Merge** node to combine data from multiple streams, once data of all streams is available.
 
 ## Node versions
 
-This page describes **node version 3.3**, the default for new Merge nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 3.3**, the default for new **Merge** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -37,24 +37,28 @@ This page describes **node version 3.3**, the default for new Merge nodes. A wor
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
+* **Supported**: existing workflows run. You can't change the node version of an existing node in the editor. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
 ### Choose a node version
 
 * **New workflows**: use node version 3.3.
-* **Existing workflows on node version 3.2**: upgrade to 3.3 if your **SQL Query** uses an expression whose value can contain `$` or `{{ }}`. There are no **Security** or **Breaking** entries.
-* **Existing workflows on node version 3 or 3.1**: upgrade to 3.3. There are no **Security** or **Breaking** entries on the way. If you use **SQL Query** and a later node expects `{ "success": true }` when the query returns no rows, set **Empty Query Result** to **Success**.
-* **Existing workflows on node version 2 or 2.1**: node version 3 has a **Breaking** change. To upgrade, add a new Merge node and set it up again. If you paste the node JSON with node version 3 instead, **Output Type**, **Clash Handling**, and **Fuzzy Compare** carry over, but **Combination Mode**, **Fields to Match**, and **Include Any Unpaired Items** don't, so set them again. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
-* **Existing workflows on node version 1**: node version 2 has a **Breaking** change. Rebuild the node with the new modes. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
+* **Existing workflows on node version 3.2**: add a new **Merge** node on node version 3.3 if your **SQL Query** uses an expression whose value can contain `$` or `{{ }}`. There are no **Security** or **Breaking** entries.
+* **Existing workflows on node version 3 or 3.1**: to use node version 3.3, add a new **Merge** node and set it up again. There are no **Security** or **Breaking** entries on the way. If you use **SQL Query**, check these in the new node:
+    * If a later node expects `{ "success": true }` when the query returns no rows, set **Empty Query Result** to **Success**.
+    * If you doubled `$` signs in an expression value to work around the old behavior, remove the extra `$` signs. Refer to [Node version 3.3](#node-version-3.3).
+* **Existing workflows on node version 2 or 2.1**: node version 3 has a **Breaking** change. Add a new **Merge** node and set it up again. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
+    * If you paste the node JSON with node version 3 instead, n8n drops **Combination Mode**, **Fields to Match**, and **Include Any Unpaired Items**. Set them again.
+    * A pasted node keeps **Output Type**, **Clash Handling**, and **Fuzzy Compare**. Check every setting of the node after the change.
+* **Existing workflows on node version 1**: node version 2 has a **Breaking** change. Add a new **Merge** node and set it up with the new modes. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
 
 These parameters apply to node version 3.3. Where a parameter or behavior only exists from a certain node version, its description says so.
 
-You can specify how the Merge node should combine data from different data streams by choosing a **Mode**:
+You can specify how the **Merge** node should combine data from different data streams by choosing a **Mode**:
 
 ### Append <a href="#append" id="append"></a>
 
@@ -67,7 +71,7 @@ Keep data from all inputs. Choose a **Number of Inputs** to output items of each
 
 ### Combine <a href="#combine" id="combine"></a>
 
-Combine data from two inputs. Select an option in **Combine By** to determine how you want to merge the input data.
+Combine data from two inputs. Select an option in **Combine By** to determine how you want to merge the input data. From node version 3, **Position** can combine up to 10 inputs.
 
 #### Matching Fields <a href="#matching-fields" id="matching-fields"></a>
 
@@ -88,7 +92,7 @@ n8n's default behavior is to keep matching items. You can change this using the 
 
 #### Position <a href="#position" id="position"></a>
 
-Combine items based on their order. The item at index 0 in Input 1 merges with the item at index 0 in Input 2, and so on.
+Combine items based on their order. The item at index 0 in Input 1 merges with the item at index 0 in Input 2, and so on. From node version 3, choose a **Number of Inputs** to combine up to 10 inputs. Earlier node versions have two.
 
 <figure>
 <img src="../../.gitbook/assets/merge-by-position-diagram.png" alt="">
@@ -325,7 +329,7 @@ Your output in table view should look like this:
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version.
+Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
 
 ### Node version 3.3
 
@@ -334,7 +338,7 @@ Available from n8n 2.50.0 and n8n 3.4.0. Default for new nodes.
 * **Behavior changed**: in **SQL Query** mode, the node puts the value of each `{{ }}` expression into the query unchanged. In earlier node versions, `$&`, `$$`, `$'`, and `` $` `` in a value change the query. For example, `$$` becomes `$`, and `$&` inserts the expression itself, which can break the query.
 * **Behavior changed**: the node resolves all expressions in **Query** at once. In earlier node versions, if a value contains the text of a later expression, like `{{ 1+1 }}`, the later expression replaces that text inside the value.
 
-**Upgrade from 3.2**: if you doubled `$` signs in an expression value to work around this, remove the extra `$` signs.
+**Upgrade from node version 3.2**: if you doubled `$` signs in an expression value to work around this, remove the extra `$` signs.
 
 ### Node version 3.2
 
@@ -343,7 +347,7 @@ Available from n8n 1.95.0.
 * **Added**: **Empty Query Result** in the **SQL Query** options.
 * **Default changed**: when a query returns no rows, the node outputs no items. Node versions 3 and 3.1 output one item, `{ "success": true }`.
 
-**Upgrade from 3.1**: if a later node needs the success item, set **Empty Query Result** to **Success**.
+**Upgrade from node version 3.1**: if a later node needs the success item, set **Empty Query Result** to **Success**.
 
 ### Node version 3.1
 
@@ -355,10 +359,10 @@ Available from n8n 1.84.0.
 
 Available from n8n 1.49.0.
 
-* **Breaking**: some settings from node version 2 have new names or places, so they don't carry over. Refer to the table below.
+* **Breaking**: some settings from node version 2 have new names or places, so they don't carry over. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
 * **Added**: **SQL Query** mode.
 * **Connections changed**: **Append**, **Combine by Position**, **SQL Query**, and **Choose Branch** can have up to 10 inputs, set with **Number of Inputs**. Node version 2 has two inputs.
-* **Added**: **Fields To Match Have Different Names**, so you can enter one field name for both inputs.
+* **Added**: **Fields To Match Have Different Names**. Turn it on to enter a separate field name for each input. When it's off, the default, you enter one field name that both inputs share.
 
 #### Parameter changes in node version 3
 

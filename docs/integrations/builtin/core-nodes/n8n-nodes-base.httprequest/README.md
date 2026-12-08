@@ -18,9 +18,9 @@ layout:
 
 # HTTP Request node <a href="#http-request-node" id="http-request-node"></a>
 
-The HTTP Request node calls any REST API, so you can query data from an app or service that doesn't have a dedicated n8n node.
+The **HTTP Request** node calls any REST API, so you can query data from an app or service that doesn't have a dedicated n8n node.
 
-You can use the HTTP Request node as a regular node or attached to an [AI agent](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) to use as a [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/understand-ai-components/how-tools-work). When using this node, you're creating a REST API call. You need some understanding of basic API terminology and concepts.
+You can use the **HTTP Request** node as a regular node or attached to an [**AI Agent**](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) node to use as a [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/understand-ai-components/how-tools-work). When using this node, you're creating a REST API call. You need some understanding of basic API terminology and concepts.
 
 You can create an HTTP request two ways: configure the [node parameters](#node-parameters) or [import a curl command](#import-curl-command).
 
@@ -32,7 +32,7 @@ Refer to [HTTP Request credentials](../../credentials/httprequest.md) for guidan
 
 ## Node versions
 
-This page describes **node version 4.5**, the default for new HTTP Request nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 4.5**, the default for new **HTTP Request** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -49,15 +49,15 @@ This page describes **node version 4.5**, the default for new HTTP Request nodes
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
+* **Supported**: existing workflows run. You can't change the node version of an existing node in the editor. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
 ### Choose a node version
 
 * **New workflows**: use node version 4.5.
-* **Existing workflows on node version 3 to 4.4**: upgrade to 4.5. Node version 4.4 has a **Security** change: the node stops sending credentials when a redirect goes to another domain. Also check the **Behavior changed** entries between your node version and 4.5, because they can change the request the node sends.
-* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. It renames, moves, or removes most parameters, so add a new HTTP Request node and set it up again. If you paste the node JSON with node version 3, the node keeps only settings with the same name, like **URL** and **Timeout**, and **Method** falls back to GET. Refer to [Parameter changes in node version 3](version-history.md#parameter-changes-in-node-version-3).
+* **Existing workflows on node version 3 to 4.4**: to use node version 4.5, add a new **HTTP Request** node and set it up again. Node version 4.4 has a **Security** change: the node stops sending credentials when a redirect goes to another domain. Also check the **Behavior changed** entries between your node version and 4.5, because they can change the request the node sends.
+* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. It renames, moves, or removes most parameters, so add a new **HTTP Request** node and set it up again. If you paste the node JSON with node version 3, the node keeps only settings with the same name, like **URL** and **Timeout**, and **Method** falls back to GET. Refer to [Parameter changes in node version 3](version-history.md#parameter-changes-in-node-version-3).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
@@ -91,7 +91,7 @@ To use WebDAV methods, select **Add Option**, then turn on [**Enable WebDAV Meth
 The SEARCH method is available from n8n 2.50.0 and n8n 3.4.0.
 {% endhint %}
 
-Earlier node versions call this parameter **Request Method**.
+Node version 2 and earlier call this parameter **Request Method**.
 
 ### URL <a href="#url" id="url"></a>
 
@@ -126,7 +126,7 @@ Refer to [HTTP request credentials](../../credentials/httprequest.md) for more i
 
 ### SSL Certificates
 
-Turn on to send client SSL certificates with the request. Select or create the certificates in **SSL Certificate**, an SSL Certificates credential.
+To send client SSL certificates with the request, turn on **SSL Certificates** in the node **Settings**. Then, on the **Parameters** tab, select or create an SSL Certificates credential in **Credential for SSL Certificates**.
 
 ### Send Query Parameters <a href="#send-query-parameters" id="send-query-parameters"></a>
 
@@ -137,7 +137,7 @@ Query parameters act as filters on HTTP requests. If the API you're interacting 
 * **Using Fields Below**: Enter **Name**/**Value** pairs of **Query Parameters**. To enter more query parameter name/value pairs, select **Add Parameter**. The name is the name of the field you're filtering on, and the value is the filter value.
 * **Using JSON**: Enter **JSON** to define your query parameters.
 
-From node version 4.3, if you enter the same name more than once in **Using Fields Below**, the node sends all the values as an array. Use the [Array Format in Query Parameters](#array-format-in-query-parameters) option to choose how the node writes the array in the URL.
+From node version 4.3, if you enter the same name more than once in **Using Fields Below**, the node sends all the values as an array. Use the [**Array Format in Query Parameters**](#array-format-in-query-parameters) option to choose how the node writes the array in the URL.
 
 Refer to your service's API documentation for detailed guidance.
 
@@ -342,7 +342,7 @@ From node version 4.5, the item also has a `details` object with the error `mess
 
 ## Tool-only options <a href="#tool-only-options" id="tool-only-options"></a>
 
-The following options are only available when attached to an [AI agent](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) as a [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/understand-ai-components/how-tools-work). Node versions 3 to 4.5 work as a tool.
+The following options are only available when attached to an [**AI Agent**](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) node as a [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/understand-ai-components/how-tools-work). Node versions 3 to 4.5 work as a tool.
 
 ### Optimize Response <a href="#optimize-response" id="optimize-response"></a>
 
@@ -362,7 +362,7 @@ When expecting a **JSON** response, you can configure which parts of the JSON da
 	* **Exclude**: Include all fields *except* the fields specified below.
 		* **Fields**: A comma-separated list of fields to exclude from the response. You can use dot notation to specify nested fields. You can drag fields from the Input panel to add them to the field list.
 
-#### HTML response
+#### HTML response <a href="#html" id="html"></a>
 
 When expecting **HTML**, you can identify the part of an HTML document relevant to the LLM and optimize the response with the following options:
 
@@ -372,7 +372,7 @@ When expecting **HTML**, you can identify the part of an HTML document relevant 
 * **Truncate Response**: Whether to limit the response size to save tokens.
 	* **Max Response Characters**: The maximum number of characters to include in the HTML response. The default value is 1000.
 
-#### Text response
+#### Text response <a href="#text" id="text"></a>
 
 When expecting a generic **Text** response, you can optimize the results with the following options:
 

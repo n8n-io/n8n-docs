@@ -196,7 +196,7 @@ Available from n8n 2.36.0. Default for new nodes.
 
 Available from n8n 1.121.0.
 
-* **Behavior changed**: when you publish the workflow, the node checks that each interval is in range, for example 1 to 23 for **Hours Between Triggers**. A value out of range stops the trigger with an **Invalid interval** error. Earlier node versions accept the value, and the schedule doesn't run as you expect.
+* **Behavior changed**: when you publish the workflow, the node checks that each interval is in range, for example 1 to 23 for **Hours Between Triggers**. A value out of range stops the trigger with the error `Invalid interval`. Earlier node versions accept the value, and the schedule doesn't run as you expect.
 
 **Upgrade from node version 1.2**: check that every **Trigger Rules** interval is in range before you publish the workflow.
 

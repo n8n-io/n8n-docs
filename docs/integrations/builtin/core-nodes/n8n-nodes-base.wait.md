@@ -257,7 +257,7 @@ Available from n8n 1.32.0.
 * **Removed**: the **Binary File** option.
 * **Renamed**: **Put Output File in Field** becomes **Field Name for Binary Data**, for every HTTP method.
 
-**Upgrade from node version 1**: if the old node waits for the default of 1 hour, set **Wait Amount** to 1 and **Wait Unit** to **Hours** in the new node. If you doubled `$` signs in a **Custom HTML** expression value to work around the behavior that node version 1.2 fixes, remove the extra `$` signs.
+**Upgrade from node version 1**: if the old node waits for the default of 1 hour, set **Wait Amount** to 1 and **Wait Unit** to **Hours** in the new node. If you doubled `$` signs in a **Custom HTML** expression value to work around the behavior that node version 1.2 fixes, remove the extra `$` signs. If the old node uses **Binary File** with **Resume** set to **On Webhook Call**, check **Field Name for Binary Data** in the new node.
 
 ### Node version 1
 

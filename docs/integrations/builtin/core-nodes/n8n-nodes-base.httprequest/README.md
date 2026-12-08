@@ -57,7 +57,7 @@ Status values:
 
 * **New workflows**: use node version 4.5.
 * **Existing workflows on node version 3 to 4.4**: to use node version 4.5, add a new **HTTP Request** node and set it up again. Node version 4.4 has a **Security** change: the node stops sending credentials when a redirect goes to another domain. Also check the **Behavior changed** entries between your node version and 4.5, because they can change the request the node sends.
-* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. It renames, moves, or removes most parameters, so add a new **HTTP Request** node and set it up again. If you paste the node JSON with node version 3, the node keeps only settings with the same name, like **URL** and **Timeout**, and **Method** falls back to GET. Refer to [Parameter changes in node version 3](version-history.md#parameter-changes-in-node-version-3).
+* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. It renames, moves, or removes most parameters, so add a new **HTTP Request** node and set it up again. If you paste the node JSON with node version 3, n8n drops renamed and moved settings without a warning. **Method** falls back to GET. Check every setting after the change. Refer to [Parameter changes in node version 3](version-history.md#parameter-changes-in-node-version-3).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>

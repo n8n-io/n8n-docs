@@ -9,8 +9,8 @@ originalFilePath: integrations/builtin/core-nodes/n8n-nodes-base.n8n.md
 originalUrl: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.n8n
 url: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.n8n
 description: >-
-  Documentation for the n8n node in n8n, a workflow automation platform.
-  Includes guidance on usage, and links to examples.
+  Use the n8n node to call the n8n public API from a workflow: how operations
+  map to endpoints, the n8n API credential, and API key scopes.
 layout:
   width: default
   title:
@@ -39,13 +39,17 @@ The node can call the instance it runs on or any other n8n instance you have an 
 
 ## Operations and parameters
 
-Each operation in the node calls one endpoint of the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api). The node takes its names from the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference): the **Resource** is the endpoint group, the **Operation** is the endpoint's summary, and each endpoint parameter is a field in title case. For example, the `workflowVersionId` parameter is the **Workflow Version ID** field.
+Each operation in the node calls one endpoint of the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api). The node takes its names from the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference): the **Resource** is the endpoint group, the **Operation** is the endpoint's summary, and each required endpoint parameter is a field in title case. For example, the `workflowVersionId` parameter is the **Workflow Version ID** field. Optional parameters are in **Options**. Where an endpoint takes a workflow ID, the node shows a **Workflow** field, where you pick the workflow from a list, by URL, or by ID.
 
 The node also has some fields of its own that aren't in the API reference. For example, turn on **Return All** to get every result of a list: the node requests all pages for you.
 
+This page describes version 2 of the node. An n8n node that a workflow already had before version 2 stays on version 1, which uses other operation names, for example **Get** instead of **Retrieve a Workflow**.
+
 ## Supported endpoints
 
-n8n aims to cover the stable endpoints of the n8n public API in the node. The node doesn't include endpoints that the API reference marks as not yet stable. These endpoints can still change in ways that break workflows.
+n8n aims to cover the stable endpoints of the n8n public API in the node. The node doesn't include endpoints in groups that the API reference marks as **Preview** or **Beta**. These endpoints can still change in ways that break workflows.
+
+The node also doesn't include endpoints that send or return files instead of JSON, such as importing or exporting an n8n package.
 
 n8n adds new stable endpoints to the node over time, so the node might not have an operation for every endpoint yet.
 

@@ -148,17 +148,24 @@ Everything above applies to n8n Cloud as well, with three differences.
 
 **We record sessions in the n8n interface.** On Cloud only, we capture what happens on screen while you use n8n, so we can see where the product is confusing. Credential values are never recorded. Recordings are deleted after 21 days. 
 
-## AI features
+### AI features
 
-### n8n Assistant
+n8n integrates AI-powered features that use large language models. To answer you, n8n may send context about the workflow you have open to those models.
 
-When you use [n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant), it sends your prompts and relevant workflow information to the configured model provider. This can include workflow configuration, code, and selected execution outputs or error details. Your data-sharing and [execution-redaction settings](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/redact-execution-data) apply. n8n doesn't send stored credential values to the model. Don't paste secrets into prompts, code, or node parameters.
+**What n8n sends**
 
-When n8n Assistant uses external sandbox, search, or Model Context Protocol (MCP) services, those services may receive data needed for the task.
+- **General workflow information**, including which nodes are present, how many items are in the workflow, and whether the workflow is active
+- **Input and output schemas of nodes**, meaning the shape of the data, not the values in it
++- **Node configuration**, meaning the operations, options, and settings chosen in the node in question
+- **Code and expressions** in the node in question, so the model can help debug it
 
-On self-hosted instances, you use your own model provider credentials (bring your own key, or BYOK). Your provider's terms and account settings govern data retention and use for model training.
+**What n8n doesn't send**
 
-These transfers are separate from n8n product telemetry. Self-hosted administrators can disable product telemetry with `N8N_DIAGNOSTICS_ENABLED=false`. This doesn't stop the data transfers needed to use n8n Assistant. Refer to [Control telemetry](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/control-telemetry) for details.
+- **Credentials.** Any values in the credential fields of your nodes  
+- **Output data.** The actual data processed by your workflows  
+- **Sensitive information** that you have not explicitly put into node parameters or into the code of a [Code node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.code)
+
+Data is only sent to AI services if your workspace has opted in to use the Assistant, which is on by default for n8n Cloud. Node-specific data is transmitted only during a direct interaction with the Assistant. This data is not used to train the AI services' models.
 
 ## Documentation telemetry
 

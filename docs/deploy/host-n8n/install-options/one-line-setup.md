@@ -96,13 +96,13 @@ Run this setup on a dedicated machine or VM with nothing else on it, and never e
 
 ## Optional: Turn on n8n Assistant
 
-n8n works fully without n8n Assistant, which is an optional extra. Once n8n is running, the easiest way to turn it on is from the UI in the instance's AI settings. Add your model API key there. Prefer to configure it before you ever log in? Edit `.env` instead:
+n8n works fully without n8n Assistant, which is an optional extra. Once n8n is running, the easiest way to turn it on is in **Instance settings** > **Assistant**. Add your model API key there. Prefer to configure it before you ever log in? Edit `.env` instead:
 
 1. Open the `.env` file the command created (in `./n8n/.env` by default).
 2. Add your AI provider key to the `N8N_INSTANCE_AI_MODEL_API_KEY` line.
 3. Restart n8n: `docker compose -f ./n8n/compose.yml up -d`
 
-On Enterprise, an instance owner or admin must also [enable n8n Assistant](../configure-n8n/set-up-n8n-assistant.md#enable-n8n-assistant-on-enterprise). On self-hosted Business and Enterprise, use n8n 3.6.0 or later.
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. If n8n Assistant is disabled, an instance owner or admin can [enable it](../configure-n8n/set-up-n8n-assistant.md#enable-n8n-assistant).
 
 Full setup steps, including the supported providers, are in [Set up n8n Assistant](../configure-n8n/set-up-n8n-assistant.md).
 

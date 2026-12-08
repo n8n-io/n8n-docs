@@ -103,6 +103,6 @@ These changes apply to node version 2, because they didn't need a new node versi
 
 * **Added** from n8n 0.228.0: **Python (Beta)**, which ran Python in the browser-based Pyodide runtime.
 * **Added** from n8n 1.111.0: **Python (Native) (Beta)**, which runs Python on a native Python task runner.
-* **Behavior changed** from n8n 2.0.0: the native option is called **Python (Native)**. The native Python runner is on by default, so nodes set to **Python (Beta)** also run on the native runner, not in Pyodide. Code that uses Pyodide-only names like `_input` fails with the error `name '_input' is not defined`.
-* **Removed** from n8n 2.3.0: **Python (Beta)** and Pyodide. The list has one **Python** option, which runs on the native runner. In n8n 2.3.0 and 2.4.x, a node saved with **Python (Beta)** fails with the error `Could not get parameter`.
+* **Behavior changed** from n8n 2.0.0: Pyodide no longer runs. The native option is called **Python (Native)**, and the native Python runner is on by default, so nodes set to **Python (Beta)** run on the native runner. Code that uses Pyodide-only names like `_input` fails with the error `name '_input' is not defined`.
+* **Removed** from n8n 2.3.0: the **Python (Beta)** option. The list has one **Python** option, which runs on the native runner. In n8n 2.3.0 and 2.4.x, a node saved with **Python (Beta)** fails with the error `Could not get parameter`.
 * **Behavior changed** from n8n 2.5.0: a node saved with **Python (Beta)** runs on the native Python runner. Native Python doesn't support every Pyodide feature, so check the code of these nodes. Refer to [Python (Native)](#python-native) for the differences.

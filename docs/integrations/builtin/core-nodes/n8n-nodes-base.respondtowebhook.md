@@ -45,7 +45,7 @@ The Respond to Webhook node runs once, using the first incoming data item. Refer
 
 ## Node versions
 
-This page describes **node version 1.5**, the default for new Respond to Webhook nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 1.5**, the default for new **Respond to Webhook** nodes from n8n 1.123.0. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -53,20 +53,22 @@ This page describes **node version 1.5**, the default for new Respond to Webhook
 | [1.4](#node-version-1.4) | Supported | n8n 1.96.0 | Added, Connections changed | The **Response** output is optional, and off by default. |
 | [1.3](#node-version-1.3) | Supported | n8n 1.94.0 | Output changed, Connections changed | Adds a second output with the response sent to the webhook. |
 | [1.2](#node-version-1.2) | Supported | n8n 1.90.0 | Behavior changed | **Respond With** can't be an expression. |
-| [1.1](#node-version-1.1) | Supported | n8n 1.36.0 | Behavior changed | Stops with an error if the workflow has no Webhook node before it. |
+| [1.1](#node-version-1.1) | Supported | n8n 1.36.0 | Behavior changed | Stops with an error if the workflow has no **Webhook** node before it. |
 | [1](#node-version-1) | Supported | n8n 0.148.0 | Initial | First node version. |
 
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
+* **Supported**: existing workflows run. You can't change the node version of an existing node in the editor. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
 ### Choose a node version
 
 * **New workflows**: use node version 1.5.
-* **Existing workflows on node version 1 to 1.4**: upgrade to 1.5. There are no **Security** or **Breaking** entries on the way. If you upgrade from node version 1.3 and use the **Response** output, turn on **Enable Response Output Branch**, or you lose that connection.
+* **Existing workflows on node version 1 to 1.4**: to use node version 1.5, add a new **Respond to Webhook** node and set it up again. Check these in the new node:
+    * If the old node is on node version 1 or 1.1 and **Respond With** uses an expression, pick a fixed value. From node version 1.2, **Respond With** doesn't accept an expression.
+    * If the old node is on node version 1.3 and you use its **Response** output, turn on **Enable Response Output Branch** to get that output back.
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## How to use Respond to Webhook <a href="#how-to-use-respond-to-webhook" id="how-to-use-respond-to-webhook"></a>
@@ -77,7 +79,7 @@ To use the Respond to Webhook node:
 2. In the Webhook node, set **Respond** to **Using 'Respond to Webhook' node**.
 3. Add the Respond to Webhook node anywhere in your workflow. If you want it to return data from other nodes, place it after those nodes.
 
-From node version 1.1, the node stops with the error "No Webhook node found in the workflow" if no Webhook, Form Trigger, Chat Trigger, or Wait node comes before it.
+From node version 1.1, the node stops with the error "No Webhook node found in the workflow" if no **Webhook**, **Form Trigger**, **Chat Trigger**, or **Wait** node comes before it.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
 
@@ -141,7 +143,7 @@ When using the Respond to Webhook node, workflows behave as follows:
 
 By default, the Respond to Webhook node has a single output branch that contains the node's input data.
 
-You can optionally enable a second output branch containing the response sent to the webhook. To enable this secondary output, open the Respond to Webhook node on the canvas and select the **Settings** tab. Activate the **Enable Response Output Branch** option. From node version 1.4. Node version 1.3 always has both outputs.
+You can optionally enable a second output branch containing the response sent to the webhook. To enable this secondary output, open the **Respond to Webhook** node on the canvas and select the **Settings** tab. Activate the **Enable Response Output Branch** option. This option is available from node version 1.4. Node version 1.3 always has both outputs.
 
 The node will now have two outputs:
 
@@ -165,7 +167,7 @@ If you need to return more than one data item, choose one of these options:
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version.
+Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
 
 ### Node version 1.5
 
@@ -180,7 +182,7 @@ Available from n8n 1.96.0.
 * **Added**: **Enable Response Output Branch** in the **Settings** tab, off by default.
 * **Connections changed**: the node has one output unless you turn on **Enable Response Output Branch**. Node version 1.3 always has two.
 
-**Upgrade from 1.3**: if a node is connected to the **Response** output, turn on **Enable Response Output Branch** to keep that output.
+**Upgrade from node version 1.3**: if a node is connected to the **Response** output, turn on **Enable Response Output Branch** to keep that output.
 
 ### Node version 1.3
 
@@ -195,15 +197,15 @@ Available from n8n 1.90.0.
 
 * **Behavior changed**: **Respond With** only accepts a fixed value. Earlier node versions accept an expression.
 
-**Upgrade from 1.1**: if **Respond With** uses an expression, pick a fixed value.
+**Upgrade from node version 1.1**: if **Respond With** uses an expression, pick a fixed value.
 
 ### Node version 1.1
 
 Available from n8n 1.36.0.
 
-* **Behavior changed**: the node stops with the error "No Webhook node found in the workflow" if no Webhook, Form Trigger, Chat Trigger, or Wait node comes before it. Node version 1 runs without a response.
+* **Behavior changed**: the node stops with the error "No Webhook node found in the workflow" if no **Webhook**, **Form Trigger**, **Chat Trigger**, or **Wait** node comes before it. Node version 1 runs without a response.
 
-The Form Trigger counts from n8n 1.39.0, the Chat Trigger from n8n 1.56.0, and the Wait node from n8n 1.62.1. In earlier releases, the node stops with this error after those nodes too.
+The **Form Trigger** node counts from n8n 1.39.0, the **Chat Trigger** node from n8n 1.56.0, and the **Wait** node from n8n 1.62.1. In earlier releases, the node stops with this error even when one of those nodes comes before it.
 
 ### Node version 1
 

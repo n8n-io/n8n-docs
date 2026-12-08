@@ -53,28 +53,28 @@ Refer to [Webhook credentials](../../credentials/webhook.md) for guidance on set
 
 ## Node versions
 
-This page describes **node version 2.2**, the default for new Webhook nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 2.2**, the default for new **Webhook** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
 | [2.2](#node-version-2.2) | Default | n8n 2.42.0 | Default changed | With n8n User Auth (OAuth2), a browser without a token goes to sign-in. |
-| [2.1](#node-version-2.1) | Supported | n8n 1.102.0 | Added | Adds **Streaming** to **Respond**. |
-| [2](#node-version-2) | Supported | n8n 1.36.0 | Breaking, Behavior changed, Renamed | **Response Code** moves to **Options**. A misplaced Respond to Webhook node causes an error. |
-| [1.1](#node-version-1.1) | Supported | n8n 1.21.0 | Behavior changed, Removed | Receives binary data without the **Binary File** option. |
+| [2.1](#node-version-2.1) | Supported | n8n 1.102.0 | Added | Adds **Streaming response** to **Respond**. |
+| [2](#node-version-2) | Supported | n8n 1.36.0 | Breaking, Behavior changed, Renamed | **Response Code** moves to **Options**. A misplaced **Respond to Webhook** node causes an error. |
+| [1.1](#node-version-1.1) | Supported | n8n 1.21.0 | Behavior changed, Removed, Renamed | Receives binary data without the **Binary File** option. |
 | [1](#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
 
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
+* **Supported**: existing workflows run. You can't change the node version of an existing node in the editor. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
 ### Choose a node version
 
 * **New workflows**: use node version 2.2.
-* **Existing workflows on node version 2 or 2.1**: upgrade to 2.2. There are no **Security** or **Breaking** entries on the way. If you use **n8n User Auth (OAuth2)**, check the **Default changed** entry for node version 2.2.
-* **Existing workflows on node version 1 or 1.1**: node version 2 has a **Breaking** change. Set **Response Code** again in **Options**, and check that **Respond** matches the Respond to Webhook nodes in your workflow. If you paste the node JSON with node version 2, n8n drops the old **Response Code** value. It doesn't move it into **Options**. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
+* **Existing workflows on node version 2 or 2.1**: to use node version 2.2, add a new **Webhook** node and set it up again. There are no **Security** or **Breaking** entries on the way. If you use **n8n User Auth (OAuth2)**, check the **Default changed** entry for node version 2.2.
+* **Existing workflows on node version 1 or 1.1**: node version 2 has a **Breaking** change. Add a new **Webhook** node, set **Response Code** again in **Options**, and check that **Respond** matches the **Respond to Webhook** nodes in your workflow. If you paste the node JSON with node version 2, n8n drops the old **Response Code** value. It doesn't move it into **Options**. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Workflow development process <a href="#workflow-development-process" id="workflow-development-process"></a>
@@ -176,8 +176,12 @@ A token is bound to the webhook trigger it was issued for. A token issued for an
 
 From node version 2, the workflow stops with an error if **Respond** and the workflow don't match:
 
-* **Respond** is **Using 'Respond to Webhook' Node**, but the workflow has no Respond to Webhook node after the Webhook node: "No Respond to Webhook node found in the workflow".
-* A Respond to Webhook node follows the Webhook node, but **Respond** is another value: "Unused Respond to Webhook node found in the workflow". A Respond to Webhook node that answers a later Wait node doesn't count.
+* **Respond** is **Using 'Respond to Webhook' Node**, but the workflow has no **Respond to Webhook** node after the **Webhook** node: "No Respond to Webhook node found in the workflow".
+* A **Respond to Webhook** node follows the **Webhook** node, but **Respond** is another value: "Unused Respond to Webhook node found in the workflow". A **Respond to Webhook** node that answers a later **Wait** node doesn't count.
+
+### Response Code <a href="#response-code" id="response-code"></a>
+
+From node version 2, **Response Code** is in [Node options](#node-options). Node versions 1 and 1.1 show it as a main parameter.
 
 ### Response Data <a href="#response-data" id="response-data"></a>
 
@@ -202,7 +206,7 @@ Select **Add Option** to view more configuration options. The available options 
 * **OAuth2 Client**: How n8n handles a request without a bearer token when **Authentication** is **n8n User Auth (OAuth2)**. **Auto-Detect** (default) redirects browser navigations through the n8n sign-in page and requires a bearer token from everything else. **Bearer Token Only** always requires a bearer token and never redirects. **Browser (Virtual Client)** always redirects GET requests without a bearer token through the n8n sign-in page. Only GET requests can be redirected. From node version 2.2, **Auto-Detect** applies when you don't set this option. Earlier node versions behave like **Bearer Token Only** until you set it.
 * **Only Run If**: An expression evaluated against the incoming request. The workflow only runs if the expression returns `true`. Use `$json` to access the request as `{ body, headers, params, query }`. For example, `{{ $json.body.campaign_id === 'user-research-invite' }}`. Requests that don't match receive a 200 response without creating an execution. If the expression fails to evaluate, n8n logs a warning and lets the request through rather than blocking it. This runs after IP allowlist and authentication checks, and applies to both test and production webhook URLs.
 * **Raw Body**: Specify that the Webhook node will receive data in a raw format, such as JSON or XML.
-* **Response Code**: Customize the [HTTP response code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) that the Webhook node returns upon successful execution. Select from common response codes or create a custom code. From node version 2. Earlier node versions show **Response Code** as a main parameter.
+* **Response Code**: Customize the [HTTP response code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) that the **Webhook** node returns upon successful execution. Select from common response codes or create a custom code. From node version 2. Earlier node versions show **Response Code** as a main parameter.
 * **Response Content-Type**: Choose the format for the webhook body.
 * **Response Data**: Send custom data with the response.
 * **Response Headers**: Send extra headers in the Webhook response. Refer to [MDN Web Docs | Response header](https://developer.mozilla.org/en-US/docs/Glossary/Response_header) to learn more about response headers.
@@ -265,7 +269,7 @@ For common questions or issues and suggested solutions, refer to [Common issues]
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version.
+Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
 
 ### Node version 2.2
 
@@ -273,7 +277,7 @@ Available from n8n 2.42.0. Default for new nodes.
 
 * **Default changed**: with **Authentication** set to **n8n User Auth (OAuth2)** and **OAuth2 Client** not set, a browser GET request without a bearer token goes to the n8n sign-in page, then back to the webhook. Earlier node versions answer it with a 401 response.
 
-**Upgrade from 2.1**: if you use **n8n User Auth (OAuth2)** and want to keep the 401 response, set **OAuth2 Client** to **Bearer Token Only**.
+**Upgrade from node version 2.1**: if you use **n8n User Auth (OAuth2)** and want to keep the 401 response, set **OAuth2 Client** to **Bearer Token Only**.
 
 ### Node version 2.1
 
@@ -286,10 +290,10 @@ Available from n8n 1.102.0. Default for new nodes from n8n 1.105.0.
 Available from n8n 1.36.0.
 
 * **Breaking**: **Response Code** moves into **Options**, so a code you set in node version 1.1 doesn't carry over.
-* **Behavior changed**: the workflow stops with an error if **Respond** doesn't match the Respond to Webhook nodes in the workflow. Earlier node versions ignore the mismatch.
+* **Behavior changed**: the workflow stops with an error if **Respond** doesn't match the **Respond to Webhook** nodes in the workflow. Earlier node versions ignore the mismatch.
 * **Renamed**: **Response Code** is now **Options** > **Response Code**, with a list of common codes and a custom code.
 
-**Upgrade from 1.1**: set **Response Code** again in **Options** if you don't use 200. If a Respond to Webhook node follows the Webhook node, set **Respond** to **Using 'Respond to Webhook' Node**, or remove that node.
+**Upgrade from node version 1.1**: set **Response Code** again in **Options** if you don't use 200. If a **Respond to Webhook** node follows the **Webhook** node, set **Respond** to **Using 'Respond to Webhook' Node**, or remove that node.
 
 #### Parameter changes in node version 2
 

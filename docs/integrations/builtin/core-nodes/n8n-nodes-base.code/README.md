@@ -29,7 +29,7 @@ The Code node lets you run your own JavaScript or Python inside a workflow, so y
 
 ## Node versions
 
-This page describes **node version 2**, the default for new Code nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 2**, the default for new **Code** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -39,14 +39,14 @@ This page describes **node version 2**, the default for new Code nodes. A workfl
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
+* **Supported**: existing workflows run. You can't change the node version of an existing node in the editor. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
 ### Choose a node version
 
 * **New workflows**: use node version 2.
-* **Existing workflows on node version 1**: your JavaScript code works the same in node version 2. Switch if you want to use Python. Node version 2 has no **Security** or **Breaking** changes.
+* **Existing workflows on node version 1**: your JavaScript code works the same in node version 2. To use Python, add a new **Code** node, which uses node version 2. Node version 2 has no **Security** or **Breaking** changes.
 * **Existing workflows with Python code**: the Python options changed in n8n releases without a new node version. Check [Changes without a new node version](#changes-without-a-new-node-version) before you update n8n.
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
@@ -81,7 +81,7 @@ For common questions or issues and suggested solutions, refer to [Common Issues]
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version.
+Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
 
 ### Node version 2
 
@@ -89,7 +89,7 @@ Available from n8n 0.228.0. Default for new nodes from n8n 1.0.0.
 
 * **Added**: **Language**, with **JavaScript** and **Python**. Node version 1 has no language choice and always runs JavaScript.
 
-**Upgrade from 1**: your **Mode** and JavaScript code carry over. **Language** is set to **JavaScript**.
+**Upgrade from node version 1**: in the new node, set **Mode** to the value of the old node and paste your JavaScript code. **Language** is **JavaScript** by default.
 
 ### Node version 1
 

@@ -37,7 +37,7 @@ Use the Edit Fields node to set workflow data. This node can set new data as wel
 
 ## Node versions
 
-This page describes **node version 3.5**, the default for new Edit Fields nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 3.5**, the default for new **Edit Fields** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -45,29 +45,29 @@ This page describes **node version 3.5**, the default for new Edit Fields nodes.
 | [3.4](#node-version-3.4) | Supported | n8n 1.47.0 | Behavior changed, Renamed | The node keeps binary data by default when you include other input fields. |
 | [3.3](#node-version-3.3) | Supported | n8n 1.28.0 | Breaking, Default changed, Renamed | Drag-and-drop **Fields to Set**. The node leaves out other input fields by default. |
 | [3.2](#node-version-3.2) | Supported | n8n 1.12.0 | Behavior changed | The node sets empty values to null without an error. |
-| [3.1](#node-version-3.1) | Supported | n8n 1.10.0 | Behavior changed | Empty text fields are no longer written as "undefined" or "null". |
-| [3](#node-version-3) | Supported | n8n 1.8.0 | Breaking, Added, Removed, Behavior changed | New Edit Fields node with typed fields and a JSON mode. |
+| [3.1](#node-version-3.1) | Supported | n8n 1.10.0 | Behavior changed | An empty text field stops the node with an error. Node version 3 writes "undefined" or "null". |
+| [3](#node-version-3) | Supported | n8n 1.8.0 | Breaking, Added, Removed, Behavior changed | New **Edit Fields** node with typed fields and a JSON mode. |
 | [2](#node-version-2) | Supported | n8n 0.223.0 | Data handling | The node writes number values given as text as numbers. |
 | [1](#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
 
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
+* **Supported**: existing workflows run. You can't change the node version of an existing node in the editor. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
 ### Choose a node version
 
 * **New workflows**: use node version 3.5.
-* **Existing workflows on node version 3.3 or 3.4**: upgrade to 3.5. There are no **Security** or **Breaking** entries on the way. Check the **Output changed** entry if later nodes use date values.
-* **Existing workflows on node version 3 to 3.2**: node version 3.3 has a **Breaking** change. To upgrade, add a new Edit Fields (Set) node and set the fields again. If you paste the node JSON with the new node version, the node keeps only **Options** and drops **Fields to Set** without a warning. The new node leaves out other input fields unless you turn on **Include Other Input Fields**. Refer to [Parameter changes in node version 3.3](#parameter-changes-in-node-version-3.3).
-* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. Rebuild your values in the new node. If you paste the node JSON with node version 3 or later, the node drops **Values to Set** and **Keep Only Set** without a warning. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
+* **Existing workflows on node version 3.3 or 3.4**: to use node version 3.5, add a new **Edit Fields (Set)** node and set the fields again. There are no **Security** or **Breaking** entries on the way. Check the **Output changed** entry if later nodes use date values.
+* **Existing workflows on node version 3 to 3.2**: node version 3.3 has a **Breaking** change. Add a new **Edit Fields (Set)** node and set the fields again. If you paste the node JSON with the new node version, the node keeps only **Options** and drops **Fields to Set** without a warning. The new node leaves out other input fields unless you turn on **Include Other Input Fields**. Refer to [Parameter changes in node version 3.3](#parameter-changes-in-node-version-3.3).
+* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. Add a new **Edit Fields (Set)** node and set your values again. If you paste the node JSON with node version 3 or later, the node drops **Values to Set** and **Keep Only Set** without a warning. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
 
-These are the settings and options available in the Edit Fields node, node version 3.5. Where a parameter or behavior only exists from a certain node version, its description says so.
+These are the settings and options available in the **Edit Fields** node, node version 3.5. Where a parameter or behavior only exists from a certain node version, its description says so.
 
 ### Mode <a href="#mode" id="mode"></a>
 
@@ -93,7 +93,7 @@ You can do this for both the name and value of the field.
 
 If a value is empty (`null` or undefined), the node sets the field to `null`. From node version 3.5, the node writes date and time values as text in ISO 8601 format, also inside objects and arrays.
 
-### Include Other Input Fields
+### Include Other Input Fields <a href="#include-in-output" id="include-in-output"></a>
 
 Turn on to keep input fields that you don't set in **Fields to Set**. It's off by default, so the output only has the fields you set. From node version 3.3.
 
@@ -107,7 +107,7 @@ When you turn it on, choose which input fields to keep in **Input Fields to Incl
 
 Use these options to customize the behavior of the node.
 
-### Strip Binary Data
+### Strip Binary Data <a href="#include-binary-data" id="include-binary-data"></a>
 
 Only available when **Include Other Input Fields** is on.
 
@@ -303,7 +303,7 @@ You get this output:
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version.
+Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
 
 ### Node version 3.5
 
@@ -311,7 +311,7 @@ Available from n8n 2.32.0. Default for new nodes.
 
 * **Output changed**: the node writes date and time values as text in ISO 8601 format, also when they're inside an object or array. Earlier node versions pass a date object to the next node, which turns into text only when n8n saves or sends the data.
 
-**Upgrade from 3.4**: if a later node uses date methods on these fields, for example in a Code node, convert the text back to a date first.
+**Upgrade from node version 3.4**: if a later node uses date methods on these fields, for example in a **Code** node, convert the text back to a date first.
 
 ### Node version 3.4
 
@@ -320,7 +320,7 @@ Available from n8n 1.47.0.
 * **Behavior changed**: when **Include Other Input Fields** is on, the node keeps binary data from the input by default. In earlier node versions, binary data is only kept if you add **Include Binary File**.
 * **Renamed**: **Include Binary File** is replaced by **Strip Binary Data**, which works the other way round.
 
-**Upgrade from 3.3**: if you don't want binary data in the output, add **Strip Binary Data**.
+**Upgrade from node version 3.3**: if you don't want binary data in the output, add **Strip Binary Data**.
 
 ### Node version 3.3
 
@@ -356,7 +356,7 @@ Available from n8n 1.10.0.
 
 Available from n8n 1.8.0.
 
-* **Breaking**: n8n redesigned the node and renamed it from Set to Edit Fields (Set). Values from node version 2 don't carry over.
+* **Breaking**: n8n redesigned the node and renamed it from **Set** to **Edit Fields (Set)**. Values from node version 2 don't carry over.
 * **Added**: **Mode**, with **Manual Mapping** and **JSON**.
 * **Added**: types for each field: string, number, boolean, array, and object, with **Ignore Type Conversion Errors**.
 * **Added**: **Include in Output**, to choose which input fields to keep, and the **Include Binary File** option.

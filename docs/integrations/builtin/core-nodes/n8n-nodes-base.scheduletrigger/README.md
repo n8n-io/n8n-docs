@@ -32,7 +32,7 @@ If a workflow uses the Schedule node as a trigger, make sure that you save and p
 
 ## Node versions
 
-This page describes **node version 1.4**, the default for new Schedule Trigger nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+This page describes **node version 1.4**, the default for new **Schedule Trigger** nodes. Each node keeps the node version it was added with. You can find a node's version at the bottom of its **Settings** tab.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
@@ -45,14 +45,16 @@ This page describes **node version 1.4**, the default for new Schedule Trigger n
 Status values:
 
 * **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
+* **Supported**: existing workflows run. You can't change the node version of an existing node in the editor. To use a newer node version, add a new node and set it up again.
 * **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
 * **Removed**: the node version no longer exists in current n8n releases.
 
 ### Choose a node version
 
 * **New workflows**: use node version 1.4.
-* **Existing workflows on node version 1 to 1.3**: upgrade to 1.4 to choose what happens with missed executions. There are no **Security** or **Breaking** entries on the way. From node version 1.3, check that each interval is in range, or the trigger stops with an error when you publish the workflow.
+* **Existing workflows on node version 1 to 1.3**: to choose what happens with missed executions, add a new **Schedule Trigger** node on node version 1.4 and set the rules again. There are no **Security** or **Breaking** entries on the way.
+    * Check that each interval is in range. From node version 1.3, a value out of range stops the trigger with an error when you publish the workflow.
+    * The **Behavior changed** entries for node versions 1.1 and 1.2 don't apply from n8n 1.51.0, because all node versions run the same scheduling code. On an older n8n release, read them before you move a node version 1 workflow, because a **Custom (Cron)** month like `11` changes meaning.
 * **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
@@ -185,7 +187,7 @@ For common questions or issues and suggested solutions, refer to [Common Issues]
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version.
+Newest node version first. Each entry lists only what changed from the previous node version. To move to a newer node version, add a new node, set it up again, and connect it in place of the old node. Then delete the old node. Each **Upgrade from** note says what to check in the new node.
 
 ### Node version 1.4
 
@@ -193,7 +195,7 @@ Available from n8n 2.36.0. Default for new nodes.
 
 * **Added**: **If Execution Is Missed** and **Missed Execution Grace Period (Seconds)** in the **Settings** tab. They decide what happens to executions that come due while the instance is down. They work only with the durable scheduler. The default, **Don't Run Missed Executions**, matches what earlier node versions do with the durable scheduler from n8n 2.36.0.
 
-**Upgrade from 1.3**: nothing changes until you pick another option in **If Execution Is Missed**.
+**Upgrade from node version 1.3**: nothing changes until you pick another option in **If Execution Is Missed**.
 
 ### Node version 1.3
 
@@ -201,7 +203,7 @@ Available from n8n 1.121.0.
 
 * **Behavior changed**: when you publish the workflow, the node checks that each interval is in range, for example 1 to 23 for **Hours Between Triggers**. A value out of range stops the trigger with an **Invalid interval** error. Earlier node versions accept the value, and the schedule doesn't run as you expect.
 
-**Upgrade from 1.2**: check that every **Trigger Rules** interval is in range before you publish the workflow.
+**Upgrade from node version 1.2**: check that every **Trigger Rules** interval is in range before you publish the workflow.
 
 ### Node version 1.2
 

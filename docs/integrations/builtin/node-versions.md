@@ -10,11 +10,13 @@ layout:
 
 # Node versions
 
-n8n nodes have node versions. A new node version can add, rename, or remove parameters, or change how the node behaves. Node pages with a **Node versions** table list each node version, its status, and the n8n release it's available from.
+Use this page to find the node version of a node, check what its status means, and move a workflow to a newer node version.
 
 ## How node versions work
 
-When you add a node, it gets the default node version for that node. The node keeps that node version, even after you update n8n. Existing workflows keep running the way they did.
+n8n nodes have node versions. A new node version can add, rename, or remove parameters, or change how the node behaves. Node pages with a **Node versions** table list each node version, its status, and the n8n release it's available from.
+
+When you add a node, it gets the default node version for that node. The node keeps that node version, even after you update n8n. Existing workflows keep running the way they did, unless a later n8n release removes that node version. A workflow that uses a removed node version fails until you replace the node.
 
 ## Find the node version of a node
 

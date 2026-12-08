@@ -44,8 +44,6 @@ n8n Assistant has Limited enterprise readiness. It partially supports the follow
 - **Queue mode and multi-main**
 - **Environments and source control**
 
-n8n Assistant conversations run on the main process, even in queue mode. Workers can run workflow executions started by n8n Assistant.
-
 Other Enterprise capabilities either don't apply to n8n Assistant or it doesn't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 
@@ -68,7 +66,7 @@ How you provide the sandbox is the main decision. For self-hosted production, n8
 Make sure you have:
 
 * Access to configure environment variables for the n8n instance.
-* The latest n8n 2.x release (Community and Registered Community only), or n8n 3.6.0 or later. Before upgrading from n8n 2.x, review the [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes).
+* A recent version of n8n. Run the latest stable release or later. Older versions may work, but newer is better. On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Before upgrading from n8n 2.x, review the [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes).
 * An API key for a supported LLM provider: Anthropic, OpenAI, or OpenRouter.
 * The `instance-ai` and `agents` modules loaded. Both load by default. n8n Assistant runs on the agents runtime, so it needs the `agents` module too. Make sure `N8N_DISABLED_MODULES` doesn't include either of them.
 

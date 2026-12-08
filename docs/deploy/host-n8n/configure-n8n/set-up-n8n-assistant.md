@@ -31,8 +31,6 @@ n8n Assistant is available on:
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
 
 On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later.
-
-On Enterprise, n8n Assistant is off by default. An instance owner or admin can [enable it](#enable-n8n-assistant).
 {% endhint %}
 
 {% hint style="info" %}
@@ -56,6 +54,8 @@ Every self-hosted n8n Assistant setup needs three things:
 * **A model provider:** An API key for Anthropic, OpenAI, or OpenRouter.
 * **A sandbox (required):** An isolated environment where n8n Assistant runs code.
 * **A search provider (optional):** Lets n8n Assistant look things up on the web.
+
+On self-hosted Enterprise, n8n Assistant is an opt-in public beta. An instance owner or admin can [enable it](#enable-n8n-assistant) in **Instance settings** > **Assistant**.
 
 How you provide the sandbox is the main decision. For self-hosted production, n8n recommends running the n8n sandbox service (`n8n-sandbox`) with Sysbox runners, ideally on Kubernetes. If you can send workflow data to a third party, Daytona is a managed alternative. The bundled sandbox that the [one-line setup command](../install-options/one-line-setup.md) and [Docker Compose guide](../install-options/install-using-docker-compose.md) set up automatically is for development and testing only. Its privileged runner gives weak isolation.
 

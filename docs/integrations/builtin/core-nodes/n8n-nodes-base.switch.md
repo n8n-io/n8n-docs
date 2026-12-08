@@ -35,12 +35,7 @@ This page describes **node version 3.5**, the default for new **Switch** nodes. 
 | [2](#node-version-2) | Supported | n8n 1.14.0 | Breaking, Connections changed | One output for each rule, instead of four fixed outputs. |
 | [1](#node-version-1) | Supported | n8n 0.40.0 | Initial | First node version, with four outputs. |
 
-Status values:
-
-* **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run. You can't change the node version of an existing node in the editor. To use a newer node version, add a new node and set it up again.
-* **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
-* **Removed**: the node version no longer exists in current n8n releases.
+{% include "../../.gitbook/includes/node-version-status-values.md" %}
 
 ### Choose a node version
 

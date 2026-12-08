@@ -46,12 +46,7 @@ This page describes **node version 4.5**, the default for new **HTTP Request** n
 | [2](version-history.md#node-version-2) | Supported | n8n 0.178.0 | Breaking, Authentication changed | Reuse credentials from other n8n integrations. |
 | [1](version-history.md#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
 
-Status values:
-
-* **Default**: new nodes get this version. Use it unless you have a reason not to.
-* **Supported**: existing workflows run. You can't change the node version of an existing node in the editor. To use a newer node version, add a new node and set it up again.
-* **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../../deprecated-nodes.md).
-* **Removed**: the node version no longer exists in current n8n releases.
+{% include "../../../.gitbook/includes/node-version-status-values.md" %}
 
 ### Choose a node version
 

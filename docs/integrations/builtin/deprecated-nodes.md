@@ -35,7 +35,7 @@ Replace deprecated nodes in your workflows before n8n removes them in a future r
 
 ## Removed nodes <a href="#removed-nodes" id="removed-nodes"></a>
 
-n8n removes nodes when the external service they connect to is no longer available. Workflows that use a removed node will fail.
+n8n removes nodes in a major release after deprecating them, usually because a newer node or pattern replaces them, or when the external service they connect to is no longer available. Workflows that use a removed node fail. For the replacement of each node removed in n8n 3.0, see [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes#removed-nodes).
 
 {% hint style="warning" %}
 **Update or remove affected workflows**

@@ -67,6 +67,18 @@ Execute a saved workflow by its ID:
 n8n execute --id <ID>
 ```
 
+The workflow needs an enabled Manual Trigger or Execute Workflow Trigger node. If it has both, n8n starts from the Execute Workflow Trigger. A workflow that only has other triggers, such as a Schedule Trigger, fails with `Missing node to start execution`.
+
+{% hint style="info" %}
+**Running `execute` next to a running instance**
+
+`n8n execute` starts its own task broker, which listens on port 5679 by default. If you run the command inside the container of a running n8n instance, that port is already in use and the command fails with `n8n Task Broker's port 5679 is already in use`. Give the command a free port with [`N8N_RUNNERS_BROKER_PORT`](basic-configuration/use-environment-variables/task-runners.md):
+
+```sh
+docker exec -u node -e N8N_RUNNERS_BROKER_PORT=5690 -it <n8n-container-name> n8n execute --id <ID>
+```
+{% endhint %}
+
 ## Publish or unpublish a workflow <a href="#publish-or-unpublish-a-workflow" id="publish-or-unpublish-a-workflow"></a>
 
 You can publish or unpublish a workflow using the CLI. In n8n 2.0, the [previous active/inactive toggle](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v20-breaking-changes) was replaced by a publish/unpublish model. Use `publish:workflow` and `unpublish:workflow` to change a workflow's published state from the CLI.

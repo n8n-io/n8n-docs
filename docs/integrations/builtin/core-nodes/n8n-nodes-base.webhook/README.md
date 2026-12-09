@@ -53,11 +53,12 @@ Refer to [Webhook credentials](../../credentials/webhook.md) for guidance on set
 
 ## Node versions
 
-This page describes **node version 2.2**, the default for new **Webhook** nodes.
+This page describes **node version 2.3**, the default for new **Webhook** nodes.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
-| [2.2](#node-version-2.2) | Default | n8n 2.42.0 | Default changed | With n8n User Auth (OAuth2), a browser without a token goes to sign-in. |
+| [2.3](#node-version-2.3) | Default | n8n 3.5.0 | Output changed | The output shows the header used for authentication as `**hidden**`. |
+| [2.2](#node-version-2.2) | Supported | n8n 2.42.0 | Default changed | With n8n User Auth (OAuth2), a browser without a token goes to sign-in. |
 | [2.1](#node-version-2.1) | Supported | n8n 1.102.0 | Added | Adds **Streaming response** to **Respond**. |
 | [2](#node-version-2) | Supported | n8n 1.36.0 | Breaking, Behavior changed, Renamed | **Response Code** moves to **Options**. A misplaced **Respond to Webhook** node causes an error. |
 | [1.1](#node-version-1.1) | Supported | n8n 1.21.0 | Behavior changed, Removed, Renamed | Receives binary data without the **Binary File** option. |
@@ -67,8 +68,8 @@ For what each status means and how to move to a newer node version, refer to [No
 
 ### Choose a node version
 
-* **New workflows**: use node version 2.2.
-* **Existing workflows on node version 2 or 2.1**: to use node version 2.2, add a new **Webhook** node and set it up again. There are no **Security** or **Breaking** entries on the way. If you use **n8n User Auth (OAuth2)**, check the **Default changed** entry for node version 2.2.
+* **New workflows**: use node version 2.3.
+* **Existing workflows on node version 2 to 2.2**: to use node version 2.3, add a new **Webhook** node and set it up again. There are no **Security** or **Breaking** entries on the way. If later nodes read the header used for authentication, check the **Output changed** entry for node version 2.3. If you use **n8n User Auth (OAuth2)** on node version 2 or 2.1, check the **Default changed** entry for node version 2.2.
 * **Existing workflows on node version 1 or 1.1**: node version 2 has a **Breaking** change. Add a new **Webhook** node, set **Response Code** again in **Options**, and check that **Respond** matches the **Respond to Webhook** nodes in your workflow. If you paste the node JSON with node version 2, n8n drops the old **Response Code** value. It doesn't move it into **Options**. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
 
 ## Workflow development process <a href="#workflow-development-process" id="workflow-development-process"></a>
@@ -77,7 +78,7 @@ n8n provides different **Webhook URL**s for testing and production. The testing 
 
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
 
-These parameters apply to node version 2.2. Where a parameter or behavior only exists from a certain node version, its description says so.
+These parameters apply to node version 2.3. Where a parameter or behavior only exists from a certain node version, its description says so.
 
 ### Webhook URLs <a href="#webhook-urls" id="webhook-urls"></a>
 
@@ -132,6 +133,15 @@ You can require authentication for any service calling your webhook URL. Choose 
 * None
 
 Refer to [Webhook credentials](../../credentials/webhook.md) for more information on setting up the Basic auth, Header auth, and JWT auth credential types.
+
+From node version 2.3, the node output shows the value of the header used for authentication as `**hidden**`. The header name stays in the output, and other headers don't change. The hidden header depends on the authentication method:
+
+* **Basic Auth**: `authorization`.
+* **Header Auth**: the header name set in the credential, in lowercase. For example, a credential with the name `X-Api-Key` gives `x-api-key`.
+* **JWT Auth**: `authorization`. The verified claims are still in `jwtPayload`.
+* **n8n User Auth (OAuth2)**: `authorization`, or `cookie` when n8n signed in a browser.
+
+Earlier node versions output the real value. If a later node needs a value from the caller, send it in a separate header.
 
 #### Using n8n User Auth (OAuth2)
 
@@ -265,9 +275,17 @@ For common questions or issues and suggested solutions, refer to [Common issues]
 
 Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](../../node-versions.md#move-to-a-newer-node-version).
 
+### Node version 2.3
+
+Available from n8n 3.5.0. Default for new nodes.
+
+* **Output changed**: with **Authentication** set to **Basic Auth**, **Header Auth**, **JWT Auth**, or **n8n User Auth (OAuth2)**, the output shows the value of the header used for authentication as `**hidden**`. The header name stays, and other headers don't change. Earlier node versions output the real value. Refer to [Supported authentication methods](#supported-authentication-methods).
+
+**Upgrade from node version 2.2**: check later nodes that read the header used for authentication, for example `{{ $json.headers.authorization }}`. They now get `**hidden**`. Ask the caller to send the value in a separate header, or with **JWT Auth**, read the claims from `jwtPayload`.
+
 ### Node version 2.2
 
-Available from n8n 2.42.0. Default for new nodes.
+Available from n8n 2.42.0.
 
 * **Default changed**: with **Authentication** set to **n8n User Auth (OAuth2)** and **OAuth2 Client** not set, a browser GET request without a bearer token goes to the n8n sign-in page, then back to the webhook. Earlier node versions answer it with a 401 response.
 

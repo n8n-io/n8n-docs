@@ -47,7 +47,7 @@ Invalid Notification URL
 
 The error details show the webhook URL of your instance: `The webhook URL "<webhook-url>" is invalid. Microsoft Graph requires an HTTPS URL.`
 
-If you self-host n8n, set the public HTTPS URL in the `WEBHOOK_URL` environment variable. Refer to [Configure webhook URLs with reverse proxy](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy) for more information.
+If you self-host n8n, set the public HTTPS URL in the `N8N_WEBHOOK_URL` environment variable. `N8N_WEBHOOK_URL` is available from n8n 2.30.0. On earlier versions, use `WEBHOOK_URL`. Refer to [Configure webhook URLs with reverse proxy](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy) for more information.
 
 ## Events <a href="#events" id="events"></a>
 

@@ -338,6 +338,45 @@ If needed, you can adjust the leader key options:
 | `multiMainSetup.ttl:10` | `N8N_MULTI_MAIN_SETUP_KEY_TTL=10` | Time to live (in seconds) for leader key in multi-main setup. |
 | `multiMainSetup.interval:3` | `N8N_MULTI_MAIN_SETUP_CHECK_INTERVAL=3` | Interval (in seconds) for leader check in multi-main setup. |
 
+### Configure sticky sessions for multi-main
+
+Your load balancer needs session persistence (sticky sessions), so that each browser session stays connected to the same `main` instance. Configure it to send traffic only to instances whose `/healthz/readiness` endpoint returns `200`. Refer to [Monitor n8n](../../keep-n8n-running/monitor-n8n.md) for what the readiness check covers.
+
+This NGINX example uses `ip_hash` for sticky sessions and passes the WebSocket upgrade headers that the editor needs:
+
+```nginx
+upstream n8n_main {
+	ip_hash;
+	server n8n-main-1:5678;
+	server n8n-main-2:5678;
+}
+
+server {
+	listen 443 ssl;
+	server_name <your-n8n-domain>;
+
+	ssl_certificate <path-to-fullchain.pem>;
+	ssl_certificate_key <path-to-privkey.pem>;
+
+	location / {
+		proxy_pass http://n8n_main;
+		proxy_http_version 1.1;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection "upgrade";
+		proxy_set_header Host $host;
+		proxy_set_header X-Real-IP $remote_addr;
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header X-Forwarded-Proto $scheme;
+	}
+}
+```
+
+`ip_hash` groups clients by IP address. If many users reach NGINX through one IP address, for example through another proxy or a corporate NAT, they all land on one `main` instance. In that case, use cookie-based stickiness instead, such as an application load balancer's stickiness setting. If you also run [webhook processors](#webhook-processors), route the webhook paths to them as described in [Configure load balancer](#configure-load-balancer).
+
+### Run multi-main on Kubernetes
+
+On Kubernetes, keep at least one `main` pod running during node drains and cluster upgrades, and spread `main` pods across nodes, so one node failure doesn't take down every `main` instance. The [n8n Helm chart](../../install-options/install-with-helm.md) does this when you set `multiMain.enabled: true`: it creates a pod disruption budget for `main` pods with `minAvailable: 1`, and applies preferred pod anti-affinity across nodes. Use `multiMain.topologySpreadConstraints` to spread `main` pods across zones, and the chart's [`node-placement.yaml`](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/examples/node-placement.yaml) example to keep `main` pods and workers on separate node pools.
+
 For a reference multi-main deployment on AWS, including worker autoscaling and Redis high availability, see [Scale and run at high availability on AWS](../../install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability.md).
 
 

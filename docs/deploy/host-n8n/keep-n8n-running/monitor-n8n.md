@@ -25,13 +25,22 @@ Access the endpoint:
 <your-instance-url>/healthz
 ```
 
-The `/healthz/readiness` endpoint is similar to the `/healthz` endpoint, but it returns a HTTP status code of 200 if the DB is connected and migrated and therefore the instance is ready to accept traffic.
+The `/healthz/readiness` endpoint is similar to the `/healthz` endpoint, but it returns a HTTP status code of 200 only when the instance is ready to accept traffic. Otherwise, it returns 503. What "ready" covers depends on the instance type:
+
+| Instance type | Returns 200 when |
+| --- | --- |
+| Main instance or webhook processor | n8n has a database connection, migrations have run, and the instance has finished starting up. |
+| Worker | n8n has a database connection, migrations have run, n8n has a Redis connection, and the worker has finished starting up. |
+
+The readiness check on a main instance doesn't check Redis. In queue mode, watch the worker readiness checks or monitor Redis directly to detect a Redis outage.
 
 Access the endpoint:
 
 ```
 <your-instance-url>/healthz/readiness
 ```
+
+Point your load balancer's health checks and your Kubernetes readiness probes at `/healthz/readiness`, so they only send traffic to instances that are ready.
 
 {% hint style="info" %}
 **Customizing health check endpoints**

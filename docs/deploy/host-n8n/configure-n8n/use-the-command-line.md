@@ -67,7 +67,7 @@ Execute a saved workflow by its ID:
 n8n execute --id <ID>
 ```
 
-The workflow needs an enabled Manual Trigger or Execute Workflow Trigger node. If it has both, n8n starts from the Execute Workflow Trigger. A workflow that only has other triggers, such as a Schedule Trigger, fails with `Missing node to start execution`.
+The workflow needs an enabled **Manual Trigger** or **Execute Sub-workflow Trigger** node. If it has both, n8n starts from the **Execute Sub-workflow Trigger**. A workflow that only has other triggers, such as a **Schedule Trigger**, fails with `Missing node to start execution`.
 
 {% hint style="info" %}
 **Running `execute` next to a running instance**

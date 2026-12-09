@@ -30,13 +30,13 @@ Workflow execution limits are available on:
 Workflow execution limits are available from n8n TBD.
 {% endhint %}
 
-Instance owners and admins set limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference). While a limit is reached, most polling triggers skip new events, and those events don't replay later. Read [What happens when a limit is reached](#what-happens-when-a-limit-is-reached) before you set a limit on a project that uses polling triggers.
+Instance owners and admins set limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
 
 ## What counts toward a limit
 
 n8n counts each production workflow execution once when it starts. Periods use UTC boundaries: a day runs from 00:00 UTC to 00:00 UTC, a week starts on Monday at 00:00 UTC, and a month is the UTC calendar month.
 
-| Counts toward a limit (can be refused) | Doesn't count (never refused) |
+| Counts toward a limit (n8n can refuse it) | Doesn't count (n8n never refuses it) |
 | --- | --- |
 | Executions started by app triggers, polling triggers, and the **Schedule Trigger** | Manual executions started from the editor |
 | Webhook, form, and hosted chat trigger executions | Error workflows |
@@ -51,7 +51,7 @@ If another policy blocks a workflow execution before its first node runs, n8n do
 You can set one instance limit, and one limit for each project.
 
 - Each counted execution adds one to its project's usage and one to the instance's usage.
-- n8n checks both limits before each execution. The execution runs only if neither limit is reached.
+- n8n checks both limits before each execution. The execution runs only if both the project and the instance are under their limits.
 - A project and the instance can use different periods. For example, a project can have a weekly limit while the instance has a monthly limit.
 - n8n rejects a project limit that's higher than the instance limit when both use the same period, or when the project uses a daily period.
 - Lowering the instance limit later doesn't change existing project limits. The instance limit still applies to every execution.
@@ -117,7 +117,7 @@ To remove the project limit, send `DELETE /api/v1/execution-limits/projects/<pro
 
 ### Share one limit across projects
 
-A policy is a named limit that you can assign to many projects. Change the policy once, and every project that uses it gets the new limit. Most setups don't need policies.
+A policy is a named limit that you can assign to several projects. Change the policy once, and every project that uses it gets the new limit. Most setups don't need policies.
 
 - Create a policy with `POST /api/v1/execution-limits/policies`, with a `name`, `periodUnit`, and `maxExecutions`.
 - Assign it to a project with `PUT /api/v1/execution-limits/projects/<project-id>` and the body `{ "source": "policy", "policyId": "<policy-id>" }`.
@@ -125,15 +125,15 @@ A policy is a named limit that you can assign to many projects. Change the polic
 
 n8n won't delete a policy that a project still uses. Refer to the [Endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference) for the full list of policy endpoints.
 
-## How strictly n8n enforces limits
+## How n8n enforces limits
 
-Workflow execution limits are soft limits. n8n refreshes usage counts every few seconds, not on every execution.
+Workflow execution limits are soft limits. n8n refreshes usage counts about every 5 seconds, not on every execution.
 
 After an instance or project reaches its limit, new executions can still start for up to about 10 seconds. Under high traffic, those extra executions finish and count toward the period total, so usage can go over the configured maximum.
 
 If n8n can't read the limit settings or usage counts, for example during a database outage, it lets executions run. n8n doesn't block production traffic because of its own errors.
 
-## What happens when a limit is reached
+## What happens when usage reaches a limit
 
 When an instance or project reaches its limit, n8n refuses new counted executions before they start. Refused executions create no execution record, so they don't appear as failed executions in the **Executions** list and don't add to usage.
 
@@ -147,7 +147,7 @@ What the caller sees depends on how the execution started:
 - **Schedules and event-driven triggers:** n8n skips the execution. It runs the next scheduled tick or trigger event once the limit resets.
 - **Polling triggers:** n8n skips the events. Refer to the warning below.
 
-The refusal message names the limit that was reached and when it resets, in UTC. For example, a webhook call to a project that reached its weekly limit gets this response:
+The refusal message names the limit that the project or instance hit and when it resets, in UTC. For example, a webhook call to a project that reached its weekly limit gets this response:
 
 ```http
 HTTP/1.1 429 Too Many Requests
@@ -160,7 +160,7 @@ The response body's `message` field reads:
 The execution limit of this project is reached (500 of 500). It resets at 2026-12-14T00:00:00.000Z.
 ```
 
-If both the project and the instance limits are reached, the message starts with `Blocked by policy:` and lists both, separated by a semicolon.
+If the project and the instance both hit their limits, the message starts with `Blocked by policy:` and lists both, separated by a semicolon.
 
 {% hint style="warning" %}
 **Polling triggers skip events while a limit is active**

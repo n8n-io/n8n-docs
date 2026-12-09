@@ -20,6 +20,9 @@ A profile is:
   supports_close      whether the `close_outdated` verdict is reachable
   verdict             fn(base_text, head_text, io) -> {verdict, reason, ...}
   merged_extra        optional fn(get_file) -> dict merged into the sweep's ctx
+  shadow              optional, default False. True = report what the check would do
+                      (check run, PR comment, outcome POST) and never approve, merge,
+                      close or label. A person merges. Set False to arm auto-merge
 
 `io` carries the orchestrator's I/O helpers (currently just registry_versions, the
 Docker Hub `stable` / `beta` lookup) so the verdict modules themselves stay pure and
@@ -150,7 +153,12 @@ PROFILES = {
     },
     # DOC-2759. The weekly DocOps Deprecated Nodes Review flow (DOC-2757) puts only safe
     # edits in a marked PR; risky edits go to a person in Slack and never get the marker.
+    # Starts in shadow mode: Platform Engineering asked on 20 Nov 2026 for no auto-merge
+    # without a human review until the SOC-2 policies are updated.
     "deprecated-nodes": {
+        # THE SWITCH. True = shadow (report only, a person merges). Change to False, in a
+        # reviewed PR, to let this profile approve and auto-merge. Imad decides when.
+        "shadow": True,
         "paths": [DEPRECATED_NODES_PATH],
         "content_path": DEPRECATED_NODES_PATH,
         "marker": "<!-- docops:automation=deprecated-nodes -->",

@@ -113,6 +113,108 @@ def gate(p):
     return dam.gate_reason(p, MARKER, ALLOWED, BRANCH_RE)
 
 
+class FakeRun:
+    returncode, stdout, stderr = 0, "", ""
+
+
+def run_shadow_cases():
+    """Drive handle_pr with fake I/O. Records every `gh` call and outcome POST."""
+    dep_path = "docs/integrations/builtin/deprecated-nodes.md"
+    names = ("get_pr", "changed_files", "get_file", "failed_required_checks",
+             "pr_comment_bodies", "post_outcome", "gh")
+    saved = {n: getattr(dam, n) for n in names}
+    saved_repo = os.environ.get("GH_REPO")
+    os.environ["GH_REPO"] = "n8n-io/n8n-docs"
+
+    def run(shadow, verdict, files=None, failing=(), comments=(), delivered=True):
+        calls, outcomes = [], []
+        state = {"comments": list(comments)}
+        obj = pr(body=dam.PROFILES["deprecated-nodes"]["marker"],
+                 head={"ref": "docfather/doc-2760", "sha": "abc123",
+                       "repo": {"full_name": "n8n-io/n8n-docs"}},
+                 base={"ref": "main"})
+
+        def fake_gh(args, check=True):
+            calls.append(args)
+            if args[:2] == ["pr", "comment"]:
+                state["comments"].append(args[args.index("-b") + 1])
+            return FakeRun()
+
+        def fake_post(ctx, v, reason="", failing=""):
+            outcomes.append((v, ctx.get("flow")))
+            return delivered
+
+        dam.get_pr = lambda repo, n: obj
+        dam.changed_files = lambda repo, n: files if files is not None else [dep_path]
+        dam.get_file = lambda repo, path, ref: "page"
+        dam.failed_required_checks = lambda repo, n, req: list(failing)
+        dam.pr_comment_bodies = lambda repo, n: list(state["comments"])
+        dam.post_outcome = fake_post
+        dam.gh = fake_gh
+        cfg = dam.load_cfg("deprecated-nodes")
+        cfg["shadow"] = shadow
+        cfg["verdict"] = lambda b, h, io: {"verdict": verdict, "reason": "test reason"}
+        red = dam.handle_pr("n8n-io/n8n-docs", cfg, 1)
+        return red, calls, outcomes, state["comments"]
+
+    def acted(calls):
+        """Calls that change the PR: approve, merge, close, a label."""
+        out = []
+        for a in calls:
+            if "--approve" in a or a[:2] in (["pr", "merge"], ["pr", "close"]) \
+                    or "--add-label" in a:
+                out.append(a)
+        return out
+
+    try:
+        red, calls, outcomes, comments = run(True, "merge")
+        check("shadow + merge verdict: nothing approved, merged or labelled",
+              not acted(calls) and not red)
+        check("shadow + merge verdict: outcome shadow_merge with the flow name",
+              outcomes == [("shadow_merge", "deprecated-nodes")])
+        check("shadow + merge verdict: one comment with the would=merge marker",
+              len(comments) == 1 and "would=merge" in comments[0])
+        check("shadow + merge verdict: a neutral check run",
+              any("conclusion=neutral" in a for c in calls for a in c))
+
+        red, calls, outcomes, comments = run(True, "merge", comments=comments)
+        check("shadow: the next sweep on the same SHA reports nothing again",
+              outcomes == [] and len(comments) == 1 and not acted(calls))
+
+        red, calls, outcomes, comments = run(True, "escalate")
+        check("shadow + escalate verdict: no label, run not red, shadow_escalate sent",
+              not acted(calls) and not red and outcomes == [("shadow_escalate", "deprecated-nodes")])
+
+        red, calls, outcomes, _ = run(True, "merge", files=[dep_path, "docs/x.md"])
+        check("shadow + extra file: would escalate, nothing done",
+              not acted(calls) and not red and outcomes[0][0] == "shadow_escalate")
+
+        red, calls, outcomes, _ = run(True, "merge", failing=["runner / vale"])
+        check("shadow + failing required check: would escalate, nothing done",
+              not acted(calls) and not red and outcomes[0][0] == "shadow_escalate")
+
+        red, calls, outcomes, comments = run(True, "merge", delivered=False)
+        check("shadow: outcome not delivered -> no marker comment, so it retries",
+              comments == [] and not acted(calls))
+
+        red, calls, outcomes, _ = run(False, "merge")
+        check("armed (shadow False) + merge verdict: approves and enables auto-merge",
+              any("--approve" in a for a in calls)
+              and any(a[:2] == ["pr", "merge"] for a in calls) and not red)
+
+        red, calls, outcomes, _ = run(False, "escalate")
+        check("armed + escalate verdict: label set and the run turns red",
+              red and any("--add-label" in a for a in calls)
+              and outcomes == [("escalate", "deprecated-nodes")])
+    finally:
+        for n, f in saved.items():
+            setattr(dam, n, f)
+        if saved_repo is None:
+            os.environ.pop("GH_REPO", None)
+        else:
+            os.environ["GH_REPO"] = saved_repo
+
+
 def main():
     # --- gate: the happy path passes ---
     check("valid PR passes the gate", gate(pr()) is None)
@@ -201,6 +303,29 @@ def main():
           bool(dep["branch_re"].match("docfather/doc-2760")))
     check("deprecated-nodes verdict escalates an identical page",
           dep["verdict"]("same", "same", {})["verdict"] == "escalate")
+
+    # --- shadow mode (DOC-2757): only deprecated-nodes, the others are unchanged ---
+    check("deprecated-nodes starts in shadow mode", dep.get("shadow") is True)
+    check("the other three profiles are not in shadow mode",
+          [k for k, v in profiles.items() if v.get("shadow")] == ["deprecated-nodes"])
+    m1 = dam.shadow_marker("abc123", "merge")
+    check("shadow marker names the SHA and the action",
+          "sha=abc123" in m1 and "would=merge" in m1 and m1.startswith("<!--"))
+    check("shadow report is found by its marker",
+          dam.shadow_already_reported(["hi", "x " + m1 + " y"], m1))
+    check("a new head SHA is reported again",
+          not dam.shadow_already_reported([m1], dam.shadow_marker("def456", "merge")))
+    check("would-escalate on the same SHA is reported after would-merge",
+          not dam.shadow_already_reported([m1], dam.shadow_marker("abc123", "escalate")))
+    body = dam.shadow_comment("merge", "merge", "2 safe edits", m1)
+    check("shadow comment carries the marker, the reason and says a person merges",
+          m1 in body and "2 safe edits" in body and "A person reviews and merges" in body)
+    check("merged reason in shadow mode says a person merged",
+          "by a person" in dam.merged_reason({"shadow": True})
+          and "auto-merged" in dam.merged_reason({}))
+
+    # handle_pr end to end with fake I/O: shadow never approves, merges, closes or labels.
+    run_shadow_cases()
 
     # --- load_cfg ---
     # Clear the overrides first: inheriting ALLOWED_AUTHORS or REQUIRED_CHECKS from the

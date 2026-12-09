@@ -5,7 +5,11 @@ name: DocOps auto-merge
 #   version-snippet         the stable/beta version numbers  (live since DOC-2269)
 #   reusable-content-index  REUSABLE_CONTENT_INDEX.md        (DOC-2459)
 #   space-index             SPACE_INDEX.md                   (DOC-2461)
-#   deprecated-nodes        deprecated-nodes.md, safe edits  (DOC-2759)
+#   deprecated-nodes        deprecated-nodes.md, safe edits  (DOC-2759), SHADOW MODE
+#
+# A profile in shadow mode ("shadow": True in docops_automations.py) runs the gates and
+# the verdict but only reports what it would do (neutral check run, one PR comment per
+# head SHA, outcome POST `shadow_<action>`). It never approves or merges; a person does.
 #
 # Each acts ONLY on PRs carrying its own body marker
 # (<!-- docops:automation=<name> -->), written by the n8n flow that opens the PR.

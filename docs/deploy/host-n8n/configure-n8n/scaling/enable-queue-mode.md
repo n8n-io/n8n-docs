@@ -21,9 +21,9 @@ In queue mode, n8n stores binary data in the database by default unless you conf
 
 ## How it works <a href="#how-it-works" id="how-it-works"></a>
 
-In queue mode, you run several n8n instances: a main instance receives workflow information, such as triggers, and worker instances run the executions.
+In queue mode, you run a main instance and one or more worker instances. The main instance receives workflow information, such as triggers, and the workers run the executions.
 
-Each worker is its own Node.js process and can run several workflow executions at the same time.
+Each worker is its own Node.js process and runs up to its [configured concurrency](#configure-worker-concurrency) of workflow executions at the same time.
 
 To match your workload, add workers to scale up, or remove workers to scale down.
 
@@ -94,7 +94,9 @@ To run Redis in a Docker container, run:
 docker run --name some-redis -p 6379:6379  -d redis
 ```
 
-By default, Redis runs on `localhost` on port `6379` with no password. Set the following to match your Redis configuration, so n8n can connect to Redis:
+By default, Redis runs on `localhost` on port `6379` with no password. If n8n also runs in a Docker container, `localhost` refers to the n8n container itself, not to Redis. Put both containers on the same Docker network, for example with `--network <network-name>`, and set `QUEUE_BULL_REDIS_HOST` to the Redis container name, such as `some-redis`.
+
+Set the following to match your Redis configuration, so n8n can connect to Redis:
 
 | Using configuration file | Using environment variables | Description |
 | ------ | ------ | ----- |
@@ -116,12 +118,12 @@ When you start n8n, it connects to your Redis instance.
 
 #### Redis Cluster, Sentinel, and failover
 
-- **Redis Cluster:** set `QUEUE_BULL_REDIS_CLUSTER_NODES` to a comma-separated list of cluster nodes, such as `redis-node-1:6379,redis-node-2:6379,redis-node-3:6379`. n8n then creates a Redis Cluster client and ignores `QUEUE_BULL_REDIS_HOST` and `QUEUE_BULL_REDIS_PORT`. n8n keeps all queue keys in one hash slot, so adding shards doesn't spread the queue across nodes.
+- **Redis Cluster:** set `QUEUE_BULL_REDIS_CLUSTER_NODES` to a comma-separated list of cluster nodes, such as `redis-node-1:6379,redis-node-2:6379,redis-node-3:6379`. n8n then creates a Redis Cluster client. It ignores `QUEUE_BULL_REDIS_HOST` and `QUEUE_BULL_REDIS_PORT`. n8n keeps all queue keys in one hash slot, so adding shards doesn't spread the queue across nodes.
 - **Redis Sentinel:** n8n doesn't support Redis Sentinel. Because `QUEUE_BULL_REDIS_CLUSTER_NODES` creates a Redis Cluster client, pointing it at Sentinel addresses doesn't work.
 - **Failover:** if a failover leaves n8n connected to a former primary that's now read-only, n8n reconnects when it gets a `READONLY` error. `QUEUE_BULL_REDIS_RECONNECT_ON_FAILOVER` controls this, and it's on by default.
 - **Redis outages:** when the n8n process exits after `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD`, your process manager or orchestrator needs to restart it. For measured values on AWS, refer to [Avoid restarts during a failover](../../install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability.md#avoid-restarts-during-a-failover).
 
-Refer to [Queue mode environment variables](../basic-configuration/use-environment-variables/queue-mode.md) for all Redis settings, including TLS.
+Refer to [Queue mode environment variables](../basic-configuration/use-environment-variables/queue-mode.md) for more Redis settings, including TLS.
 
 ### Start workers <a href="#start-workers" id="start-workers"></a>
 
@@ -139,7 +141,7 @@ If you're using Docker, use the following command:
 docker run --name n8n-queue -p 5679:5678 n8nio/n8n worker
 ```
 
-You can run several worker processes. Every worker process needs access to Redis and the n8n database.
+You can run one or more worker processes. Every worker process needs access to Redis and the n8n database.
 
 #### Worker server <a href="#worker-server" id="worker-server"></a>
 
@@ -289,7 +291,7 @@ The `concurrency` flag sets how many jobs a worker runs in parallel. It defaults
 n8n worker --concurrency=5
 ```
 
-n8n recommends setting concurrency to 5 or higher. Each worker opens its own database connection pool, so many workers with low concurrency can exhaust your database's connections, leading to processing delays and failures. Refer to [Size PostgreSQL connections](../choose-n8ns-database.md#size-postgresql-connections).
+<a href="#concurrency-and-scaling-recommendations" id="concurrency-and-scaling-recommendations"></a>n8n recommends setting concurrency to 5 or higher. Each worker opens its own database connection pool, so many workers with low concurrency can exhaust your database's connections, leading to processing delays and failures. Refer to [Size PostgreSQL connections](../choose-n8ns-database.md#size-postgresql-connections).
 
 ## Multi-main setup <a href="#multi-main-setup" id="multi-main-setup"></a>
 

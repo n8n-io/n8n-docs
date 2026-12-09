@@ -129,7 +129,7 @@ By default, n8n sends its `search_path` and `statement_timeout` settings with ev
 
 n8n connects to the single PostgreSQL host in `DB_POSTGRESDB_HOST` and sends all reads and writes to it. n8n doesn't send queries to read replicas. If you run PostgreSQL with automatic failover, set `DB_POSTGRESDB_HOST` to an endpoint that follows the primary after a failover.
 
-During a failover, n8n's database connection recovery reconnects without a restart. Refer to [How database connection recovery works](basic-configuration/use-environment-variables/database.md#how-database-connection-recovery-works).
+A failover isn't seamless. While n8n recovers the connection, each new query waits up to `DB_CONNECTION_ACQUISITION_TIMEOUT_MS` for it to come back, and fails with an error if it doesn't. Once the new primary accepts connections, n8n reconnects without a restart. Refer to [How database connection recovery works](basic-configuration/use-environment-variables/database.md#how-database-connection-recovery-works).
 
 ## SQLite <a href="#sqlite" id="sqlite"></a>
 

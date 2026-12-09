@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Temporary copy of n8n-io/DocOps tools/node-version-history (DocOps commit 79b9e1c), so Conveyor can run it.
+// Temporary copy of n8n-io/DocOps tools/node-version-history (DocOps commit 79b9e1c, with the fixes from DocOps#231), so Conveyor can run it.
 // Do not edit it here: change the DocOps copy. Remove this folder once Conveyor can read DocOps (DOC-2751).
 /*
  * Parameter snapshot per node version, evaluated with n8n's own code (the spec's "Build a parameter
@@ -75,12 +75,13 @@ function listVersions() {
 		defaultVersion = instance.description.defaultVersion;
 		for (const [key, cls] of Object.entries(instance.nodeVersions)) {
 			set.add(Number(key));
-			const v = cls.description.version;
+			const v = cls.description.version ?? Number(key);
 			(Array.isArray(v) ? v : [v]).forEach((x) => set.add(Number(x)));
 		}
 	} else {
 		baseDescription = instance.description;
-		const v = instance.description.version;
+		// n8n treats a missing version as node version 1.
+		const v = instance.description.version ?? 1;
 		(Array.isArray(v) ? v : [v]).forEach((x) => set.add(Number(x)));
 		defaultVersion = instance.description.defaultVersion;
 	}
@@ -168,7 +169,14 @@ function walk(props, version, description, prefix, out) {
 				// Options can carry their own displayOptions with version gates.
 				const vis = o.displayOptions ? gateResult(o, version, description) : 'both';
 				if (vis === 'none') continue;
-				opts.push({ name: o.name, value: o.value, ...(vis !== 'both' ? { visibility: vis } : {}) });
+				// Keep the option's other conditions (not the version gate), like the property's own.
+				const { rest: optRest } = splitDisplayOptions(o.displayOptions);
+				opts.push({
+					name: o.name,
+					value: o.value,
+					...(vis !== 'both' ? { visibility: vis } : {}),
+					...(optRest ? { displayOptions: optRest } : {}),
+				});
 			}
 			rec.options = opts;
 		}
@@ -227,10 +235,6 @@ function diff(a, b) {
 	const lines = [];
 	const ak = Object.keys(a.properties);
 	const bk = Object.keys(b.properties);
-	const byPathA = new Map();
-	const byPathB = new Map();
-	ak.forEach((k) => byPathA.set(a.properties[k].path, (byPathA.get(a.properties[k].path) || []).concat(k)));
-	bk.forEach((k) => byPathB.set(b.properties[k].path, (byPathB.get(b.properties[k].path) || []).concat(k)));
 	for (const k of bk) {
 		if (!(k in a.properties)) {
 			const p = b.properties[k];
@@ -262,6 +266,30 @@ function diff(a, b) {
 			const removed = va.filter((v) => !vb.includes(v));
 			if (added.length) lines.push(`- Option values added on \`${pb.path}\`: ${added.join(', ')}`);
 			if (removed.length) lines.push(`- Option values removed on \`${pb.path}\`: ${removed.join(', ')}`);
+			// Options kept in both versions: compare the whole record, not only the value.
+			// A value can appear more than once with different conditions (HttpRequest lists the
+			// WebDAV methods twice), so group the records by value.
+			const byValue = (opts) => {
+				const m = new Map();
+				for (const o of opts || []) m.set(stable(o.value), (m.get(stable(o.value)) || []).concat(o));
+				return m;
+			};
+			const ga = byValue(pa.options);
+			const gb = byValue(pb.options);
+			for (const [val, recsB] of gb) {
+				const recsA = ga.get(val);
+				if (!recsA) continue;
+				if (recsA.length === 1 && recsB.length === 1) {
+					const [oa] = recsA;
+					const [ob] = recsB;
+					if (oa.name !== ob.name) lines.push(`- Option label changed on \`${pb.path}\`: ${val} "${oa.name}" -> "${ob.name}"`);
+					if ((oa.visibility || 'both') !== (ob.visibility || 'both')) lines.push(`- Option tool visibility changed on \`${pb.path}\`: ${val} ${oa.visibility || 'both'} -> ${ob.visibility || 'both'}`);
+					if (stable(oa.displayOptions) !== stable(ob.displayOptions)) lines.push(`- Option conditions changed on \`${pb.path}\`: ${val} ${stable(oa.displayOptions)} -> ${stable(ob.displayOptions)}`);
+				} else {
+					const norm = (recs) => recs.map((o) => stable(o)).sort();
+					if (stable(norm(recsA)) !== stable(norm(recsB))) lines.push(`- Option changed on \`${pb.path}\`: ${val} ${stable(recsA)} -> ${stable(recsB)}`);
+				}
+			}
 		}
 		if (stable(pa.typeOptions) !== stable(pb.typeOptions)) lines.push(`- typeOptions changed: \`${pb.path}\` ${stable(pa.typeOptions)} -> ${stable(pb.typeOptions)}`);
 	}

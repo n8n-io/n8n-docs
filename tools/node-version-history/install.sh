@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Temporary copy of n8n-io/DocOps tools/node-version-history (DocOps commit 79b9e1c), so Conveyor can run it.
+# Temporary copy of n8n-io/DocOps tools/node-version-history (DocOps commit 79b9e1c, with the fixes from DocOps#231), so Conveyor can run it.
 # Do not edit it here: change the DocOps copy. Remove this folder once Conveyor can read DocOps (DOC-2751).
 #
 # Installs the n8n packages that one n8n release ships, pinned to exact versions.
@@ -24,6 +24,10 @@ if [ -z "$REL" ]; then
 	exit 1
 fi
 REL="${REL#n8n@}"
+# Resolve a relative N8N_REPO from where the script was called, before changing directory.
+if [ -n "${N8N_REPO:-}" ]; then
+	N8N_REPO="$(cd "$N8N_REPO" && pwd)"
+fi
 cd "$(dirname "$0")"
 
 read_version() {

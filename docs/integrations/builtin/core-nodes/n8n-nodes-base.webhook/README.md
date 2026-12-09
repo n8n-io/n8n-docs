@@ -136,9 +136,9 @@ Refer to [Webhook credentials](../../credentials/webhook.md) for more informatio
 
 From node version 2.3, the node output shows the value of the header used for authentication as `**hidden**`. The header name stays in the output, and other headers don't change. The hidden header depends on the authentication method:
 
-* **Basic auth**: `authorization`.
-* **Header auth**: the header name set in the credential.
-* **JWT auth**: `authorization`. The verified claims are still in `jwtPayload`.
+* **Basic Auth**: `authorization`.
+* **Header Auth**: the header name set in the credential, in lowercase. For example, a credential with the name `X-Api-Key` gives `x-api-key`.
+* **JWT Auth**: `authorization`. The verified claims are still in `jwtPayload`.
 * **n8n User Auth (OAuth2)**: `authorization`, or `cookie` when n8n signed in a browser.
 
 Earlier node versions output the real value. If a later node needs a value from the caller, send it in a separate header.
@@ -279,9 +279,9 @@ Newest node version first. Each entry lists only what changed from the previous 
 
 Available from n8n 3.5.0. Default for new nodes.
 
-* **Output changed**: with **Authentication** set to Basic auth, Header auth, JWT auth, or **n8n User Auth (OAuth2)**, the output shows the value of the header used for authentication as `**hidden**`. The header name stays, and other headers don't change. Earlier node versions output the real value. Refer to [Supported authentication methods](#supported-authentication-methods).
+* **Output changed**: with **Authentication** set to **Basic Auth**, **Header Auth**, **JWT Auth**, or **n8n User Auth (OAuth2)**, the output shows the value of the header used for authentication as `**hidden**`. The header name stays, and other headers don't change. Earlier node versions output the real value. Refer to [Supported authentication methods](#supported-authentication-methods).
 
-**Upgrade from node version 2.2**: check later nodes that read the header used for authentication, for example `{{ $json.headers.authorization }}`. They now get `**hidden**`. Ask the caller to send the value in a separate header, or with JWT auth, read the claims from `jwtPayload`.
+**Upgrade from node version 2.2**: check later nodes that read the header used for authentication, for example `{{ $json.headers.authorization }}`. They now get `**hidden**`. Ask the caller to send the value in a separate header, or with **JWT Auth**, read the claims from `jwtPayload`.
 
 ### Node version 2.2
 

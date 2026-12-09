@@ -57,98 +57,18 @@ You can set one instance limit, one limit for each team project, and one shared 
 - n8n rejects a project limit that's higher than the instance limit when both use the same period, or when the project uses a daily period.
 - Lowering the instance limit later doesn't change existing project limits. The instance limit still applies to every execution.
 
-## Set a limit with the API
+## Set limits with the API
 
-### Authentication and permissions
+Instance owners and admins set limits and read usage with the n8n public API. Project admins can't change their own project's limit.
 
-Send an API key in the `X-N8N-API-KEY` header. Refer to [Create an API key](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/authentication#create-an-api-key).
+A limit has a period (`day`, `week`, or `month`) and a maximum number of executions. A team project gets its limit in one of two ways:
 
-Only instance owners and admins can read or change execution limits. Project admins can't change their own project's limit.
+- **A named policy:** a limit with a name that you assign to several projects. Each project counts its own executions against the policy's maximum. Change the policy once, and every project that uses it gets the new limit.
+- **Its own limits:** a period and a maximum that apply to that one project only.
 
-| Request | API key scope |
-| --- | --- |
-| `GET` requests, including usage | `executionLimit:read` |
-| `PUT`, `POST`, `PATCH`, and `DELETE` requests | `executionLimit:update` |
+You can also give every new team project a policy when someone creates it, and set one shared limit for all personal projects.
 
-The main endpoints are:
-
-| Endpoint | What it does |
-| --- | --- |
-| `GET` and `PUT /api/v1/execution-limits/instance` | Read or set the instance limit |
-| `GET /api/v1/execution-limits/instance/usage` | Read instance usage for the current period |
-| `GET`, `PUT`, and `DELETE /api/v1/execution-limits/projects/<project-id>` | Read, set, or remove a team project limit. For a personal project, `GET` returns the shared personal project limit, and `PUT` and `DELETE` return `400`. |
-| `GET /api/v1/execution-limits/projects/<project-id>/usage` | Read a project's usage for the current period |
-| `GET /api/v1/execution-limits/projects/usage` | List usage for team projects that have a limit, with pagination. Personal projects aren't in this list. |
-
-A limit has two fields:
-
-| Field | Values |
-| --- | --- |
-| `periodUnit` | `day`, `week`, or `month` |
-| `maxExecutions` | Whole number from 1 to 2,147,483,647, or `null` for no limit |
-
-Each `PUT` replaces the limit. n8n applies the last write, so two admins changing the same limit at once can overwrite each other.
-
-### Example: Limit the whole instance
-
-This request caps the instance at 100,000 executions each month. Send it with `PUT /api/v1/execution-limits/instance`:
-
-```json
-{
-	"periodUnit": "month",
-	"maxExecutions": 100000
-}
-```
-
-To remove the instance limit, send the same request with `"maxExecutions": null`.
-
-### Example: Limit one project
-
-This request caps one project at 500 executions each week. Send it with `PUT /api/v1/execution-limits/projects/<project-id>`:
-
-```json
-{
-	"source": "project",
-	"periodUnit": "week",
-	"maxExecutions": 500
-}
-```
-
-To remove the project limit, send `DELETE /api/v1/execution-limits/projects/<project-id>`.
-
-### Example: Limit every personal project
-
-Personal projects share one policy. A policy is a named limit (refer to [Share one limit across projects](#share-one-limit-across-projects)). To cap each personal project at 100 executions a day:
-
-1. Create the policy with `POST /api/v1/execution-limits/policies`:
-
-	```json
-	{
-		"name": "Personal projects",
-		"periodUnit": "day",
-		"maxExecutions": 100
-	}
-	```
-
-2. Apply it to all personal projects with `PUT /api/v1/execution-limits/scopes/personalProjects`, using the `id` from the response:
-
-	```json
-	{
-		"policyId": "<policy-id>"
-	}
-	```
-
-Every personal project, including new ones, gets the limit at once. To remove it, send the same `PUT` with `"policyId": null`.
-
-### Share one limit across projects
-
-A policy is a named limit that you can assign to several projects. Change the policy once, and every project that uses it gets the new limit. Most setups don't need policies.
-
-- Create a policy with `POST /api/v1/execution-limits/policies`, with a `name`, `periodUnit`, and `maxExecutions`.
-- Assign it to a project with `PUT /api/v1/execution-limits/projects/<project-id>` and the body `{ "source": "policy", "policyId": "<policy-id>" }`.
-- Apply it to every new project with `PUT /api/v1/execution-limits/scopes/newProjects` and the body `{ "policyId": "<policy-id>" }`.
-
-n8n won't delete a policy that a project still uses. The other policy endpoints let you list, rename, duplicate, and unassign policies. Refer to the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference).
+For the endpoints, API key scopes, request examples, and how to read usage, refer to [Execution limits and usage API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits).
 
 ## How n8n enforces limits
 
@@ -226,4 +146,5 @@ Because refused executions don't appear in the **Executions** list, use [log str
 * [Move workflows and credentials](organize-work-in-projects/move-workflows-and-credentials.md)
 * [Track usage with Insights](../observe-and-log/track-usage-with-insights.md)
 * [Stream logs to external systems](../observe-and-log/stream-logs-to-external-systems.md)
+* [Execution limits and usage API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits)
 * [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference)

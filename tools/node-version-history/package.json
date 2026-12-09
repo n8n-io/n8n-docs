@@ -2,7 +2,7 @@
   "name": "node-version-history",
   "version": "1.0.0",
   "private": true,
-  "description": "Temporary copy of n8n-io/DocOps tools/node-version-history (DocOps commit 79b9e1c, with the fixes from DocOps#231), so Conveyor can run it. Do not edit it here: change the DocOps copy. Remove this folder once Conveyor can read DocOps (DOC-2751). Parameter snapshots per node version, evaluated with n8n's own code. Run ./install.sh <n8n-release> to pin the n8n packages to one release.",
+  "description": "Temporary copy of n8n-io/DocOps tools/node-version-history (DocOps commit 635def0), so Conveyor can run it. Do not edit it here: change the DocOps copy. Remove this folder once Conveyor can read DocOps (DOC-2751). Parameter snapshots per node version, evaluated with n8n's own code. Run ./install.sh <n8n-release> to pin the n8n packages to one release.",
   "license": "UNLICENSED",
   "type": "commonjs",
   "config": {

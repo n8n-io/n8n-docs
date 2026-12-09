@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Temporary copy of n8n-io/DocOps tools/node-version-history (DocOps commit 79b9e1c, with the fixes from DocOps#231), so Conveyor can run it.
+# Temporary copy of n8n-io/DocOps tools/node-version-history (DocOps commit 635def0), so Conveyor can run it.
 # Do not edit it here: change the DocOps copy. Remove this folder once Conveyor can read DocOps (DOC-2751).
 #
 # Installs the n8n packages that one n8n release ships, pinned to exact versions.

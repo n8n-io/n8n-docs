@@ -5,6 +5,7 @@ name: DocOps auto-merge
 #   version-snippet         the stable/beta version numbers  (live since DOC-2269)
 #   reusable-content-index  REUSABLE_CONTENT_INDEX.md        (DOC-2459)
 #   space-index             SPACE_INDEX.md                   (DOC-2461)
+#   deprecated-nodes        deprecated-nodes.md, safe edits  (DOC-2759)
 #
 # Each acts ONLY on PRs carrying its own body marker
 # (<!-- docops:automation=<name> -->), written by the n8n flow that opens the PR.
@@ -43,6 +44,7 @@ on:
           - version-snippet
           - reusable-content-index
           - space-index
+          - deprecated-nodes
 
 permissions:
   contents: write
@@ -59,6 +61,7 @@ jobs:
           - version-snippet
           - reusable-content-index
           - space-index
+          - deprecated-nodes
     # Per-automation group: sweeps of different flows must not serialise behind
     # each other, but two sweeps of the SAME flow still must.
     concurrency:

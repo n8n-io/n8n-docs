@@ -80,6 +80,11 @@ def gate_reason(pr, marker, allowed_authors, branch_re):
         return f"branch '{ref}' does not match this automation's branch pattern"
     if (head.get("repo") or {}).get("full_name") != os.environ.get("GH_REPO"):
         return "head is a fork"
+    # Only PRs into main. A flow test run opens its PR against a test branch, and
+    # the verdict compares the head with the PR base, not with main (DOC-2759).
+    base_ref = (pr.get("base") or {}).get("ref")
+    if base_ref is not None and base_ref != "main":
+        return f"base '{base_ref}' is not main"
     if pr.get("draft"):
         return "draft"
     if any(l.get("name") == LABEL_BLOCKED for l in pr.get("labels", [])):

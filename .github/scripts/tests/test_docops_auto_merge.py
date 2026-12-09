@@ -127,6 +127,9 @@ def main():
           gate(pr(head={"ref": "doc-1-update-version-snippet",
                         "repo": {"full_name": "fork/n8n-docs"}})) is not None)
     check("draft is skipped", gate(pr(draft=True)) is not None)
+    check("a PR into main passes", gate(pr(base={"ref": "main"})) is None)
+    check("a PR into another branch is skipped",
+          gate(pr(base={"ref": "doc-2757-test-lowered"})) is not None)
     check("kill-switch label is skipped",
           gate(pr(labels=[{"name": "status:do-not-merge"}])) is not None)
 
@@ -167,7 +170,7 @@ def main():
 
     # --- automation profiles ---
     profiles = dam.PROFILES
-    check("three automations are registered", len(profiles) == 3)
+    check("four automations are registered", len(profiles) == 4)
     check("every profile has the required keys",
           all({"paths", "content_path", "marker", "branch_re", "merged_title_search",
                "check_name", "approve_body", "supports_close", "verdict",
@@ -189,6 +192,15 @@ def main():
           not space["branch_re"].match("docfather/doc-2456-something"))
     check("space and reusable markers differ",
           space["marker"] != reusable["marker"])
+
+    # The deprecated-nodes flow (DOC-2757) also uses docfather/doc-<n> branches.
+    dep = profiles["deprecated-nodes"]
+    check("deprecated-nodes touches only its page",
+          dep["paths"] == ["docs/integrations/builtin/deprecated-nodes.md"])
+    check("deprecated-nodes branches match docfather/doc-<n>",
+          bool(dep["branch_re"].match("docfather/doc-2760")))
+    check("deprecated-nodes verdict escalates an identical page",
+          dep["verdict"]("same", "same", {})["verdict"] == "escalate")
 
     # --- load_cfg ---
     # Clear the overrides first: inheriting ALLOWED_AUTHORS or REQUIRED_CHECKS from the

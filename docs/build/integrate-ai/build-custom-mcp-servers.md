@@ -70,7 +70,7 @@ A server belongs to one project. It has a name, a URL, a description, and the it
 | **Workflows** | A tool that runs the workflow and returns its output | The project owns the workflow, the workflow is published, and it starts with a supported trigger. See [Add workflows as tools](build-custom-mcp-servers.md#add-workflows-as-tools). |
 | **Agents** | A tool that sends a message to the agent and returns its answer | The agent is published. See [Add agents as tools](build-custom-mcp-servers.md#add-agents-as-tools). |
 | **Tools** | A tool that runs one node, such as an HTTP request or a Slack message | The node can run as a tool. See [Add nodes as tools](build-custom-mcp-servers.md#add-nodes-as-tools). |
-| **Skills** | Instructions that the AI client reads | A [skill](agentic-context-management/skills.md) of the project, or a Global skill. See [Add skills](build-custom-mcp-servers.md#add-skills). |
+| **Skills** | Instructions that the AI client reads | A [skill](../agentic-context-management/skills.md) of the project, or a Global skill. See [Add skills](build-custom-mcp-servers.md#add-skills). |
 
 The server's description goes to AI clients as the instructions of the server. Each tool's description tells AI clients when to call the tool.
 
@@ -352,9 +352,10 @@ Each person must add the new URL to their client and sign in again. The old URL 
 
 ## Related resources
 
-* [Skills](agentic-context-management/skills.md)
-* [Build and manage agents](build-and-manage-agents/)
-* [Use n8n Assistant](ways-of-building-workflows/n8n-assistant.md)
-* [MCP servers](integrate-ai/mcp-servers.md)
+* [Integrate AI](./)
+* [Skills](../agentic-context-management/skills.md)
+* [Build and manage agents](../build-and-manage-agents/)
+* [Use n8n Assistant](../ways-of-building-workflows/n8n-assistant.md)
+* [MCP servers](mcp-servers.md)
 * [Connect to n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server)
 * [MCP server tools reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server/mcp-server-tools-reference)

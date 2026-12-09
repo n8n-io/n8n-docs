@@ -28,6 +28,7 @@
       * [Troubleshoot OIDC](manage-users-and-access/verify-user-identity/use-oidc/troubleshoot-oidc.md)
     * [Provision users with SCIM](manage-users-and-access/verify-user-identity/provision-users-with-scim.md)
   * [Control node availability](manage-users-and-access/control-node-availability.md)
+  * [Limit workflow executions](manage-users-and-access/limit-workflow-executions.md)
   * [Follow best practices](manage-users-and-access/follow-best-practices.md)
 * [Environments](environments/README.md)
   * [Plan your environments](environments/plan-your-environments.md)

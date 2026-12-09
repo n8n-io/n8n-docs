@@ -141,6 +141,7 @@ The following events are available. You can choose which events to stream in **I
 	* **Public API rate limit enabled**
 	* **Public API rate limit disabled**
 	* **Public API rate limit updated**
+	* Policy decision blocked
 	* Token exchange succeeded
 	* Token exchange failed
 	* Token exchange embed login
@@ -262,6 +263,35 @@ n8n doesn't send an event when:
 * n8n rejects a request with a `429` response.
 
 To stream all three, subscribe your destination to `n8n.audit.public-api-rate-limit`. In **Instance settings** > **Log streaming** > **Events**, they appear in the **Audit** group.
+
+### Policy events
+
+The `n8n.audit.policy.decision.blocked` event records when a policy blocks an action or when a policy check fails to answer. It covers policy-enforced features such as [node type policies](../manage-users-and-access/control-node-availability.md) and [workflow execution limits](../manage-users-and-access/limit-workflow-executions.md).
+
+To stream this event, subscribe your destination to `n8n.audit.policy.decision.blocked` (or `n8n.audit`). In **Instance settings** > **Log streaming** > **Events**, it appears in the **Audit** group as **Policy decision blocked**.
+
+`n8n.audit.policy.decision.blocked` carries these fields:
+
+| Field | Description |
+| --- | --- |
+| `point` | The enforcement point where n8n evaluated the policy, for example `executionAdmission`, `workflowSave`, `workflowPublish`, `workflowStart`, `workflowTransfer`, `credentialSave`, `credentialTransfer`, `credentialDecrypt`, or `contentImport`. |
+| `outcome` | `violation` when a policy refused the action, or `checkFailure` when a check failed to answer. |
+| `actorType` | `user` when an authenticated user triggered the action, or `system` for automated or background actions. |
+| `userId` | The acting user's ID when `actorType` is `user`, or `null` when `actorType` is `system`. |
+| `systemReason` | Present when `actorType` is `system`. Names the trigger, such as `execution`, `activation`, `publication`, `cli-import`, or `integration`. |
+| `workflowId`, `workflowName` | The workflow affected by the decision, when applicable. `workflowId` is `null` if n8n blocked creating a new workflow. |
+| `credentialId`, `credentialType` | The credential affected by the decision, when applicable. `credentialId` is `null` if n8n blocked creating a new credential. |
+| `projectId`, `projectType` | The project associated with the blocked action, when applicable. |
+| `executionId` | Present when n8n blocks an execution that already has an execution ID. Absent on `executionAdmission` refusals, which happen before n8n creates an execution record. |
+| `violations` | Array of policy violations. Each entry carries `checkId`, `kind`, `subject`, `subjectType`, `scope`, and `matchedRuleId`, with unused fields set to `null`. For example, an execution limit refusal has `kind: "executionLimit"` and `scope: "project"` or `"instance"`. |
+| `checkIds` | List of policy checks consulted at this enforcement point. |
+| `durationMs` | Total policy evaluation time in milliseconds. |
+| `policyVersions` | Versions of the policies evaluated, when applicable. |
+| `correlationIds` | Present when `outcome` is `checkFailure` to link the event to server error logs. |
+
+n8n doesn't send this event when a policy blocks decrypting a log streaming destination's own credential, to avoid recursive delivery failures. n8n still records those blocks in the server logs.
+
+Setting `anonymizeAuditMessages` on a destination masks the acting user's email and name. It keeps `userId` and the policy fields intact so you can still filter and alert on blocked decisions.
 
 ### MCP events
 

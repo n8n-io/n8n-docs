@@ -28,6 +28,8 @@ Moving workflows or credentials removes all existing sharing, which can affect o
 4. Confirm you understand the impact of the move: workflows may stop working if the credentials they need aren't available in the target project, and n8n removes any current individual sharing.
 5. Confirm the move.
 
+If your instance uses [workflow execution limits](../limit-workflow-executions.md#what-happens-when-you-move-a-workflow-to-another-project), past executions stay counted against the original project, and the target project's limit applies from the next execution.
+
 ## Related resources
 
 * [Organize work in projects](./)

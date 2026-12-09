@@ -34,7 +34,7 @@ This page covers the API: how the limits fit together, which requests to send, a
 
 ## How instance limits, project limits, and policies fit together
 
-n8n checks two limits before each counted workflow execution: the instance limit and the limit of the execution's project. The execution runs only if both are under their maximum.
+n8n checks two limits before each counted workflow execution: the instance limit and the limit of the execution's project. The execution runs only if both are under their maximum. Counts can be about 10 seconds behind, so a few executions can still start just after a limit is reached.
 
 | Limit | What it covers | How you set it |
 | --- | --- | --- |
@@ -42,6 +42,7 @@ n8n checks two limits before each counted workflow execution: the instance limit
 | Named policy | Each team project that has the policy, counted on its own | Create the policy, then assign it to projects |
 | Project's own limits | One team project only | `PUT /api/v1/execution-limits/projects/<project-id>` with `"source": "project"` |
 | `newProjects` scope | Each team project created after you set it | `PUT /api/v1/execution-limits/scopes/newProjects` |
+| `personalProjects` scope | Each personal project, counted on its own | `PUT /api/v1/execution-limits/scopes/personalProjects` |
 
 Each counted execution adds one to the instance usage and one to the usage of its project.
 
@@ -61,7 +62,9 @@ A team project has a named policy, its own limits, or no limit. Setting one repl
 
 Assign a policy to the `newProjects` scope to give every new team project that policy when someone creates it. Projects that already exist keep their current limit. Changing or removing the scope's policy later doesn't change projects that already got it.
 
-`newProjects` is the only scope. Personal projects can't have a policy yet, and requests with a personal project ID return `400`.
+### Limits for personal projects
+
+Assign a policy to the `personalProjects` scope to limit every personal project. Each personal project counts its own executions against the policy's maximum. Personal projects can't have their own limits or a different policy: requests that set or remove the limit of one personal project return `400`.
 
 ### Periods
 
@@ -88,10 +91,12 @@ All paths start with `/api/v1/execution-limits`. Refer to the [Endpoint referenc
 | --- | --- |
 | `GET` and `PUT /instance` | Read or set the instance limit |
 | `GET /instance/usage` | Read instance usage for the current period |
-| `GET`, `PUT`, and `DELETE /projects/<project-id>` | Read, set, or remove the limit of a team project |
-| `GET /projects/<project-id>/usage` | Read the usage of one team project |
+| `GET /projects/<project-id>` | Read the limit of a project |
+| `PUT` and `DELETE /projects/<project-id>` | Set or remove the limit of a team project |
+| `GET /projects/<project-id>/usage` | Read the usage of one project |
 | `GET /projects/usage` | List the usage of every team project that has a limit |
 | `GET` and `PUT /scopes/newProjects` | Read or set the policy for new team projects |
+| `GET` and `PUT /scopes/personalProjects` | Read or set the policy for all personal projects |
 | `GET` and `POST /policies` | List or create named policies |
 | `GET`, `PATCH`, and `DELETE /policies/<policy-id>` | Read, change, or delete a named policy |
 | `POST /policies/<policy-id>/duplicate` | Copy a policy with a new name |
@@ -194,6 +199,12 @@ This request gives every new team project a policy. Send it with `PUT /api/v1/ex
 
 Send only `policyId`. To stop giving new projects a policy, send `"policyId": null`. Existing projects keep their limit in both cases.
 
+## Apply a policy to personal projects
+
+Send the same body with `PUT /api/v1/execution-limits/scopes/personalProjects` to give every personal project the policy. The change applies to all personal projects, including existing ones. To remove the limit, send `"policyId": null`.
+
+`GET /api/v1/execution-limits/projects/<project-id>` for a personal project returns the policy of this scope with `source` set to `policy`, or `source` set to `none` when the scope has no policy.
+
 ## Read execution usage
 
 The usage endpoints return the usage of the current period.
@@ -226,7 +237,7 @@ The usage endpoints return the usage of the current period.
 
 `GET /api/v1/execution-limits/projects/<project-id>/usage` returns the same fields, plus `projectId`, `source`, `policyId`, and `policyName`. Each project counts over the period of its own policy or own limits, so `periodUnit`, `periodStart`, and `resetsAt` can differ between projects and from the instance.
 
-When the project has no limit, `source` is `none` and every field except `source` and `projectId` is `null`. A personal project ID returns `400`.
+When the project has no limit, `source` is `none` and every field except `source` and `projectId` is `null`. A personal project uses the policy of the `personalProjects` scope.
 
 `GET /api/v1/execution-limits/projects/usage` lists the usage of every team project that has a policy or its own limits, sorted by project ID. Projects with no limit and personal projects aren't in the list.
 
@@ -243,7 +254,7 @@ When the project has no limit, `source` is `none` and every field except `source
 
 | Status | When n8n returns it |
 | --- | --- |
-| `400` | The body isn't valid, the ID is a personal project, a maximum is higher than the instance maximum, or the scope isn't `newProjects` |
+| `400` | The body isn't valid, you set or remove the limit of one personal project, a maximum is higher than the instance maximum, or the scope isn't `newProjects` or `personalProjects` |
 | `401` | The API key is missing or not valid |
 | `403` | The API key doesn't have the scope, the user isn't an owner or admin, or the instance doesn't have the license |
 | `404` | The project or policy doesn't exist |

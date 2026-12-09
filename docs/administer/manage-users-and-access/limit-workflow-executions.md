@@ -51,7 +51,7 @@ If another policy blocks a workflow execution before its first node runs, n8n do
 You can set one instance limit, one limit for each team project, and one shared limit for all personal projects.
 
 - Each counted execution adds one to its project's usage and one to the instance's usage.
-- The personal project limit applies to each personal project on its own. For example, with a limit of 100 executions a day, every personal project can run 100 executions a day.
+- The personal project limit applies to each personal project on its own. For example, with a limit of 100 executions a day, every personal project can run 100 executions a day, as long as the instance is under its limit.
 - n8n checks both limits before each execution. The execution runs only if both the project and the instance are under their limits.
 - A project and the instance can use different periods. For example, a project can have a weekly limit while the instance has a monthly limit.
 - n8n rejects a project limit that's higher than the instance limit when both use the same period, or when the project uses a daily period.

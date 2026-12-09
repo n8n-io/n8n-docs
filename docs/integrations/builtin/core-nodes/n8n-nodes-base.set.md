@@ -47,7 +47,7 @@ This page describes **node version 3.5**, the default for new **Edit Fields** no
 | [3.2](#node-version-3.2) | Supported | n8n 1.12.0 | Behavior changed | The node sets empty values to null without an error. |
 | [3.1](#node-version-3.1) | Supported | n8n 1.10.0 | Behavior changed | An empty text field stops the node with an error. Node version 3 writes "undefined" or "null". |
 | [3](#node-version-3) | Supported | n8n 1.8.0 | Breaking, Added, Removed, Behavior changed | New **Edit Fields** node with typed fields and a JSON mode. |
-| [2](#node-version-2) | Supported | n8n 0.223.0 | Data handling | The node writes number values given as text as numbers. |
+| [2](#node-version-2) | Supported | n8n 0.223.0 | Behavior changed | The node writes number values given as text as numbers. |
 | [1](#node-version-1) | Supported | n8n 0.2.0 | Initial | First node version. |
 
 For what each status means and how to move to a newer node version, refer to [Node versions](../node-versions.md).
@@ -370,7 +370,7 @@ Available from n8n 1.8.0.
 
 Available from n8n 0.223.0.
 
-* **Data handling**: a **Number** value that arrives as text, for example `"42"` from an expression, becomes the number 42. Node version 1 writes the text.
+* **Behavior changed**: a **Number** value that arrives as text, for example `"42"` from an expression, becomes the number 42. Node version 1 writes the text.
 
 ### Node version 1
 

@@ -48,9 +48,10 @@ If another policy blocks a workflow execution before its first node runs, n8n do
 
 ## How instance and project limits combine
 
-You can set one instance limit and one limit for each team project. Personal projects can't have their own limit yet. Their executions count toward the instance limit only.
+You can set one instance limit, one limit for each team project, and one shared limit for all personal projects.
 
 - Each counted execution adds one to its project's usage and one to the instance's usage.
+- The personal project limit applies to each personal project on its own. For example, with a limit of 100 executions a day, every personal project can run 100 executions a day.
 - n8n checks both limits before each execution. The execution runs only if both the project and the instance are under their limits.
 - A project and the instance can use different periods. For example, a project can have a weekly limit while the instance has a monthly limit.
 - n8n rejects a project limit that's higher than the instance limit when both use the same period, or when the project uses a daily period.
@@ -75,9 +76,9 @@ The main endpoints are:
 | --- | --- |
 | `GET` and `PUT /api/v1/execution-limits/instance` | Read or set the instance limit |
 | `GET /api/v1/execution-limits/instance/usage` | Read instance usage for the current period |
-| `GET`, `PUT`, and `DELETE /api/v1/execution-limits/projects/<project-id>` | Read, set, or remove a team project limit. Returns `400` for a personal project. |
+| `GET`, `PUT`, and `DELETE /api/v1/execution-limits/projects/<project-id>` | Read, set, or remove a team project limit. For a personal project, `GET` returns the shared personal project limit, and `PUT` and `DELETE` return `400`. |
 | `GET /api/v1/execution-limits/projects/<project-id>/usage` | Read a project's usage for the current period |
-| `GET /api/v1/execution-limits/projects/usage` | List usage for all projects, with pagination |
+| `GET /api/v1/execution-limits/projects/usage` | List usage for team projects that have a limit, with pagination. Personal projects aren't in this list. |
 
 A limit has two fields:
 
@@ -114,6 +115,30 @@ This request caps one project at 500 executions each week. Send it with `PUT /ap
 ```
 
 To remove the project limit, send `DELETE /api/v1/execution-limits/projects/<project-id>`.
+
+### Example: Limit every personal project
+
+Personal projects share one policy. A policy is a named limit (refer to [Share one limit across projects](#share-one-limit-across-projects)). To cap each personal project at 100 executions a day:
+
+1. Create the policy with `POST /api/v1/execution-limits/policies`:
+
+	```json
+	{
+		"name": "Personal projects",
+		"periodUnit": "day",
+		"maxExecutions": 100
+	}
+	```
+
+2. Apply it to all personal projects with `PUT /api/v1/execution-limits/scopes/personalProjects`, using the `id` from the response:
+
+	```json
+	{
+		"policyId": "<policy-id>"
+	}
+	```
+
+Every personal project, including new ones, gets the limit at once. To remove it, send the same `PUT` with `"policyId": null`.
 
 ### Share one limit across projects
 
@@ -173,7 +198,7 @@ When an instance or project reaches its execution limit, most polling triggers m
 When you [move a workflow to another project](organize-work-in-projects/move-workflows-and-credentials.md) during a period:
 
 - Past executions stay counted against the original project. Moving a workflow doesn't transfer past usage.
-- From the workflow's next execution, the target project's limit applies if it's a team project with a limit. If you move the workflow to a personal project, only the instance limit applies.
+- The target project's limit applies from the workflow's next execution. For a personal project, that's the shared personal project limit, if you set one.
 - [Insights](../observe-and-log/track-usage-with-insights.md) shows execution history under the workflow's current project, while execution limit usage keeps each execution on the project where it ran. Because of this, totals in **Insights** and execution limit usage can differ after a move.
 
 ## Monitor refused executions

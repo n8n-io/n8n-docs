@@ -272,6 +272,16 @@ n8n Assistant doesn't require you to paste secrets into chat. Enter API keys, pa
 Don't paste sensitive data into chat unless it's necessary for the task. AI-generated outputs can be incorrect, so review workflows and configurations before using them in production.
 {% endhint %}
 
+### Telemetry for self-hosted instances
+
+<!-- vale from-write-good.Passive = NO -->
+When telemetry is enabled, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant.
+<!-- vale from-write-good.Passive = YES -->
+
+<!-- vale from-microsoft.Contractions = NO -->
+Setting [`N8N_DIAGNOSTICS_ENABLED=false`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/control-telemetry#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.
+<!-- vale from-microsoft.Contractions = YES -->
+
 ### Instance context stays inside one project
 
 A conversation uses the project you opened it in. Automatic instance context and activity log searches read only that project. Workflow searches and node type counting can include other projects you have permission to read.

@@ -47,7 +47,7 @@ Each counted execution adds one to the instance usage and one to the usage of it
 
 ### Named policies
 
-A named policy has a name, a period, and a maximum. You assign one policy to several team projects. Each project counts its own executions against the policy's maximum: projects don't share the number. For example, a policy with a maximum of 1,000 executions a week lets each of its projects run 1,000 executions a week.
+A named policy has a name, a period, and a maximum. You assign one policy to more than one team project. Each project counts its own executions against the policy's maximum: projects don't share the number. For example, a policy with a maximum of 1,000 executions a week lets each of its projects run 1,000 executions a week.
 
 When you change a policy's period or maximum, the change applies to every project that has the policy.
 
@@ -65,7 +65,7 @@ Assign a policy to the `newProjects` scope to give every new team project that p
 
 ### Periods
 
-The instance limit and each policy or own limit has its own period: `day`, `week`, or `month`. A project and the instance can use different periods. For example, a project can have a limit for each week while the instance has a limit for each month.
+The instance limit, each policy, and each own limit have a period: `day`, `week`, or `month`. A project and the instance can use different periods. For example, a project can have a limit for each week while the instance has a limit for each month.
 
 A policy or project maximum can't be higher than the instance maximum when both use the same period, or when the policy or project uses the `day` period. n8n rejects such a request with `400`.
 
@@ -233,7 +233,7 @@ When the project has no limit, `source` is `none` and every field except `source
 ### How n8n reports usage
 
 - **Periods use UTC.** A day starts at 00:00 UTC. A week starts on Monday at 00:00 UTC. A month is the UTC calendar month.
-- **Counts can be a few seconds behind.** The count can be about 10 seconds behind the latest executions.
+- **Counts can be about 10 seconds behind.** The count doesn't include the most recent executions yet.
 - **Counting starts when execution limits turn on.** n8n counts executions from the moment execution limits are on for the instance. The first period can be incomplete.
 - **Only workflow executions count.** Agent messages and agent executions don't count. For the full list of what counts, refer to [What counts toward a limit](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/limit-workflow-executions#what-counts-toward-a-limit).
 - **No limit means `null`.** When the instance or project has no maximum, `maxExecutions` and `remaining` are `null`.

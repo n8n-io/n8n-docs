@@ -79,7 +79,7 @@ All verified community node authors should use the [`n8n-node` tool](../using-th
 
 ## Official nodes and integration pages
 
-An official node is a community node built and published by the company that owns the service it integrates with. Once n8n approves an official node, it gets a page on [n8n.io/integrations](https://n8n.io/integrations) and access to the Verified Node Marketing Hub, where you can apply to collaborate with n8n on marketing initiatives. n8n can still verify non-official nodes, but they don't get an integration page.
+An official node is a community node built and published by the company that owns the service it integrates with. Once n8n approves an official node, it gets a page on [n8n.io/integrations](https://n8n.io/integrations). It also gets access to the Verified Node Marketing Hub, where you can apply to collaborate with n8n on marketing initiatives. n8n can still verify non-official nodes, but they don't get an integration page or Hub access.
 
 To submit an official node, select the **I am an official representative of this integration** checkbox when you submit your package in the [n8n Creator Portal](https://creators.n8n.io/nodes). n8n then looks at the following evidence together to confirm that the node comes from the company behind the service:
 

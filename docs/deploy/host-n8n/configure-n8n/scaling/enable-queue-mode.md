@@ -118,6 +118,15 @@ You can also set the following optional configurations:
 
 Now you can start your n8n instance and it will connect to your Redis instance.
 
+### Redis Cluster, Sentinel, and failover
+
+- **Redis Cluster:** set `QUEUE_BULL_REDIS_CLUSTER_NODES` to a comma-separated list of cluster nodes, such as `redis-node-1:6379,redis-node-2:6379,redis-node-3:6379`. n8n then creates a Redis Cluster client and ignores `QUEUE_BULL_REDIS_HOST` and `QUEUE_BULL_REDIS_PORT`. n8n keeps all queue keys in one hash slot, so adding shards doesn't spread the queue across nodes.
+- **Redis Sentinel:** n8n doesn't support Redis Sentinel. Because `QUEUE_BULL_REDIS_CLUSTER_NODES` creates a Redis Cluster client, pointing it at Sentinel addresses doesn't work.
+- **Failover:** if a failover leaves n8n connected to a former primary that's now read-only, n8n reconnects when it gets a `READONLY` error. `QUEUE_BULL_REDIS_RECONNECT_ON_FAILOVER` controls this, and it's on by default.
+- **Redis outages:** if Redis stays unreachable for longer than `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD` (10 seconds by default), the n8n process exits, so your process manager or orchestrator needs to restart it. For measured values on AWS, refer to [Avoid restarts during a failover](../../install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability.md#avoid-restarts-during-a-failover).
+
+Refer to [Queue mode environment variables](../basic-configuration/use-environment-variables/queue-mode.md) for all Redis settings, including TLS.
+
 ### Start workers <a href="#start-workers" id="start-workers"></a>
 
 You will need to start worker processes to allow n8n to execute workflows. If you want to host workers on a separate machine, install n8n on the machine and make sure that it's connected to your Redis instance and the n8n database.
@@ -327,7 +336,7 @@ To deploy n8n in multi-main setup, ensure:
 - All `main` processes are running in queue mode and are connected to Postgres and Redis.
 - All `main` and `worker` processes are running the same version of n8n.
 - All `main` processes have set the environment variable `N8N_MULTI_MAIN_SETUP_ENABLED` to `true`.
-- All `main` processes are running behind a load balancer with session persistence (sticky sessions) enabled.
+- All `main` processes are running behind a load balancer with session persistence (sticky sessions) enabled. Configure the load balancer to send traffic only to instances whose `/healthz/readiness` endpoint returns `200`. Refer to [Monitor n8n](../../keep-n8n-running/monitor-n8n.md) for what the readiness check covers.
 
 If two or more n8n deployments share one Redis, set a different [`N8N_REDIS_KEY_PREFIX`](../basic-configuration/use-environment-variables/queue-mode.md) value for each deployment. Use the same value on every `main` and `worker` process of a deployment. This keeps leader election and messages between instances inside one deployment. Before n8n 2.3.0, the prefix doesn't apply to pub/sub channels, so use a separate Redis for each deployment.
 
@@ -337,45 +346,6 @@ If needed, you can adjust the leader key options:
 | ------ | ------ | ----- |
 | `multiMainSetup.ttl:10` | `N8N_MULTI_MAIN_SETUP_KEY_TTL=10` | Time to live (in seconds) for leader key in multi-main setup. |
 | `multiMainSetup.interval:3` | `N8N_MULTI_MAIN_SETUP_CHECK_INTERVAL=3` | Interval (in seconds) for leader check in multi-main setup. |
-
-### Configure sticky sessions for multi-main
-
-Your load balancer needs session persistence (sticky sessions), so that each browser session stays connected to the same `main` instance. Configure it to send traffic only to instances whose `/healthz/readiness` endpoint returns `200`. Refer to [Monitor n8n](../../keep-n8n-running/monitor-n8n.md) for what the readiness check covers.
-
-This NGINX example uses `ip_hash` for sticky sessions and passes the WebSocket upgrade headers that the editor needs:
-
-```nginx
-upstream n8n_main {
-	ip_hash;
-	server n8n-main-1:5678;
-	server n8n-main-2:5678;
-}
-
-server {
-	listen 443 ssl;
-	server_name <your-n8n-domain>;
-
-	ssl_certificate <path-to-fullchain.pem>;
-	ssl_certificate_key <path-to-privkey.pem>;
-
-	location / {
-		proxy_pass http://n8n_main;
-		proxy_http_version 1.1;
-		proxy_set_header Upgrade $http_upgrade;
-		proxy_set_header Connection "upgrade";
-		proxy_set_header Host $host;
-		proxy_set_header X-Real-IP $remote_addr;
-		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-		proxy_set_header X-Forwarded-Proto $scheme;
-	}
-}
-```
-
-`ip_hash` groups clients by IP address. If many users reach NGINX through one IP address, for example through another proxy or a corporate NAT, they all land on one `main` instance. In that case, use cookie-based stickiness instead, such as an application load balancer's stickiness setting. If you also run [webhook processors](#webhook-processors), route the webhook paths to them as described in [Configure load balancer](#configure-load-balancer).
-
-### Run multi-main on Kubernetes
-
-On Kubernetes, keep at least one `main` pod running during node drains and cluster upgrades, and spread `main` pods across nodes, so one node failure doesn't take down every `main` instance. The [n8n Helm chart](../../install-options/install-with-helm.md) does this when you set `multiMain.enabled: true`: it creates a pod disruption budget for `main` pods with `minAvailable: 1`, and applies preferred pod anti-affinity across nodes. Use `multiMain.topologySpreadConstraints` to spread `main` pods across zones, and the chart's [`node-placement.yaml`](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/examples/node-placement.yaml) example to keep `main` pods and workers on separate node pools.
 
 For a reference multi-main deployment on AWS, including worker autoscaling and Redis high availability, see [Scale and run at high availability on AWS](../../install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability.md).
 

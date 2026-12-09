@@ -23,7 +23,7 @@ n8n needs a database to store workflows, credentials, and execution history.
 - **SQLite:** n8n doesn't support SQLite in queue mode, and doesn't recommend it for multi-user production use.
 - **Database user permissions:** the n8n database user must be able to connect to the database, use and create objects in the configured schema, and alter or drop n8n's tables during migrations. The simplest setup is to let the n8n user own the tables it creates. Refer to [Required permissions](../configure-n8n/choose-n8ns-database.md#required-permissions) for an example.
 
-Refer to [Choose n8n's database](../configure-n8n/choose-n8ns-database.md) for the environment variables that configure PostgreSQL, how to [size PostgreSQL connections](../configure-n8n/choose-n8ns-database.md#size-postgresql-connections) for many workers, and how to [run PostgreSQL at high availability](../configure-n8n/choose-n8ns-database.md#run-postgresql-at-high-availability).
+Refer to [Choose n8n's database](../configure-n8n/choose-n8ns-database.md) for the environment variables that configure PostgreSQL, how n8n [uses PostgreSQL connections](../configure-n8n/choose-n8ns-database.md#size-postgresql-connections), and how n8n behaves during a [PostgreSQL failover](../configure-n8n/choose-n8ns-database.md#postgresql-failover).
 
 ## Operating system and runtime
 
@@ -44,34 +44,7 @@ For those deployments, plan for the following:
 
 This section applies only if you [enable queue mode](../configure-n8n/scaling/enable-queue-mode.md).
 
-In queue mode, Redis holds the queue state for pending executions between the main n8n instance and its workers. PostgreSQL holds your workflows and execution data. If Redis loses queued jobs, n8n doesn't rebuild them from PostgreSQL. It marks the affected executions as crashed instead. Configure Redis persistence and availability to match how much lost work you can tolerate. Provision a Redis instance that the main instance and every worker can reach. Refer to [Start Redis](../configure-n8n/scaling/enable-queue-mode.md#start-redis) for the connection settings.
-
-### Redis persistence and memory
-
-If you run Redis yourself, turn on both append-only file (AOF) and RDB snapshot persistence, so the queue survives a Redis restart:
-
-```
-appendonly yes
-appendfsync everysec
-save 3600 1 300 100 60 10000
-```
-
-Set `maxmemory-policy` to `noeviction`. Under memory pressure, Redis then rejects new writes with an out-of-memory error instead of silently evicting queue keys, such as job locks. Plan Redis memory for the queue and n8n's cache together, since both share the same instance.
-
-Managed Redis services handle persistence differently. Amazon ElastiCache, for example, doesn't offer AOF and relies on replicas instead. Check your provider's options.
-
-### Redis high availability
-
-n8n supports two ways to keep Redis available:
-
-- **A single endpoint with automatic failover:** a primary with one or more replicas behind an endpoint that always points at the current primary, such as an Amazon ElastiCache replication group or a Standard-tier Google Cloud Memorystore instance. Set `QUEUE_BULL_REDIS_HOST` and `QUEUE_BULL_REDIS_PORT` to that endpoint. When a failover leaves n8n connected to a former primary that's now read-only, n8n reconnects. `QUEUE_BULL_REDIS_RECONNECT_ON_FAILOVER` controls this, and it's on by default.
-- **Redis Cluster:** set `QUEUE_BULL_REDIS_CLUSTER_NODES` to a comma-separated list of cluster nodes, such as `redis-node-1:6379,redis-node-2:6379,redis-node-3:6379`. n8n then ignores `QUEUE_BULL_REDIS_HOST` and `QUEUE_BULL_REDIS_PORT`. n8n keeps all queue keys in one hash slot, so Redis Cluster gives you failover but doesn't spread the queue across nodes.
-
-n8n doesn't support Redis Sentinel. `QUEUE_BULL_REDIS_CLUSTER_NODES` creates a Redis Cluster client, so pointing it at Sentinel addresses doesn't work.
-
-During a failover, n8n exits a process when Redis stays unreachable for longer than `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD` (10 seconds by default), and your orchestrator restarts it. To ride out a failover without restarts, raise the threshold. For an example with measured values, refer to [Avoid restarts during a failover](use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability.md#avoid-restarts-during-a-failover).
-
-For managed Redis that requires TLS, set `QUEUE_BULL_REDIS_TLS=true`. Refer to [Queue mode environment variables](../configure-n8n/basic-configuration/use-environment-variables/queue-mode.md) for all Redis settings.
+In queue mode, Redis holds the queue state for pending executions between the main n8n instance and its workers. PostgreSQL holds your workflows and execution data. If Redis loses queued jobs, n8n doesn't rebuild them from PostgreSQL. It marks the affected executions as crashed instead. Configure Redis persistence and availability to match how much lost work you can tolerate. Provision a Redis instance that the main instance and every worker can reach. Refer to [Start Redis](../configure-n8n/scaling/enable-queue-mode.md#start-redis) for the connection settings, and to [Redis Cluster, Sentinel, and failover](../configure-n8n/scaling/enable-queue-mode.md#redis-cluster-sentinel-and-failover) for what n8n supports.
 
 ## Network
 
@@ -155,16 +128,6 @@ Use this checklist for production deployments. Skip items that don't apply to yo
 - [ ] [Encryption key](../configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key.md) generated, stored securely, and set to the same value on every n8n instance. Run `openssl rand -hex 32` to generate one.
 - [ ] [Backup strategy](../keep-n8n-running/backup-and-restore.md) decided.
 - [ ] [Security checklist for production](../configure-n8n/security/security-checklist.md) completed.
-
-If you need n8n to stay available through infrastructure failures, also check:
-
-- [ ] PostgreSQL runs with a standby and automatic failover. Refer to [Run PostgreSQL at high availability](../configure-n8n/choose-n8ns-database.md#run-postgresql-at-high-availability).
-- [ ] PostgreSQL `max_connections` covers every n8n process's pool, or PgBouncer sits in front of PostgreSQL. Refer to [Size PostgreSQL connections](../configure-n8n/choose-n8ns-database.md#size-postgresql-connections).
-- [ ] Redis runs with replication and automatic failover, or as a Redis Cluster, with persistence and `noeviction` configured. Refer to [Redis high availability](#redis-high-availability).
-- [ ] More than one main instance runs in [multi-main setup](../configure-n8n/scaling/enable-queue-mode.md#multi-main-setup) (Enterprise), behind a load balancer with sticky sessions.
-- [ ] Your load balancer or orchestrator checks `/healthz/readiness` on every instance. Refer to [Monitor n8n](../keep-n8n-running/monitor-n8n.md).
-- [ ] On Kubernetes, a pod disruption budget and anti-affinity spread main pods across nodes.
-- [ ] You've tested a database and Redis failover, and recorded the date of the last test.
 
 ## Related resources
 

@@ -114,20 +114,20 @@ To estimate the connections n8n needs, multiply the number of n8n processes by t
 max_connections = (main instances + workers + webhook processors) × DB_POSTGRESDB_POOL_SIZE + headroom
 ```
 
-Raising `DB_POSTGRESDB_POOL_SIZE` lets each process run more queries in parallel, at the cost of more connections. If you run many workers and their connections approach PostgreSQL's `max_connections`, put a connection pool, such as PgBouncer, in front of PostgreSQL.
+Raising `DB_POSTGRESDB_POOL_SIZE` lets each process run more queries in parallel, at the cost of more connections.
 
-### Use PgBouncer for connection pooling
+### Use n8n with PgBouncer
 
-[PgBouncer](https://www.pgbouncer.org/) in transaction pooling mode lets many n8n connections share fewer PostgreSQL server connections. Point `DB_POSTGRESDB_HOST` and `DB_POSTGRESDB_PORT` at PgBouncer instead of at PostgreSQL.
+If you run [PgBouncer](https://www.pgbouncer.org/) in front of PostgreSQL, point `DB_POSTGRESDB_HOST` and `DB_POSTGRESDB_PORT` at PgBouncer instead of at PostgreSQL.
 
 By default, n8n sends its `search_path` and `statement_timeout` settings with every query, which works with transaction pooling. From n8n 3.5.0, you can set `DB_POSTGRESDB_SESSION_SETTINGS_MODE=per-connection` to send them only once for each new connection, which saves round trips. With transaction pooling, a later query can run on a server connection that never received those settings. Before you turn this on:
 
 1. Set the same values as defaults on the database role n8n uses. If they don't match, n8n logs a warning at startup with the `ALTER ROLE` statements to run.
 1. Restart PgBouncer so it opens new server connections with the role defaults.
 
-### Run PostgreSQL at high availability
+### PostgreSQL failover
 
-n8n connects to a single PostgreSQL host and sends all reads and writes to it. To survive the loss of that host, run PostgreSQL with a standby and automatic failover, and point `DB_POSTGRESDB_HOST` at an endpoint that follows the primary after a failover. Managed services provide this, for example Amazon RDS Multi-AZ, Azure Database for PostgreSQL flexible server with zone-redundant high availability, or Cloud SQL for PostgreSQL with high availability. n8n doesn't send queries to read replicas.
+n8n connects to the single PostgreSQL host in `DB_POSTGRESDB_HOST` and sends all reads and writes to it. n8n doesn't send queries to read replicas. If you run PostgreSQL with automatic failover, set `DB_POSTGRESDB_HOST` to an endpoint that follows the primary after a failover.
 
 During a failover, n8n's database connection recovery reconnects without a restart. Refer to [How database connection recovery works](basic-configuration/use-environment-variables/database.md#how-database-connection-recovery-works).
 

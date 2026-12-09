@@ -29,6 +29,7 @@ Replace deprecated nodes in your workflows before n8n removes them in a future r
 | Chat Messages Retriever | 1 |
 | Convert to/from binary data | 1.1 |
 | Cron | 1 |
+| E2E Test Polling Trigger | 1 |
 | Function | 1 |
 | Function Item | 1 |
 | GitHub Document Loader | 1.1 |
@@ -98,10 +99,12 @@ Always use the current version in new workflows to get the latest features and b
 | Airtable | 2.2 | 1, 2, 2.1 |
 | Airtop | 1.1 | 1 |
 | Anthropic Chat Model | 1.6 | 1, 1.1, 1.2, 1.3, 1.4, 1.5 |
+| Autopilot | 1.1 | 1 |
 | AWS Bedrock Chat Model | 1.2 | 1, 1.1 |
+| AWS Lambda | 1.1 | 1 |
 | AWS S3 | 2 | 1 |
 | Azure AI Foundry Chat Model | 1.1 | 1 |
-| Azure AI Search Vector Store | 1.3 | 1, 1.1, 1.2 |
+| Azure AI Search Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Baserow | 1.1 | 1 |
 | Basic LLM Chain | 1.9 | 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8 |
 | Bitbucket Trigger | 1.1 | 1 |
@@ -112,39 +115,51 @@ Always use the current version in new workflows to get the latest features and b
 | Chat | 1.3 | 1, 1.1, 1.2 |
 | Chat Memory Manager | 1.1 | 1 |
 | Chat Trigger | 1.5 | 1, 1.1, 1.2, 1.3, 1.4 |
-| Coda | 1.1 | 1 |
+| CircleCI | 1.1 | 1 |
+| ClickUp | 1.1 | 1 |
+| Coda | 1.2 | 1, 1.1 |
 | Code | 2 | 1 |
 | Code Tool | 1.3 | 1, 1.1, 1.2 |
 | Compare Datasets | 2.3 | 1, 2, 2.1, 2.2 |
 | Compression | 1.1 | 1 |
-| Convert to File | 1.1 | 1 |
+| Convert to File | 1.2 | 1, 1.1 |
 | CrateDB | 1.1 | 1 |
 | Crypto | 2 | 1 |
+| Customer.io | 1.1 | 1 |
 | Data table | 1.1 | 1 |
+| Databricks | 1.1 | 1 |
 | Date & Time | 2 | 1 |
 | Default Data Loader | 1.1 | 1 |
 | Discord | 2 | 1 |
+| Discourse | 1.1 | 1 |
 | Edit Fields (Set) | 3.5 | 1, 2, 3, 3.1, 3.2, 3.3, 3.4 |
-| Edit Image | 1.1 | 1 |
+| Edit Image | 2 | 1, 1.1 |
 | Email Trigger (IMAP) | 2.2 | 1, 2, 2.1 |
 | Embeddings OpenAI | 1.2 | 1, 1.1 |
+| ERPNext | 1.1 | 1 |
 | Evaluation | 4.8 | 4.6, 4.7 |
 | Evaluation Trigger | 4.7 | 4.6 |
 | Execute Sub-workflow | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Execute Workflow Trigger | 1.3 | 1, 1.1, 1.2 |
 | Execution Data | 1.1 | 1 |
-| Extract from File | 1.1 | 1 |
-| Filter | 2.3 | 1, 2, 2.1, 2.2 |
+| Extract from File | 1.2 | 1, 1.1 |
+| Facebook Graph API | 1.1 | 1 |
+| FileMaker | 1.1 | 1 |
+| Filter | 2.4 | 1, 2, 2.1, 2.2, 2.3 |
 | FTP | 1.1 | 1 |
+| Ghost | 1.1 | 1 |
 | Git | 1.1 | 1 |
 | GitHub | 1.1 | 1 |
+| GitLab | 1.1 | 1 |
+| GitLab Trigger | 1.1 | 1 |
 | Gmail | 2.2 | 1, 2, 2.1 |
 | Gmail Trigger | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Google Analytics | 2 | 1 |
 | Google BigQuery | 2.1 | 1, 2 |
-| Google Books | 2 | 1 |
-| Google Calendar | 1.3 | 1, 1.1, 1.2 |
-| Google Cloud Firestore | 1.1 | 1 |
+| Google Books | 2.1 | 1, 2 |
+| Google Calendar | 1.4 | 1, 1.1, 1.2, 1.3 |
+| Google Calendar Trigger | 1.1 | 1 |
+| Google Cloud Firestore | 1.2 | 1, 1.1 |
 | Google Cloud Storage | 1.1 | 1 |
 | Google Docs | 2 | 1 |
 | Google Drive | 3 | 1, 2 |
@@ -158,35 +173,45 @@ Always use the current version in new workflows to get the latest features and b
 | HighLevel | 2 | 1 |
 | HTML | 1.2 | 1, 1.1 |
 | HTTP Request | 4.5 | 1, 2, 3, 4, 4.1, 4.2, 4.3, 4.4 |
-| HubSpot | 2.2 | 1, 2, 2.1 |
-| If | 2.3 | 1, 2, 2.1, 2.2 |
+| HubSpot | 2.3 | 1, 2, 2.1, 2.2 |
+| If | 2.4 | 1, 2, 2.1, 2.2, 2.3 |
 | Information Extractor | 1.2 | 1, 1.1 |
 | Invoice Ninja | 2 | 1 |
 | Invoice Ninja Trigger | 2 | 1 |
+| Iterable | 1.1 | 1 |
+| Jenkins | 1.1 | 1 |
 | Jira Trigger | 1.1 | 1 |
-| Kafka Trigger | 1.3 | 1, 1.1, 1.2 |
-| Lemlist | 2 | 1 |
+| Kafka | 2 | 1 |
+| Kafka Trigger | 2 | 1, 1.1, 1.2, 1.3 |
+| Lemlist | 2.1 | 1, 2 |
 | Linear | 1.1 | 1 |
 | Loop Over Items (Split in Batches) | 3 | 1, 2 |
-| MailerLite | 2 | 1 |
+| Magento 2 | 1.1 | 1 |
+| Mailchimp | 1.1 | 1 |
+| MailerLite | 2.1 | 1, 2 |
 | MailerLite Trigger | 2 | 1 |
+| Matrix | 1.1 | 1 |
 | MCP Client | 1.1 | 1 |
 | MCP Client Tool | 1.4 | 1, 1.1, 1.2, 1.3 |
 | MCP Server Trigger | 2.1 | 1, 1.1, 2 |
 | Merge | 3.2 | 1, 2, 2.1, 3, 3.1 |
+| Message an Agent | 3.1 | 1, 2, 3 |
 | Microsoft Agent 365 Trigger | 1.1 | 1 |
-| Microsoft Excel (OneDrive) | 2.2 | 1, 2, 2.1 |
+| Microsoft Dataverse | 1.1 | 1 |
+| Microsoft Excel (OneDrive) | 2.3 | 1, 2, 2.1, 2.2 |
+| Microsoft Foundry Chat Model | 1.1 | 1 |
 | Microsoft OneDrive | 1.1 | 1 |
 | Microsoft Outlook | 2 | 1 |
 | Microsoft SharePoint | 2 | 1 |
 | Microsoft SQL | 1.2 | 1, 1.1 |
 | Microsoft Teams | 2 | 1, 1.1 |
-| Milvus Vector Store | 1.3 | 1, 1.1, 1.2 |
+| Milvus Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Mindee | 3 | 1, 2 |
 | MiniMax | 1.2 | 1, 1.1 |
 | MiniMax Chat Model | 1.2 | 1, 1.1 |
+| Monday.com | 2 | 1 |
 | MongoDB | 1.5 | 1, 1.1, 1.2, 1.3, 1.4 |
-| MongoDB Atlas Vector Store | 1.3 | 1, 1.1, 1.2 |
+| MongoDB Atlas Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | MongoDB Chat Memory | 1.1 | 1 |
 | Moonshot Kimi Chat Model | 1.1 | 1 |
 | MySQL | 2.5 | 1, 2, 2.1, 2.2, 2.3, 2.4 |
@@ -196,16 +221,18 @@ Always use the current version in new workflows to get the latest features and b
 | Notion | 3 | 1, 2, 2.1, 2.2 |
 | Notion Trigger | 1.1 | 1 |
 | Odoo | 2 | 1 |
+| Onfleet | 1.1 | 1 |
 | OpenAI | 2.3 | 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2, 2.1, 2.2 |
 | OpenAI Chat Model | 1.3 | 1, 1.1, 1.2 |
+| OpenWeatherMap | 1.1 | 1 |
 | Perplexity | 3 | 1, 2 |
-| Pinecone Vector Store | 1.3 | 1, 1.1, 1.2 |
+| Pinecone Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Pipedrive | 2 | 1 |
 | Pipedrive Trigger | 1.1 | 1 |
-| Postgres | 2.7 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6 |
+| Postgres | 2.8 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7 |
 | Postgres Chat Memory | 1.4 | 1, 1.1, 1.2, 1.3 |
-| Postgres PGVector Store | 1.3 | 1, 1.1, 1.2 |
-| Qdrant Vector Store | 1.3 | 1, 1.1, 1.2 |
+| Postgres PGVector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
+| Qdrant Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | QuestDB | 1.1 | 1 |
 | Question and Answer Chain | 1.7 | 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6 |
 | Qwen Cloud | 1.1 | 1 |
@@ -213,30 +240,33 @@ Always use the current version in new workflows to get the latest features and b
 | RabbitMQ | 1.2 | 1, 1.1 |
 | Read/Write Files from Disk | 1.1 | 1 |
 | Redis Chat Memory | 1.6 | 1, 1.1, 1.2, 1.3, 1.4, 1.5 |
-| Redis Vector Store | 1.3 | 1, 1.1, 1.2 |
+| Redis Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Remove Duplicates | 2 | 1, 1.1 |
 | Respond to Webhook | 1.5 | 1, 1.1, 1.2, 1.3, 1.4 |
 | RSS Read | 1.2 | 1, 1.1 |
 | Rundeck | 1.1 | 1 |
-| Salesforce | 1.1 | 1 |
+| Salesforce | 1.2 | 1, 1.1 |
 | Salesforce Trigger | 1.1 | 1 |
 | Schedule Trigger | 1.4 | 1, 1.1, 1.2, 1.3 |
-| SeaTable | 2 | 1 |
+| SeaTable | 2.1 | 1, 2 |
 | SeaTable Trigger | 2 | 1 |
 | Send Email | 2.1 | 1, 2 |
 | Sentiment Analysis | 1.1 | 1 |
+| Sentry.io | 1.1 | 1 |
 | Simple Memory | 1.4 | 1, 1.1, 1.2, 1.3 |
-| Simple Vector Store | 1.3 | 1, 1.1, 1.2 |
+| Simple Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Slack | 2.7 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6 |
 | Snowflake | 1.1 | 1 |
 | Split Out | 1.1 | 1 |
-| Splunk | 2 | 1 |
+| Splunk | 2.1 | 1, 2 |
+| Storyblok | 1.1 | 1 |
 | Strava | 1.1 | 1 |
 | Structured Output Parser | 1.3 | 1, 1.1, 1.2 |
 | Summarization Chain | 2.1 | 1, 2 |
 | Summarize | 1.1 | 1 |
-| Supabase Vector Store | 1.3 | 1, 1.1, 1.2 |
-| Switch | 3.4 | 1, 2, 3, 3.1, 3.2, 3.3 |
+| Supabase Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
+| Switch | 3.5 | 1, 2, 3, 3.1, 3.2, 3.3, 3.4 |
+| Tapfiliate | 1.1 | 1 |
 | Telegram | 1.2 | 1, 1.1 |
 | Telegram Trigger | 1.5 | 1, 1.1, 1.2, 1.3, 1.4 |
 | Text Classifier | 1.1 | 1 |
@@ -244,11 +274,12 @@ Always use the current version in new workflows to get the latest features and b
 | Think Tool | 1.1 | 1 |
 | TimescaleDB | 1.1 | 1 |
 | Todoist | 2.2 | 1, 2, 2.1 |
+| TravisCI | 1.1 | 1 |
 | Typeform Trigger | 1.1 | 1 |
 | Unleashed Software | 1.1 | 1 |
 | Vector Store Question Answer Tool | 1.1 | 1 |
 | Wait | 1.1 | 1 |
-| Weaviate Vector Store | 1.3 | 1, 1.1, 1.2 |
+| Weaviate Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Webflow | 2 | 1 |
 | Webflow Trigger | 2 | 1 |
 | Webhook | 2.2 | 1, 1.1, 2, 2.1 |
@@ -256,4 +287,7 @@ Always use the current version in new workflows to get the latest features and b
 | Workflow Retriever | 1.1 | 1 |
 | X (Formerly Twitter) | 2 | 1 |
 | Xata | 1.5 | 1, 1.1, 1.2, 1.3, 1.4 |
+| Xero | 1.1 | 1 |
+| Zendesk | 1.1 | 1 |
+| Zendesk Trigger | 1.1 | 1 |
 

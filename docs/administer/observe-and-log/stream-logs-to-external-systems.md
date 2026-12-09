@@ -141,7 +141,7 @@ The following events are available. You can choose which events to stream in **I
 	* **Public API rate limit enabled**
 	* **Public API rate limit disabled**
 	* **Public API rate limit updated**
-	* Policy decision blocked
+	* **Policy decision blocked**
 	* Token exchange succeeded
 	* Token exchange failed
 	* Token exchange embed login

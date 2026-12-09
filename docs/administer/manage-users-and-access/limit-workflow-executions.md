@@ -48,7 +48,7 @@ If another policy blocks a workflow execution before its first node runs, n8n do
 
 ## How instance and project limits combine
 
-You can set one instance limit, and one limit for each project.
+You can set one instance limit, and one limit for each team project. Personal projects can't have their own limit yet. Their executions count toward the instance limit only.
 
 - Each counted execution adds one to its project's usage and one to the instance's usage.
 - n8n checks both limits before each execution. The execution runs only if both the project and the instance are under their limits.
@@ -75,7 +75,7 @@ The main endpoints are:
 | --- | --- |
 | `GET` and `PUT /api/v1/execution-limits/instance` | Read or set the instance limit |
 | `GET /api/v1/execution-limits/instance/usage` | Read instance usage for the current period |
-| `GET`, `PUT`, and `DELETE /api/v1/execution-limits/projects/<project-id>` | Read, set, or remove a project limit |
+| `GET`, `PUT`, and `DELETE /api/v1/execution-limits/projects/<project-id>` | Read, set, or remove a team project limit. Returns `400` for a personal project. |
 | `GET /api/v1/execution-limits/projects/<project-id>/usage` | Read a project's usage for the current period |
 | `GET /api/v1/execution-limits/projects/usage` | List usage for all projects, with pagination |
 
@@ -123,7 +123,7 @@ A policy is a named limit that you can assign to several projects. Change the po
 - Assign it to a project with `PUT /api/v1/execution-limits/projects/<project-id>` and the body `{ "source": "policy", "policyId": "<policy-id>" }`.
 - Apply it to every new project with `PUT /api/v1/execution-limits/scopes/newProjects` and the body `{ "policyId": "<policy-id>" }`.
 
-n8n won't delete a policy that a project still uses. Refer to the [Endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference) for the full list of policy endpoints.
+n8n won't delete a policy that a project still uses. The other policy endpoints let you list, rename, duplicate, and unassign policies. Refer to the [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference).
 
 ## How n8n enforces limits
 
@@ -165,7 +165,7 @@ If the project and the instance both hit their limits, the message starts with `
 {% hint style="warning" %}
 **Polling triggers skip events while a limit is active**
 
-When an instance or project reaches its execution limit, most polling triggers move past incoming items and drop them instead of building a backlog. Those skipped events don't replay after the limit resets. Only polling triggers that fetch in bounded batches, such as **Gmail Trigger** (node version 1.4), keep their place and process pending items after reset.
+When an instance or project reaches its execution limit, most polling triggers move past incoming items and drop them instead of building a backlog. Those skipped events don't replay after the limit resets. Only polling triggers that fetch in bounded batches, such as **Gmail Trigger** (node version 1.4 and later), keep their place and process pending items after reset.
 {% endhint %}
 
 ## What happens when you move a workflow to another project
@@ -201,4 +201,4 @@ Because refused executions don't appear in the **Executions** list, use [log str
 * [Move workflows and credentials](organize-work-in-projects/move-workflows-and-credentials.md)
 * [Track usage with Insights](../observe-and-log/track-usage-with-insights.md)
 * [Stream logs to external systems](../observe-and-log/stream-logs-to-external-systems.md)
-* [Endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference)
+* [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference)

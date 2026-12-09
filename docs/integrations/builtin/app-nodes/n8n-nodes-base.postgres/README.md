@@ -127,7 +127,7 @@ Enter these parameters:
 
 - **Connection Timeout**: The number of seconds to try to connect to the database.
 - **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
-- **Load Rows With COPY**: Whether to send all rows in one `COPY` statement, which is faster for large inserts. It's off by default. Available from n8n 2.50.0 and n8n 3.4.0. When you turn it on:
+- **Load Rows With COPY**: Whether to send all rows in one `COPY` statement, which is faster for large inserts. It's off by default. The **Load Rows With COPY** option is available from n8n 2.50.0 and n8n 3.4.0. When you turn it on:
 	- The node inserts all rows, or none.
 	- The output is one item with the number of inserted rows.
 	- **Query Batching**, **Output Columns**, and **Skip on Conflict** aren't available.

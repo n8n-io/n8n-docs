@@ -48,7 +48,7 @@ If another policy blocks a workflow execution before its first node runs, n8n do
 
 ## How instance and project limits combine
 
-You can set one instance limit, and one limit for each team project. Personal projects can't have their own limit yet. Their executions count toward the instance limit only.
+You can set one instance limit and one limit for each team project. Personal projects can't have their own limit yet. Their executions count toward the instance limit only.
 
 - Each counted execution adds one to its project's usage and one to the instance's usage.
 - n8n checks both limits before each execution. The execution runs only if both the project and the instance are under their limits.
@@ -173,7 +173,7 @@ When an instance or project reaches its execution limit, most polling triggers m
 When you [move a workflow to another project](organize-work-in-projects/move-workflows-and-credentials.md) during a period:
 
 - Past executions stay counted against the original project. Moving a workflow doesn't transfer past usage.
-- The target project's limit applies from the workflow's next execution.
+- From the workflow's next execution, the target project's limit applies if it's a team project with a limit. If you move the workflow to a personal project, only the instance limit applies.
 - [Insights](../observe-and-log/track-usage-with-insights.md) shows execution history under the workflow's current project, while execution limit usage keeps each execution on the project where it ran. Because of this, totals in **Insights** and execution limit usage can differ after a move.
 
 ## Monitor refused executions

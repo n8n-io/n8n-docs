@@ -37,7 +37,7 @@ Watch an overview of OpenTelemetry tracing in n8n:
 When you turn on tracing, n8n exports two kinds of spans for each execution:
 
 - **`workflow.execute`**: One span per workflow execution. It records the workflow ID, name, version, project, node count, execution mode, status, and any error type.
-- **`node.execute`**: One span per node execution, nested inside its workflow span. From n8n TODO: version, the span of a [sub-node](https://app.gitbook.com/s/CxSeOtVxqqhfxMSac0AV/key-concept-glossary#sub-node-n8n), such as a chat model or a tool, is instead nested inside the span of the node that called it, for example the **AI Agent** node. Refer to [Span hierarchy](span-reference.md#span-hierarchy). A node span records the node ID, name, type, version, the number of input and output items, and the execution, workflow, and project it belongs to.
+- **`node.execute`**: One span per node execution, nested inside its workflow span. It records the node ID, name, type, version, the number of input and output items, and the execution, workflow, and project it belongs to. From n8n TODO: version, a [sub-node](https://app.gitbook.com/s/CxSeOtVxqqhfxMSac0AV/key-concept-glossary#sub-node-n8n) span nests inside the span of the node that called it instead, such as an **AI Agent** node. Refer to [Span hierarchy](span-reference.md#span-hierarchy).
 
 n8n exports a span when it ends. To see a run while it's still going, turn on [start spans](choose-which-spans-n8n-exports.md#start-spans).
 

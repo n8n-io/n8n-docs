@@ -1,7 +1,7 @@
 ---
 description: >-
-  Look up the attributes on each OpenTelemetry span that n8n exports, and learn
-  how to read the span of a crashed execution.
+  Look up how n8n nests the OpenTelemetry spans it exports and the attributes
+  on each span, and learn how to read the span of a crashed execution.
 layout:
   description:
     visible: false
@@ -10,7 +10,7 @@ status: preview
 
 # Span reference
 
-Look up the attributes on each span that n8n exports, and how to read the span of a crashed execution.
+Look up how n8n nests the spans it exports, the attributes on each span, and how to read the span of a crashed execution.
 
 {% hint style="info" %}
 **Preview status**
@@ -26,6 +26,44 @@ Each span includes resource attributes that identify the n8n instance:
 - `service.version` (the n8n version)
 - `n8n.instance.id`
 - `n8n.instance.role` (for example, `main`, `worker`, or `webhook`)
+
+## Span hierarchy
+
+{% hint style="info" %}
+**Feature availability**
+
+Sub-node spans nested under the span of the node that called them are available from n8n TODO: version. Before that, every node span is a direct child of `workflow.execute`.
+{% endhint %}
+
+Each `node.execute` span is a child of the `workflow.execute` span of its execution, with one exception. The span of a [sub-node](https://app.gitbook.com/s/CxSeOtVxqqhfxMSac0AV/key-concept-glossary#sub-node-n8n) is a child of the span of the node that called it, for example the **AI Agent** node. Sub-nodes are nodes such as chat models, memory, output parsers, embeddings, and tools.
+
+This example shows the spans of a workflow with a **Chat Trigger** node, an **AI Agent** node with three sub-nodes, and one more node after the agent:
+
+```mermaid
+graph TD
+	W["workflow.execute"] --> TR["node.execute: Chat Trigger"]
+	W --> A["node.execute: AI Agent"]
+	A --> M["node.execute: Chat Model"]
+	A --> MEM["node.execute: Memory"]
+	A --> MCP["node.execute: MCP Client Tool"]
+	MCP --> S["MCP server spans"]
+	W --> N["node.execute: next node"]
+```
+
+| Span | Parent |
+| :--- | :----- |
+| `node.execute` of a sub-node | The `node.execute` span of the node that called it, while that span is open. Otherwise `workflow.execute`. |
+| `node.execute` of any other node | `workflow.execute`. A node on a main connection never nests under another node span. |
+| Spans of a service that a nested tool calls | The `node.execute` span of the tool. The outbound `traceparent` header of a nested tool carries the tool span. For example, the spans of an MCP server that the **MCP Client Tool** node calls sit under the tool span, and so under the **AI Agent** span. |
+| `workflow.execute` of a sub-workflow | The `workflow.execute` span of the workflow that called it. |
+
+n8n has no setting that turns the nesting off. A saved query that selects node spans by the parent `workflow.execute` no longer matches sub-node spans. Span names, attributes, and trace IDs stay the same.
+
+### Limits of sub-node span nesting
+
+- **Two runs of one node that overlap.** n8n keeps one open span for each node name. Two runs of one node overlap when an **AI Agent** node below node version 3 calls the same tool twice in parallel, or when the tools of a sub-agent run in parallel. The span of the first run then ends at 0 ms with `n8n.node.termination_reason` set to `replaced_by_concurrent_run`. Spans that the first run starts later nest under the span of the second run, and both runs send the `traceparent` of the second run.
+- **Executions that resume after a wait.** When an execution resumes after a wait, for example on a human-in-the-loop tool, an **AI Agent** node of node version 3 has no span in the resumed part of the execution. Its later tool and chat model spans are children of `workflow.execute`.
+- **Sub-workflows.** The span of a sub-workflow that the **Execute Sub-workflow** node or the **Call n8n Workflow Tool** node runs is a child of the calling workflow's `workflow.execute` span, not of the span of the node that called it.
 
 ## Workflow span (`workflow.execute`) <a href="#workflow-span-workflowexecute" id="workflow-span-workflowexecute"></a>
 
@@ -59,7 +97,7 @@ Each span includes resource attributes that identify the n8n instance:
 | `n8n.node.type_version` | Node type version. |
 | `n8n.node.items.input` | Number of input items the node received. |
 | `n8n.node.items.output` | Number of output items the node produced. |
-| `n8n.node.termination_reason` | Why a node span ended without a normal completion (for example, `workflow_cancelled` or `workflow_crashed`). |
+| `n8n.node.termination_reason` | Why a node span ended without a normal completion: `workflow_cancelled`, `workflow_crashed`, or `replaced_by_concurrent_run`. n8n sets `replaced_by_concurrent_run`, with no error status, when a run of a node starts while a span of the same node name is still open. Refer to [Limits of sub-node span nesting](#limits-of-sub-node-span-nesting). `replaced_by_concurrent_run` is available from n8n TODO: version. |
 | `n8n.node.custom.<key>` | Custom attributes set through [node-level custom span attributes](add-custom-span-attributes.md) in the node settings or `metadata.tracing` in custom node code. |
 
 Node spans also carry `n8n.project.id` from n8n 2.42.0, and `n8n.execution.id`, `n8n.workflow.id`, `n8n.workflow.name`, and `n8n.project.name` from n8n 2.44.0, with the same values as their workflow span. To find every span of one execution in Jaeger, search for the tag `n8n.execution.id=<execution-id>`.

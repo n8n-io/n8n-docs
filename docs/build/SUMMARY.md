@@ -146,4 +146,5 @@
 * [Agentic context management](agentic-context-management/README.md)
   * [Preferences](agentic-context-management/preferences.md)
   * [Skills](agentic-context-management/skills.md)
+* [Build custom MCP servers](build-custom-mcp-servers.md)
 * [Keyboard shortcuts](keyboard-shortcuts.md)

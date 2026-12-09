@@ -307,21 +307,15 @@ Or add a dedicated column if several rows differ:
 
 ### Deprecated and removed nodes
 
-A node's status decides what happens to its reference page. n8n deprecates a node first, either because a newer node replaces it or because the external service it connects to shut down. n8n removes most deprecated nodes in a later major release. People on earlier versions of n8n can still run a removed node, so its page stays for one more major release.
+n8n deprecates a node when a newer node replaces it or its external service shuts down, and usually removes it in a later major release. The node's status decides what happens to its reference page:
 
 | Node status | Reference page | Sidebar |
 | :--- | :--- | :--- |
-| Deprecated | Keep it. Add a deprecation hint and the `deprecated` tag. | Keep it. |
-| Removed | Keep it. Change the hint to give the removal version. | Hide it. |
+| Deprecated | Keep it. Add a deprecation hint and a primary `deprecated` tag. Refer to [Feature availability hints](#feature-availability-hints). | Keep it. |
+| Removed | Keep it until the next major release. Change the hint to give the removal version. | Hide it with `hidden: true` in the [frontmatter](#frontmatter). |
 | Removed in an earlier major release, or its service shut down (and the node is removed) | Delete it, and ask for a redirect. | Remove it. |
 
-An automation updates the node lists on [Deprecated and versioned nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes) from the n8n codebase. Don't add, move, or remove nodes in those lists by hand. You can edit the page's explanatory text.
-
-#### Deprecated nodes
-
-People still use deprecated nodes, so keep the page up to date and in the sidebar.
-
-* Add a `warning` hint titled **Feature availability** under the page title. Give the version, and name the node to use instead:
+Add the hint under the page title. Give the version, and name the node to use instead:
 
 ```
 {% hint style="warning" %}
@@ -331,34 +325,15 @@ The Function node is deprecated from n8n 0.198.0. Use the Code node instead.
 {% endhint %}
 ```
 
-* Add a primary `deprecated` tag. Refer to [Feature availability hints](#feature-availability-hints).
+When n8n removes the node, change the hint to "The Function node is removed from n8n 3.0."
 
-#### Removed nodes
+To delete a page:
 
-When n8n removes a node, keep its page until the next major release. For example, keep the page of a node that n8n 3.0 removes until n8n 4.0 is out.
+1. Delete the `.md` file and its entry in `SUMMARY.md`. Refer to [Page navigation](#page-navigation).
+2. Remove links to the page from other pages. To find them, search `docs/` for the file name.
+3. Ask the docs team for a redirect to `/integrations/builtin/deprecated-nodes#removed-nodes`, and give the old URL in the PR description. You can't add redirects from the repository.
 
-* Change the hint to give the removal version:
-
-```
-{% hint style="warning" %}
-**Feature availability**
-
-The Function node is removed from n8n 3.0. Use the Code node instead.
-{% endhint %}
-```
-
-* Keep the primary `deprecated` tag.
-* Set `hidden: true` in the frontmatter, so that new users don't find the page in the sidebar. Refer to [Frontmatter](#frontmatter).
-
-#### Delete a removed node's page
-
-Delete the page after the next major release. If the node's external service shut down, delete the page when n8n removes the node, because the node can't work on any version of n8n.
-
-1. Delete the page's `.md` file and its entry in the space's `SUMMARY.md`. Refer to [Page navigation](#page-navigation).
-2. Remove links to the page from other pages, such as the node's credentials page. To find them, search the `docs/` folder for the page's file name.
-3. Ask the docs team for a redirect from the page's URL to `/integrations/builtin/deprecated-nodes#removed-nodes`. You can't add a redirect from the repository. Give the old URL in the PR description.
-
-Don't delete the page of a node that people can still install. Don't delete a page without a redirect, because old links and bookmarks break.
+Don't add, move, or remove nodes in the lists on [Deprecated and versioned nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes) by hand. An automation updates them from the n8n codebase.
 
 ### Versioning wording
 

@@ -35,6 +35,20 @@ Refer to the [Microsoft credentials documentation](../credentials/microsoft.md) 
 If you're using a government cloud tenant (US Government, US Government DOD, or China), make sure to select the appropriate **Microsoft Graph API Base URL** in your Microsoft credentials configuration.
 {% endhint %}
 
+## Public HTTPS URL for the webhook
+
+Microsoft Graph sends the events to the webhook URL of your n8n instance. The URL must be a public HTTPS URL that Microsoft Graph can reach. A `localhost` URL doesn't work.
+
+If the webhook URL doesn't start with `https://`, publishing the workflow or listening for a test event fails with this error:
+
+```
+Invalid Notification URL
+```
+
+The error details show the webhook URL of your instance: `The webhook URL "<webhook-url>" is invalid. Microsoft Graph requires an HTTPS URL.`
+
+If you self-host n8n, set the public HTTPS URL in the `WEBHOOK_URL` environment variable. Refer to [Configure webhook URLs with reverse proxy](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy) for more information.
+
 ## Events <a href="#events" id="events"></a>
 
 * **New Channel**
@@ -42,6 +56,28 @@ If you're using a government cloud tenant (US Government, US Government DOD, or 
 * **New Chat**
 * **New Chat Message**
 * **New Team Member**
+
+Each event starts the workflow only when someone creates or adds something: a channel, a message, a chat, or a team member. An edited or deleted message, a renamed channel, and a removed team member don't start the workflow.
+
+**New Channel Message** also starts the workflow for a reply to a message in the channel.
+
+## Watch all teams, channels, and chats
+
+Instead of one team, channel, or chat, the trigger can watch them all. The options depend on the event:
+
+| Option | Events | What the trigger watches |
+|---|---|---|
+| **Watch All Teams** | **New Channel**, **New Channel Message**, **New Team Member** | The teams that the signed-in account is a member of. For **New Channel Message**, all the channels of those teams. |
+| **Watch All Channels** | **New Channel Message** | All the channels of the selected team. |
+| **Watch All Chats** | **New Chat Message** | All the chats of the signed-in account. |
+
+**Watch All Teams** and **Watch All Channels** watch the teams and channels that exist when you publish the workflow. The trigger lists them at that moment and creates one subscription for each. A team or channel created after you publish the workflow isn't watched until the trigger lists them again. Refer to [One subscription for each watched resource](#one-subscription-for-each-watched-resource) for when that happens and how to make sure the trigger watches a new channel.
+
+**Watch All Chats** uses one subscription for all the chats of the signed-in account. A chat created after you publish the workflow is watched too. **New Chat** always watches all the chats of the signed-in account in the same way.
+
+Microsoft Graph allows 10 subscriptions for the messages in all the chats of one account. Each published workflow that uses **Watch All Chats** with the same account uses one of them. **New Chat** subscriptions have their own limit of 10 for each account. Refer to the Microsoft Graph [change notifications overview](https://learn.microsoft.com/en-us/graph/change-notifications-overview) for the subscription limits.
+
+**Watch All Teams** and **Watch All Channels** aren't available with the **Service Principal (App-Only)** credential. With that credential, select the team, and the channel for **New Channel Message**.
 
 ## Required scopes
 
@@ -116,6 +152,20 @@ For a reply in a channel, `messageId` is the ID of the reply and `parentMessageI
 ```
 
 The item also has the fields of `resourceData`, which the example leaves out. If `resource` has another path, the item has no ID fields, but it still has `resource`.
+
+### Read the message text
+
+The item from **New Channel Message** or **New Chat Message** doesn't contain the text of the message. To read the message, add a [**Microsoft Teams**](../app-nodes/n8n-nodes-base.microsoftteams.md) node after the trigger and use the ID fields of the item. For **Team**, **Channel**, and **Chat**, select **By ID** and enter an expression, for example `{{ $json.teamId }}`.
+
+| Message | Resource and operation | Parameters |
+|---|---|---|
+| A message in a channel | **Channel Message** > **Get** | **Team**: `teamId`, **Channel**: `channelId`, **Message ID**: `messageId` |
+| A message in a chat | **Chat Message** > **Get** | **Chat**: `chatId`, **Message ID**: `messageId` |
+| A reply in a channel | **Channel Message** > **Get Many Replies** | **Team**: `teamId`, **Channel**: `channelId`, **Message ID**: `parentMessageId` |
+
+The Microsoft Teams node outputs the message with its text in `body.content`. **Get Many Replies** outputs one item for each reply to the message. The reply that started the workflow is the item with the `id` that matches `messageId` of the trigger item.
+
+To answer in the same thread, use **Channel Message** > **Reply**. For a reply item, set **Message ID** to `parentMessageId`. For a message that isn't a reply, set **Message ID** to `messageId`.
 
 ### New output fields after an upgrade
 
@@ -227,3 +277,19 @@ View [example workflows and related content](https://n8n.io/integrations/microso
 
 
 Refer to the [Microsoft Teams documentation](https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0) for details about their API.
+
+## Common issues
+
+Here are some common errors and issues with the Microsoft Teams Trigger node and steps to resolve or troubleshoot them.
+
+### Some messages don't start the workflow in a busy channel or chat
+
+In a busy channel or chat, Microsoft Graph can send several notifications in one request. Before the fix, the Microsoft Teams Trigger node passed only the first notification of a batched request to the workflow. The other messages in the request didn't start the workflow.
+
+The fix is available from n8n 2.48.5, n8n 2.49.0, and n8n 3.3.0. To fix the issue, upgrade n8n.
+
+### Other issues with subscriptions
+
+If publishing the workflow fails because of a Microsoft Graph subscription limit, refer to [Microsoft Graph subscription limit error](#microsoft-graph-subscription-limit-error).
+
+If the trigger receives no events, refer to [When to unpublish and publish the workflow again](#when-to-unpublish-and-publish-the-workflow-again).

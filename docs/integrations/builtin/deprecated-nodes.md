@@ -25,48 +25,13 @@ Replace deprecated nodes in your workflows before n8n removes them in a future r
 
 | Node | Final node version |
 |------|:-----------------:|
-| Binary Input Loader | 1 |
-| Chat Messages Retriever | 1 |
-| Convert to/from binary data | 1.1 |
-| Cron | 1 |
-| Function | 1 |
-| Function Item | 1 |
-| GitHub Document Loader | 1.1 |
-| HTML Extract | 1 |
-| HTTP Request Tool | 1.1 |
-| iCalendar | 1 |
-| In Memory Vector Store Insert | 1 |
-| In Memory Vector Store Load | 1 |
-| Interval | 1 |
-| Item Lists | 3.1 |
-| JSON Input Loader | 1 |
-| LangChain Code | 1 |
 | Line | 1 |
 | Line Tool | 1 |
-| Manual Chat Trigger | 1.1 |
 | MCP Registry Client (internal) | 1.1 |
-| Motorhead | 1.4 |
-| OpenAI Assistant | 1.1 |
-| OpenAI Model | 1 |
-| Orbit | 1 |
-| Pinecone: Insert | 1 |
-| Pinecone: Load | 1 |
-| Read Binary File | 1 |
-| Read Binary Files | 1 |
-| Read PDF | 1 |
-| SerpApi (Google Search) | 1 |
 | Simulate | 1 |
 | Simulate Trigger | 1 |
 | Spreadsheet File | 2 |
-| Supabase: Insert | 1 |
-| Supabase: Load | 1 |
 | Tool Executor | 1 |
-| Workflow Trigger | 1 |
-| Write Binary File | 1 |
-| Zep | 1.4 |
-| Zep Vector Store | 1.3 |
-| Zep Vector Store: Insert | 1 |
-| Zep Vector Store: Load | 1 |
 
 ## Removed nodes <a href="#removed-nodes" id="removed-nodes"></a>
 
@@ -78,12 +43,47 @@ n8n removes nodes when the external service they connect to is no longer availab
 If your workflows use any of these nodes, update them to use an alternative or remove them to avoid errors.
 {% endhint %}
 
-| Node | n8n version |
-|------|:-----------:|
-| Automizy | 2.0 |
-| crowd.dev | 2.0 |
-| Kitemaker | 2.0 |
-| Spontit | 2.0 |
+| Node | n8n version | Final node version |
+|------|:-----------:|:-----------------:|
+| Automizy | 2.0 | 1 |
+| crowd.dev | 2.0 | 1 |
+| Kitemaker | 2.0 | 1 |
+| Spontit | 2.0 | 1 |
+| Binary Input Loader | 3.0 | 1 |
+| Chat Messages Retriever | 3.0 | 1 |
+| Convert to/from binary data | 3.0 | 1.1 |
+| Cron | 3.0 | 1 |
+| Function | 3.0 | 1 |
+| Function Item | 3.0 | 1 |
+| GitHub Document Loader | 3.0 | 1.1 |
+| HTML Extract | 3.0 | 1 |
+| HTTP Request Tool | 3.0 | 1.1 |
+| iCalendar | 3.0 | 1 |
+| In Memory Vector Store Insert | 3.0 | 1 |
+| In Memory Vector Store Load | 3.0 | 1 |
+| Interval | 3.0 | 1 |
+| Item Lists | 3.0 | 3.1 |
+| JSON Input Loader | 3.0 | 1 |
+| LangChain Code | 3.0 | 1 |
+| Manual Chat Trigger | 3.0 | 1.1 |
+| Motorhead | 3.0 | 1.4 |
+| OpenAI Assistant | 3.0 | 1.1 |
+| OpenAI Model | 3.0 | 1 |
+| Orbit | 3.0 | 1 |
+| Pinecone: Insert | 3.0 | 1 |
+| Pinecone: Load | 3.0 | 1 |
+| Read Binary File | 3.0 | 1 |
+| Read Binary Files | 3.0 | 1 |
+| Read PDF | 3.0 | 1 |
+| SerpApi (Google Search) | 3.0 | 1 |
+| Supabase: Insert | 3.0 | 1 |
+| Supabase: Load | 3.0 | 1 |
+| Workflow Trigger | 3.0 | 1 |
+| Write Binary File | 3.0 | 1 |
+| Zep | 3.0 | 1.4 |
+| Zep Vector Store | 3.0 | 1.4 |
+| Zep Vector Store: Insert | 3.0 | 1 |
+| Zep Vector Store: Load | 3.0 | 1 |
 
 ## Versioned nodes <a href="#versioned-nodes" id="versioned-nodes"></a>
 
@@ -102,7 +102,6 @@ Always use the current version in new workflows to get the latest features and b
 | AWS Bedrock Chat Model | 1.2 | 1, 1.1 |
 | AWS Lambda | 1.1 | 1 |
 | AWS S3 | 2 | 1 |
-| Azure AI Foundry Chat Model | 1.1 | 1 |
 | Azure AI Search Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Baserow | 1.1 | 1 |
 | Basic LLM Chain | 1.9 | 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8 |
@@ -120,9 +119,9 @@ Always use the current version in new workflows to get the latest features and b
 | Code | 2 | 1 |
 | Code Tool | 1.3 | 1, 1.1, 1.2 |
 | Compare Datasets | 2.3 | 1, 2, 2.1, 2.2 |
-| Compression | 1.1 | 1 |
+| Compression | 1.2 | 1, 1.1 |
 | Convert to File | 1.2 | 1, 1.1 |
-| CrateDB | 1.1 | 1 |
+| CrateDB | 1.2 | 1, 1.1 |
 | Crypto | 2 | 1 |
 | Customer.io | 1.1 | 1 |
 | Data table | 1.1 | 1 |
@@ -154,7 +153,7 @@ Always use the current version in new workflows to get the latest features and b
 | Gmail | 2.2 | 1, 2, 2.1 |
 | Gmail Trigger | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Google Analytics | 2 | 1 |
-| Google BigQuery | 2.1 | 1, 2 |
+| Google BigQuery | 2.2 | 1, 2, 2.1 |
 | Google Books | 2.1 | 1, 2 |
 | Google Calendar | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Google Calendar Trigger | 1.1 | 1 |
@@ -170,7 +169,7 @@ Always use the current version in new workflows to get the latest features and b
 | GraphQL | 1.1 | 1 |
 | Guardrails | 2 | 1 |
 | HighLevel | 2 | 1 |
-| HTML | 1.2 | 1, 1.1 |
+| HTML | 1.3 | 1, 1.1, 1.2 |
 | HTTP Request | 4.5 | 1, 2, 3, 4, 4.1, 4.2, 4.3, 4.4 |
 | HubSpot | 2.3 | 1, 2, 2.1, 2.2 |
 | If | 2.4 | 1, 2, 2.1, 2.2, 2.3 |
@@ -202,10 +201,10 @@ Always use the current version in new workflows to get the latest features and b
 | Microsoft OneDrive | 1.1 | 1 |
 | Microsoft Outlook | 2 | 1 |
 | Microsoft SharePoint | 2 | 1 |
-| Microsoft SQL | 1.2 | 1, 1.1 |
+| Microsoft SQL | 1.3 | 1, 1.1, 1.2 |
 | Microsoft Teams | 2 | 1, 1.1 |
 | Milvus Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
-| Mindee | 3 | 1, 2 |
+| Mindee | 4 | 1, 2, 3 |
 | MiniMax | 1.2 | 1, 1.1 |
 | MiniMax Chat Model | 1.2 | 1, 1.1 |
 | Monday.com | 2 | 1 |
@@ -213,9 +212,9 @@ Always use the current version in new workflows to get the latest features and b
 | MongoDB Atlas Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | MongoDB Chat Memory | 1.1 | 1 |
 | Moonshot Kimi Chat Model | 1.1 | 1 |
-| MySQL | 2.5 | 1, 2, 2.1, 2.2, 2.3, 2.4 |
-| n8n Form | 2.5 | 1, 2.3, 2.4 |
-| n8n Form Trigger | 2.6 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5 |
+| MySQL | 2.6 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5 |
+| n8n Form | 2.6 | 1, 2.3, 2.4, 2.5 |
+| n8n Form Trigger | 2.8 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7 |
 | NocoDB | 4 | 1, 2, 3 |
 | Notion | 3 | 1, 2, 2.1, 2.2 |
 | Notion Trigger | 1.1 | 1 |
@@ -232,7 +231,7 @@ Always use the current version in new workflows to get the latest features and b
 | Postgres Chat Memory | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Postgres PGVector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Qdrant Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
-| QuestDB | 1.1 | 1 |
+| QuestDB | 1.2 | 1, 1.1 |
 | Question and Answer Chain | 1.7 | 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6 |
 | Qwen Cloud | 1.1 | 1 |
 | Qwen Cloud Chat Model | 1.1 | 1 |
@@ -255,7 +254,7 @@ Always use the current version in new workflows to get the latest features and b
 | Simple Memory | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Simple Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Slack | 2.7 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6 |
-| Snowflake | 1.1 | 1 |
+| Snowflake | 1.2 | 1, 1.1 |
 | Split Out | 1.1 | 1 |
 | Splunk | 2.1 | 1, 2 |
 | Storyblok | 1.1 | 1 |
@@ -271,7 +270,7 @@ Always use the current version in new workflows to get the latest features and b
 | Text Classifier | 1.1 | 1 |
 | TheHive Trigger | 2 | 1 |
 | Think Tool | 1.1 | 1 |
-| TimescaleDB | 1.1 | 1 |
+| TimescaleDB | 1.3 | 1, 1.1, 1.2 |
 | Todoist | 2.2 | 1, 2, 2.1 |
 | TravisCI | 1.1 | 1 |
 | Typeform Trigger | 1.1 | 1 |
@@ -281,7 +280,7 @@ Always use the current version in new workflows to get the latest features and b
 | Weaviate Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Webflow | 2 | 1 |
 | Webflow Trigger | 2 | 1 |
-| Webhook | 2.2 | 1, 1.1, 2, 2.1 |
+| Webhook | 2.3 | 1, 1.1, 2, 2.1, 2.2 |
 | WhatsApp Business Cloud | 1.1 | 1 |
 | Workflow Retriever | 1.1 | 1 |
 | X (Formerly Twitter) | 2 | 1 |

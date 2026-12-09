@@ -29,7 +29,6 @@ Replace deprecated nodes in your workflows before n8n removes them in a future r
 | Chat Messages Retriever | 1 |
 | Convert to/from binary data | 1.1 |
 | Cron | 1 |
-| E2E Test Polling Trigger | 1 |
 | Function | 1 |
 | Function Item | 1 |
 | GitHub Document Loader | 1.1 |
@@ -194,7 +193,7 @@ Always use the current version in new workflows to get the latest features and b
 | MCP Client | 1.1 | 1 |
 | MCP Client Tool | 1.4 | 1, 1.1, 1.2, 1.3 |
 | MCP Server Trigger | 2.1 | 1, 1.1, 2 |
-| Merge | 3.2 | 1, 2, 2.1, 3, 3.1 |
+| Merge | 3.3 | 1, 2, 2.1, 3, 3.1, 3.2 |
 | Message an Agent | 3.1 | 1, 2, 3 |
 | Microsoft Agent 365 Trigger | 1.1 | 1 |
 | Microsoft Dataverse | 1.1 | 1 |
@@ -229,7 +228,7 @@ Always use the current version in new workflows to get the latest features and b
 | Pinecone Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Pipedrive | 2 | 1 |
 | Pipedrive Trigger | 1.1 | 1 |
-| Postgres | 2.8 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7 |
+| Postgres | 2.9 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8 |
 | Postgres Chat Memory | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Postgres PGVector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Qdrant Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
@@ -278,7 +277,7 @@ Always use the current version in new workflows to get the latest features and b
 | Typeform Trigger | 1.1 | 1 |
 | Unleashed Software | 1.1 | 1 |
 | Vector Store Question Answer Tool | 1.1 | 1 |
-| Wait | 1.1 | 1 |
+| Wait | 1.2 | 1, 1.1 |
 | Weaviate Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Webflow | 2 | 1 |
 | Webflow Trigger | 2 | 1 |

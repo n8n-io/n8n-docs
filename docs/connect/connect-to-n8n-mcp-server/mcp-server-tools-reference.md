@@ -1638,7 +1638,7 @@ Discover model catalogs, chat integrations, attachable workflows, published sub-
 | `projectId`      | `string`                                                                   | Yes      | The project to discover assets in                                                                                                                                                                                                       |
 | `kind`           | `"models" \| "integrations" \| "workflows" \| "subagents" \| "mcpServers"` | Yes      | The kind of asset to discover                                                                                                                                                                                                           |
 | `query`          | `string`                                                                   | No       | Filter for model IDs, `workflows`, `subagents`, or `mcpServers`. From n8n 2.43.0, with `kind=models` and a `provider`, `query` keeps only models whose ID contains the text, ignoring case. Earlier versions ignore `query` for models. |
-| `provider`       | `string`                                                                   | No       | Model provider for `kind=models` (for example `"openai"`, `"anthropic"`). Omit to get a provider summary without model lists.                                                                                                           |
+| `provider`       | `string`                                                                   | No       | Model provider for `kind=models` (for example `"openai"`, `"anthropic"`). Omit to get a provider summary without model lists. `"ollama"` is available from n8n 3.7.0. |
 | `credentialId`   | `string`                                                                   | No       | Accessible credential used to verify live models for the selected provider                                                                                                                                                              |
 | `excludeAgentId` | `string`                                                                   | No       | Agent to omit when `kind=subagents`                                                                                                                                                                                                     |
 
@@ -1648,8 +1648,8 @@ The `data` field's shape depends on `kind`:
 
 | `kind`                     | `data` shape                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `models` (no `provider`)   | `{ providers: [{ provider, name, modelCount }], hint }`, a provider summary. Pass `provider` to list its models.                                                                                                                                                                                                                                                                                                                                                          |
-| `models` (with `provider`) | `{ provider, verified, models: [{ id, name, toolCall, releaseDate?, reasoning?, cost?, limits? }], truncated, hint? }`. `verified` is true when the list was confirmed against the provider's own API using `credentialId`. From n8n 2.43.0, `models` holds at most 50 entries. `truncated` is `true` when more models match, and `hint` then asks you to pass `query` to filter models by ID. Earlier versions return the full model list without `truncated` or `hint`. |
+| `models` (no `provider`)   | `{ providers: [{ provider, name, modelCount }], hint }`, a provider summary. Pass `provider` to list its models. From n8n 3.7.0, `providers` also holds an Ollama entry, `{ provider: "ollama", name: "Ollama", requiresCredential: true, credentialType: "ollamaApi" }`, with no `modelCount`. `credentialType` names the credential type the provider needs. From n8n 3.7.0, `hint` tells you to find a credential of that type with `list_credentials` and pass its ID as `credentialId`. |
+| `models` (with `provider`) | `{ provider, verified, unavailable?, models: [{ id, name, toolCall, releaseDate?, reasoning?, cost?, limits? }], truncated, hint? }`. `verified` is `true` when n8n confirmed the list against the provider's own API using `credentialId`. `unavailable` is `true` when n8n can't list the models for `credentialId`. From n8n 2.43.0, `models` holds at most 50 entries. `truncated` is `true` when more models match, and `hint` then asks you to pass `query` to filter models by ID. Earlier versions return the full model list without `truncated` or `hint`. |
 | `integrations`             | Array of `{ type, label, icon, credentialTypes, settingsRequired, settingsSchema?, settingsGuidance?, setupGuidance? }`. Telegram and API channel (type `"webhook"`) entries include `settingsSchema` and `settingsGuidance`. Slack entries include `setupGuidance`, which explains the managed setup flow.                                                                                                                                                               |
 | `workflows`                | Array of `{ name, active, triggerType }`, for workflows with a trigger supported for attaching as a `type: "workflow"` tool                                                                                                                                                                                                                                                                                                                                               |
 | `subagents`                | Array of `{ agentId, name }`, for published agents in the project, excluding `excludeAgentId`                                                                                                                                                                                                                                                                                                                                                                             |
@@ -1661,6 +1661,8 @@ Top-level response: `{ ok, kind, data }`.
 
 * Omitting `provider` for `kind=models` returns a summary only; the full model catalog is too large for most MCP clients' token limits.
 * For `kind=models` with a `provider`, n8n returns up to 50 models. If `truncated` is `true`, call again with `query` set to part of the model ID you want. The `truncated` and `hint` fields are available from n8n 2.43.0.
+* The Ollama provider entry, with its `requiresCredential` and `credentialType` fields, is available from n8n 3.7.0. When a provider entry has `requiresCredential: true`, call `list_credentials` with `type` set to the entry's `credentialType` to find a credential. Then pass the credential's ID as `credentialId`, together with `provider`, to list the models.
+* From n8n 3.7.0, `provider: "ollama"` lists the models installed on the Ollama server that the credential connects to. Without `credentialId`, `models` is empty and `verified` is `false`. If n8n can't reach the server, `data.unavailable` is `true` and `models` is empty. Use `unavailable` to tell an unreachable server from a server with no installed models. n8n doesn't fall back to a static model list for Ollama.
 * For `kind=mcpServers`, omit `query` to list up to 20 registry servers; pass `query` to search by name.
 * Attaching a discovered asset (a workflow, sub-agent, or MCP server) still requires adding it to the agent's config with `mutate_agent`.
 * The `setupGuidance` field for Slack entries is available from n8n 2.43.0.
@@ -2427,7 +2429,7 @@ From n8n 2.48.0, the preferences tools no longer depend on the `111_context_pref
 
 In earlier versions, the tools are on by default but stay off on a self-hosted instance with telemetry turned off (`N8N_DIAGNOSTICS_ENABLED=false`), or one that can't reach n8n's feature flag service. To turn them on in those versions, set `N8N_FEATURE_FLAG_OVERRIDES` to `{"111_context_preferences":"variant"}`, preserving any other entries in the JSON object, then restart n8n. The value must be the string `"variant"`, not `true`. With preferences off, n8n doesn't register these tools and doesn't offer their OAuth scopes on the consent screen.
 
-From n8n 2.50.0, instance owners and admins turn preferences on and off for the whole instance with the switch next to the **Preferences** title in **Settings** > **Context** > **Preferences**. When preferences are off, n8n doesn't register `get_user_preferences`, `save_user_preference`, `update_user_preference`, or `undo_user_preference`, and the server instructions don't tell clients to call `get_user_preferences`. n8n keeps the saved preferences. Preferences are also off when both n8n Assistant and instance-level MCP access are off. A new instance on an Enterprise plan starts with preferences off. An Enterprise instance that already has saved preferences keeps preferences on when it upgrades.
+From n8n 2.50.0, instance owners and admins turn preferences on and off for the whole instance with the switch next to the **Preferences** title in **Instance settings** > **Context** > **Preferences**. When preferences are off, n8n doesn't register `get_user_preferences`, `save_user_preference`, `update_user_preference`, or `undo_user_preference`, and the server instructions don't tell clients to call `get_user_preferences`. n8n keeps the saved preferences. Preferences are also off when both n8n Assistant and instance-level MCP access are off. A new instance on an Enterprise plan starts with preferences off. An Enterprise instance that already has saved preferences keeps preferences on when it upgrades.
 
 To control the switch from environment variables on a self-hosted instance, set `N8N_PREFERENCES_MANAGED_BY_ENV` to `true` and `N8N_PREFERENCES_ENABLED` to `true` or `false`. n8n applies the value on every startup and locks the switch in the UI. `N8N_PREFERENCES_ENABLED` defaults to `false`.
 {% endhint %}
@@ -2571,7 +2573,7 @@ Remove a preference that an MCP client saved for the current user. Use it when t
 
 #### Notes
 
-* The tool only removes preferences an MCP client saved for this user, which are still in the `user` scope. It refuses a preference the user wrote in settings, one n8n Assistant saved, and one saved for a project or the whole instance. The user removes those in **Settings** > **Context** > **Preferences**.
+* The tool only removes preferences an MCP client saved for this user, which are still in the `user` scope. It refuses a preference the user wrote in settings, one n8n Assistant saved, and one saved for a project or the whole instance. The user removes those in **Instance settings** > **Context** > **Preferences**.
 
 ***
 
@@ -2793,11 +2795,11 @@ This tool has no parameters.
 | `sources[].health`             | `string`   | One of: `"connected"`, `"credential_issue"`, `"source_unavailable"`, `"delayed"`         |
 | `sources[].lastCheckedAt`      | `string \| null` | Time of the last check of the source. `null` before the first check.                     |
 | `sources[].missingSkills`      | `string[]` | Names of synced skills whose folders the source no longer has                            |
-| `sources[].canReplaceCredential`, `canReview`, `canImport`, `canMove`, `canDelete` | `boolean` | What the current user can do with the source in **Settings** > **Context** > **Skills** |
+| `sources[].canReplaceCredential`, `canReview`, `canImport`, `canMove`, `canDelete` | `boolean` | What the current user can do with the source in **Instance settings** > **Context** > **Skills** |
 
 #### Usage notes
 
-* The tool only reads. To review and accept updates, use **Settings** > **Context** > **Skills**.
+* The tool only reads. To review and accept updates, use **Instance settings** > **Context** > **Skills**.
 
 ***
 
@@ -2836,8 +2838,8 @@ This tool needs the `skill:write` scope.
 #### Usage notes
 
 * `import_skills_from_source` takes a skill only when its `verdict` is `"pass"`, its `reason` is `null`, and `nameTaken` is `false`.
-* A user can import a skill with the verdict `"needs_review"` in **Settings** > **Context** > **Skills**, after they read the warnings. Nobody can import a skill with the verdict `"blocked"`.
-* The tool doesn't read private repositories. Use **Settings** > **Context** > **Skills** for those.
+* A user can import a skill with the verdict `"needs_review"` in **Instance settings** > **Context** > **Skills**, after they read the warnings. Nobody can import a skill with the verdict `"blocked"`.
+* The tool doesn't read private repositories. Use **Instance settings** > **Context** > **Skills** for those.
 
 ***
 
@@ -2869,7 +2871,7 @@ Connect a public GitHub source and import the selected skills as synced skills. 
 If n8n refuses a preview or an import, the result has `ok: false`, a `code`, and an `error` message. Both tools use these codes:
 
 * `stale`: the source changed since the preview. n8n imported nothing. Call `discover_skill_source` again.
-* `duplicate_source`: the repository is already connected in the `instance` scope or in this scope. To import more of its skills, use **Settings** > **Context** > **Skills**.
+* `duplicate_source`: the repository is already connected in the `instance` scope or in this scope. To import more of its skills, use **Instance settings** > **Context** > **Skills**.
 * `rate_limited`: the user made 15 preview and import requests in 5 minutes, or GitHub limits the requests. Wait 5 minutes.
 * `invalid_url`, `unsupported_provider`: the link isn't a GitHub link that n8n accepts.
 * `not_found`: n8n can't read the repository. It's private or doesn't exist.
@@ -2881,7 +2883,7 @@ If n8n refuses a preview or an import, the result has `ok: false`, a `code`, and
 * n8n reads the source again before it imports, and runs the security check again. If one selected skill can't come in, the others still do.
 * n8n has no approval step for this tool. The `skill:write` scope covers it, as for `create_skill`.
 * An imported skill starts with `availableToAssistant` and `availableToMCP` set to `false`, and no agent uses it.
-* The tool doesn't import from private repositories, import a skill that has warnings, or accept updates. It also doesn't import more skills from a source that's already connected. Use **Settings** > **Context** > **Skills** for those.
+* The tool doesn't import from private repositories, import a skill that has warnings, or accept updates. It also doesn't import more skills from a source that's already connected. Use **Instance settings** > **Context** > **Skills** for those.
 
 ***
 

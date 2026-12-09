@@ -212,7 +212,7 @@ To find out what's available in a given version, use whichever of these matches 
 
 ### Version availability in the product
 
-Your instance version appears at the bottom of the **Settings** sidebar. On n8n Cloud, **Updates & maintenance** also shows the version your workspace runs.
+Your instance version appears at the bottom of the **Instance settings** sidebar. On n8n Cloud, **Updates & maintenance** also shows the version your workspace runs.
 
 ![The Settings sidebar with the instance version, n8n 2.45.3, shown as a link at the bottom](.gitbook/assets/n8n-version.png)
 

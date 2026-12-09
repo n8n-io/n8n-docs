@@ -70,12 +70,12 @@ Replace deprecated nodes in your workflows before n8n removes them in a future r
 
 ## Removed nodes <a href="#removed-nodes" id="removed-nodes"></a>
 
-n8n removes nodes when the external service they connect to is no longer available. Workflows that use a removed node will fail.
+When n8n removes a node, it is usually in a major release. Before that, n8n deprecates the node, either because a newer node replaces it or because the external service it connects to shut down. From the version in the table, any workflow that still contains the node fails to run. A published workflow that contains the node doesn't run after you upgrade. Earlier versions of n8n still run the node, unless its external service shut down.
 
 {% hint style="warning" %}
-**Update or remove affected workflows**
+**Replace removed nodes before you upgrade**
 
-If your workflows use any of these nodes, update them to use an alternative or remove them to avoid errors.
+Before you upgrade to a version that removes a node, add a new replacement node to your workflows and remove the old one. You can't edit an existing deprecated node in the editor. For the steps for each node, see [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes#removed-nodes) and [n8n 2.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v20-breaking-changes).
 {% endhint %}
 
 | Node | n8n version |

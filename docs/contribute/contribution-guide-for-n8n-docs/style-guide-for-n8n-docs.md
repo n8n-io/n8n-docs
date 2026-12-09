@@ -305,6 +305,30 @@ Or add a dedicated column if several rows differ:
 | `N8N_LDAP_ENABLED` | Self-hosted Business, Enterprise | Whether LDAP sign-in is enabled. |
 | `N8N_SMTP_HOST` | All editions | SMTP server hostname for outgoing email. |
 
+### Deprecated and removed nodes
+
+n8n deprecates a node when a newer node replaces it or its external service shuts down, and usually removes it in a later major release. The node's status decides what happens to its reference page:
+
+| Node status | Reference page | Sidebar |
+| :--- | :--- | :--- |
+| Deprecated | Keep it. Add a deprecation hint and a primary `deprecated` tag. Refer to [Feature availability hints](#feature-availability-hints). | Keep it. |
+| Removed | Keep it until the next major release. Change the hint to give the removal version. | Hide it with `hidden: true` in the [frontmatter](#frontmatter). |
+| Removed in an earlier major release, or its service shut down (and the node is removed) | Delete it, and ask for a redirect. | Remove it. |
+
+Add the hint under the page title. Give the version, and name the node to use instead:
+
+```
+{% hint style="warning" %}
+**Feature availability**
+
+The Function node is deprecated from n8n 0.198.0. Use the Code node instead.
+{% endhint %}
+```
+
+When n8n removes the node, change the hint to "The Function node is removed from n8n 3.0."
+
+Don't add, move, or remove nodes in the lists on [Deprecated and versioned nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes) by hand. An automation updates them from the n8n codebase.
+
 ### Versioning wording
 
 #### Two version types

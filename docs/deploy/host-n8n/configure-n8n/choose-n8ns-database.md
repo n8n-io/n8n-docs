@@ -106,7 +106,7 @@ You can choose between these configurations:
 
 ### Size PostgreSQL connections
 
-Each n8n process (main instance, worker, or webhook processor) opens its own connection pool. Executions running on a worker share that worker's pool, so the number of connections doesn't grow with worker concurrency. `DB_POSTGRESDB_POOL_SIZE` sets the pool size per process. It defaults to `2`.
+Each n8n process (main instance, worker, or webhook processor) opens its own connection pool. Executions running on a worker share that worker's pool, so the number of connections doesn't grow with worker concurrency. [`DB_POSTGRESDB_POOL_SIZE`](basic-configuration/use-environment-variables/database.md) sets the pool size per process. It defaults to `2`.
 
 To estimate the connections n8n needs, multiply the number of n8n processes by the pool size, then add headroom for migrations, monitoring, and admin connections:
 
@@ -120,7 +120,7 @@ Raising `DB_POSTGRESDB_POOL_SIZE` lets each process run more queries in parallel
 
 If you run [PgBouncer](https://www.pgbouncer.org/) in front of PostgreSQL, point `DB_POSTGRESDB_HOST` and `DB_POSTGRESDB_PORT` at PgBouncer instead of at PostgreSQL.
 
-By default, n8n sends its `search_path` and `statement_timeout` settings with every query, which works with transaction pooling. From n8n 3.5.0, you can set `DB_POSTGRESDB_SESSION_SETTINGS_MODE=per-connection` to send them only once for each new connection, which saves round trips. With transaction pooling, a later query can run on a server connection that never received those settings. Before you turn this on:
+By default, n8n sends its `search_path` and `statement_timeout` settings with every query, so it works with PgBouncer in transaction pooling mode. From n8n 3.5.0, you can set `DB_POSTGRESDB_SESSION_SETTINGS_MODE=per-connection` to send them only once for each new connection, which saves round trips. With transaction pooling, a later query can run on a server connection that never received those settings. Before you turn this on:
 
 1. Set the same values as defaults on the database role n8n uses. If they don't match, n8n logs a warning at startup with the `ALTER ROLE` statements to run.
 1. Restart PgBouncer so it opens new server connections with the role defaults.

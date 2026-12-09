@@ -13,8 +13,6 @@ layout:
 
 Queue mode lets you run n8n at scale: a main instance receives triggers and webhooks, Redis queues the executions, and you scale by adding or removing workers.
 
-You can run n8n in different modes depending on your needs. The queue mode provides the best scalability.
-
 {% hint style="info" %}
 **Binary data storage**
 
@@ -23,17 +21,17 @@ In queue mode, n8n stores binary data in the database by default unless you conf
 
 ## How it works <a href="#how-it-works" id="how-it-works"></a>
 
-When running in queue mode, you have multiple n8n instances set up, with one main instance receiving workflow information (such as triggers) and the worker instances performing the executions. 
+In queue mode, you run several n8n instances: a main instance receives workflow information, such as triggers, and worker instances run the executions.
 
-Each worker is its own Node.js instance, running in `main` mode, but able to handle multiple simultaneous workflow executions due to their high IOPS (input-output operations per second). 
+Each worker is its own Node.js process and can run several workflow executions at the same time.
 
-By using worker instances and running in queue mode, you can scale n8n up (by adding workers) and down (by removing workers) as needed to handle the workload.
+To match your workload, add workers to scale up, or remove workers to scale down.
 
 This is the process flow:
 
 1. The main n8n instance handles timers and webhook calls, generating (but not running) a workflow execution. 
 1. It passes the execution ID to a message broker, [Redis](#start-redis), which maintains the queue of pending executions and allows the next available worker to pick them up.
-1. A worker in the pool picks up message from Redis.
+1. A worker in the pool picks up the message from Redis.
 1. The worker uses the execution ID to get workflow information from the database.
 1. After completing the workflow execution, the worker:
 	- Writes the results to the database.
@@ -71,7 +69,7 @@ export N8N_ENCRYPTION_KEY=<main_instance_encryption_key>
 **Database considerations**
 Refer to [Supported PostgreSQL versions](../choose-n8ns-database.md#supported-postgresql-versions) for n8n's supported PostgreSQL versions.
 
-Running n8n with execution mode set to `queue` with an SQLite database isn't recommended. 
+n8n doesn't support SQLite in queue mode. Use PostgreSQL.
 {% endhint %}
 
 Set the environment variable `EXECUTIONS_MODE` to `queue` on the main instance and any workers using the following command.
@@ -87,18 +85,16 @@ Alternatively, you can set `executions.mode` to `queue` in the [configuration fi
 {% hint style="info" %}
 **Running Redis on a separate machine**
 
-You can run Redis on a separate machine, just make sure that it's accessible by the n8n instance.
+You can run Redis on a separate machine, as long as every n8n instance can reach it.
 {% endhint %}
 
-To run Redis in a Docker container, follow the instructions below:
-
-Run the following command to start a Redis instance:
+To run Redis in a Docker container, run:
 
 ```
 docker run --name some-redis -p 6379:6379  -d redis
 ```
 
-By default, Redis runs on `localhost` on port `6379` with no password. Based on your Redis configuration, set the following configurations for the main n8n process. These will allow n8n to interact with Redis.
+By default, Redis runs on `localhost` on port `6379` with no password. Set the following to match your Redis configuration, so n8n can connect to Redis:
 
 | Using configuration file | Using environment variables | Description |
 | ------ | ------ | ----- |
@@ -109,27 +105,27 @@ You can also set the following optional configurations:
 
 | Using configuration file | Using environment variables | Description |
 | ------ | ------ | ----- |
-| `queue.bull.redis.username:USERNAME` | `QUEUE_BULL_REDIS_USERNAME` | By default, Redis doesn't require a username. If you're using a specific user, configure it variable. |
-| `queue.bull.redis.password:PASSWORD` | `QUEUE_BULL_REDIS_PASSWORD` | By default, Redis doesn't require a password. If you're using a password, configure it variable. |
+| `queue.bull.redis.username:USERNAME` | `QUEUE_BULL_REDIS_USERNAME` | By default, Redis doesn't require a username. If you use a specific user, set this variable. |
+| `queue.bull.redis.password:PASSWORD` | `QUEUE_BULL_REDIS_PASSWORD` | By default, Redis doesn't require a password. If you use a password, set this variable. |
 | `queue.bull.redis.db:0` | `QUEUE_BULL_REDIS_DB` | The default value is `0`. If you change this value, update the configuration. |
 | `queue.bull.redis.timeoutThreshold:10000ms` | `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD` | Tells n8n how long it should wait if Redis is unavailable before exiting. The default value is `10000` (ms). |
 | `queue.bull.gracefulShutdownTimeout:30` | `N8N_GRACEFUL_SHUTDOWN_TIMEOUT` | A graceful shutdown timeout for workers to finish executing jobs before terminating the process. The default value is `30` seconds. |
 
 
-Now you can start your n8n instance and it will connect to your Redis instance.
+When you start n8n, it connects to your Redis instance.
 
-### Redis Cluster, Sentinel, and failover
+#### Redis Cluster, Sentinel, and failover
 
 - **Redis Cluster:** set `QUEUE_BULL_REDIS_CLUSTER_NODES` to a comma-separated list of cluster nodes, such as `redis-node-1:6379,redis-node-2:6379,redis-node-3:6379`. n8n then creates a Redis Cluster client and ignores `QUEUE_BULL_REDIS_HOST` and `QUEUE_BULL_REDIS_PORT`. n8n keeps all queue keys in one hash slot, so adding shards doesn't spread the queue across nodes.
 - **Redis Sentinel:** n8n doesn't support Redis Sentinel. Because `QUEUE_BULL_REDIS_CLUSTER_NODES` creates a Redis Cluster client, pointing it at Sentinel addresses doesn't work.
 - **Failover:** if a failover leaves n8n connected to a former primary that's now read-only, n8n reconnects when it gets a `READONLY` error. `QUEUE_BULL_REDIS_RECONNECT_ON_FAILOVER` controls this, and it's on by default.
-- **Redis outages:** if Redis stays unreachable for longer than `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD` (10 seconds by default), the n8n process exits, so your process manager or orchestrator needs to restart it. For measured values on AWS, refer to [Avoid restarts during a failover](../../install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability.md#avoid-restarts-during-a-failover).
+- **Redis outages:** when the n8n process exits after `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD`, your process manager or orchestrator needs to restart it. For measured values on AWS, refer to [Avoid restarts during a failover](../../install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability.md#avoid-restarts-during-a-failover).
 
 Refer to [Queue mode environment variables](../basic-configuration/use-environment-variables/queue-mode.md) for all Redis settings, including TLS.
 
 ### Start workers <a href="#start-workers" id="start-workers"></a>
 
-You will need to start worker processes to allow n8n to execute workflows. If you want to host workers on a separate machine, install n8n on the machine and make sure that it's connected to your Redis instance and the n8n database.
+Start worker processes so n8n can run workflow executions. To host workers on a separate machine, install n8n on that machine.
 
 Start worker processes by running the following command from the root directory:
 
@@ -143,7 +139,7 @@ If you're using Docker, use the following command:
 docker run --name n8n-queue -p 5679:5678 n8nio/n8n worker
 ```
 
-You can set up multiple worker processes. Make sure that all the worker processes have access to Redis and the n8n database.
+You can run several worker processes. Every worker process needs access to Redis and the n8n database.
 
 #### Worker server <a href="#worker-server" id="worker-server"></a>
 
@@ -176,9 +172,7 @@ You can view running workers and their performance metrics in n8n by selecting *
 
 ## Running n8n with queues <a href="#running-n8n-with-queues" id="running-n8n-with-queues"></a>
 
-When running n8n with queues, all the production workflow executions get processed by worker processes. For webhooks, this means the HTTP request is received by the main/webhook process, but the actual workflow execution is passed to a worker, which can add some overhead and latency.
-
-Redis acts as the message broker, and the database persists data, so access to both is required. Running a distributed system with this setup over SQLite isn't supported.
+In queue mode, worker processes run all production workflow executions. For webhooks, the main or webhook process receives the HTTP request, then passes the execution to a worker, which can add some overhead and latency.
 
 {% hint style="info" %}
 **Migrate data**
@@ -191,16 +185,14 @@ If you want to migrate data from one database to another, you can use the Export
 {% hint style="info" %}
 **Keep in mind**
 
-Webhook processes rely on Redis and need the `EXECUTIONS_MODE` environment variable set too. Follow the [configure the workers](#configuring-workers) section above to setup webhook processor nodes.
+Webhook processes rely on Redis and need the `EXECUTIONS_MODE` environment variable set too. Follow the [configure the workers](#configuring-workers) section to set up webhook processor nodes.
 {% endhint %}
 
-Webhook processors are another layer of scaling in n8n. Configuring the webhook processor is optional, and allows you to scale the incoming webhook requests.
+Webhook processors are an optional layer of scaling that lets n8n handle many incoming webhook requests in parallel. To handle more requests, add more webhook processes and workers. Each webhook process listens on the same port as n8n (default: `5678`). Run them in containers or on separate machines, behind a load balancer. Refer to [Configure load balancer](#configure-load-balancer).
 
-This method allows n8n to process a huge number of parallel requests. All you have to do is add more webhook processes and workers accordingly. The webhook process will listen to requests on the same port (default: `5678`). Run these processes in containers or separate machines, and have a load balancing system to route requests accordingly.
+n8n doesn't recommend adding the main process to the load balancer's webhook pool. Under heavy webhook load, the main process slows down, and so does the editor UI.
 
-n8n doesn't recommend adding the main process to the load balancer pool. If you add the main process to the pool, it will receive requests and possibly a heavy load. This will result in degraded performance for editing, viewing, and interacting with the n8n UI.
-
-You can start the webhook processor by executing the following command from the root directory:
+To start a webhook processor, run the following command from the root directory:
 
 ```
 ./packages/cli/bin/n8n webhook
@@ -226,20 +218,20 @@ You can also set this value in the configuration file.
 
 ### Configure load balancer <a href="#configure-load-balancer" id="configure-load-balancer"></a>
 
-When using multiple webhook processes you will need a load balancer to route requests. If you are using the same domain name for your n8n instance and the webhooks, you can set up your load balancer to route requests as follows:
+If you use the same domain name for your n8n instance and the webhooks, set up your load balancer to route requests as follows:
 
 - Redirect webhook triggers to the webhook servers pool. Paths to consider:
   - `/webhook/*`: Webhook trigger node endpoints
   - `/webhook-waiting/*`: Human-in-the-loop webhook endpoints used by nodes that perform "send and wait" operations (for example, the Slack node).
-- All other paths (the n8n internal API, the static files for the editor, etc.) should get routed to the main process
+- Route all other paths, such as the n8n internal API and the static files for the editor, to the main process.
 
-**Note:** The default URL for manual workflow executions is `/webhook-test/*`. Make sure that these URLs route to your main process.
+**Note:** The default URL for manual workflow executions is `/webhook-test/*`. Route these URLs to your main process.
 
 You can change this path in the configuration file `endpoints.webhook` or using the `N8N_ENDPOINT_WEBHOOK` environment variable. If you change these, update your load balancer accordingly.
 
 ### Disable webhook processing in the main process (optional) <a href="#disable-webhook-processing-in-the-main-process-optional" id="disable-webhook-processing-in-the-main-process-optional"></a>
 
-You have webhook processors to execute the workflows. You can disable the webhook processing in the main process. This will make sure to execute all webhook executions in the webhook processors. In the configuration file set `endpoints.disableProductionWebhooksOnMainProcess` to `true` so that n8n doesn't process webhook requests on the main process.
+If you run webhook processors, you can turn off webhook processing in the main process, so the webhook processors handle all production webhook requests. In the configuration file set `endpoints.disableProductionWebhooksOnMainProcess` to `true` so that n8n doesn't process webhook requests on the main process.
 
 Alternatively, you can use the following command:
 
@@ -291,15 +283,13 @@ Only main and webhook instances running n8n 2.34.0 or later fully handle an offl
 
 ## Configure worker concurrency <a href="#configure-worker-concurrency" id="configure-worker-concurrency"></a>
 
-You can define the number of jobs a worker can run in parallel by using the `concurrency` flag. It defaults to `10`. To change it:
+The `concurrency` flag sets how many jobs a worker runs in parallel. It defaults to `10`. To change it:
 
 ```bash
 n8n worker --concurrency=5
 ```
 
-## Concurrency and scaling recommendations <a href="#concurrency-and-scaling-recommendations" id="concurrency-and-scaling-recommendations"></a>
-
-n8n recommends setting concurrency to 5 or higher for your worker instances. Setting low concurrency values with a large numbers of workers can exhaust your database's connection pool, leading to processing delays and failures.
+n8n recommends setting concurrency to 5 or higher. Each worker opens its own database connection pool, so many workers with low concurrency can exhaust your database's connections, leading to processing delays and failures. Refer to [Size PostgreSQL connections](../choose-n8ns-database.md#size-postgresql-connections).
 
 ## Multi-main setup <a href="#multi-main-setup" id="multi-main-setup"></a>
 
@@ -336,7 +326,8 @@ To deploy n8n in multi-main setup, ensure:
 - All `main` processes are running in queue mode and are connected to Postgres and Redis.
 - All `main` and `worker` processes are running the same version of n8n.
 - All `main` processes have set the environment variable `N8N_MULTI_MAIN_SETUP_ENABLED` to `true`.
-- All `main` processes are running behind a load balancer with session persistence (sticky sessions) enabled. Configure the load balancer to send traffic only to instances whose `/healthz/readiness` endpoint returns `200`. Refer to [Monitor n8n](../../keep-n8n-running/monitor-n8n.md) for what the readiness check covers.
+- All `main` processes are running behind a load balancer with session persistence (sticky sessions) enabled.
+- The load balancer only sends traffic to `main` processes whose [`/healthz/readiness`](../../keep-n8n-running/monitor-n8n.md) endpoint returns `200`.
 
 If two or more n8n deployments share one Redis, set a different [`N8N_REDIS_KEY_PREFIX`](../basic-configuration/use-environment-variables/queue-mode.md) value for each deployment. Use the same value on every `main` and `worker` process of a deployment. This keeps leader election and messages between instances inside one deployment. Before n8n 2.3.0, the prefix doesn't apply to pub/sub channels, so use a separate Redis for each deployment.
 
@@ -348,8 +339,6 @@ If needed, you can adjust the leader key options:
 | `multiMainSetup.interval:3` | `N8N_MULTI_MAIN_SETUP_CHECK_INTERVAL=3` | Interval (in seconds) for leader check in multi-main setup. |
 
 For a reference multi-main deployment on AWS, including worker autoscaling and Redis high availability, see [Scale and run at high availability on AWS](../../install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability.md).
-
-
 
 ## Related resources
 

@@ -313,7 +313,7 @@ A node's status decides what happens to its reference page. n8n deprecates a nod
 | :--- | :--- | :--- |
 | Deprecated | Keep it. Add a deprecation hint and the `deprecated` tag. | Keep it. |
 | Removed | Keep it. Change the hint to give the removal version. | Hide it. |
-| Removed in an earlier major release, or its service shut down | Delete it, and ask for a redirect. | Remove it. |
+| Removed in an earlier major release, or its service shut down (and the node is removed) | Delete it, and ask for a redirect. | Remove it. |
 
 An automation updates the node lists on [Deprecated and versioned nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes) from the n8n codebase. Don't add, move, or remove nodes in those lists by hand. You can edit the page's explanatory text.
 

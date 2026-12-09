@@ -36,6 +36,29 @@ To encode messages with an authenticated Confluent Schema Registry (for example,
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/6vuTxJwns2nA8U7V56ij/" %}
 
+## Node versions
+
+This page describes **node version 2**, the default for new Kafka nodes. A workflow keeps the node version it was built with until you change it. You can find a node's version at the bottom of its **Settings** tab.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [Node version 2](#node-version-2) | Default | n8n 2.35.0 | Breaking, Behavior changed | Changes **Compression** to a dropdown and makes **Acks** wait for all replicas. |
+| Node version 1 | Supported | n8n 0.91.0 | Not documented yet | Not documented yet |
+
+Status values:
+
+* **Default**: new nodes get this version. Use it unless you have a reason not to.
+* **Supported**: existing workflows run. n8n has no control to change the node version of an existing node. To use a newer node version, add a new node and set it up again.
+* **Deprecated**: existing workflows run, but you can't add or edit a node on this version while your instance blocks deprecated nodes. Refer to [Deprecated and versioned nodes](../deprecated-nodes.md).
+* **Removed**: the node version no longer exists in current n8n releases.
+
+### Choose a node version
+
+* **New workflows**: use node version 2 (the default).
+* **Existing workflows on node version 1**: keep running your workflow on node version 1 if it works as expected. To move to node version 2, add a new **Kafka** node and set it up again.
+* **Existing workflows that need new compression codecs or all-replica acknowledgments**: add a new **Kafka** node and set it up again, then set **Compression** (**GZIP**, **LZ4**, **Snappy**, **Zstd**, or **None**) or turn on **Acks**. Use **GZIP** or **None** while node version 1 of the **Kafka Trigger** consumes the topic.
+* **Self-hosted instance on an older n8n release**: you can only use node versions available in your release. Compare your n8n version with the **Available from** column.
+
 ## Operations <a href="#operations" id="operations"></a>
 
 - Send message
@@ -79,3 +102,18 @@ To consume messages with version 2, including how to choose the consumer group I
 
 
 [Browse Kafka node documentation integration templates](https://n8n.io/integrations/kafka) or [search all templates](https://n8n.io/workflows/)
+
+## Version history
+
+Newest node version first. Each entry lists only what changed from the previous node version.
+
+### Node version 2
+
+Available from n8n 2.35.0. Default for new nodes from n8n 2.45.0.
+
+* **Breaking**: **Compression** changes from a GZIP on/off toggle to a dropdown with **GZIP**, **LZ4**, **Snappy**, **Zstd**, and **None** (default). Saved **Compression** settings from node version 1 don't carry over, so set **Compression** again on node version 2. Node version 1 of the **Kafka Trigger** can't read **Snappy**, **LZ4**, or **Zstd**, so use **GZIP** or **None** while node version 1 of the **Kafka Trigger** consumes the topic.
+* **Behavior changed**: With **Acks** turned on, the node waits for acknowledgment from all in-sync replicas instead of only the topic leader. With **Acks** turned off (the default), neither node version waits.
+
+**Upgrade from node version 1**: Re-select **Compression** if your node version 1 setup used **GZIP** compression, because the toggle setting doesn't carry over to the dropdown. Keep **Compression** set to **GZIP** or **None** if node version 1 of the **Kafka Trigger** consumes the topic. If you use **Acks**, verify your Kafka topic's in-sync replica configuration, because node version 2 waits for all in-sync replicas rather than only the topic leader.
+
+Earlier node versions aren't documented yet.

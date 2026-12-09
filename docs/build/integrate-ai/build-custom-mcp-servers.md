@@ -57,9 +57,9 @@ n8n has three ways to offer tools over MCP:
 
 | Option | Use it when |
 | ------ | ----------- |
-| Custom MCP server | You want a named server with selected tools for the members of a project. Each project can have many servers. |
+| Custom MCP server | You need control and visibility over what a server does. You choose each tool and who can connect, you can block a person, and the log shows each tool call with the person, the client, and the result. Each project can have many servers. |
 | [Instance-level n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) | You want an AI client to build, change, and run workflows on the whole instance. |
-| [MCP Server Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcptrigger) node | You want one workflow to act as an MCP server, and you build the tools inside that workflow. |
+| [MCP Server Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcptrigger) node | You already have an MCP server that one workflow builds. For a new server, use a custom MCP server. Custom MCP servers will replace the MCP Server Trigger node. |
 
 ## What a custom MCP server contains
 

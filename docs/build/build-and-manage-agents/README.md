@@ -50,7 +50,7 @@ Agents are in Preview. They can make mistakes, and their behavior may change whi
 
 Agents are on by default on all plans, including Enterprise. Instance owners and admins can change this setting for the whole instance:
 
-1. Open **Settings > Agents**.
+1. Open **Instance settings > Agents**.
 2. Turn **Enable Agents** on or off.
 
 n8n saves your choice across restarts and license changes. The setting is separate from the n8n Assistant setting.
@@ -72,7 +72,7 @@ Agents and n8n Assistant share the same sandbox connection. Changes apply to bot
 
 On self-hosted instances, an instance owner or admin can configure the connection:
 
-1. Open **Settings > Agents**.
+1. Open **Instance settings > Agents**.
 2. Under **Shared sandbox**, select **Add sandbox**. To edit an existing connection, select the **Code sandbox** row.
 3. Choose a sandbox provider and enter its connection details.
 4. Select **Save**. n8n checks the connection before saving it.
@@ -222,10 +222,13 @@ If **Preview** is disabled, the draft has configuration errors. n8n lists the it
 Publish an agent to make it available to users, channels, and schedules. Only the published version runs in production, so you can keep editing the draft without changing what people see or what your schedules use.
 
 1. Open the agent in the Agent Builder.
-2. Check for errors. If **Publish** is disabled, n8n lists the configuration items you need to resolve.
-3. Select **Publish**.
+2. If the agent uses workflows as tools, publish those workflows first. n8n won't publish the agent until you publish every workflow it uses as a tool, and names the workflows you still need to publish.
+3. Check for errors. If **Publish** is disabled, n8n lists the configuration items you need to resolve.
+4. Select **Publish**.
 
 Publishing takes a snapshot of the current draft and marks it as the active version.
+
+You can publish an agent from a team project or from your personal project. In a team project, project admins and editors can publish. In your personal project, you can publish while the **Publishing workflows** personal space policy is on, which is the default. This policy covers agents as well as workflows. Refer to [Manage security policies](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/manage-security-policies#publishing-workflows).
 
 #### Update a published agent
 
@@ -267,8 +270,30 @@ Available channels:
 * **Telegram**
 * **Linear**
 * **Microsoft Teams**: see [Connect an agent to Microsoft Teams](microsoft-teams/README.md)
+* **WhatsApp**: see [Connect an agent to WhatsApp](whatsapp/README.md)
 
 Open the **Channels** section on the agent and follow the setup for the channel you want. Each channel has its own connection and permission model.
+
+### Share an agent with other users
+
+You can let someone use your agent, edit it with you, or import their own copy. The steps depend on where you built the agent. Some of these steps need direct workflow sharing or team projects, which aren't available on every plan. Refer to [Organize work in projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects) for team project availability.
+
+| You built the agent in | To let someone use it | To edit it together | To give someone a copy on another instance |
+| --- | --- | --- | --- |
+| An **AI Agent** node in a workflow | Publish the workflow with a Chat Trigger in **Hosted Chat** mode and send them the chat URL. To require sign-in, choose **n8n User Auth**. | [Share the workflow](../manage-workflows/share-with-others.md), or add them as an editor to the team project that contains it. | [Export the workflow as JSON](../manage-workflows/export-and-import.md) and have them import it. |
+| The standalone **Agents** tab | Publish the agent to a channel, such as Slack or n8n Chat. n8n Chat makes the agent available to everyone in the project. | Give them an editing role in the team project that owns the agent. | Export the agent as JSON and have them import it. |
+
+When you export an agent or workflow, stored credential secrets don't transfer. The person who imports it needs to reconnect credentials on their instance.
+
+#### What you can't do with a standalone agent
+
+Standalone agents don't share the way workflows do. Compared with workflow sharing:
+
+* **You can't add individual users to an agent.** For a workflow in your **Personal** space, you select **Share** and pick users. For an agent, access comes from the project that owns it, so you give people a role in that team project.
+* **You can't move an agent from your personal project to a team project.** **Duplicate** copies the agent into the same project, and moving an agent only changes its folder, so neither reaches a team project. To get the agent into a team project, export it as JSON, create a new agent in the team project, and select **Import JSON** on it.
+* **You can't give people a chat URL for the agent.** Hosted Chat URLs come from the Chat Trigger in a workflow. People reach a standalone agent through n8n Chat, through the other channels you connect to it, or through the chat in the Agent Builder if they have access to the project.
+* **You can't share an agent with read-only or run-only access directly.** Workflow sharing gives editors view, run, and update permissions. For an agent, access comes from the project role. Give someone the Viewer role for read-only access: they can view the agent and chat with it, but can't change it. Give someone the Chat user role for run-only access: they can chat with the agent in n8n Chat but can't view its configuration. To let people edit the agent, give them an editing role in the project.
+* **You can't move credentials with the agent.** Export and import carry the agent's configuration but not credential secrets.
 
 ### Manage agents through MCP
 
@@ -277,7 +302,7 @@ You can also build and manage agents from an MCP client, such as Claude Desktop 
 {% hint style="info" %}
 **Reconnect existing MCP clients**
 
-If you connected an MCP client to your n8n instance before agents were available, you'll need to reconnect the client to access the agent management tools. Go to **Settings > Instance-level MCP** and reconnect your client to get the new permissions for managing agents through MCP.
+If you connected an MCP client to your n8n instance before agents were available, you'll need to reconnect the client to access the agent management tools. Go to **Instance settings > Instance-level MCP** and reconnect your client to get the new permissions for managing agents through MCP.
 {% endhint %}
 
 ### Run agents on a schedule
@@ -317,7 +342,7 @@ To let an agent hand work to another agent, connect **Message an Agent Tool** to
 
 There are two ways to set up agents on self-hosted n8n:
 
-* **Build manually**: Agents are on by default. You pick the model, write the instructions, and attach tools and skills yourself. An instance owner or admin can turn agents on or off in **Settings > Agents**.
+* **Build manually**: Agents are on by default. You pick the model, write the instructions, and attach tools and skills yourself. An instance owner or admin can turn agents on or off in **Instance settings > Agents**.
 * **Full experience**: also set up [n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) (`instance-ai`) for AI-assisted building, where you describe an agent and n8n scaffolds it. The knowledge base needs a configured sandbox, and connecting channels needs a public `WEBHOOK_URL`.
 
 {% hint style="info" %}

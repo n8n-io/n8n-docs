@@ -65,8 +65,8 @@ The Community edition includes almost the complete feature set of n8n. It doesn'
 * [External storage for binary data](configure-n8n/scaling/use-external-storage.md)
 * [Log streaming](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/observe-and-log/stream-logs-to-external-systems) ([Logging](keep-n8n-running/set-up-logging.md) _is_ included)
 * [Multi-main mode](configure-n8n/scaling/enable-queue-mode.md#multi-main-setup) ([Queue mode](configure-n8n/scaling/enable-queue-mode.md) _is_ included)
-* [Projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/organize-work-in-projects)
-* SSO ([SAML](configure-n8n/security/configure-sso.md), [LDAP](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/verify-user-identity/connect-ldap))
+* [Team projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects)
+* SSO ([SAML](configure-n8n/security/configure-sso.md), [OIDC](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/verify-user-identity/use-oidc), [LDAP](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/verify-user-identity/connect-ldap))
 * Sharing ([workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/share-with-others), [credentials](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/share-credentials-securely)) (Only the instance owner and the user who creates them can access workflows and credentials)
 * [Version control using Git](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/use-source-control-and-environments)
 
@@ -84,12 +84,12 @@ To register a new Community edition instance, select the option during your init
 
 To register an existing Community edition instance:
 
-1. Select the **three dots icon** <img src="../.gitbook/assets/three-dots-horizontal (1).png" alt="three dots icon" data-size="line"> in the lower-left corner.
-2. Select **Settings** and then **Plan & usage**.
+1. Select **Instance settings** at the bottom of the left menu.
+2. Select **Plan & usage**.
 3. Select **Unlock** to enter your email and then select **Send me a free license key**.
 4. Check your email for the account you entered.
 
-Once you have a license key, activate it by selecting the button in the license email, or by going to **Options > Settings > Plan & usage** and selecting **Enter activation key**.
+Once you have a license key, activate it by selecting the button in the license email, or by going to **Instance settings** > **Plan & usage** and selecting **Enter activation key**.
 
 ## Business and Enterprise plans <a href="#business-and-enterprise-editions" id="business-and-enterprise-editions"></a>
 

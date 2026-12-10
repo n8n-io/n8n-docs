@@ -14,9 +14,29 @@ layout:
 
 # Tutorial: Create environments with source control <a href="#tutorial-create-environments-with-source-control" id="tutorial-create-environments-with-source-control"></a>
 
-{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/2T2SmMUgiLyck7FDDwRD/" %}
-
 This tutorial walks through the process of setting up environments end-to-end. You'll create two environments: development and production. It uses GitHub as the Git provider. The process is similar for other providers. 
+
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+
+- You must be an n8n instance owner or instance admin to enable and configure source control.
+- Instance owners and instance admins can push changes to and pull changes from the connected repository.
+- Project admins can push changes to the connected repository. They can't pull changes from the repository.
+{% endhint %}
+
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
+
 
 n8n has built its environments feature on top of Git, a version control software. You link an n8n instance to a Git branch, and use a push-pull pattern to move work between environments. You should have some understanding of environments and Git. If you need more information on these topics, refer to:
 
@@ -78,14 +98,14 @@ Set up SSH access by creating a deploy key for the repository using the SSH key 
 
 {% tabs %}
 {% tab title="Multi-branch" %}
-1. In **Settings** > **Environments** in n8n, select **Connect**. n8n connects to your Git repository.
+1. In **Instance settings** > **Environments** in n8n, select **Connect**. n8n connects to your Git repository.
 1. Under **Instance settings**, choose which branch you want to use for the current n8n instance. Connect the production branch to the production instance, and the development branch to the development instance.
 1. Production instance only: select **Protected instance** to prevent users editing workflows in this instance.
 1. Select **Save settings**.
 {% endtab %}
 
 {% tab title="Single-branch" %}
-1. In **Settings** > **Environments** in n8n, select **Connect**. 
+1. In **Instance settings** > **Environments** in n8n, select **Connect**. 
   1. Under **Instance settings**, select the main branch.
 1. Production instance only: select **Protected instance** to prevent users editing workflows in this instance.
 1. Select **Save settings**.

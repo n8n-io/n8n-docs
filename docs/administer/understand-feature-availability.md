@@ -54,7 +54,7 @@ Plan or edition is your [commercial tier](https://n8n.io/pricing/):
 - For n8n Cloud: **Starter**, **Pro**, or **Enterprise**.
 - For self-hosted: **Community**, **Registered Community**, **Business**, or **Enterprise**.
 
-For example, [log streaming](observe-and-log/stream-logs-to-external-systems.md) is only available on Enterprise. The number of [shared projects](manage-users-and-access/set-permissions-and-roles-rbac/organize-work-in-projects.md) you can have differs according to your plan.
+For example, [log streaming](observe-and-log/stream-logs-to-external-systems.md) is only available on Enterprise. The number of [team projects](manage-users-and-access/organize-work-in-projects/README.md) you can have differs according to your plan.
 
 ### Plan limits in the docs
 
@@ -75,7 +75,7 @@ For the full breakdown of what each self-hosted edition includes, see [Compare p
 
 A feature that needs a higher plan or edition still shows up in the n8n interface, but is blocked, with a note about the required plan to access it.
 
-![The Environments settings page on an instance without Enterprise, showing a message saying it is available on the Enterprise plan](.gitbook/assets/n8n-enterprise-only.png)
+![Environments settings page on an instance without Enterprise, with a message that it's available on the Enterprise plan](.gitbook/assets/n8n-enterprise-only.png)
 
 ## Feature maturity: Preview, GA, deprecated, and removed
 
@@ -212,7 +212,7 @@ To find out what's available in a given version, use whichever of these matches 
 
 ### Version availability in the product
 
-Your instance version appears at the bottom of the **Settings** sidebar. On n8n Cloud, **Updates & maintenance** also shows the version your workspace runs.
+Your instance version appears at the bottom of the **Instance settings** sidebar. On n8n Cloud, **Updates & maintenance** also shows the version your workspace runs.
 
 ![The Settings sidebar with the instance version, n8n 2.45.3, shown as a link at the bottom](.gitbook/assets/n8n-version.png)
 
@@ -224,7 +224,7 @@ Publishing in the changelog or release notes doesn't guarantee a feature has rea
 
 * **Role or permissions**: even when your plan, platform, and version all include a feature, your instance owner or admin decides whether your role can see or use it.
 
-This is a limit your own admin sets, not n8n. See [Understand instance roles](manage-users-and-access/understand-instance-roles.md) and [Set permissions and roles (RBAC)](manage-users-and-access/set-permissions-and-roles-rbac/README.md) for how roles and permissions work.
+This is a limit your own admin sets, not n8n. See [Understand instance roles](manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles.md) and [Set permissions and roles (RBAC)](manage-users-and-access/set-permissions-and-roles-rbac/README.md) for how roles and permissions work.
 
 ## Related resources
 

@@ -11,9 +11,20 @@ layout:
 Promote sends workflows and their dependencies from your instance to the environment you promote to. You can promote selected workflows from one project, or every project on the instance.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 Before you start, add the environment this instance promotes changes to. See [Plan your environments](plan-your-environments.md).
@@ -42,7 +53,7 @@ Promoting a workflow marked **Deleted** removes it from the branch, and applying
 
 An instance promote sends every team project and overwrites the project content on the branch to match the instance. Personal projects aren't included.
 
-1. Go to **Settings** > **Environments**.
+1. Go to **Instance settings** > **Environments**.
 2. On the environment under **Promote changes to**, select **Promote**.
 3. Optional: enter a **Commit message**. If you leave it empty, n8n generates one.
 4. Select **Promote**.

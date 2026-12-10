@@ -11,9 +11,20 @@ layout:
 Applying changes brings your work from an environment into your instance. A project apply brings selected changes into one team project. An instance apply makes the whole instance match the environment.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 Before you start, add the environment this instance applies changes from. See [Plan your environments](plan-your-environments.md).
@@ -22,7 +33,7 @@ Before you start, add the environment this instance applies changes from. See [P
 
 A project apply needs the project on the instance. If the environment's branch holds team projects that aren't on this instance yet, add them first:
 
-1. Go to **Settings** > **Environments**.
+1. Go to **Instance settings** > **Environments**.
 2. On the environment under **Apply changes from**, select **Add N missing projects**, next to **Apply**.
 3. Select the projects to add. Optional: under **Assign a project admin**, select a user for each project.
 4. Confirm **Add N missing projects**.
@@ -68,7 +79,7 @@ An instance apply overwrites every project to match the environment's branch. It
 
 Use an instance apply to bring an instance fully in line with its environment, for example to seed a new production instance. For day-to-day changes, n8n recommends a project apply, which gives you finer control.
 
-1. Go to **Settings** > **Environments**.
+1. Go to **Instance settings** > **Environments**.
 2. On the environment under **Apply changes from**, select **Apply**.
 3. Read the warning and select **Apply**.
 4. If n8n finds blockers or destructive changes, it opens a dialog. Resolve the blockers, review the changes, and confirm. To delete projects that aren't on the branch, confirm **Delete N projects and apply**.

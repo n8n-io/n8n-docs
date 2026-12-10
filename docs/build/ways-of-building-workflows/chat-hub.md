@@ -85,7 +85,7 @@ Admins can control which models and providers users can access in Chat Hub. This
 * Setting default credentials for each provider
 * Restricting users from adding their own credentials (through n8n's permission system)
 
-To manage these settings, go to **Settings > Chat** and edit the providers.
+To manage these settings, go to **Instance settings > Chat** and edit the providers.
 
 ## Considerations and limitations <a href="#considerations-and-limitations" id="considerations-and-limitations"></a>
 

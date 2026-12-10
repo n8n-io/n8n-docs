@@ -31,14 +31,14 @@ LDAP allows users to sign in to n8n with their organization credentials, instead
 ## Enable LDAP <a href="#enable-ldap" id="enable-ldap"></a>
 
 1. Log in to n8n as the instance owner.
-2. Select **Settings** <img src="../../.gitbook/assets/settings.png" alt="Settings icon" data-size="line"> > **Authentication** > **LDAP**.
+2. Select **Instance settings** > **Authentication** > **LDAP**.
 3. Toggle on **Enable LDAP Login**.
 4. Complete the fields with details from your LDAP server. Refer to [Connection settings](#connection-settings).
 5. Select **Test connection** to check your connection setup, or **Save connection** to create the connection.
 
 After enabling LDAP, anyone on your LDAP server can sign in to the n8n instance, unless you exclude them using the **User Filter** setting.
 
-You can still create non-LDAP users (email users) on the **Settings** > **Users** page.
+You can still create non-LDAP users (email users) on the **Instance settings** > **Users** page.
 
 ## Connection settings
 
@@ -93,7 +93,7 @@ If you remove a user from your LDAP server, they lose n8n access on the next syn
 To turn LDAP off:
 
 1. Log in to n8n as the instance owner.
-2. Select **Settings** <img src="../../.gitbook/assets/settings.png" alt="Settings icon" data-size="line"> > **Authentication** > **LDAP**.
+2. Select **Instance settings** > **Authentication** > **LDAP**.
 3. Toggle off **Enable LDAP Login**.
 
 If you turn LDAP off, n8n converts existing LDAP users to email users on their next login. The users must reset their password.
@@ -104,3 +104,4 @@ If you turn LDAP off, n8n converts existing LDAP users to email users on their n
 * [Require two-factor auth](require-two-factor-auth.md)
 * [Use SAML](use-saml/README.md)
 * [Use OIDC](use-oidc/README.md)
+* [Provision users with SCIM](provision-users-with-scim.md)

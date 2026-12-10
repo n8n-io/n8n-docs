@@ -11,9 +11,20 @@ layout:
 A promotion review lets someone approve promoted changes on the source instance before they reach the branch of the environment. Instances that apply from that environment get the changes only after approval.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 ## How promotion reviews work
@@ -66,6 +77,22 @@ Because the same GitLab user opens and approves the merge request, GitLab approv
 | **Changes requested** | A reviewer asked for changes on GitLab. |
 | **Merged** | The changes are on the environment's branch. |
 | **Closed** | Someone closed the review without merging it. |
+
+## Approve changes without promotion reviews
+
+If promotion reviews aren't available for your setup, for example because you don't use GitLab, you can build an approval step as an n8n workflow. Use it for production changes in shared or high-impact projects.
+
+A typical approval workflow:
+
+1. Receives a change request from a developer through a webhook or an API call.
+2. Notifies a reviewer, for example in Slack or by email.
+3. Waits for the reviewer to approve, for example through an n8n form or an external system.
+4. Deploys the approved change to the target instance.
+5. Logs the result for your audit trail.
+
+{% hint style="warning" %}
+Secure the approval workflow itself. Require authentication on the webhook or API call that starts it. If step 3 uses a form or callback, authenticate that endpoint and verify that the submitter is an authorized reviewer. Give the API key the deploy step uses only the scopes it needs.
+{% endhint %}
 
 ## Related resources
 

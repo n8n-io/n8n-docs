@@ -102,7 +102,19 @@ SELECT TO_CHAR(ts_col, 'YYYY-MM-DD"T"HH24:MI:SS.US') AS ts_col_as_text FROM tabl
 {% hint style="info" %}
 **The CrateDB, QuestDB, and TimescaleDB nodes**
 
-These three nodes share the Postgres date handling but keep the older timestamp reading. From node version 1.1 they return a `DATE` as `YYYY-MM-DD` and a `timestamp without time zone` as a UTC instant, as Postgres node versions 2.7 and 2.8 do. To get the stored value, cast the column at query time with `SELECT ts_col::text AS ts_col_as_text FROM table_with_ts_col`.
+These three nodes share the Postgres date handling. From node version 1.1 they return a `DATE` as `YYYY-MM-DD`.
+
+TimescaleDB returns a `timestamp without time zone` as the stored value from node version 1.3. On 1.1 and 1.2 it returns a UTC instant, as Postgres node versions 2.7 and 2.8 do.
+
+CrateDB and QuestDB keep the older reading on every version. Both engines send the value in UTC, but the node reads it in the time zone of the n8n host and then labels the result `Z`, so the instant is only correct when that host runs in UTC. QuestDB also sends microseconds, which the reading cuts to milliseconds.
+
+To get the stored value on QuestDB, or on TimescaleDB below 1.3, cast the column at query time with `SELECT ts_col::text AS ts_col_as_text FROM table_with_ts_col`. On QuestDB this keeps all six fractional digits.
+
+CrateDB needs a different query. It holds a timestamp as epoch milliseconds, and a cast to text gives you that number, such as `1773453566535`. Use `TO_CHAR` instead, which always formats in UTC:
+
+```sql
+SELECT TO_CHAR(ts_col, 'YYYY-MM-DD HH24:MI:SS.MS') AS ts_col_as_text FROM table_with_ts_col
+```
 {% endhint %}
 
 ### A DATE column before node 2.7
@@ -116,3 +128,20 @@ SELECT TO_CHAR(date_col, 'YYYY-MM-DD') AS date_col_as_date FROM table_with_date_
 ```
 
 This produces the date as a string without the time or timezone components. To continue the earlier example, with this casting a date of `2025-12-25` produces the string `2025-12-25`. You can find out more in the [`pg` package documentation on dates](https://node-postgres.com/features/types#date--timestamp--timestamptz).
+
+## Data Mode or Define Below error
+
+The [**Insert or Update**](README.md#insert-or-update) and [**Update**](README.md#update) operations can fail with these errors:
+
+- `Column to match on not found in input item. Add a column to match on or set the 'Data Mode' to 'Define Below' to define the value to match on.` (**Insert or Update**, and **Update** with **Auto-Map Input Data to Columns** in node versions 2 and 2.1)
+- `Add values to update to the input item or set the 'Data Mode' to 'Define Below' to define the values to update.` (**Update**)
+- `Add values to update or insert to the input item or set the 'Data Mode' to 'Define Below' to define the values to insert or update.` (**Insert or Update**)
+
+These messages use old names. **Data Mode** is the name of **Mapping Column Mode** in node versions 2 and 2.1, and "Define Below" means the **Map Each Column Manually** option.
+
+To fix these errors, give the node a value for each column to match on and for at least one other column. Where the values come from depends on **Mapping Column Mode** (**Data Mode** in node versions 2 and 2.1):
+
+- **Map Automatically** (**Auto-Map Input Data to Columns** in node versions 2 and 2.1): n8n reads the values from the incoming item, so the item needs fields named like the column to match on and at least one other column. Use an [Edit Fields (Set) node](../../core-nodes/n8n-nodes-base.set.md) before the Postgres node to rename fields if needed.
+- **Map Each Column Manually**: n8n uses the values you set in the node. Set a value for the column to match on and for at least one other column.
+
+For the `Column to match on not found` error, n8n also treats an empty value, `0`, or `false` in the column to match on as missing.

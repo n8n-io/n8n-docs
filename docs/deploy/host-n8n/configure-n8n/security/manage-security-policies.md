@@ -28,9 +28,18 @@ Some settings require specific license features. Settings that aren't available 
 
 Security settings let you manage instance-wide security policies. You can enforce two-factor authentication for all users and control what users can do in their personal spaces.
 
-To access security settings, navigate to **Settings** > **Policies**.
+To access security settings, navigate to **Instance settings** > **Policies**.
 
 ## Enforce two-factor authentication <a href="#enforce-two-factor-authentication" id="enforce-two-factor-authentication"></a>
+
+{% hint style="info" %}
+**Feature availability**
+
+Enforcing two-factor authentication is available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+{% endhint %}
 
 You can require all users on your instance to set up two-factor authentication (2FA) when they sign in with email and password.
 
@@ -42,7 +51,7 @@ You can require all users on your instance to set up two-factor authentication (
 
 To enforce 2FA:
 
-1. Navigate to **Settings** > **Policies**.
+1. Navigate to **Instance settings** > **Policies**.
 2. In the **Enforce two-factor authentication** section, toggle the switch on.
 
 When you enable this setting:
@@ -64,7 +73,7 @@ Controls whether users can share workflows and credentials from their personal s
 
 To manage sharing:
 
-1. Navigate to **Settings** > **Policies**.
+1. Navigate to **Instance settings** > **Policies**.
 2. In the **Personal Space** section, find **Sharing workflows and credentials**.
 3. Toggle the switch to enable or disable sharing.
 
@@ -75,11 +84,11 @@ When you disable sharing:
 
 ### Publishing workflows <a href="#publishing-workflows" id="publishing-workflows"></a>
 
-Controls whether users can publish workflows from their personal space to make them available for execution.
+Controls whether users can publish workflows from their personal space to make them available for execution. The same setting controls publishing [agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#publish-an-agent) from a personal space.
 
 To manage publishing:
 
-1. Navigate to **Settings** > **Policies**.
+1. Navigate to **Instance settings** > **Policies**.
 2. In the **Personal Space** section, find **Publishing workflows**.
 3. Toggle the switch to enable or disable publishing.
 
@@ -107,12 +116,14 @@ Workflow reviews are available on:
 Workflow reviews are available from n8n 2.37.0.
 {% endhint %}
 
-With workflow reviews, teams can submit a workflow version for approval before publishing. Instance admins enable the feature for the whole instance.
+With workflow reviews, teams can submit a workflow version for approval before publishing. Instance admins enable the feature for the whole instance, and can require reviews for every team project or for single projects.
 
 To enable workflow reviews:
 
-1. Navigate to **Settings** > **Policies**.
-2. In the **Workflow reviews** section, turn on **Enable workflow reviews**.
+1. Navigate to **Instance settings** > **Policies**.
+2. In the **Reviews** section, turn on **Enable publish reviews**.
+
+To require an approved review before every publish in team projects, set **Require approval** to **Always required**. To require reviews for single projects, select **View all** and set each project to **Required**. Project admins can't relax a requirement that the instance sets.
 
 When the setting is off, users can't create or manage reviews. Turning the feature off also lifts the publish block for workflows that still have an open review. For how to submit, approve, and publish after you enable the feature, refer to [Workflow reviews](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/workflow-reviews).
 
@@ -133,7 +144,7 @@ Available from n8n 2.26.0.
 
 To enforce data redaction:
 
-1. Navigate to **Settings** > **Policies**.
+1. Navigate to **Instance settings** > **Policies**.
 2. In the **Data redaction** section, toggle **Enforce data redaction** on.
 3. Under **Redact executions**, select the enforcement scope:
 	- **Production executions (Recommended)**: n8n redacts data from production executions in all workflows.
@@ -152,7 +163,7 @@ Redaction enforcement requires an Enterprise license with the data redaction fea
 
 You can also manage security policy settings from environment variables instead of through the UI. This option is available from n8n 2.18.0. Set `N8N_SECURITY_POLICY_MANAGED_BY_ENV` to `true` and provide the variables below. See [Manage instance settings using environment variables](../manage-settings-using-environment-variables.md) for how the activation pattern works.
 
-When `N8N_SECURITY_POLICY_MANAGED_BY_ENV` is `true`, the **Enforce two-factor authentication** and **Personal Space** toggles on this page become read-only.
+When `N8N_SECURITY_POLICY_MANAGED_BY_ENV` is `true`, the **Enforce two-factor authentication**, **Personal Space**, and **Data redaction** controls on this page become read-only.
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/xVIddGVtWAPFZlRYTrwL/" %}
 

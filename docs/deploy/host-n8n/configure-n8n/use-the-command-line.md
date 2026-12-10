@@ -210,6 +210,7 @@ Command flags:
 | --all        | Exports all workflows/credentials.                                                                                                                                                                  |
 | --backup     | Sets --all --pretty --separate for backups. You can optionally set --output.                                                                                                                        |
 | --id         | The ID of the workflow to export.                                                                                                                                                                   |
+| --projectId  | Exports the workflows or credentials of the specified project, including items shared with it. Can't be used with `--all` or `--id`. Skips instance-scoped credentials.                        |
 | --output, -o | Outputs file name or directory if using separate files.                                                                                                                                             |
 | --pretty     | Formats the output in an easier to read fashion.                                                                                                                                                    |
 | --separate   | Exports one file per workflow (useful for versioning). Must set a directory using --output.                                                                                                         |
@@ -431,7 +432,15 @@ n8n license:info
 
 ## User management <a href="#user-management" id="user-management"></a>
 
-You can reset user management using the n8n CLI. This returns user management to its pre-setup state. It removes all user accounts.
+You can reset user management using the n8n CLI. This returns user management to its pre-setup state, so the instance owner setup screen runs again.
+
+The command:
+
+- Deletes all user accounts except the instance owner, including pending invites. Service accounts are kept.
+- Clears the owner's email, name, and password. The owner's MFA settings and API keys are kept.
+- Keeps all workflows and credentials, and moves ownership of workflows and project credentials to the owner's personal project. Instance credentials stay instance-owned.
+
+The command isn't transactional. If it fails partway, the ownership changes it already made stay in place. It fails if any other user has a linked SAML, OIDC, or LDAP identity. For LDAP, first run `n8n ldap:reset`, which deletes all LDAP users (see [Disable LDAP](#disable-ldap)). There's no CLI command to remove SAML or OIDC users. Restart n8n after the command finishes.
 
 Use this if you forget your password, and don't have SMTP set up to do password resets by email.
 
@@ -491,7 +500,7 @@ Uninstall a community node credential:
 n8n community-node --uninstall --credential <CREDENTIAL_TYPE> --userId <ID>
 ```
 
-For example, to uninstall the [Evolution API community node credential](https://www.npmjs.com/package/n8n-nodes-evolution-api), visit the [repository](https://github.com/oriondesign2015/n8n-nodes-evolution-api) and navigate to the [`credentials.ts` file](https://github.com/oriondesign2015/n8n-nodes-evolution-api/blob/main/credentials/EvolutionApi.credentials.ts) to find the `name`:
+For example, to uninstall the [Evolution API community node credential](https://www.npmjs.com/package/n8n-nodes-evolution-api), visit the [repository](https://github.com/oriondesign2015/n8n-nodes-evolution-api) and open the `credentials/EvolutionApi.credentials.ts` file to find the `name`:
 
 ```sh
 n8n community-node --uninstall --credential evolutionApi --userId 1234

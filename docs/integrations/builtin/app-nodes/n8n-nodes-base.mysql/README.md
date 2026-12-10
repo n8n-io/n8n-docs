@@ -33,7 +33,11 @@ Refer to [MySQL credentials](../../credentials/mysql.md) for guidance on setting
 {% hint style="info" %}
 **The credential sets the default database**
 
-The node connects to the database named in the credential, and every operation uses that database by default. The **From List** option of the **Table** field, and the column lists of each operation, only cover that database. To reach another database on the same server, write a qualified name like `other_database.table_name` in the **Name** option of the **Table** field, or in an **Execute SQL** query. Set the columns with an expression. The user in the credential needs permission for that database. Another server needs another credential.
+The node connects to the database named in the credential, and every operation uses that database by default. From n8n 3.5.0, the **Delete**, **Insert**, **Insert or Update**, **Select**, and **Update** operations have a **Database** parameter that sets another database on the same server. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
+
+**Execute SQL** has no **Database** parameter. In an **Execute SQL** query, and in the table operations on earlier releases, write a qualified name like `other_database.table_name`. For a table operation, enter it in the **Name** option of the **Table** field. The **From List** option of **Table** and the column lists then only cover the credential's database, so set the columns with an expression.
+
+The user in the credential needs permission for the other database. Another server needs another credential.
 {% endhint %}
 
 ## Operations <a href="#operations" id="operations"></a>
@@ -53,6 +57,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Delete**.
+- **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
 - **Command**: The deletion action to take:
     - **Truncate**: Removes the table's data and keeps the table's structure. This is the default.
@@ -63,7 +68,7 @@ Enter these parameters:
 
 #### Delete options <a href="#delete-options" id="delete-options"></a>
 
-- **Connection Timeout**: The number of milliseconds reserved for connecting to the database. Default is 30. See [Connection Timeout has no effect](#connection-timeout-has-no-effect).
+- **Connection Timeout**: The number of seconds to wait when connecting to the database. Default is 30. Until you add this option, the node uses the credential's **Connect Timeout**. See [How long the node waits to connect](#how-long-the-node-waits-to-connect).
 - **Connections Limit**: The maximum number of connections to the database. Default is 10. A high value can cause performance problems and can crash the database.
 - **Output Query Execution Details**: Whether to output the details of the executed query for each statement, instead of a confirmation of success. Default is off.
 - **Query Batching**: The way to send queries to the database:
@@ -83,7 +88,7 @@ Enter these parameters:
 
 #### Execute SQL options <a href="#execute-sql-options" id="execute-sql-options"></a>
 
-- **Connection Timeout**: The number of milliseconds reserved for connecting to the database. Default is 30. See [Connection Timeout has no effect](#connection-timeout-has-no-effect).
+- **Connection Timeout**: The number of seconds to wait when connecting to the database. Default is 30. Until you add this option, the node uses the credential's **Connect Timeout**. See [How long the node waits to connect](#how-long-the-node-waits-to-connect).
 - **Connections Limit**: The maximum number of connections to the database. Default is 10.
 - **Output Decimals as Numbers**: Whether to output `DECIMAL` columns as numbers instead of strings. Default is off. Refer to [Decimal numbers returned as strings](common-issues.md#decimal-numbers-returned-as-strings).
 - **Output Large-Format Numbers As**: How to return `BIGINT` values. The node behaves as **Numbers** until you add this option. `DECIMAL` columns have their own option, **Output Decimals as Numbers**, and this option doesn't change them.
@@ -105,6 +110,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Insert**.
+- **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
 - **Data Mode**: How to map incoming data to the table columns:
     - **Auto-Map Input Data to Columns**: Use this when the names of the incoming fields match the column names. This is the default.
@@ -113,11 +119,11 @@ Enter these parameters:
 
 #### Insert options <a href="#insert-options" id="insert-options"></a>
 
-- **Connection Timeout**: The number of milliseconds reserved for connecting to the database. Default is 30. See [Connection Timeout has no effect](#connection-timeout-has-no-effect).
+- **Connection Timeout**: The number of seconds to wait when connecting to the database. Default is 30. Until you add this option, the node uses the credential's **Connect Timeout**. See [How long the node waits to connect](#how-long-the-node-waits-to-connect).
 - **Connections Limit**: The maximum number of connections to the database. Default is 10.
 - **Output Query Execution Details**: Whether to output the details of the executed query for each statement, instead of a confirmation of success. Default is off.
-- **Priority**: The priority of the INSERT statement. The node sends no priority keyword until you add this option.
-    - **Low Prioirity**: Delays the insert until no other client reads from the table. n8n selects this choice when you add the option.
+- **Priority**: The priority of the INSERT statement. The node sends no priority keyword until you add this option. MySQL honours the setting only on storage engines that lock whole tables, such as MyISAM. On InnoDB, the default engine, both choices do nothing.
+    - **Low Priority**: Delays the insert until no other client reads from the table. n8n selects this choice when you add the option.
     - **High Priority**: Overrides the server's `--low-priority-updates` option, and stops the server from using concurrent inserts.
 - **Query Batching**: The way to send queries to the database:
     - **Single Query**: One query for all incoming items. This is the default.
@@ -136,6 +142,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Insert or Update**.
+- **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
 - **Data Mode**: How to map incoming data to the table columns:
     - **Auto-Map Input Data to Columns**: Use this when the names of the incoming fields match the column names. This is the default.
@@ -146,7 +153,7 @@ Enter these parameters:
 
 #### Insert or Update options <a href="#insert-or-update-options" id="insert-or-update-options"></a>
 
-- **Connection Timeout**: The number of milliseconds reserved for connecting to the database. Default is 30. See [Connection Timeout has no effect](#connection-timeout-has-no-effect).
+- **Connection Timeout**: The number of seconds to wait when connecting to the database. Default is 30. Until you add this option, the node uses the credential's **Connect Timeout**. See [How long the node waits to connect](#how-long-the-node-waits-to-connect).
 - **Connections Limit**: The maximum number of connections to the database. Default is 10.
 - **Output Query Execution Details**: Whether to output the details of the executed query for each statement, instead of a confirmation of success. Default is off.
 - **Query Batching**: The way to send queries to the database:
@@ -163,18 +170,59 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Select**.
+- **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
 - **Return All**: Whether to return all the rows that match, or only up to **Limit**. Default is off.
 - **Limit**: The maximum number of rows to return. Default is 50. Available when **Return All** is off.
+- **Start After**: Read a large table one page at a time. Available when **Return All** is off. Refer to [Read a MySQL table page by page with Start After](#read-a-mysql-table-page-by-page-with-start-after).
 - **Select Rows**: Set the conditions that select the rows. Each condition takes a **Column**, an **Operator**, and a **Value**. If you set no conditions, the node selects all rows.
 - **Combine Conditions**: How to combine the conditions in **Select Rows**. **AND** requires every condition to be true. **OR** requires at least one condition to be true.
 - **Sort**: Choose how to sort the selected rows. Each rule takes a **Column** and a **Direction**.
 
-**Select** has no offset, so it can't skip the rows it already returned. To read a large table in pages, add a **Select Rows** condition like `id` **Greater Than** the last ID you read, and a **Sort** rule on the same column with the **Direction** set to ascending. Update the last ID after each run. This works for numeric columns only. For other columns, use **Execute SQL** and write the query yourself.
+#### Read a MySQL table page by page with Start After
+
+{% hint style="info" %}
+**Feature availability**
+
+The **Start After** parameter of the MySQL node is available from n8n 2.50.0 and n8n 3.4.0.
+{% endhint %}
+
+**Start After** lets the **Select** operation of the MySQL node read a large table one page at a time. **Limit** sets the page size. Each run returns the rows that come after the last row of the previous page.
+
+To read a table page by page:
+
+1. Turn off **Return All** and set **Limit** to the number of rows you want in each page.
+2. Select **Add Start After**.
+3. In **Column**, choose the column to page by, for example the primary key.
+4. Leave **Value** empty to get the first page.
+5. To get the next page, set **Value** to the value of **Column** in the last row of the previous page.
+6. Repeat until a page returns fewer rows than **Limit**.
+
+The node runs once for each input item. In a loop, pass it only the last row of the previous page, for example with a **Limit** node that keeps the last item. Then set **Value** with an expression like `{{ $json.id }}`.
+
+Conditions in **Select Rows** apply to every page.
+
+The node checks **Column** before each page and stops with an error that names the problem. **Column** must meet these requirements:
+
+- It has a primary key or a unique index on that column alone. A unique index on more than one column doesn't count.
+- It's `NOT NULL`.
+- Its type is an integer type from `TINYINT` to `BIGINT`, `DECIMAL`, `CHAR`, `VARCHAR`, or one of the `TEXT` types. The node refuses other types, such as dates and timestamps.
+- For a text column, no row has empty text. An empty **Value** means the first page, so a page that ends on that row would start the table again.
+- It's in **Output Columns**, if you set that option.
+
+For a `DECIMAL` column, keep **Output Decimals as Numbers** off. For a `BIGINT` column with values above 9007199254740991 or below -9007199254740991, keep **Output Large-Format Numbers As** set to **Text**.
+
+**Start After** sets the sort order of the pages:
+
+- Without **Sort** rules, the node sorts by **Column** in ascending order.
+- If you add **Sort** rules, **Column** must be the first rule.
+- To get the highest values first, sort **Column** in descending order. Each page then returns the rows before **Value**.
+
+On earlier n8n releases, **Select** has no **Start After** parameter and no offset. To read a large table in pages there, add a **Select Rows** condition like `id` **Greater Than** the last ID you read, and a **Sort** rule on the same column with the **Direction** set to ascending. Update the last ID after each run. This works for numeric columns only. For other columns, use **Execute SQL** and write the query yourself.
 
 #### Select options <a href="#select-options" id="select-options"></a>
 
-- **Connection Timeout**: The number of milliseconds reserved for connecting to the database. Default is 30. See [Connection Timeout has no effect](#connection-timeout-has-no-effect).
+- **Connection Timeout**: The number of seconds to wait when connecting to the database. Default is 30. Until you add this option, the node uses the credential's **Connect Timeout**. See [How long the node waits to connect](#how-long-the-node-waits-to-connect).
 - **Connections Limit**: The maximum number of connections to the database. Default is 10.
 - **Output Columns**: Choose which columns to return. Select from the list, which starts with `*` for every column, or specify IDs using an [expression](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/expressions-versus-data-nodes). The node returns every column until you add this option. If you add the option and select no column, the node sends an incomplete query and MySQL reports a syntax error.
 - **Output Decimals as Numbers**: Whether to output `DECIMAL` columns as numbers instead of strings. Default is off. Refer to [Decimal numbers returned as strings](common-issues.md#decimal-numbers-returned-as-strings).
@@ -196,6 +244,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Update**.
+- **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
 - **Data Mode**: How to map incoming data to the table columns:
     - **Auto-Map Input Data to Columns**: Use this when the names of the incoming fields match the column names. This is the default.
@@ -206,7 +255,7 @@ Enter these parameters:
 
 #### Update options <a href="#update-options" id="update-options"></a>
 
-- **Connection Timeout**: The number of milliseconds reserved for connecting to the database. Default is 30. See [Connection Timeout has no effect](#connection-timeout-has-no-effect).
+- **Connection Timeout**: The number of seconds to wait when connecting to the database. Default is 30. Until you add this option, the node uses the credential's **Connect Timeout**. See [How long the node waits to connect](#how-long-the-node-waits-to-connect).
 - **Connections Limit**: The maximum number of connections to the database. Default is 10.
 - **Output Query Execution Details**: Whether to output the details of the executed query for each statement, instead of a confirmation of success. Default is off.
 - **Query Batching**: The way to send queries to the database:
@@ -215,13 +264,45 @@ Enter these parameters:
     - **Transaction**: All queries in one transaction. If one query fails, the node rolls back every change.
 - **Replace Empty Strings with NULL**: Whether to replace empty strings in the input with NULL. Default is off.
 
-## Connection Timeout has no effect <a href="#connection-timeout-has-no-effect" id="connection-timeout-has-no-effect"></a>
+## Use a table in another MySQL database
 
-Node versions 2 and later show the **Connection Timeout** option for every operation, but the node doesn't apply it.
+{% hint style="info" %}
+**Feature availability**
 
-These versions also ignore the **Connect Timeout** field of the [MySQL credential](../../credentials/mysql.md). The MySQL driver's default of 10 seconds applies instead.
+The **Database** parameter of the MySQL node is available from n8n 3.5.0, on node version 2 and higher. No n8n 2.x release includes it.
+{% endhint %}
 
-Version 1 of the node has no **Connection Timeout** option. It passes the credential fields to the driver, so **Connect Timeout** does apply on version 1.
+The **Delete**, **Insert**, **Insert or Update**, **Select**, and **Update** operations of the MySQL node have a **Database** parameter. It sets the database that contains the table, on the server that the credential connects to. **Database** is empty by default, and the node then uses the database named in the credential. **Execute SQL** has no **Database** parameter.
+
+To use a table in another database:
+
+1. In **Database**, select **From List** and choose the database, or select **Name** and enter the database name. The list shows the databases that the user in the credential can see.
+2. In **Table**, choose the table. **From List** shows the tables of the database you set. If you use **Name**, enter the table name without the database name.
+3. Set the columns. The column lists show the columns of that table.
+
+The user in the credential needs permission for the database. Another server needs another credential.
+
+You can set **Database** with an expression, for example `{{ $json.database }}`. The node resolves it for each item.
+
+The node stops with one of these errors when it can't build the table name:
+
+| Error | Cause | Fix |
+| --- | --- | --- |
+| `The Table value already contains a database name` | **Database** has a value and **Table** has a qualified name like `other_database.table_name`. | Remove the database name from **Table**, or clear **Database**. |
+| `The Database value did not resolve to a name` | An expression in **Database** resolves to an empty value. | Make sure the expression returns a non-empty string. |
+| `The Table value did not resolve to a name` | **Database** has a value and **Table** resolves to an empty value. | Make sure **Table** returns a non-empty string. |
+| `The Database or Table value is not the same for all items` | In the **Insert** operation, with **Query Batching** set to **Single Query**, **Database** uses an expression, and the database or table differs between items. **Single Query** inserts all items into one table. | Set **Options** > **Query Batching** to **Independent** or **Transaction** to insert each item into its own table. |
+
+## How long the node waits to connect <a href="#how-long-the-node-waits-to-connect" id="how-long-the-node-waits-to-connect"></a>
+
+Two settings control this and the node takes the first one it finds:
+
+1. The **Connection Timeout** option on the node, in seconds.
+2. The **Connect Timeout** field of the [MySQL credential](../../credentials/mysql.md), in milliseconds. It defaults to 10000, so this is what applies until you add the option on the node.
+
+Clear both and the MySQL driver waits 10 seconds.
+
+Version 1 of the node has no **Connection Timeout** option. It reads **Connect Timeout** from the credential.
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 

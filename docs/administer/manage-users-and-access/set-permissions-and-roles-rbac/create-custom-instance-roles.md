@@ -12,6 +12,8 @@ layout:
 
 # Custom instance roles <a href="#custom-instance-roles" id="custom-instance-roles"></a>
 
+A custom instance role is a role that you define yourself, with the exact instance-level permissions you choose.
+
 {% hint style="info" %}
 **Feature availability**
 
@@ -20,20 +22,10 @@ Custom instance roles are available on:
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-Available from n8n 2.30.0 (released July 7, 2026)
+Custom instance roles are available from n8n 2.30.0 (released July 7, 2026).
 {% endhint %}
 
-{% hint style="info" %}
-**Instance roles vs project roles**
-
-n8n has two types of custom roles:
-
-**Custom instance roles**: Roles that relate to the administrative capabilities a user needs at the instance level.
-
-**Custom project roles**: Roles that apply within a specific project. Refer to [Create custom project roles](create-custom-project-roles.md).
-{% endhint %}
-
-Custom instance roles let you grant users specific instance-level capabilities without giving them full Admin access. Unlike built-in roles (Owner, Admin, Member, Chat user), custom instance roles let you define granular permissions for instance settings, user management, and other instance-wide management.
+Custom instance roles let you grant users specific instance-level capabilities without giving them full Admin access. Unlike [built-in roles](understand-instance-roles.md) (Owner, Admin, Member, Chat user), custom instance roles let you define granular permissions for instance settings, user management, and other instance-wide management.
 
 ## Create a custom instance role <a href="#create-a-custom-instance-role" id="create-a-custom-instance-role"></a>
 
@@ -41,7 +33,7 @@ Instance owners and instance admins can create custom instance roles.
 
 To create a custom instance role:
 
-1. Go to **Settings** > **Roles** > **Instance roles**.
+1. Go to **Instance settings** > **Roles** > **Instance roles**.
 2. Select **Create role**.
 3. Enter a role name and optional description.
 4. Optionally, select a **Preset** (**Admin**, **Member**) to pre-fill permissions based on a built-in role, then adjust as needed.
@@ -64,7 +56,7 @@ Users with the **Roles: Manage all roles** permission can assign custom instance
 
 To assign a custom instance role:
 
-1. Go to **Settings** > **Users**.
+1. Go to **Instance settings** > **Users**.
 2. Find the user you want to update.
 3. Select the user's current role to open the role dropdown.
 4. Under **Custom roles**, select the role you want to assign.
@@ -73,7 +65,7 @@ To assign a custom instance role:
 
 To update an existing custom instance role:
 
-1. Go to **Settings** > **Roles** > **Instance roles**.
+1. Go to **Instance settings** > **Roles** > **Instance roles**.
 2. Find the custom role you want to edit.
 3. Select the **three-dot menu** > **Edit**.
 4. Update the role name, description, or permissions.
@@ -89,7 +81,7 @@ Changes to a custom instance role take effect for all users with that role acros
 
 To create a new role based on an existing one:
 
-1. Go to **Settings** > **Roles** > **Instance roles**.
+1. Go to **Instance settings** > **Roles** > **Instance roles**.
 2. Find the role you want to duplicate.
 3. Select the **three-dot menu** > **Duplicate**.
 4. Update the role name and permissions as needed.
@@ -99,7 +91,7 @@ To create a new role based on an existing one:
 
 To delete a custom instance role:
 
-1. Go to **Settings** > **Roles** > **Instance roles**.
+1. Go to **Instance settings** > **Roles** > **Instance roles**.
 2. Find the role you want to delete.
 3. Select the **three-dot menu** > **Delete**.
 4. Confirm the deletion.
@@ -141,6 +133,6 @@ Only assign these permissions to fully trusted users, and avoid combining them u
 
 ## Related resources
 
-* [Custom roles](create-custom-roles.md)
+* [Custom roles](README.md#custom-roles)
 * [Create custom project roles](create-custom-project-roles.md)
 

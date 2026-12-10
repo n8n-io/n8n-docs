@@ -303,7 +303,7 @@ Use the **Additional Fields** to further refine the behavior of the node using o
 * **Append n8n Attribution**: Choose whether to include the phrase `This message was sent automatically with n8n` to the end of the message (turned on, default) or not (turned off).
 * **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
 * **Disable WebPage Preview**: Select whether you want to enable link previews for links in this message (turned off) or disable link previews for links in this message (turned on). This sets the `link_preview_options` parameter for `is_disabled`. Refer to the [LinkPreviewOptions](https://core.telegram.org/bots/api#linkpreviewoptions) documentation for more information.
-* **Parse Mode**: Enter the parser to use for any related text. Options include **HTML** (default), **Markdown (Legacy)**, **MarkdownV2**. Refer to Telegram's [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
+* **Parse Mode**: Enter the parser to use for any related text. Options include **HTML**, **Markdown (Legacy)**, and **MarkdownV2**. If you leave this field unset, the **Send Message** operation applies **Markdown (Legacy)**, not **HTML**. Escape Markdown characters that aren't part of valid formatting, or the Telegram API can return an HTTP 400 error. Set the parse mode explicitly and format your text to match it. Refer to Telegram's [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
 * **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
 * **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
 
@@ -532,7 +532,7 @@ Telegram restricts the following options in channels and for messages sent on be
 
 If you select **Reply Markup > Force Reply**, choose from these **Force Reply** parameters:
 
-* **Force Reply**: Turn on to show the reply interface to the user, as described above.
+* **Force Reply**: Turn on to show the reply interface to the user, as if they had selected the bot's message and tapped **Reply**.
 * **Selective**: Turn this on if you want to force reply from these users only:
   * Users that are `@mentioned` in the text of the message.
   * The sender of the original message, if this Send Animation message is a reply to a message.

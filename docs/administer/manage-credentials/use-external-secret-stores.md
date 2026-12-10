@@ -22,7 +22,7 @@ External secrets are available on:
 - **Self-hosted:** Enterprise
 {% endhint %}
 
-n8n supports the following secret providers: 1Password (using [Connect Server](https://developer.1password.com/docs/connect/get-started/)), AWS Secrets Manager, Azure Key Vault, GCP Secrets Manager, HashiCorp Vault, and Infisical. n8n doesn't support [HashiCorp Vault Secrets](https://developer.hashicorp.com/hcp/docs/vault-secrets).
+n8n supports the following secret providers: 1Password (using [Connect Server](https://developer.1password.com/docs/connect/get-started/) or [Environments](https://www.1password.dev/environments)), AWS Secrets Manager, Azure Key Vault, GCP Secrets Manager, HashiCorp Vault, and Infisical. n8n doesn't support [HashiCorp Vault Secrets](https://developer.hashicorp.com/hcp/docs/vault-secrets).
 
 * From n8n 2.10.0 you can connect multiple vaults per secret provider. Older versions only support one vault per provider.
 * From n8n 2.13.0, if enabled, project editors can use external secrets within their projects, and project admins can also manage project vaults.
@@ -71,15 +71,34 @@ As long as you keep this store connected, you can reference its secrets in crede
 
 ### 1Password <a href="#1password" id="1password"></a>
 
+In **Connect To**, choose how n8n connects to 1Password: **Connect Server** or **Environment**.
+
+#### Connect Server
+
 {% hint style="info" %}
 **1Password Connect Server required**
 
-n8n integrates with [1Password Connect Server](https://developer.1password.com/docs/connect/get-started/), a self-hosted API for machine access to 1Password. This isn't the same as a personal or team 1Password account. You must deploy and run a Connect Server to use this provider.
+n8n integrates with [1Password Connect Server](https://developer.1password.com/docs/connect/get-started/), a self-hosted API for machine access to 1Password. This isn't the same as a personal or team 1Password account. You must deploy and run a Connect Server to use this connection type.
 {% endhint %}
 
 Provide your **Connect Server URL** and **Access Token**. The Connect Server URL is the address where your server is accessible (for example, `http://localhost:8080`). The Access Token is the token you created for the Connect Server integration.
 
 n8n reads all vaults and items accessible to the token. Each 1Password item becomes a secret, with the item's fields accessible as properties. Use `{{ $secrets.<vault-name>.<item-title>.<field-label> }}` to access a specific field value.
+
+#### Environment
+
+[1Password Environments](https://www.1password.dev/environments) store the secrets of an app or a project as key-value pairs. This connection type reads one Environment with a 1Password service account. You don't need a Connect Server.
+
+Enter the following:
+
+- **Service Account Token**: the token of a 1Password [service account](https://www.1password.dev/service-accounts) with read access to the Environment. Service account tokens start with `ops_`.
+- **Environment ID**: the ID of the Environment to read. In the 1Password app, open the Environment, then select **Manage environment** > **Copy environment ID**.
+
+You choose the Environments that a service account can read when you create the service account. You can't change this access later. To read another Environment, create a service account that has access to it.
+
+Each vault reads one Environment. To use more Environments, add one vault for each Environment.
+
+Each secret of the Environment becomes an n8n secret with the same name. Use `{{ $secrets.<vault-name>.<secret-name> }}` to access a secret, for example `{{ $secrets.production.STRIPE_SECRET_KEY }}`.
 
 ### AWS Secrets Manager <a href="#aws-secrets-manager" id="aws-secrets-manager"></a>
 

@@ -1,5 +1,5 @@
 ---
-description: Manage encryption keys, verify database TLS, and configure deletion protection in the terraform-aws-n8n module.
+description: Upgrade the terraform-aws-n8n module, manage encryption keys, verify database TLS, and configure deletion protection.
 layout:
   description:
     visible: false
@@ -7,7 +7,53 @@ layout:
 
 # Maintain and tear down the AWS deployment
 
-The [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module manages encryption keys and database protection settings that matter most when you upgrade, recover from an incident, or decommission a deployment. This page covers those settings. For step-by-step upgrade and destroy troubleshooting, see the module's [upgrade guide](https://github.com/n8n-io/terraform-aws-n8n/blob/main/docs/upgrading-n8n.md) and [destroy checklist](https://github.com/n8n-io/terraform-aws-n8n/blob/main/docs/destroy-cleanup.md) on GitHub.
+This page covers how to upgrade a deployment made with the [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module, and the encryption key and database protection settings to check before you recover or tear one down. For troubleshooting, see the module's documentation on [GitHub](https://github.com/n8n-io/terraform-aws-n8n).
+
+## Upgrade the module
+
+Each module release installs one n8n Helm chart version, and that chart sets the n8n version. To upgrade n8n, upgrade the module:
+
+1. Read the [changelog](https://github.com/n8n-io/terraform-aws-n8n/blob/main/CHANGELOG.md) for every release between your version and the one you're moving to.
+2. Back up the database and the n8n encryption key. See [Back up and restore](../../../keep-n8n-running/backup-and-restore.md).
+3. Download the new module version:
+
+    ```bash
+    terraform init -upgrade
+    ```
+
+4. Run `terraform plan`, review the plan, then run `terraform apply`.
+
+A `version = "~> 1.0"` constraint keeps you on module 1.x. To run a different n8n 3.x version from the one the module installs, set `n8n_image_tag`.
+
+If the apply fails, the module doesn't roll the n8n release back. Fix the cause, then apply again.
+
+## Upgrade from a pre-release module version
+
+Module 1.0 moves a deployment from n8n 2.x to n8n 3.x.
+
+{% hint style="warning" %}
+**The upgrade to n8n 3.0 is one way**
+
+n8n 3.0 changes the database on its first start, and n8n 2.x can't run on the changed database. The only way back is to restore a database backup from before the upgrade.
+{% endhint %}
+
+Before you apply:
+
+1. In n8n, open **Instance settings** > **Migration report** as an instance owner or admin. Fix the issues marked **Upgrade blocked** and **Executions will fail**. See [n8n 3.0 migration tool](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-migration-tool).
+2. Back up the database, and keep the n8n encryption key with the backup.
+3. If you set `n8n_image_tag`, remove it or change it to an n8n 3.x version. An n8n 2.x tag fails the plan.
+4. Change the module's `version` to `"~> 1.0"`.
+
+Module 1.0 also changes these defaults:
+
+| What changes | To keep the earlier behavior |
+|---|---|
+| JavaScript tasks in the Code node stop after 60 seconds instead of 300. | Set `n8n_task_runner_timeout = 300`. |
+| Each worker runs 10 executions at a time instead of 100. | Set `n8n_execution_concurrency_limit = 100`. |
+| The module rejects `EXECUTIONS_DATA_PRUNE` in `n8n_extra_env`. | Set `n8n_pruning_enabled = false` in the same change, or pruning turns on. |
+| A failed apply no longer rolls the n8n release back. | Keep this default for the upgrade. A rollback would start n8n 2.x on a database that n8n 3.x has already changed. |
+
+Then follow the steps in [Upgrade the module](#upgrade-the-module). The module's [changelog](https://github.com/n8n-io/terraform-aws-n8n/blob/main/CHANGELOG.md) lists every change in 1.0. For what changes in n8n itself, see [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes).
 
 ## Bring your own KMS key
 

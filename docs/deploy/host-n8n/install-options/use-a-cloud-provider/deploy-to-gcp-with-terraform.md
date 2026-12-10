@@ -284,7 +284,7 @@ Not yet. Version 0.2.0 supports net-new deployments, including onto a GKE cluste
 
 ### I'm on AWS or Azure. Can I use this?
 
-Yes. Sibling modules exist for [AWS](./deploy-to-aws-with-terraform/deploy-your-first-instance.md) (EKS, [`n8n-io/n8n/aws`](https://registry.terraform.io/modules/n8n-io/n8n/aws/0.5.0)) and [Azure](./deploy-to-azure-with-terraform.md) (AKS, [`n8n-io/n8n/azurerm`](https://registry.terraform.io/modules/n8n-io/n8n/azurerm/0.2.0)). Generic self-hosted Kubernetes and OpenShift aren't covered yet.
+Yes. Sibling modules exist for [AWS](./deploy-to-aws-with-terraform/deploy-your-first-instance.md) (EKS, [`n8n-io/n8n/aws`](https://registry.terraform.io/modules/n8n-io/n8n/aws/latest)) and [Azure](./deploy-to-azure-with-terraform.md) (AKS, [`n8n-io/n8n/azurerm`](https://registry.terraform.io/modules/n8n-io/n8n/azurerm/0.2.0)). Generic self-hosted Kubernetes and OpenShift aren't covered yet.
 
 ### What if my DNS isn't in Cloud DNS?
 

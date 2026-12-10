@@ -14,17 +14,16 @@ The [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module prov
 {% hint style="info" %}
 **Feature availability**
 
-Storing execution data in S3 requires n8n 2.27.0 or later, and an Enterprise license with the `feat:executionDataS3` entitlement.
+Storing execution data in S3 requires an Enterprise license with the `feat:executionDataS3` entitlement.
 {% endhint %}
 
-The module always stores n8n's binary data in S3. From n8n 2.27.0, you can offload execution data to the same bucket instead of PostgreSQL, which relieves database write pressure at scale:
+The module always stores n8n's binary data in S3. You can store execution data in the same bucket instead of PostgreSQL, which helps when database writes limit your throughput:
 
 ```hcl
 module "n8n" {
   # ...other inputs...
 
   n8n_execution_data_storage_mode = "s3" # default: "database"
-  n8n_image_tag                   = "2.27.4"
 }
 ```
 
@@ -70,7 +69,7 @@ The module doesn't deploy a collector. Deploy one separately, for example with t
 {% hint style="info" %}
 **Feature availability**
 
-Log streaming requires n8n 2.19.0 or later, and an Enterprise license.
+Log streaming requires an Enterprise license.
 {% endhint %}
 
 Set `n8n_log_streaming_managed_by_env = true` to configure [log streaming](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/observe-and-log/stream-logs-to-external-systems) destinations from Terraform instead of the UI:

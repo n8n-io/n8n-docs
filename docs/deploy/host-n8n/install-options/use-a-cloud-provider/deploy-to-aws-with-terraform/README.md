@@ -1,5 +1,5 @@
 ---
-description: Deploy a production-grade, highly available n8n instance on AWS using the official Terraform module.
+description: Deploy a production-ready, highly available n8n instance on AWS using n8n's official Terraform module.
 layout:
   description:
     visible: false
@@ -7,15 +7,9 @@ layout:
 
 # Deploy to AWS with Terraform
 
-[terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) is a Terraform module that deploys a production-grade, multi-main n8n instance to AWS. It provisions an Amazon EKS cluster running n8n's Helm chart, with managed PostgreSQL (RDS), Redis (ElastiCache), and S3 for shared file storage.
+[terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) is n8n's official Terraform module for running n8n in production on AWS. It provisions an Amazon EKS cluster running n8n's Helm chart in a multi-main setup, with managed PostgreSQL (RDS), Redis (ElastiCache), and S3 for shared file storage.
 
-This differs from the manual [Kubernetes setup](../deploy-to-aws.md) n8n documents elsewhere: that guide walks you through hand-written manifests for a single n8n instance. This module automates a highly available, auto-scaling deployment, and it's maintained independently by the n8n Solutions team.
-
-{% hint style="warning" %}
-**Pre-release module**
-
-`terraform-aws-n8n` is in pre-release. Expect breaking changes before the module reaches its first stable (1.0) release.
-{% endhint %}
+The manual [Kubernetes setup](../deploy-to-aws.md) walks you through hand-written manifests for a single n8n instance. This module automates a highly available, autoscaling deployment instead.
 
 {% hint style="info" %}
 **Feature availability**
@@ -43,8 +37,14 @@ AWS grants pods permissions (for the Load Balancer Controller, Cluster Autoscale
 
 - An **n8n license key**: an Enterprise license for the default multi-main topology, or a Business license if you set `n8n_main_hpa_min_replicas = 1`.
 - A **pre-existing VPC** with public and private subnets tagged for EKS and ALB use. The module doesn't create a VPC. See [Customize the AWS infrastructure](customize-the-infrastructure.md).
-- **Terraform CLI 1.11 or later**, with the `aws`, `kubernetes`, and `helm` providers configured.
+- **Terraform CLI 1.13 or later**, with the `aws`, `kubernetes`, and `helm` providers configured.
 - A DNS option: either a Route 53 hosted zone (`route53_zone_id`), which lets the module issue the ACM certificate and manage the DNS record itself, or a pre-validated certificate from another provider (`certificate_arn`).
+
+## Module and n8n versions
+
+Module 1.x installs n8n 3.x, using n8n Helm chart 2.x. The module follows semantic versioning: pin it with `version = "~> 1.0"` to receive new features and fixes without breaking changes.
+
+If you run an earlier module version, see [Upgrade from a pre-release module version](maintain-and-tear-down.md#upgrade-from-a-pre-release-module-version).
 
 ## Minimum module configuration
 
@@ -53,7 +53,7 @@ The following configuration shows the minimum set of inputs the `terraform-aws-n
 ```hcl
 module "n8n" {
   source  = "n8n-io/n8n/aws"
-  version = "~> 0.5.0"
+  version = "~> 1.0"
 
   aws_region      = "us-east-1"
   cluster_name    = "n8n-cluster"
@@ -88,22 +88,22 @@ The module ships three sizing examples. Use one as your starting point, then tun
 | Node type | t3.xlarge | m6i.2xlarge | m7i.4xlarge |
 | Nodes (min/max) | 3/6 | 5/15 | 10/50 |
 | Database | RDS db.t3.small | RDS db.m6g.2xlarge | Aurora PostgreSQL I/O-Optimized |
-| Redis | cache.t3.medium | cache.r6g.large | cache.r6g.large |
+| Redis | cache.t3.medium | cache.r6g.large | cache.r6g.2xlarge |
 | Estimated cost/month (on-demand) | ~$440 | ~$2,000 | ~$21,000+ |
 
 Two topology variants are also available as examples: [split-ingress](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/split-ingress) (see [Customize the AWS infrastructure](customize-the-infrastructure.md#customer-managed-ingress)) and [worker-pools](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/worker-pools), an alpha n8n feature that runs separate labelled worker pools.
 
 ## Support
 
-This module is open source, maintained by the n8n Solutions team independently of n8n's Enterprise support offering. Report bugs or request features on [GitHub issues](https://github.com/n8n-io/terraform-aws-n8n/issues); the maintainers triage on a best-effort basis, with no SLA. For general n8n questions unrelated to the module, use the [n8n community forum](https://community.n8n.io/).
+n8n maintains the module as open source software. To report a bug or request a feature, open a [GitHub issue](https://github.com/n8n-io/terraform-aws-n8n/issues). For general n8n questions unrelated to the module, use the [n8n community forum](https://community.n8n.io/).
 
 ## In this section
 
 - [Deploy your first n8n instance on AWS](deploy-your-first-instance.md): a step-by-step walkthrough, from an empty folder to a running instance.
 - [Scale and run at high availability on AWS](scale-and-run-at-high-availability.md): configure multi-main, worker autoscaling, and Redis high availability.
 - [Configure Enterprise features on AWS](use-enterprise-features-on-aws.md): wire up S3 execution data, Prometheus metrics, OpenTelemetry tracing, log streaming, and external secrets.
-- [Customize the AWS infrastructure](customize-the-infrastructure.md): bring your own VPC, database, cache, or cluster, split ingress, or use a custom n8n image.
-- [Maintain and tear down the AWS deployment](maintain-and-tear-down.md): manage encryption keys, verify database TLS, and configure deletion protection.
+- [Customize the AWS infrastructure](customize-the-infrastructure.md): bring your own VPC, database, cache, or cluster, split ingress, use a custom n8n image, or install n8n yourself.
+- [Maintain and tear down the AWS deployment](maintain-and-tear-down.md): upgrade the module, manage encryption keys, verify database TLS, and configure deletion protection.
 
 ## Related resources
 

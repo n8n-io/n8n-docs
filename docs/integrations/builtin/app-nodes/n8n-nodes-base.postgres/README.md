@@ -30,6 +30,32 @@ Refer to [Postgres credentials](../../credentials/postgres.md) for guidance on s
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/6vuTxJwns2nA8U7V56ij/" %}
 
+## Node versions
+
+This page describes **node version 2.9**, the default for new **Postgres** nodes.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| 2.9 | Default | n8n 2.50.0 and n8n 3.4.0 | Not documented yet | Not documented yet |
+| [2.8](version-history.md#node-version-2.8) | Supported | n8n 2.45.0 | Behavior changed | Each expression in **Query Parameters** gives one value, without splitting on commas. |
+| 2.7 | Supported | n8n 2.32.0 | Not documented yet | Not documented yet |
+| 2.6 | Supported | n8n 1.84.0 | Not documented yet | Not documented yet |
+| 2.5 | Supported | n8n 1.53.0 | Not documented yet | Not documented yet |
+| 2.4 | Supported | n8n 1.38.1 | Not documented yet | Not documented yet |
+| 2.3 | Supported | n8n 1.5.0 | Not documented yet | Not documented yet |
+| 2.2 | Supported | n8n 0.231.0 | Not documented yet | Not documented yet |
+| 2.1 | Supported | n8n 0.227.1 | Not documented yet | Not documented yet |
+| 2 | Supported | n8n 0.223.0 | Not documented yet | Not documented yet |
+| 1 | Supported | n8n 0.17.0 | Not documented yet | Not documented yet |
+
+For what each status means and how to move to a newer node version, refer to [Node versions](../../node-versions.md).
+
+### Choose a node version
+
+* **New workflows**: use node version 2.9.
+* **Existing workflows on node version 2.8**: to use node version 2.9, add a new **Postgres** node and set it up again. Node version 2.9 has no entry in [Postgres node version history](version-history.md).
+* **Existing workflows on node version 1 to 2.7**: to use a newer node version, add a new **Postgres** node and set it up again. If your workflow uses **Query Parameters** in **Execute Query**, check the **Behavior changed** entries for [node version 2.8](version-history.md#node-version-2.8).
+
 ## Supported PostgreSQL versions
 
 The **Postgres** node supports PostgreSQL major versions from 15 to 19 (as of December 2026).
@@ -392,3 +418,7 @@ If your query has a placeholder inside single quotes, such as `'$1'`, refer to *
 ## Common issues <a href="#common-issues" id="common-issues"></a>
 
 For common questions or issues and suggested solutions, refer to [Common issues](common-issues.md).
+
+## Version history
+
+The version history for each node version is on its own page: [Postgres node version history](version-history.md).

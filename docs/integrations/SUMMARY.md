@@ -315,6 +315,7 @@
     * [PostBin](builtin/app-nodes/n8n-nodes-base.postbin.md)
     * [Postgres](builtin/app-nodes/n8n-nodes-base.postgres/README.md)
       * [Common issues](builtin/app-nodes/n8n-nodes-base.postgres/common-issues.md)
+      * [Version history](builtin/app-nodes/n8n-nodes-base.postgres/version-history.md)
     * [PostHog](builtin/app-nodes/n8n-nodes-base.posthog.md)
     * [ProfitWell](builtin/app-nodes/n8n-nodes-base.profitwell.md)
     * [Pushbullet](builtin/app-nodes/n8n-nodes-base.pushbullet.md)

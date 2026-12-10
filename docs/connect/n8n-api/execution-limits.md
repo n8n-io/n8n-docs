@@ -27,7 +27,7 @@ Workflow execution limits are available on:
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-Workflow execution limits are available from n8n TBD.
+Workflow execution limits are available from n8n 3.7.0.
 {% endhint %}
 
 This page covers the API for limits on the instance, team projects, and personal projects: how the limits fit together, which requests to send, and how to read usage. For what counts as an execution and what happens when a limit refuses one, refer to [Limit workflow executions](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/limit-workflow-executions).

@@ -18,6 +18,12 @@ You can use these credentials to authenticate the following nodes:
 
 Use these credentials to reach any endpoint that speaks the OpenAI API, such as an AI gateway, an API management proxy, or a self-hosted model. Examples include LiteLLM, Portkey, Kong AI Gateway, Azure API Management, vLLM, and NVIDIA NIM.
 
+{% hint style="info" %}
+**Feature availability**
+
+The **Custom Model Endpoint** credential is available from n8n 2.47.0 and n8n 3.1.0.
+{% endhint %}
+
 The gateway's address, its login method, and the headers it needs on every call live on the credential, not on the node. When your company changes its gateway, you edit one credential rather than every node. A workflow can still need a change of its own: model names differ between gateways, and so can the per-request headers a node sends.
 
 {% hint style="info" %}
@@ -86,7 +92,7 @@ Set **Authentication** to **OAuth2 Client Credentials**. Use this when your gate
 {% hint style="info" %}
 **Feature availability**
 
-OAuth2 client credentials are available from n8n 2.50.0.
+OAuth2 client credentials are available from n8n 2.50.0 and n8n 3.4.0.
 {% endhint %}
 
 This login method works only with the **Custom Model Endpoint** and **Custom Endpoint Chat Model** nodes, which perform the token exchange themselves. No other node does it for you.

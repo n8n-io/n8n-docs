@@ -30,6 +30,30 @@ Refer to [Slack credentials](../../credentials/slack.md) for guidance on setting
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/sYWM3IB0LEL4RkPx8ndF/" %}
 
+## Node versions
+
+This page describes **node version 2.7**, the default for new **Slack** nodes.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [2.7](#node-version-2.7) | Default | n8n 2.35.0 | Breaking, Behavior changed, Output changed, Added | **Message > Search** uses Slack's Real-time Search API and drops **Return All**. |
+| 2.6 | Supported | n8n 2.34.0 | Not documented yet | Not documented yet |
+| 2.5 | Supported | n8n 2.22.0 | Not documented yet | Not documented yet |
+| 2.4 | Supported | n8n 1.123.0 | Not documented yet | Not documented yet |
+| 2.3 | Supported | n8n 1.70.0 | Not documented yet | Not documented yet |
+| 2.2 | Supported | n8n 1.41.0 | Not documented yet | Not documented yet |
+| 2.1 | Supported | n8n 1.1.0 | Not documented yet | Not documented yet |
+| 2 | Supported | n8n 0.214.1 | Not documented yet | Not documented yet |
+| 1 | Supported | n8n 0.2.0 | Not documented yet | Not documented yet |
+
+For what each status means and how to move to a newer node version, refer to [Node versions](../../node-versions.md).
+
+### Choose a node version
+
+* **New workflows**: use node version 2.7.
+* **Existing workflows on node version 2.6**: node version 2.7 only changes the **Message > Search** operation. A node that uses another operation can stay on node version 2.6. To use node version 2.7, add a new **Slack** node and set it up again. For **Message > Search**, check the **Upgrade from node version 2.6** note in [Node version 2.7](#node-version-2.7).
+* **Existing workflows on node version 1 to 2.5**: the version history doesn't list the changes in these node versions. To use node version 2.7, add a new **Slack** node, set it up again, and test it before you delete the old node.
+
 ## Operations <a href="#operations" id="operations"></a>
 
 * **Channel**
@@ -165,3 +189,21 @@ If those aren't enough, use the table below to look up the resource and operatio
 
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/96ifDzfcUuwOyYrubZUt/" %}
+
+## Version history
+
+Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](../../node-versions.md#move-to-a-newer-node-version).
+
+Earlier node versions aren't documented yet.
+
+### Node version 2.7
+
+Available from n8n 2.35.0. Default for new nodes.
+
+* **Breaking**: **Message > Search** has no **Return All**. The node always returns up to **Limit** results, from 1 to 50 with a default of 25. In node version 2.6, **Return All** returns every result.
+* **Behavior changed**: **Message > Search** uses Slack's [Real-time Search API](https://docs.slack.dev/apis/web-api/real-time-search-api/) (`assistant.search.context`). Node version 2.6 uses the `search.messages` method. By default, Slack also returns semantically similar messages. For the token and Slack app requirements, refer to [Search messages](#search-messages).
+* **Output changed**: **Message > Search** outputs one item for each message that Slack returns. The items have the fields of the Real-time Search API, for example `content`, `message_ts`, `channel_id`, `channel_name`, and `author_name`. In node version 2.6, the items have `text`, `ts`, `channel`, and `username`.
+* **Added**: **Message > Search** options **After** and **Before** (dates in the workflow time zone), **Channel Types** (**Public Channel**, **Private Channel**, **Group DM**, and **DM**, all selected by default), **Include Archived Channels**, **Include Bots**, **Include Message Blocks**, and **Keyword Search Only**. **Keyword Search Only** matches keywords only.
+* **Added**: a notice on **Message > Search** that Slack rate limits searches, with a link to the current limits in the Slack docs.
+
+**Upgrade from node version 2.6**: only **Message > Search** changed. In the new node, update expressions in later nodes that read the search results, because the field names changed. If the old node had **Return All** on, set **Limit**. If you use **OAuth2** authentication, reconnect your **Slack OAuth2 API** credential. From n8n 2.35.0, the credential requests the `search:read.public`, `search:read.private`, `search:read.im`, and `search:read.mpim` scopes that node version 2.7 needs.

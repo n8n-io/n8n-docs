@@ -86,7 +86,7 @@ Always include the `resources` object in your codex file, even if your node has 
 
 ## Node categories <a href="#node-categories" id="node-categories"></a>
 
-You can define one or more categories in your node configuration JSON. This helps n8n put the node in the correct category in the nodes panel.
+You can define one or more categories in your codex file. This helps n8n put the node in the correct category in the nodes panel.
 
 Choose from these categories:
 

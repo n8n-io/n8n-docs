@@ -74,8 +74,8 @@ AI usage settings are available from n8n 2.7.0.
 
 AI usage settings control what data n8n sends to Ask n8n AI and to [n8n Assistant](n8n-assistant.md). Where you find them depends on your instance:
 
-* If your instance has the **Assistant** settings page, navigate to **Settings** > **Assistant** and go to the **Data sent to the model** section.
-* Otherwise, navigate to **Settings** > **AI usage**.
+* If your instance has the **Assistant** settings page, navigate to **Instance settings** > **Assistant** and go to the **Data sent to the model** section.
+* Otherwise, navigate to **Instance settings** > **AI usage**.
 
 These settings are only available to the instance owners and administrators, and apply to all users on the instance.
 

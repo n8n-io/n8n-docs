@@ -112,12 +112,21 @@ module "n8n" {
 }
 ```
 
-The module then creates nothing inside the cluster. You install n8n with the official n8n Helm chart, using your own tooling, such as Helm, Argo CD, or Flux. The module's outputs give you what the chart needs:
+The module then creates nothing inside the cluster. You install n8n with the [official n8n Helm chart](../../install-with-helm.md), using your own tooling, such as Helm, Argo CD, or Flux. The module's outputs give you what the chart needs:
 
 | Output | Use |
 |---|---|
-| `n8n_helm_values` | The values for the chart. They point n8n at the database, Redis, and S3 bucket the module created. |
+| `n8n_helm_values` | The values for the chart. They point n8n at your database, Redis, and S3 bucket. |
 | `n8n_chart_repository`, `n8n_chart_version` | The chart to install. The values match this chart version. |
+
+`terraform output` only reads the outputs of your root module, so declare the ones you need next to the module call:
+
+```hcl
+output "n8n_helm_values" {
+  value     = module.n8n.n8n_helm_values
+  sensitive = true
+}
+```
 
 `n8n_helm_values` is a sensitive output. If you write it to a file, check the file before you commit it to Git.
 
@@ -130,7 +139,7 @@ To install n8n in the cluster:
 
 The module's [`infrastructure-only`](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/infrastructure-only) example has the commands for each step, with the name and keys of each Secret.
 
-After that, you manage the n8n release with Helm instead of the module. To upgrade n8n, see [Upgrade the Helm chart](../../install-with-helm.md#upgrade-the-helm-chart).
+After that, you manage the n8n release with your own tooling instead of the module. To upgrade n8n, see [Upgrade the Helm chart](../../install-with-helm.md#upgrade-the-helm-chart).
 
 {% hint style="danger" %}
 **Use infrastructure-only mode on new deployments only**

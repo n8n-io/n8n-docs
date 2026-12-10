@@ -62,6 +62,7 @@
         * [Insights](host-n8n/configure-n8n/basic-configuration/use-environment-variables/insights.md)
         * [Logs](host-n8n/configure-n8n/basic-configuration/use-environment-variables/logs.md)
         * [License](host-n8n/configure-n8n/basic-configuration/use-environment-variables/license.md)
+        * [n8n Assistant](host-n8n/configure-n8n/basic-configuration/use-environment-variables/n8n-assistant.md)
         * [Nodes](host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes.md)
         * [OpenTelemetry](host-n8n/configure-n8n/basic-configuration/use-environment-variables/opentelemetry.md)
         * [Queue mode](host-n8n/configure-n8n/basic-configuration/use-environment-variables/queue-mode.md)

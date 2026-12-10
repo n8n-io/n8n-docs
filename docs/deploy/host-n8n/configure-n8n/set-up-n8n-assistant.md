@@ -48,7 +48,7 @@ Other Enterprise capabilities either don't apply to n8n Assistant or it doesn't 
 
 Every self-hosted n8n Assistant setup needs three things:
 
-* **A model provider:** An API key for Anthropic, OpenAI, or OpenRouter.
+* **A model provider:** An API key for Anthropic, OpenAI, or OpenRouter, or a Google Vertex AI project.
 * **A sandbox (required):** An isolated environment where n8n Assistant runs code.
 * **A search provider (optional):** Lets n8n Assistant look things up on the web.
 
@@ -62,7 +62,7 @@ Make sure you have:
 
 * Access to configure environment variables for the n8n instance.
 * A recent version of n8n. Run the latest stable release or later; older versions may work, but newer is better.
-* An API key for a supported LLM provider: Anthropic, OpenAI, or OpenRouter.
+* Access to a supported LLM provider: an API key for Anthropic, OpenAI, or OpenRouter, or a Google Cloud project with Vertex AI.
 * The `instance-ai` and `agents` modules loaded. Both load by default. n8n Assistant runs on the agents runtime, so it needs the `agents` module too. Make sure `N8N_DISABLED_MODULES` doesn't include either of them.
 
 ## Pick your setup
@@ -282,6 +282,7 @@ Supported providers are:
 * `anthropic`
 * `openai`
 * `openrouter`
+* `google-vertex` and `google-vertex-anthropic` (see [Use Google Vertex AI](#use-google-vertex-ai))
 
 For a hosted provider, start with `anthropic/claude-opus-5-5` or `openai/gpt-5.5`.
 
@@ -316,6 +317,59 @@ N8N_INSTANCE_AI_MODEL_API_KEY=optional-key
 ```
 
 Some local servers don't require an API key.
+
+### Connect through a model gateway
+
+If a gateway sits between n8n and the model, set the gateway URL in `N8N_INSTANCE_AI_MODEL_URL`. Two more variables cover what gateways often need. Both are available from n8n 3.6.0.
+
+```bash
+N8N_INSTANCE_AI_MODEL=openai/<model-name-on-your-gateway>
+N8N_INSTANCE_AI_MODEL_URL=https://<your-gateway-host>/v1
+N8N_INSTANCE_AI_MODEL_API_KEY=<your-gateway-key>
+
+# Headers the gateway needs to accept or route a request
+N8N_INSTANCE_AI_MODEL_HEADERS='{"x-team":"platform","x-env":"prod"}'
+
+# Use Chat Completions when the gateway doesn't offer the Responses API
+N8N_INSTANCE_AI_MODEL_API_FORMAT=chat
+```
+
+| Variable | Description |
+| --- | --- |
+| `N8N_INSTANCE_AI_MODEL_HEADERS` | Extra HTTP headers for every model request, as a JSON object of header names and values. n8n ignores a value that isn't a JSON object. |
+| `N8N_INSTANCE_AI_MODEL_API_FORMAT` | API format for an `openai/` model on a custom endpoint. `auto` (default) tries the Responses API first and then Chat Completions. `responses` uses the Responses API only. `chat` uses Chat Completions. |
+
+For request labels, output token limits, and stream timeouts, see [Custom endpoints and model gateways](basic-configuration/use-environment-variables/n8n-assistant.md#custom-endpoints-and-model-gateways).
+
+### Use Google Vertex AI
+
+To run n8n Assistant on a model from Google Vertex AI, use one of these providers in `N8N_INSTANCE_AI_MODEL`:
+
+* `google-vertex`: Gemini and Claude models. It needs a service account key.
+* `google-vertex-anthropic`: Claude models. It works with a service account key, or with the Application Default Credentials of the host.
+
+```bash
+# Gemini on Vertex AI with a service account key
+N8N_INSTANCE_AI_MODEL=google-vertex/gemini-4-neon
+N8N_INSTANCE_AI_VERTEX_PROJECT_ID=<your-project-id>
+N8N_INSTANCE_AI_VERTEX_LOCATION=global
+N8N_INSTANCE_AI_VERTEX_SERVICE_ACCOUNT_JSON='<service-account-key-json>'
+```
+
+```bash
+# Claude on Vertex AI with Application Default Credentials
+N8N_INSTANCE_AI_MODEL=google-vertex-anthropic/claude-opus-5-5
+N8N_INSTANCE_AI_VERTEX_PROJECT_ID=<your-project-id>
+N8N_INSTANCE_AI_VERTEX_LOCATION=us-east5
+```
+
+| Variable | Description |
+| --- | --- |
+| `N8N_INSTANCE_AI_VERTEX_PROJECT_ID` | Google Cloud project ID. |
+| `N8N_INSTANCE_AI_VERTEX_LOCATION` | Google Cloud location, for example `global` or `us-east5`. Defaults to `global`. |
+| `N8N_INSTANCE_AI_VERTEX_SERVICE_ACCOUNT_JSON` | Service account key, as a JSON object. Required for `google-vertex/` models. |
+
+You don't need `N8N_INSTANCE_AI_MODEL_API_KEY` for Vertex AI. For the fallback that n8n uses when one of these variables is unset, see [Google Vertex AI](basic-configuration/use-environment-variables/n8n-assistant.md#google-vertex-ai).
 
 ## Enable web search
 
@@ -486,12 +540,23 @@ Unloading `instance-ai` also removes the shared sandbox editor from **Instance s
 
 Adding `agents` to `N8N_DISABLED_MODULES` also stops n8n Assistant, because it runs on the agents runtime. To turn off only agents, use **Settings > Agents** instead.
 
+### Turn n8n Assistant on or off with an environment variable
+
+To control n8n Assistant from the environment and keep its module loaded, set `N8N_INSTANCE_AI_ENABLED`:
+
+```bash
+N8N_INSTANCE_AI_ENABLED=false
+```
+
+When you set this variable, it overrides the choice in **Instance settings > Assistant**, and admins can't change it there. Leave it unset to let admins decide. If no one has made a choice, n8n Assistant is off on the Enterprise plan and on for all other plans.
+
 ## Troubleshooting
 
 If n8n Assistant doesn't appear or doesn't work, check for these issues.
 
 **General**
 
+* n8n Assistant is on. On the Enterprise plan, it's off until an admin turns it on in **Instance settings > Assistant** or you set `N8N_INSTANCE_AI_ENABLED` to `true`.
 * `N8N_DISABLED_MODULES` doesn't include `instance-ai` or `agents`. n8n Assistant needs both modules. If `agents` is missing, the n8n log shows `The Assistant agent needs the agents module, so it is not registered`.
 * The model value uses `provider/model` format if you set `N8N_INSTANCE_AI_MODEL`.
 * The API key is valid for the selected provider.
@@ -528,3 +593,4 @@ If n8n Assistant doesn't appear or doesn't work, check for these issues.
 ## Related resources
 
 * [Configure n8n](./)
+* [n8n Assistant environment variables](basic-configuration/use-environment-variables/n8n-assistant.md)

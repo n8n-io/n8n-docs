@@ -1,18 +1,16 @@
 name: owners-assign-reviewers
 
 # Requests a review from the OWNERS teams when a pull request is ready for review.
+# pull_request_target is safe here: no job checks out or runs code from the pull request.
 on:
-  pull_request:
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
     types: [opened, ready_for_review]
 
 permissions: {}
 
 jobs:
   assign-reviewers:
-    # Fork pull requests get no secrets, so they cannot get an App token.
-    if: >-
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      !github.event.pull_request.draft
+    if: ${{ !github.event.pull_request.draft }}
     concurrency:
       group: owners-assign-reviewers-${{ github.event.pull_request.number }}
       cancel-in-progress: false

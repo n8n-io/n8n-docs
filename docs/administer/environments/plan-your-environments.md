@@ -29,7 +29,7 @@ Environments are in Preview and may change in future releases. Try them on test 
 
 ## How instances and environments relate
 
-Each instance belongs to one environment and promotes to the next. You configure this on each instance separately in **Settings** > **Environments**, with up to two environment configurations:
+Each instance belongs to one environment and promotes to the next. You configure this on each instance separately in **Instance settings** > **Environments**, with up to two environment configurations:
 
 - **Apply:** the environment the instance belongs to. The instance applies changes from it.
 - **Promote:** the next environment. The instance promotes changes to it.

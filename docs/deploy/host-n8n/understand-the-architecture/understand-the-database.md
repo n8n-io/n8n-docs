@@ -130,7 +130,7 @@ Maps tags to workflows. [`tag_entity`](#tagentity) contains tag details.
 
 ## Entity Relationship Diagram (ERD) <a href="#entity-relationship-diagram-erd" id="entity-relationship-diagram-erd"></a>
 
-![Entity relationship diagram showing foreign-key connections between n8n's database tables, including user, workflow_entity, execution_entity, and credentials_entity](../../.gitbook/assets/n8n-database-diagram.png)
+![Entity relationship diagram of all n8n database tables and the foreign keys between them](../../.gitbook/assets/n8n-database-diagram.png)
 
 [^1]: In n8n, credentials store authentication information to connect with specific apps and services. After creating credentials with your authentication information (username and password, API key, OAuth secrets, etc.), you can use the associated app node to interact with the service.
 

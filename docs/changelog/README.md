@@ -44,6 +44,55 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/iFLUKG9zJaouigaM7IOo/" %}
 
+## Promote selected workflows between instances through Git
+
+**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
+
+You can now choose exactly which workflows move from one n8n instance to the next, and review every change before it lands. This is the next generation of Environments. It appears in the product as Environments, and the previous version becomes Environments (Classic).
+
+On the source instance, open a team project, select the workflows to promote, and check each change in a canvas diff. n8n brings along the credentials, variables, data table schemas, folders, and tags they use. On the target instance, a **Blockers** tab lists anything missing, such as credentials, variables, or access, before you apply. Missing credentials and variables are created once and stay there for future promotions, and credential secrets never go to the repository. Changes that would remove data table columns or delete projects need your confirmation first. You can also promote a whole instance to set up a new one.
+
+To get started, go to **Settings** > **Environments** on the source instance and add a promote environment pointing to a Git repository and branch. On the target, add an apply environment pointing to the same repository and branch. Generic Git works with any host over SSH or HTTPS, and GitLab adds a merge request flow you review inside n8n. Only instance owners and instance admins can set up environments, promote, apply, and review. Instances on Environments (Classic) can upgrade from **Settings** > **Environments (Classic)** and switch back while Environments is in Preview.
+
+Learn more in the [Environments documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments).
+
+{% hint style="warning" %}
+**Preview feature**
+
+Git-Based Promotion is in Preview on Enterprise. Behavior and APIs may change before general availability. Test on non-production instances before upgrading a production setup.
+{% endhint %}
+
+{% hint style="info" %}
+**Availability:** Enterprise.
+{% endhint %}
+
+## Control which nodes and credentials teams can use
+
+**Released:** 2026-11-26 in [n8n 3.4.1](release-notes.md#n8n34)
+
+You can now manage node and credential access across your entire instance from a single settings page. Open **Settings > Policies > Node and credential policies**, then click **Instance** to see every installed node type and credential type, how many workflows use each one, and whether it's currently allowed or restricted.
+
+To restrict a type, find it on the **Nodes** or **Credential types** tab and set its access to **Restricted**. If any workflows depend on it, a review dialog shows exactly how many workflows and active workflows will be affected before the change applies, so you can decide whether to proceed or cancel. Restricting a type prevents workflows that use it from being published, and causes their executions to fail until you allow the type again or remove it from the workflow. Node types and their triggers have separate controls: you can allow the **Slack Trigger** while restricting the **Slack** node, or the other way around. You can also click any row to open an access dialog that shows related nodes and credentials, so you can review and adjust connected types together.
+
+Usage counts load once per tab visit. If you've had the tab open for a while, reload the page to see current numbers.
+
+Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+
+{% hint style="info" %}
+**Preview status**
+
+Node and credential policies are in Preview and may change in future releases. Avoid relying on them in production environments.
+{% endhint %}
+
+{% hint style="info" %}
+**Feature availability**
+
+Node and credential policies are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+{% endhint %}
+
 ## Archive and restore agents
 
 **Released:** 2026-11-17 in [n8n 3.3](release-notes.md#n8n33)
@@ -111,6 +160,28 @@ You can keep the previous behavior while you adapt:
 Both variables are now deprecated, and n8n logs a warning at startup if you set either one. A future version will remove them, along with the in-memory scheduler. This release also removes the Skip Durable Scheduler node setting and its `N8N_ENV_FEAT_SKIP_DURABLE_SCHEDULER` flag.
 
 Poll triggers and system tasks stay on their current schedulers. Learn more in the [durable scheduler documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/durable-scheduler).
+
+## Review and approve promotions through GitLab merge requests
+
+**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
+
+You can now connect an environment to GitLab and have every promotion open a merge request, turning it into a promotion review that lives alongside workflow reviews in the Reviews section of your n8n instance. Both gitlab.com and self-managed GitLab work: you enter a base URL and an access token, then pick the repository and branch from a list rather than pasting raw URLs.
+
+When a promotion opens a merge request, reviewers open the review in n8n and see a canvas diff of every changed workflow and dependency, with the before and after states side by side. Selecting Approve and merge in n8n approves the merge request on GitLab, merges it, deletes the branch, and records the approving user's name in a note on the merge request. The target instance sees the changes only after that approval. While a review is open for a project, you can't promote that project again, keeping the branch clean until the current review is resolved. Approve and merge is disabled automatically when a reviewer has requested changes on GitLab, when there are conflicts, or when new commits have been pushed since you loaded the review.
+
+The merge request gate is optional per environment. Turn on Open a merge request in GitLab when you want a review step before changes reach the branch, or leave it off to commit directly. Nothing about your repository setup changes either way.
+
+Learn more in the [GitLab setup](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/git-based-promotion/gitlab) and [Promotion reviews with GitLab](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/promotion-reviews#promotion-reviews-with-gitlab).
+
+{% hint style="warning" %}
+**Preview feature**
+
+This feature is in Preview as part of the Environments release. Test it in a non-production environment before relying on it for production promotions.
+{% endhint %}
+
+{% hint style="info" %}
+**Availability:** Enterprise.
+{% endhint %}
 
 ## Control which nodes users can add and run, per instance or per project
 

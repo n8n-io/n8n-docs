@@ -75,7 +75,7 @@ For the full breakdown of what each self-hosted edition includes, see [Compare p
 
 A feature that needs a higher plan or edition still shows up in the n8n interface, but is blocked, with a note about the required plan to access it.
 
-![The Environments settings page on an instance without Enterprise, showing a message saying it is available on the Enterprise plan](.gitbook/assets/n8n-enterprise-only.png)
+![Environments settings page on an instance without Enterprise, with a message that it's available on the Enterprise plan](.gitbook/assets/n8n-enterprise-only.png)
 
 ## Feature maturity: Preview, GA, deprecated, and removed
 
@@ -212,7 +212,7 @@ To find out what's available in a given version, use whichever of these matches 
 
 ### Version availability in the product
 
-Your instance version appears at the bottom of the **Settings** sidebar. On n8n Cloud, **Updates & maintenance** also shows the version your workspace runs.
+Your instance version appears at the bottom of the **Instance settings** sidebar. On n8n Cloud, **Updates & maintenance** also shows the version your workspace runs.
 
 ![The Settings sidebar with the instance version, n8n 2.45.3, shown as a link at the bottom](.gitbook/assets/n8n-version.png)
 

@@ -73,6 +73,8 @@ frontmatter) or **course** content (frozen). See the contribution guide's
 
 - **Base guide:** Microsoft Writing Style Guide.
 - **Voice:** present tense, active voice (not passive), second-person ("you"). Be direct.
+  Exception: availability statements keep the fixed "X is deprecated/removed
+  from n8n Y" form (see Feature availability).
 - **Avoid first person:** name n8n instead of "we" or "our". "n8n recommends", not "we recommend".
 - **Headings:** sentence case only. Never title case. Write plain Markdown headings; GitBook generates anchors automatically. Don't add `<a href ...></a>` anchor markup to new headings, and don't strip the migration anchors on existing ones.
 - **Numbers:** spell out zero–nine; numerals for 10 and above. Exceptions
@@ -205,17 +207,23 @@ See [reference.md](reference.md) for full examples and rules.
 - **Placement:** match the scope. Whole page or section → an `info` hint titled
   `**Feature availability**` under the page title or heading. Mentioned in
   passing with no heading of its own → fold it into the sentence ("The Data
-  table node (available from n8n 2.17.0) stores data between executions"). A
-  table row → description cell, or a dedicated column when many rows differ.
+  table node (available from n8n 2.17.0) stores data between executions"). An
+  inline mention gives plan/platform then version in one sentence ("Environments
+  are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n
+  2.47.0."), grouping tiers by platform with "and" ("n8n Cloud Pro and
+  Enterprise, and self-hosted Business and Enterprise"). A table row →
+  description cell, or a dedicated column when many rows differ.
 - **Name the subject in the body, always.** The hint title is the fixed string
   `**Feature availability**`; it never says what's available, so the sentence
   underneath must ("Canvas Groups are available from n8n 2.28.0.", not
   "Available from n8n 2.28.0."). Same for inline mentions: never "this feature"
   or "this option".
 - **Plan/platform bullets:** `<subject> is/are available on:` then
-  `- **n8n Cloud:** ...` / `- **Self-hosted:** ...`, tiers low to high. Name
-  both platforms. Add an absence line ("It isn't available on n8n Cloud.") or
-  caveat line if it's on one only. Skip the bullets entirely for a version-only,
+  `- **n8n Cloud:** ...` / `- **Self-hosted:** ...`, tiers low to high,
+  comma-separated, never "and". Name both platforms. Add an absence line ("It
+  isn't available on n8n Cloud.") or caveat line if it's on one only. Never
+  list the free trial; add a caveat line only if the feature works differently
+  during the trial ("It isn't available on the free trial."). Skip the bullets entirely for a version-only,
   deprecation, or removal hint.
 - **Preview:** an `info` hint titled `**Preview status**` — never
   `**Feature availability**`, and never folded into the same hint as one.
@@ -244,13 +252,18 @@ See [reference.md](reference.md) for full examples and rules.
   whether n8n plans to close a gap. No visual
   tag or `status:` field. A feature not available on Enterprise at all gets a
   **Feature availability** hint instead. See [reference.md](reference.md) for
-  the standard hint.
+  the standard hint. Mentioned in passing (for example, a tutorial that uses
+  it) → one sentence plus a link to the page with the full hint: "n8n
+  Assistant has Limited enterprise readiness. Refer to [n8n Assistant](link)
+  for the Enterprise capabilities it supports."
   For a section where every page is Preview, tag only the section's top page.
   The subpages keep `status: preview` and the Preview hint.
 - **Deprecation and removal:** a `warning` hint, same `**Feature availability**`
   title, using "from" for both ("deprecated from n8n 2.0", "removed from n8n 3.0";
   never "removed in"). Name the replacement and removal version if known.
-  Always name a version, never a vague timeframe. Whole page → also add a
+  Always name a version, never a vague timeframe. The hint can link to the
+  matching migration guide or breaking-changes entry (the one exception to
+  "no release-notes links"). Whole page → also add a
   primary `deprecated` tag (label "Deprecated", color red), no `status:` field.
 - **Node status** (deprecated, removed, versioned): link to the Deprecated and
   versioned nodes page rather than restating per node. That page is automatically

@@ -85,7 +85,7 @@ Only instance owners and admins can use these endpoints. The API key needs one o
 
 ## Endpoints
 
-All paths start with `/api/v1/execution-limits`. Refer to the [Endpoint reference](api-reference.md) for every field and response.
+All paths start with `/api/v1/execution-limits`. For the instance endpoints, refer to the [Execution limits endpoint reference](https://docs.n8n.io/connect/n8n-api/instance-settings/execution-limits). For every other endpoint, refer to the [Endpoint reference](api-reference.md).
 
 | Endpoint | What it does |
 | --- | --- |
@@ -239,7 +239,7 @@ The usage endpoints return the usage of the current period.
 
 When the project has no limit, `source` is `none` and every field except `source` and `projectId` is `null`. A personal project uses the policy of the `personalProjects` scope.
 
-`GET /api/v1/execution-limits/projects/usage` lists the usage of every team project that has a policy or its own limits, sorted by project ID. Projects with no limit and personal projects aren't in the list.
+`GET /api/v1/execution-limits/projects/usage` lists the usage of every team project that has a policy or its own limits, sorted by project ID. Projects with no policy or own limits, and personal projects, aren't in the list.
 
 ### How n8n reports usage
 
@@ -270,4 +270,5 @@ When the project has no limit, `source` is `none` and every field except `source
 * [Rate limits](rate-limits.md)
 * [Use an API playground](use-an-api-playground.md)
 * [Endpoint reference](api-reference.md)
+* [Execution limits endpoint reference](https://docs.n8n.io/connect/n8n-api/instance-settings/execution-limits)
 * [Limit workflow executions](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/limit-workflow-executions)

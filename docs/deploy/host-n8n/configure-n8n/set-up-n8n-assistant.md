@@ -48,7 +48,7 @@ Other Enterprise capabilities either don't apply to n8n Assistant or it doesn't 
 
 Every self-hosted n8n Assistant setup needs three things:
 
-* **A model provider:** An API key for Anthropic, OpenAI, or OpenRouter, or a Google Vertex AI project.
+* **A model provider:** An API key for Anthropic, OpenAI, or OpenRouter, or an account with Google Vertex AI, Amazon Bedrock, or Microsoft Foundry.
 * **A sandbox (required):** An isolated environment where n8n Assistant runs code.
 * **A search provider (optional):** Lets n8n Assistant look things up on the web.
 
@@ -62,7 +62,7 @@ Make sure you have:
 
 * Access to configure environment variables for the n8n instance.
 * A recent version of n8n. Run the latest stable release or later; older versions may work, but newer is better.
-* Access to a supported LLM provider: an API key for Anthropic, OpenAI, or OpenRouter, or a Google Cloud project with Vertex AI.
+* Access to a supported LLM provider: an API key for Anthropic, OpenAI, or OpenRouter, or an account with Google Vertex AI, Amazon Bedrock, or Microsoft Foundry.
 * The `instance-ai` and `agents` modules loaded. Both load by default. n8n Assistant runs on the agents runtime, so it needs the `agents` module too. Make sure `N8N_DISABLED_MODULES` doesn't include either of them.
 
 ## Pick your setup
@@ -283,6 +283,8 @@ Supported providers are:
 * `openai`
 * `openrouter`
 * `google-vertex` and `google-vertex-anthropic` (see [Use Google Vertex AI](#use-google-vertex-ai))
+* `aws-bedrock` (see [Use Amazon Bedrock](#use-amazon-bedrock))
+* `azure-openai` (see [Use Microsoft Foundry](#use-microsoft-foundry))
 
 For a hosted provider, start with `anthropic/claude-opus-5-5` or `openai/gpt-5.5`.
 
@@ -370,6 +372,61 @@ N8N_INSTANCE_AI_VERTEX_LOCATION=us-east5
 | `N8N_INSTANCE_AI_VERTEX_SERVICE_ACCOUNT_JSON` | Service account key, as a JSON object. Required for `google-vertex/` models. |
 
 You don't need `N8N_INSTANCE_AI_MODEL_API_KEY` for Vertex AI. For the fallback that n8n uses when one of these variables is unset, see [Google Vertex AI](basic-configuration/use-environment-variables/n8n-assistant.md#google-vertex-ai).
+
+### Use Amazon Bedrock
+
+To run n8n Assistant on a model from Amazon Bedrock, use the `aws-bedrock` provider. After the provider, put a model ID, an inference profile ID, or an ARN.
+
+```bash
+# Sign in with access keys
+N8N_INSTANCE_AI_MODEL=aws-bedrock/<inference-profile-id>
+N8N_INSTANCE_AI_BEDROCK_REGION=us-east-1
+N8N_INSTANCE_AI_BEDROCK_ACCESS_KEY_ID=<your-access-key-id>
+N8N_INSTANCE_AI_BEDROCK_SECRET_ACCESS_KEY=<your-secret-access-key>
+```
+
+```bash
+# Assume an IAM role with the AWS identity of the host
+N8N_AWS_SYSTEM_CREDENTIALS_ACCESS_ENABLED=true
+N8N_INSTANCE_AI_MODEL=aws-bedrock/<inference-profile-id>
+N8N_INSTANCE_AI_BEDROCK_REGION=us-east-1
+N8N_INSTANCE_AI_BEDROCK_ROLE_ARN=arn:aws:iam::123456789012:role/n8n-bedrock
+N8N_INSTANCE_AI_BEDROCK_EXTERNAL_ID=<your-external-id>
+```
+
+Set the access key ID and the secret access key together, or set neither. With neither, n8n uses the AWS identity of the host, such as an IAM role for a service account, an ECS task role, or an EC2 instance role. That needs `N8N_AWS_SYSTEM_CREDENTIALS_ACCESS_ENABLED` set to `true`.
+
+For temporary keys, a custom endpoint such as a VPC endpoint, and the other options, see [Amazon Bedrock](basic-configuration/use-environment-variables/n8n-assistant.md#amazon-bedrock).
+
+### Use Microsoft Foundry
+
+To run n8n Assistant on a model from Microsoft Foundry, use the `azure-openai` provider with the name of your deployment, and set `N8N_INSTANCE_AI_MODEL_URL` to your Foundry endpoint.
+
+```bash
+# Sign in with an API key
+N8N_INSTANCE_AI_MODEL=azure-openai/<deployment-name>
+N8N_INSTANCE_AI_MODEL_URL=https://<your-resource>.services.ai.azure.com/openai/v1
+N8N_INSTANCE_AI_MODEL_API_KEY=<your-api-key>
+```
+
+```bash
+# Sign in with a Microsoft Entra ID app registration
+N8N_INSTANCE_AI_MODEL=azure-openai/<deployment-name>
+N8N_INSTANCE_AI_MODEL_URL=https://<your-resource>.services.ai.azure.com/openai/v1
+N8N_INSTANCE_AI_FOUNDRY_TENANT_ID=<directory-tenant-id>
+N8N_INSTANCE_AI_FOUNDRY_CLIENT_ID=<application-client-id>
+N8N_INSTANCE_AI_FOUNDRY_CLIENT_SECRET=<client-secret>
+```
+
+Use the API key or the app registration, not both.
+
+n8n doesn't look up which model a deployment runs. It reads the deployment name:
+
+* A name that starts with `claude-`, for example `claude-opus-5-5`, runs as that Claude model.
+* A Claude deployment with any other name needs the `anthropic/` prefix, for example `azure-openai/anthropic/opus-prod`. It runs without extended thinking.
+* A name that starts like an OpenAI model name, such as `gpt-` or `o4`, uses the Responses API. Any other name uses Chat Completions. To change this, set `N8N_INSTANCE_AI_MODEL_API_FORMAT`.
+
+For details on each variable, see [Microsoft Foundry](basic-configuration/use-environment-variables/n8n-assistant.md#microsoft-foundry).
 
 ## Enable web search
 

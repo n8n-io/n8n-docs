@@ -16,7 +16,7 @@ Instance owners and admins can also set the model and web search connections in 
 
 n8n treats a connection as set by the environment when one of these variables has a value:
 
-* **Model:** `N8N_INSTANCE_AI_MODEL_API_KEY`, `N8N_INSTANCE_AI_MODEL_URL`, or the standard API key variable of the model's provider. For a Google Vertex AI model, it's the project ID, plus the service account key for a `google-vertex/` model.
+* **Model:** `N8N_INSTANCE_AI_MODEL_API_KEY`, `N8N_INSTANCE_AI_MODEL_URL`, or the standard API key variable of the model's provider. For a Google Vertex AI model, it's the project ID, plus the service account key for a `google-vertex/` model. For an Amazon Bedrock or Microsoft Foundry model, it's a complete set of that provider's variables.
 * **Sandbox:** `N8N_SANDBOX_SERVICE_URL`, or `DAYTONA_API_KEY` with the `daytona` provider.
 * **Web search:** `INSTANCE_AI_BRAVE_SEARCH_API_KEY` or `N8N_INSTANCE_AI_SEARXNG_URL`.
 
@@ -40,7 +40,7 @@ These variables choose the models that n8n Assistant uses. For the supported pro
 | Variable | Type | Default | Description |
 | :------- | :--- | :------ | :---------- |
 | `N8N_INSTANCE_AI_MODEL` | String | `anthropic/claude-opus-5-5` | Main model in `provider/model` format, for example `openai/gpt-5.5`. With `N8N_INSTANCE_AI_MODEL_URL`, you can use a model name with no provider instead. |
-| `N8N_INSTANCE_AI_MODEL_API_KEY` | String | - | API key for the model provider or the custom endpoint. When unset, n8n uses the provider's standard variable: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `OPENROUTER_API_KEY`. |
+| `N8N_INSTANCE_AI_MODEL_API_KEY` | String | - | API key for the model provider, the custom endpoint, or the Microsoft Foundry endpoint. When unset, n8n uses the provider's standard variable: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `OPENROUTER_API_KEY`. |
 | `N8N_INSTANCE_AI_UTILITY_MODEL` | String | - | Smaller model for background tasks, such as conversation memory, conversation titles, and test data for workflow verification. Use the same `provider/model` format as `N8N_INSTANCE_AI_MODEL`, for example `anthropic/claude-haiku-5-5`. It uses the same provider and API key as the main model, so set a model that provider offers. When unset, n8n uses `claude-haiku-5-5` for Anthropic and `gpt-6-luna` for OpenAI. With other providers, or with a custom endpoint, it uses the main model. |
 | `N8N_INSTANCE_AI_APPROVAL_JUDGE_MODEL` | String | - | Model that checks actions in the **Approve for me** approval mode, in the same `provider/model` format as `N8N_INSTANCE_AI_MODEL`. It uses the same provider and API key as the main model, so set a fast model that provider offers. When unset, or when n8n can't use this model, n8n uses the same model as for background tasks. |
 | `N8N_INSTANCE_AI_REASONING_EFFORT` | Enum string: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` | - | How much reasoning n8n Assistant asks the model for. Claude models on Anthropic and Google Vertex AI, and OpenRouter models, accept `low`, `medium`, `high`, `xhigh`, and `max`. Gemini models, and a model name with no provider on a custom endpoint, accept every value. When unset, Claude models on Anthropic and Google Vertex AI use `medium`, and OpenRouter and Gemini models get no reasoning effort. n8n ignores this variable for `openai/` models, and it ignores a value that the model doesn't accept. |
@@ -52,9 +52,9 @@ Use these variables when n8n Assistant reaches its model through a local server 
 
 | Variable | Type | Default | Description |
 | :------- | :--- | :------ | :---------- |
-| `N8N_INSTANCE_AI_MODEL_URL` | String | - | Base URL of an OpenAI-compatible endpoint, for example `http://localhost:1234/v1`. When set, n8n sends model requests to this URL. |
-| `N8N_INSTANCE_AI_MODEL_HEADERS` | String | - | Extra HTTP headers that n8n sends with every model request, as a JSON object of header names and values, for example `{"x-team":"platform","x-env":"prod"}`. Use it when a gateway needs headers to accept or route a request. n8n doesn't send these headers for Google Vertex AI or OpenRouter models, or for a model connection saved in **Instance settings > Assistant**. n8n ignores a value that isn't a JSON object and an entry that isn't a valid HTTP header. Available from n8n 3.6.0. |
-| `N8N_INSTANCE_AI_MODEL_API_FORMAT` | Enum string: `auto`, `responses`, `chat` | `auto` | API format for an `openai/` model on a custom endpoint. `auto` tries the Responses API first and then Chat Completions. `responses` uses the Responses API only. `chat` uses Chat Completions. For a model connection saved in **Instance settings > Assistant**, `auto` uses the API format saved with it, and `responses` or `chat` replace that format. A model name with no provider always uses Chat Completions. Available from n8n 3.6.0. |
+| `N8N_INSTANCE_AI_MODEL_URL` | String | - | Base URL of an OpenAI-compatible endpoint, for example `http://localhost:1234/v1`. When set, n8n sends model requests to this URL. For an `azure-openai/` model, set it to the Microsoft Foundry endpoint, for example `https://my-resource.services.ai.azure.com/openai/v1`. |
+| `N8N_INSTANCE_AI_MODEL_HEADERS` | String | - | Extra HTTP headers that n8n sends with every model request, as a JSON object of header names and values, for example `{"x-team":"platform","x-env":"prod"}`. Use it when a gateway needs headers to accept or route a request. n8n doesn't send these headers for Google Vertex AI, Amazon Bedrock, Microsoft Foundry, or OpenRouter models, or for a model connection saved in **Instance settings > Assistant**. n8n ignores a value that isn't a JSON object and an entry that isn't a valid HTTP header. Available from n8n 3.6.0. |
+| `N8N_INSTANCE_AI_MODEL_API_FORMAT` | Enum string: `auto`, `responses`, `chat` | `auto` | API format for an `openai/` model on a custom endpoint. `auto` tries the Responses API first and then Chat Completions. `responses` uses the Responses API only. `chat` uses Chat Completions. For a model connection saved in **Instance settings > Assistant**, `auto` uses the API format saved with it, and `responses` or `chat` replace that format. A model name with no provider always uses Chat Completions. For an `azure-openai/` model on Microsoft Foundry, `auto` uses the Responses API when the deployment name starts like an OpenAI model name, such as `gpt-` or `o4`, and Chat Completions for any other name. Claude deployments ignore this variable. Available from n8n 3.6.0. |
 | `N8N_INSTANCE_AI_MODEL_REQUEST_LABELS` | Boolean | `false` | Whether n8n adds request labels to model calls, so you can attribute usage on a gateway. When `true`, each request carries the headers `x-n8n-feature`, `x-n8n-version`, `x-n8n-run-id`, `x-n8n-thread-id`, and `x-n8n-function-id`. The last one names the part of n8n Assistant that made the call. |
 | `N8N_AI_MODEL_STREAM_IDLE_TIMEOUT_MS` | Number | - | Maximum time, in milliseconds, that a model response can stay silent after it started, before the run fails with a stall error. Raise it when a proxy or gateway buffers responses. Set to `0` to turn stall detection off. When unset, n8n uses 90 seconds. |
 | `N8N_AI_MODEL_STREAM_FIRST_OUTPUT_TIMEOUT_MS` | Number | - | Maximum time, in milliseconds, that n8n waits for the first output of a model response. Raise it for slow models that spend minutes on a prompt before they answer. n8n uses the idle timeout when that's longer, and it ignores `0` and negative values. When unset, n8n uses three minutes. |
@@ -70,6 +70,35 @@ Use these variables with a `google-vertex/` or `google-vertex-anthropic/` model.
 | `N8N_INSTANCE_AI_VERTEX_PROJECT_ID` | String | - | Google Cloud project ID. When unset, n8n uses `GOOGLE_VERTEX_PROJECT`, then the `project_id` in `N8N_INSTANCE_AI_VERTEX_SERVICE_ACCOUNT_JSON`. |
 | `N8N_INSTANCE_AI_VERTEX_LOCATION` | String | - | Google Cloud location, for example `global` or `us-east5`. When unset, n8n uses `GOOGLE_VERTEX_LOCATION`, then `global`. |
 | `N8N_INSTANCE_AI_VERTEX_SERVICE_ACCOUNT_JSON` | String | - | Service account key, as a JSON object. Required for `google-vertex/` models. Optional for `google-vertex-anthropic/` models when the host has Application Default Credentials. |
+
+## Amazon Bedrock
+
+Use these variables with an `aws-bedrock/` model. See [Use Amazon Bedrock](../../set-up-n8n-assistant.md#use-amazon-bedrock).
+
+n8n connects to Amazon Bedrock from the environment when you set `N8N_INSTANCE_AI_BEDROCK_REGION` and the other variables are complete. When they're incomplete, n8n logs a warning and uses the model connection in **Instance settings > Assistant**.
+
+| Variable | Type | Default | Description |
+| :------- | :--- | :------ | :---------- |
+| `N8N_INSTANCE_AI_BEDROCK_REGION` | String | - | AWS region of Amazon Bedrock, for example `us-east-1`. Required. |
+| `N8N_INSTANCE_AI_BEDROCK_ACCESS_KEY_ID` | String | - | AWS access key ID. Set it together with `N8N_INSTANCE_AI_BEDROCK_SECRET_ACCESS_KEY`. When both are unset, n8n uses the AWS identity of the host, which needs `N8N_AWS_SYSTEM_CREDENTIALS_ACCESS_ENABLED` set to `true`. |
+| `N8N_INSTANCE_AI_BEDROCK_SECRET_ACCESS_KEY` | String | - | AWS secret access key that goes with `N8N_INSTANCE_AI_BEDROCK_ACCESS_KEY_ID`. |
+| `N8N_INSTANCE_AI_BEDROCK_SESSION_TOKEN` | String | - | AWS session token, for temporary access keys. |
+| `N8N_INSTANCE_AI_BEDROCK_ROLE_ARN` | String | - | ARN of an IAM role that n8n assumes to call Amazon Bedrock, for example `arn:aws:iam::123456789012:role/n8n-bedrock`. n8n assumes the role with the access keys, or with the AWS identity of the host when the keys are unset. A role also needs `N8N_INSTANCE_AI_BEDROCK_EXTERNAL_ID`. |
+| `N8N_INSTANCE_AI_BEDROCK_EXTERNAL_ID` | String | - | External ID that n8n sends when it assumes the role in `N8N_INSTANCE_AI_BEDROCK_ROLE_ARN`. Required with a role. |
+| `N8N_INSTANCE_AI_BEDROCK_ROLE_SESSION_NAME` | String | `n8n-session` | Session name that n8n uses when it assumes the role. |
+| `N8N_INSTANCE_AI_BEDROCK_ENDPOINT` | String | - | Bedrock runtime endpoint that n8n uses instead of the default one, for example a VPC endpoint (PrivateLink). n8n replaces `{region}` with the region. The URL must use `http` or `https` and can't contain a user name or password. |
+
+## Microsoft Foundry
+
+Use these variables with an `azure-openai/` model. See [Use Microsoft Foundry](../../set-up-n8n-assistant.md#use-microsoft-foundry).
+
+To sign in with an API key, set `N8N_INSTANCE_AI_MODEL_URL` and `N8N_INSTANCE_AI_MODEL_API_KEY`. To sign in with a Microsoft Entra ID app registration, set `N8N_INSTANCE_AI_MODEL_URL` and the three variables below, and leave the API key unset. When the three variables are incomplete, or when you also set the API key, n8n logs a warning and uses the model connection in **Instance settings > Assistant**.
+
+| Variable | Type | Default | Description |
+| :------- | :--- | :------ | :---------- |
+| `N8N_INSTANCE_AI_FOUNDRY_TENANT_ID` | String | - | Directory (tenant) ID of the Microsoft Entra ID app registration that signs in to Microsoft Foundry. |
+| `N8N_INSTANCE_AI_FOUNDRY_CLIENT_ID` | String | - | Application (client) ID of the app registration. |
+| `N8N_INSTANCE_AI_FOUNDRY_CLIENT_SECRET` | String | - | Client secret of the app registration. |
 
 ## Sandbox
 

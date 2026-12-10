@@ -7,7 +7,7 @@ layout:
 
 # n8n Assistant environment variables
 
-These environment variables configure n8n Assistant on a self-hosted instance: the model, the sandbox, web search, and data retention. For step-by-step setup, see [Set up n8n Assistant](../../set-up-n8n-assistant.md).
+These environment variables configure n8n Assistant on a self-hosted instance: the model, the sandbox, and web search. For step-by-step setup, see [Set up n8n Assistant](../../set-up-n8n-assistant.md).
 
 {% hint style="info" %}
 **Environment variables and instance settings**
@@ -111,12 +111,6 @@ For what these features do and how to turn them on, see [Enable instance context
 | `N8N_ACTIVITY_LOG_MAX_ENTRIES` | Number | `1000` | Maximum number of activity entries across all projects. Set to `0` to turn off count-based pruning. |
 | `N8N_INSTANCE_AI_NODE_USAGE_ENABLED` | Boolean | `false` | Set to `true` to turn node type counting on, whatever the feature flag returns. `false` doesn't turn it off. It hands the decision back to the feature flag. |
 | `N8N_INSTANCE_AI_WORKFLOW_SUGGESTIONS_ENABLED` | Boolean | `true` | Whether workflow suggestions, self-healing investigations, and result review are on. Set to `false` to turn them off. See [Self-healing workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/self-healing-workflows). |
-
-## Data retention
-
-| Variable | Type | Default | Description |
-| :------- | :--- | :------ | :---------- |
-| `N8N_INSTANCE_AI_USAGE_MAX_AGE_DAYS` | Number | `365` | Days that n8n keeps the usage records of n8n Assistant, such as message counts and token counts. The records don't contain message text. n8n deletes older records once a day. Set to `0` to keep them forever. Available from n8n 3.6.0. |
 
 ## Related resources
 

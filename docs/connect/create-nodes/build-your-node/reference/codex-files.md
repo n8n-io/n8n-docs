@@ -116,7 +116,7 @@ The `subcategories` field is an object with a category name as the key and an ar
 | `Memory` | Storing and retrieving information during execution. |
 | `Output Parsers` | Making sure the output follows a defined format. |
 | `Tools` | Utility components that give an agent extra capabilities. |
-| `Vector Stores` | Storing and accessing vector data in services like Supabase, Pinecone and MongoDB. |
+| `Vector Stores` | Storing and accessing vector data in services like Supabase, Pinecone, and MongoDB. |
 | `Retrievers` | Fetching relevant information from a source. |
 | `Rerankers` | Reordering retrieved documents by relevance, for example, the results of a vector store. |
 | `Embeddings` | Turning text into vector representations. |

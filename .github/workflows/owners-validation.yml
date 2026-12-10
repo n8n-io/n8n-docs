@@ -1,0 +1,21 @@
+name: owners-validation
+
+# Checks OWNERS syntax, duplicate patterns, and patterns that point at no file.
+on:
+  pull_request:
+    paths:
+      - OWNERS
+      - .github/workflows/owners-validation.yml
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: n8n-io/github-actions/ownership-checks/actions/validate-owners@cd133ad4821feef6947a75dd6449940e054005e0 # ownership-checks/v1.5.0

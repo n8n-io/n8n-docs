@@ -1,0 +1,13 @@
+# n8n-docs OWNERS
+#
+# Format: <pattern> <@org/team> [required[(k)] | involved[(k)]]
+# Last match wins: put specific rules after general rules.
+#
+# An entry without an option is advisory: DevHub recommends and requests the team.
+# required(k): k team members other than the PR author must approve.
+# involved(k): k team members must review. A team author counts as one.
+#
+# The "Required Reviews" status comes from owners-required-reviews.yml.
+# owners-validation.yml checks this file.
+
+*                                                       @n8n-io/docs-admins

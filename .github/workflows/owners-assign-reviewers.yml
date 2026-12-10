@@ -1,0 +1,36 @@
+name: owners-assign-reviewers
+
+# Requests a review from the OWNERS teams when a pull request is ready for review.
+on:
+  pull_request:
+    types: [opened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  assign-reviewers:
+    # Fork pull requests get no secrets, so they cannot get an App token.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    concurrency:
+      group: owners-assign-reviewers-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # GITHUB_TOKEN cannot read org teams, so a team review request with it fails.
+      - name: Get GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.N8N_ASSISTANT_APP_ID }}
+          private-key: ${{ secrets.N8N_ASSISTANT_PRIVATE_KEY }}
+          permission-contents: read
+          permission-members: read
+          permission-pull-requests: write
+      - name: Assign reviewers
+        uses: n8n-io/github-actions/ownership-checks/actions/assign-reviewers@cd133ad4821feef6947a75dd6449940e054005e0 # ownership-checks/v1.5.0
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          owners: all

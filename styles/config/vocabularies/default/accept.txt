@@ -272,6 +272,7 @@ Strava
 [Ss]treamable
 strikethrough
 [Ss]ubfolder
+[Ss]ubitems?
 sublist
 subnode
 agentic

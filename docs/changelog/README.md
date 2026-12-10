@@ -179,7 +179,7 @@ You can now decide, input by input, how an agent fills a workflow tool. Until no
 * **Set a fixed value:** the input always gets the value you enter, such as a sheet ID or a team name.
 * **Use an expression:** the value is worked out on each call, with the same expression editor you use in nodes.
 
-Existing tools keep working, because inputs default to the agent filling them. The Return all node outputs option has moved into the same section. Your settings are checked when you save, and they're kept across reopens, version restores, and runs that resume after a Wait.
+Existing tools keep working, because inputs default to the agent filling them. The **Return all node outputs** option has moved into the same section. Your settings are checked when you save, and they're kept across reopens, version restores, and runs that resume after a **Wait**.
 
 {% hint style="warning" %}
 **Preview status**

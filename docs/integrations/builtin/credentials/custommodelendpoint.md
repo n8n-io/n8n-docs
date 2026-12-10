@@ -59,7 +59,7 @@ Every method needs a **Base URL**. Set it to the root your gateway serves the Op
 https://gateway.example.com/v1
 ```
 
-The node appends the route, so `/chat/completions` and `/models` hang off whatever you set here. If you leave the version off when your gateway expects it, requests fail with a 404 from the gateway rather than an n8n error.
+The node appends the route, so `/chat/completions`, `/responses`, and `/models` hang off whatever you set here. A node calls `/responses` instead of `/chat/completions` when you set its **API Format** to **Responses**. The **API Format** field of the **Custom Model Endpoint** node is available from n8n 3.6.0. If you leave the version off when your gateway expects it, requests fail with a 404 from the gateway rather than an n8n error.
 
 ## Using bearer token
 
@@ -182,7 +182,9 @@ The node has no credential selected. Choose a **Custom Model Endpoint** credenti
 
 ### The gateway returns 404 Not Found
 
-Your **Base URL** is probably missing the version segment your gateway expects. The node appends `/chat/completions`, so a base of `https://gateway.example.com` sends requests to `https://gateway.example.com/chat/completions`, not `https://gateway.example.com/v1/chat/completions`.
+Your **Base URL** is probably missing the version segment your gateway expects. The node appends `/chat/completions`, so a base of `https://gateway.example.com` sends requests to `https://gateway.example.com/chat/completions`, not `https://gateway.example.com/v1/chat/completions`. With **API Format** set to **Responses**, the node appends `/responses` the same way.
+
+If the **Base URL** is right and only **Responses** fails with a 404, your gateway might not serve `/responses`. Set **API Format** to **Chat Completions**.
 
 ### The gateway rejects the key
 

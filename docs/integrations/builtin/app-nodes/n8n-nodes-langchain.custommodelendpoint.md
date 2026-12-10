@@ -44,11 +44,47 @@ The model to send the prompt to, as your gateway names it.
 
 Model names differ between gateways. The same underlying model might be `gpt-4o` on one gateway and `openai/gpt-4o` on another, so changing gateway can mean changing this field too.
 
+### API Format
+
+Which API of your gateway to call:
+
+- **Chat Completions**: the default. The node sends the request to `/chat/completions` and takes a list of **Messages**.
+- **Responses**: the node sends the request to `/responses` and takes one **Instructions** field and one **Input** field. Not every gateway serves `/responses`, so check that yours does.
+
+{% hint style="info" %}
+**Feature availability**
+
+The **API Format** field and **Responses** mode of the **Custom Model Endpoint** node are available from n8n 3.6.0. No n8n 2.x release includes them.
+{% endhint %}
+
+The choice changes which fields and node options apply, and n8n hides the ones that don't apply to your choice. A node saved before n8n 3.6.0 uses **Chat Completions**.
+
+On **Responses**:
+
+- The OpenAI built-in tools aren't available.
+- A tool definition in **Extra Body** uses the flat Responses shape. See [Extra Body](#extra-body) for an example.
+
 ### Messages
 
 The conversation to send, in order. Each message has a **Role** of **System**, **User**, or **Assistant**, and its **Content**.
 
 The node drops messages with empty content, and won't call the gateway with nothing to send.
+
+Only on **Chat Completions**. On **Responses**, use **Instructions** and **Input** instead.
+
+### Instructions
+
+How the model should behave, sent as `instructions` in the request. Optional. When you leave it empty, n8n doesn't send it.
+
+Only on **Responses**, available from n8n 3.6.0.
+
+### Input
+
+The prompt to send, sent as `input` in the request. Required. The node won't call the gateway when **Input** is empty.
+
+**Instructions** and **Input** take text. An expression that resolves to an object fails the item with an error.
+
+Only on **Responses**, available from n8n 3.6.0. On **Chat Completions**, use **Messages** instead.
 
 ### Headers
 
@@ -63,7 +99,9 @@ Headers your gateway needs on every call belong on the credential instead, as **
 
 ### Extra Body
 
-JSON merged into the request body, for fields your gateway or provider accepts that this node has no field for. Tool definitions go here:
+JSON merged into the request body, for fields your gateway or provider accepts that this node has no field for. Tool definitions go here. Write them in the shape of the **API Format** you chose.
+
+On **Chat Completions**, the function details sit in a nested `function` object:
 
 ```json
 {
@@ -71,6 +109,20 @@ JSON merged into the request body, for fields your gateway or provider accepts t
 		{
 			"type": "function",
 			"function": { "name": "get_weather", "parameters": {} }
+		}
+	]
+}
+```
+
+On **Responses**, the shape is flat. The function details sit next to `type`:
+
+```json
+{
+	"tools": [
+		{
+			"type": "function",
+			"name": "get_weather",
+			"parameters": {}
 		}
 	]
 }
@@ -90,15 +142,25 @@ The project ID isn't sent, because a node can't read the project it belongs to. 
 
 ## Node options
 
-Use these options to further refine the node's behavior.
+Use these options to further refine the node's behavior. Some options apply to one **API Format** only, and n8n hides the ones that don't apply to your choice. The **Responses** options are available from n8n 3.6.0.
 
 ### Frequency Penalty
 
 Use this option to control the chance of the model repeating itself. Higher values reduce the chance of the model repeating itself.
 
+Only on **Chat Completions**.
+
 ### Max Completion Tokens
 
 The cap on the tokens generated, sent as `max_completion_tokens`.
+
+Only on **Chat Completions**. On **Responses**, use **Max Output Tokens** instead.
+
+### Max Output Tokens
+
+The cap on the tokens generated, sent as `max_output_tokens`.
+
+Only on **Responses**, available from n8n 3.6.0.
 
 ### Maximum Number of Tokens
 
@@ -106,9 +168,38 @@ The cap on the tokens generated, sent as `max_tokens`.
 
 Both token caps exist because a gateway in front of several providers may accept only one of the two, whatever the model name suggests. Set whichever your gateway expects, or use **Extra Body** for a field neither covers.
 
+Only on **Chat Completions**. On **Responses**, use **Max Output Tokens** instead.
+
+### Metadata
+
+Key-value pairs stored on the response, for your own filtering later. Enter a JSON object. Every value must be text, so put numbers and `true` or `false` in quotes:
+
+```json
+{
+	"run": "nightly",
+	"batch": "42"
+}
+```
+
+Only on **Responses**, available from n8n 3.6.0.
+
 ### Presence Penalty
 
 Use this option to control the chance of the model talking about new topics. Higher values increase the chance of the model talking about new topics.
+
+Only on **Chat Completions**.
+
+### Previous Response ID
+
+The ID of the response to continue from, so the model keeps the thread. n8n sends it as `previous_response_id`.
+
+Only on **Responses**, available from n8n 3.6.0.
+
+### Reasoning Summary
+
+Ask a reasoning model to summarize its reasoning. Choose **Auto**, **Concise**, or **Detailed**. Not every model or gateway serves one.
+
+Only on **Responses**, available from n8n 3.6.0.
 
 ### Sampling Temperature
 
@@ -118,9 +209,21 @@ Use this option to control the randomness of the sampling process. A higher temp
 
 Ask the provider to sample deterministically. Not every provider honors it.
 
+Only on **Chat Completions**.
+
 ### Stop Sequences
 
 Comma-separated strings that end the answer when the model produces one.
+
+Only on **Chat Completions**.
+
+### Store Response
+
+Whether the gateway may keep the response, so a later call can refer to it. Off by default.
+
+When you add this option and leave it off, n8n sends `store: false`. When you don't add this option, n8n doesn't send `store`, and your gateway's own default applies.
+
+Only on **Responses**, available from n8n 3.6.0.
 
 ### Timeout
 
@@ -130,18 +233,32 @@ How long one request may take, in milliseconds.
 
 Use this option to set the probability the completion should use. Use a lower value to ignore less probable options. Change this or the temperature, not both.
 
+### Truncation
+
+What to do when the conversation outgrows the context window. **Auto** drops items from the middle. **Disabled** fails the request.
+
+Only on **Responses**, available from n8n 3.6.0.
+
 ## Output
 
 The node outputs one item per input item:
 
 | Field | Description |
 | --- | --- |
-| `text` | The answer, or an empty string when the model returned none |
-| `finishReason` | Why the model stopped, as the gateway reported it |
-| `toolCalls` | The tool calls the model made. Only present when it made one |
+| `text` | The answer, or an empty string when the model returned none. On **Responses**, n8n joins the text parts of the answer into one string |
+| `finishReason` | Only on **Chat Completions**. Why the model stopped, as the gateway reported it |
+| `status` | Only on **Responses**, in place of `finishReason`. The status of the response, as the gateway reported it, or `null` when the gateway sent none |
+| `refusal` | The model's refusal, on both API formats. Only present when the model refused |
+| `toolCalls` | The tool calls the model made. Only present when it made one. On **Responses**, these are the `function_call` and `custom_tool_call` items of the answer |
 | `response` | The gateway's full response, unchanged |
 
+The `status` and `refusal` fields are available from n8n 3.6.0.
+
 The node reports token usage into the execution metadata, the same as the other AI nodes.
+
+From n8n 3.6.0, the node fails the item when the gateway answers with an error in place of an answer, or with a `failed` status on **Responses**. The error carries the gateway's own reason when it gives one. Before n8n 3.6.0, the node passed such an answer on as a normal item instead.
+
+When you set **On Error** to **Continue**, a failed item becomes an item with one `error` field that holds the error message. The node still outputs one item per input item.
 
 The node doesn't stream. It reads the whole answer before it passes the item on, so `stream` in **Extra Body** gives you an error rather than a partial answer. To stream an answer, give an **AI Agent** the [**Custom Endpoint Chat Model**](../cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatcustomendpoint.md) sub-node.
 
@@ -151,7 +268,7 @@ The node doesn't stream. It reads the whole answer before it passes the item on,
 
 ## Related resources
 
-Refer to the [OpenAI API reference](https://platform.openai.com/docs/api-reference/chat) for the request and response format these endpoints follow.
+Refer to the OpenAI API reference for the request and response format these endpoints follow: [Chat Completions](https://platform.openai.com/docs/api-reference/chat) for the default format, and [Responses](https://platform.openai.com/docs/api-reference/responses) when you set **API Format** to **Responses**.
 
 To move an existing workflow from the OpenAI node with a Base URL override, see [Moving from the OpenAI node with a custom Base URL](../credentials/custommodelendpoint.md#moving-from-the-openai-node-with-a-custom-base-url).
 
@@ -175,6 +292,32 @@ The gateway doesn't serve a compatible `GET /models`. Not every gateway does, so
 
 Every **Messages** row has empty **Content**. The node drops empty rows and won't call the gateway with nothing to send.
 
+### `This node has no input to send`
+
+**API Format** is **Responses** and **Input** is empty, or holds only spaces. If **Input** uses an expression, check that it resolves to text for every item. **Responses** mode is available from n8n 3.6.0.
+
+### `The "Input" field needs text`
+
+An expression in **Input** resolves to an object. The same error names **Instructions** when that field resolves to an object. Change the expression so it resolves to text, for example by picking one field of the object. **Responses** mode is available from n8n 3.6.0.
+
+### `The "Metadata" field needs text for every value`
+
+A value in the **Metadata** option isn't text. The error details name the first key whose value isn't text. `<key>` changes with your input:
+
+```text
+"<key>" is not text. The endpoint stores metadata as strings.
+```
+
+Put the value in quotes, for example `"batch": "42"` instead of `"batch": 42`. **Responses** mode is available from n8n 3.6.0.
+
+### `The gateway did not answer with a response`
+
+**API Format** is **Responses**, and the gateway answered with something other than a Responses answer, such as an HTML page, an empty body, or a list. Check that the credential's **Base URL** serves `/responses`. If your gateway doesn't serve it, set **API Format** to **Chat Completions**. **Responses** mode is available from n8n 3.6.0.
+
+### `The gateway did not finish the answer`
+
+The gateway answered with an error in place of an answer, or with a `failed` status on **Responses**. When the gateway states a reason, the error shows that reason instead of this message. Check the reason with your gateway. This check is available from n8n 3.6.0, on both API formats.
+
 ### `The credential has no usable Base URL`
 
 **Base URL** on the credential is empty, or isn't an absolute `http` or `https` URL.
@@ -189,4 +332,6 @@ Put the tool definitions in **Extra Body** in the shape your provider expects. W
 
 ### The request fails with a 404
 
-Check the credential's **Base URL** includes the version segment your gateway expects. The node appends `/chat/completions` to whatever you set.
+Check the credential's **Base URL** includes the version segment your gateway expects. The node appends the route of the **API Format** to whatever you set: `/chat/completions` on **Chat Completions**, or `/responses` on **Responses**.
+
+If the **Base URL** is right and only **Responses** fails with a 404, your gateway might not serve `/responses`. Set **API Format** to **Chat Completions**. **Responses** mode is available from n8n 3.6.0.

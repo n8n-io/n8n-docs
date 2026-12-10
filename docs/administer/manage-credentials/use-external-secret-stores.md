@@ -45,7 +45,7 @@ Instance admins can share a vault with a specific [project](../manage-users-and-
 
 To change the vault scope:
 
-1. In n8n, go to **Settings** > **External Secrets**.
+1. In n8n, go to **Instance settings** > **External secrets**.
 1. Find the vault you want to configure and select **Edit**.
 1. Under **Share**, choose one of the following:
     - **Global**: Share this vault across your entire n8n instance. This allows credentials across the instance to reference these secrets.
@@ -60,7 +60,7 @@ To change the vault scope:
 n8n only supports plaintext values for secrets, not JSON objects.
 {% endhint %}
 
-1. In n8n, go to **Settings** > **External Secrets**.
+1. In n8n, go to **Instance settings** > **External secrets**.
 1. Click **Add secrets vault**.
 1. Enter a unique name for your vault. This will be the first segment when referencing this vault in a `{{ $secrets.<vault-name>... }}` expression in a credential.
 1. Select one of the supported secret providers.
@@ -285,6 +285,23 @@ For example, you have two n8n instances, one for development and one for product
 
 You can share a vault with a project so that only that project's credentials can reference its secrets. Refer to [Project vaults](#project-vaults) for setup steps. Project-scoped vaults are available from n8n 2.11.0.
 
+### Name secrets for each team or customer
+
+When each team or customer has its own value for the same service, such as a separate Salesforce API key, give the secrets a consistent naming pattern. The pattern makes it clear which project a secret belongs to:
+
+```
+customer_a_salesforce_api_key
+customer_b_salesforce_api_key
+```
+
+Reference the secret in the credential for that team's or customer's project:
+
+```js
+{{ $secrets.<vault-name>.customer_a_salesforce_api_key }}
+```
+
+For stricter separation, give each project its own [project vault](#project-vaults) instead of sharing one global vault. Credentials in one project then can't reference another project's secrets.
+
 ### Access for project roles <a href="#access-for-project-roles" id="access-for-project-roles"></a>
 
 {% hint style="info" %}
@@ -297,7 +314,7 @@ From n8n 2.13.0, instance owners and admins can grant [project editors](../manag
 
 To enable this:
 
-1. Go to **Settings** > **External Secrets**.
+1. Go to **Instance settings** > **External secrets**.
 1. Turn on **Enable external secrets for project roles**.
 
 When enabled, **Project Editors** can:
@@ -313,12 +330,12 @@ When enabled, **Project Editors** can:
 {% hint style="info" %}
 **Global vault access**
 
-Global vaults created in **Settings** > **External Secrets** are visible in **Project** > **Settings** but are read-only for project roles. Only instance admins can modify or delete global vaults.
+Global vaults created in **Instance settings** > **External secrets** are visible in **Project** > **Settings** but are read-only for project roles. Only instance admins can modify or delete global vaults.
 {% endhint %}
 
 ### Custom roles <a href="#custom-roles" id="custom-roles"></a>
 
-For more fine-grained access control, instance owners and admins can create a [custom project role](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md). Go to **Settings** > **Roles** > **Project roles** > **Create role**. In the list of permissions, configure:
+For more fine-grained access control, instance owners and admins can create a [custom project role](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md). Go to **Instance settings** > **Roles** > **Project roles** > **Create role**. In the list of permissions, configure:
 
 - **Secrets vaults**: Controls vault management (view, create, edit, delete, and sync vaults).
 - **Secrets**: Controls whether the role can use secrets in credential expressions.

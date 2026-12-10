@@ -71,6 +71,72 @@ openid offline_access Team.ReadBasic.All Channel.ReadBasic.All Chat.Read Channel
 
 The **Service Principal (App-Only)** credential uses application permissions instead. Refer to [Required application permissions by node](../credentials/microsoftentraserviceprincipal.md#required-application-permissions-by-node) in the Microsoft Entra Service Principal credentials documentation for the permission each event needs. Chat events aren't available with this credential.
 
+## Output
+
+{% hint style="info" %}
+**Feature availability**
+
+The `changeType`, `resource`, and parsed ID fields in the **Microsoft Teams Trigger** node are available from n8n 3.4.1. No n8n 2.x release includes them.
+{% endhint %}
+
+The **Microsoft Teams Trigger** node outputs one item for each change notification from Microsoft Graph. Each item has the fields of the notification's `resourceData`, plus these fields:
+
+| Field | Description |
+|---|---|
+| `changeType` | The change that Microsoft Graph reports, for example `created`. |
+| `resource` | The Microsoft Graph path of the resource that changed, for example `teams('<team-id>')/channels('<channel-id>')/messages('<message-id>')`. |
+| ID fields | The IDs that the trigger reads from `resource`. The table in [IDs parsed from the resource path](#ids-parsed-from-the-resource-path) lists them. |
+
+If `resourceData` already has a field with the same name as one of these fields, the item keeps the `resourceData` value.
+
+### IDs parsed from the resource path
+
+The **Microsoft Teams Trigger** node reads the IDs in the `resource` path of each notification and adds them to the item. The fields depend on the segments in the path. The table lists the segment names and leaves out the IDs. For example, `chats/messages` stands for `chats('<chat-id>')/messages('<message-id>')`.
+
+| Segments in resource | Event | ID fields |
+|---|---|---|
+| `chats` | **New Chat** | `chatId` |
+| `chats/messages` | **New Chat Message** | `chatId`, `messageId` |
+| `teams/channels` | **New Channel** | `teamId`, `channelId` |
+| `teams/channels/messages` | **New Channel Message** | `teamId`, `channelId`, `messageId` |
+| `teams/channels/messages/replies` | **New Channel Message**, for a reply | `teamId`, `channelId`, `parentMessageId`, `messageId` |
+| `teams/members` | **New Team Member** | `teamId` |
+
+For a reply in a channel, `messageId` is the ID of the reply and `parentMessageId` is the ID of the message it replies to. For example, a reply gives an item like this:
+
+```json
+{
+	"changeType": "created",
+	"resource": "teams('<team-id>')/channels('<channel-id>')/messages('<parent-message-id>')/replies('<message-id>')",
+	"teamId": "<team-id>",
+	"channelId": "<channel-id>",
+	"parentMessageId": "<parent-message-id>",
+	"messageId": "<message-id>"
+}
+```
+
+The item also has the fields of `resourceData`, which the example leaves out. If `resource` has another path, the item has no ID fields, but it still has `resource`.
+
+### New output fields after an upgrade
+
+From n8n 3.4.1, a published workflow with a **Microsoft Teams Trigger** node gets the `changeType`, `resource`, and parsed ID fields in each item, even if you published it before the upgrade. The node has no setting to turn them off. The new fields reach every node that reads all the fields of the item.
+
+A **Postgres** node with the **Insert**, **Insert or Update**, or **Update** operation and **Mapping Column Mode** set to **Map Automatically** fails if the table has no `changeType` column. In node versions 2 and 2.1, the setting is **Data Mode** set to **Auto-Map Input Data to Columns**. The node shows this error:
+
+```
+Column 'changeType' does not exist in selected table
+```
+
+To fix the error, set **Mapping Column Mode** to **Map Each Column Manually**, or remove the new fields before the **Postgres** node.
+
+A **Google Sheets** node with the **Append Row**, **Append or Update Row**, or **Update Row** operation and **Mapping Column Mode** set to **Map Automatically** doesn't fail. With the default **Handling extra fields in input** option, **Insert in New Column(s)**, it adds the new fields to the sheet as new columns. To keep the columns of the sheet as they are, select **Add option** > **Handling extra fields in input** and set it to **Ignore Them**, or remove the new fields before the **Google Sheets** node.
+
+To remove the new fields, add an [**Edit Fields (Set)**](../core-nodes/n8n-nodes-base.set.md) node before the node that reads them:
+
+1. Turn on **Include Other Input Fields**.
+2. Set **Input Fields to Include** to **All Except**.
+3. In **Fields to Exclude**, enter the fields to remove as a comma-separated list. To remove all the new fields, enter `changeType, resource, chatId, teamId, channelId, parentMessageId, messageId`.
+
 ## Subscription renewal
 
 {% hint style="info" %}

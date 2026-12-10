@@ -44,6 +44,12 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/iFLUKG9zJaouigaM7IOo/" %}
 
+## Mention workflows, nodes, and agents in n8n Assistant
+
+**Released:** 2026-12-08 in [n8n 3.6](release-notes.md#n8n36)
+
+You can now point n8n Assistant at exactly what you mean. Type @ in the chat box to mention a workflow, a node, or an agent, and the Assistant gets it as context for your request. It works when you start a conversation and inside an existing thread. Mentioning a node sends that node's details too, so you can ask about one step without describing the whole workflow. Until now, @-mentions were only on for some users as an experiment. From this release, everyone has them. Learn more in [Use n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant).
+
 ## Control which nodes and credentials teams can use
 
 **Released:** 2026-11-26 in [n8n 3.4.1](release-notes.md#n8n34)

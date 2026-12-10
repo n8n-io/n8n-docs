@@ -41,5 +41,5 @@ If SSO is your authentication method, your identity provider manages your users 
 * [Organize work in projects](../organize-work-in-projects/README.md)
 * [Set permissions and roles (RBAC)](../set-permissions-and-roles-rbac/README.md)
 * [Verify user identity](../verify-user-identity/README.md)
-* [Control node and credential availability](../control-node-availability.md)
+* [Control node and credential availability](../control-node-availability/README.md)
 * [Follow best practices](../follow-best-practices.md)

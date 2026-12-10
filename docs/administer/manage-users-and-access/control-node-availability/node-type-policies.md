@@ -1,0 +1,47 @@
+---
+description: Use node type policies to control which nodes users can add, publish, and run in an instance or a project.
+status: preview
+tags:
+  - tag: preview
+    primary: true
+layout:
+  description:
+    visible: false
+---
+
+# Node type policies
+
+Node type policies decide which nodes users can add, publish, and run. They work like all type policies. Refer to [Control node and credential availability](README.md) for how rules, defaults, and instance and project policies combine.
+
+## Node selectors
+
+A node type policy selector matches nodes in one of two ways:
+
+| Selector | Matches | Example |
+|----------|---------|---------|
+| `{ "kind": "name", "value": "<node-type>" }` | One node type, by its exact name. | `n8n-nodes-base.executeCommand` |
+| `{ "kind": "package", "value": "<package-name>" }` | Every node in a package. | `n8n-nodes-base`, `@n8n/n8n-nodes-langchain` |
+
+To find a node's type name, select the node on the canvas and copy it. Paste it into a text editor and read the `type` field.
+
+A `name` rule also matches the tool versions of that node. For example, a rule on `n8n-nodes-base.gmail` also blocks the **Gmail Tool** that AI agents use.
+
+## What users see when a node is blocked in the editor
+
+When a node is blocked in a project, users in that project see:
+
+- **Nodes panel:** blocked nodes don't appear when browsing. They still appear in search, at the end of the list, with a lock. Users can't add them.
+- **Canvas:** a blocked node already in a workflow shows a restricted label.
+- **Node details:** the parameters are read-only. Users can contact an instance admin or replace the node.
+- **Publish and run:** n8n refuses the action and shows a message that lists each blocked node, with a link to find it in the workflow. n8n refuses a save in the same way if the save adds a blocked node.
+
+## What users see when a node is blocked in agents
+
+- **Tool picker:** blocked nodes appear at the end of the list with a lock. Users can't add them. Chat Hub tools work the same way.
+- **Chat:** n8n refuses a call to a blocked tool and marks the step as restricted. The agent tells the user what it couldn't do.
+- **Save and publish:** n8n refuses to save an agent that adds a blocked tool, and refuses to publish an agent that uses one.
+- **AI builders:** the **Agent Builder** can suggest a blocked node. n8n then refuses the save. The same applies to n8n Assistant, which has Limited enterprise readiness.
+
+## Set a node type policy
+
+To set a node type policy, use the [UI](set-a-policy-in-the-ui.md) or the [public API](set-a-policy-with-the-api.md).

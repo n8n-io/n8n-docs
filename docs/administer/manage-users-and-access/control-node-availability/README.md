@@ -1,0 +1,170 @@
+---
+description: Use node type policies and credential type policies to control which nodes and credential types users can use in an instance or a project.
+status: preview
+tags:
+  - tag: preview
+    primary: true
+layout:
+  description:
+    visible: false
+---
+
+# Control node and credential availability with type policies
+
+Type policies are rules that decide which nodes and which credential types users can use, for the whole instance or for one project.
+
+There are two kinds of policy:
+
+- **Node type policies** control which nodes users can add, publish, and run.
+- **Credential type policies** control which credential types workflows can use.
+
+{% hint style="info" %}
+**Preview status**
+
+Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production.
+{% endhint %}
+
+{% hint style="info" %}
+**Feature availability**
+
+Type policies are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Node type policies are available from n8n 2.45.0. Credential type policies, with the restrictions that builders see in the editor, are available from n8n 2.50.0.
+{% endhint %}
+
+An instance owner or admin sets an instance policy. A project admin can then restrict their project further. You can set an instance policy [in the UI](set-a-policy-in-the-ui.md). You can set instance and project policies with the [public API](set-a-policy-with-the-api.md).
+
+## How type policies work
+
+A policy has a list of rules and a default action. Both kinds of policy work in the same way. They differ in what a rule matches. Refer to [Node type policies](node-type-policies.md) and [Credential type policies](credential-type-policies.md) for the selectors of each kind.
+
+Each rule has:
+
+- `id`: a name for the rule, unique in the policy. n8n reports this ID when the rule blocks a node or a credential type.
+- `action`: `allow`, `deny`, or `delegate`. Only the instance policy accepts `delegate`.
+- `selector`: the nodes or credential types the rule matches.
+
+n8n checks the rules in order and uses the first rule that matches. If no rule matches, n8n uses the policy's `defaultAction`.
+
+### How instance and project policies combine
+
+n8n evaluates the instance policy first, then the project policy:
+
+| Instance verdict | Result |
+|------------------|--------|
+| `deny` | The node or credential type is blocked. A project can't allow it again. |
+| `allow` | The project policy decides. A project can only restrict further. |
+| `delegate` | The node or credential type is blocked unless the project has an explicit `allow` rule for it. The project's `defaultAction` doesn't count. |
+
+Use `delegate` for nodes or credential types you want blocked by default but that a project admin can turn on for their project. Only the instance policy accepts `delegate`.
+
+A personal project always follows the instance policy. You can't set a policy for a personal project.
+
+Without any policy, every node and every credential type is available.
+
+Use a policy to block nodes per project and keep them installed. On self-hosted instances, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes) to remove nodes from the whole instance.
+
+### Node and credential type policies are independent
+
+n8n checks a node type policy and a credential type policy separately. If either one blocks something in a workflow, n8n blocks the workflow. A rule in one policy never allows what a rule in the other policy blocks.
+
+For example, a credential type policy that blocks `slackApi` has these effects:
+
+- The **Slack** node can't use a `slackApi` credential.
+- An **HTTP Request** node that uses the same `slackApi` credential can't use it either.
+
+A node type policy that blocks only the **Slack** node doesn't have the second effect. The **HTTP Request** node can still use the credential. To stop every use of a credential type, block the credential type.
+
+## Where n8n checks type policies
+
+n8n checks node types and credential types at these points:
+
+| Point | Node type policy | Credential type policy |
+|-------|------------------|------------------------|
+| Save a workflow | Refused if the save adds a blocked node type. | Refused if the save adds a blocked credential type. |
+| Publish a workflow | Refused if the workflow has a blocked node type. | Refused if a node uses a blocked credential type. |
+| Run a workflow, including from a trigger or as a sub-workflow | Refused. n8n records a failed execution. | Refused. n8n records a failed execution. |
+| Move a workflow to another project | Checked against the target project's policy. | Checked against the target project's policy. |
+| Import a workflow | Checked against the project that receives it. | Checked against the project that receives it. |
+| Create a credential | Not checked. | Refused if the type is blocked. |
+| Change the type of a credential | Not checked. | Refused if the new type is blocked. |
+| Move a credential to another project | Not checked. | Checked against the target project's policy. |
+| Use a credential | Refused if the node that asks for it is blocked. | Refused if the credential's type is blocked, for any node. |
+
+n8n checks a credential type each time something uses the credential. This includes:
+
+- A workflow run.
+- A node that loads options for a parameter, such as a dropdown.
+- The credential test.
+- OAuth sign-in.
+
+A credential type policy doesn't check the node that asks for the credential. A node type policy doesn't check the type of the credential.
+
+How n8n handles an import depends on where it comes from:
+
+- **Editor:** n8n shows a warning that lists the blocked nodes and credential types. The later save is refused.
+- **Package import:** n8n refuses the whole package.
+- **Source control pull:** n8n skips the workflow and reports it in the pull result.
+
+## Workflows and credentials that already use a blocked type
+
+A new policy doesn't change existing workflows or credentials, but it limits what users can do with them.
+
+For a workflow that has a blocked node or credential type:
+
+| Action | Result |
+|--------|--------|
+| Open and edit | Allowed. |
+| Save | Allowed, as long as the save doesn't add a new blocked node type or credential type. |
+| Publish | Refused. |
+| Run, including from a trigger or as a sub-workflow | Refused. n8n records the run as a failed execution. |
+| Move to another project | Checked against the target project's policy. |
+
+Published workflows stay published, but their executions fail until you allow the node or credential type, or remove it from the workflow.
+
+A disabled node still counts. Users can't add a blocked node as disabled and turn it on later.
+
+For a credential of a blocked type:
+
+| Action | Result |
+|--------|--------|
+| See it in lists | Allowed. The credential shows a **Restricted** label. |
+| Open it, rename it, and edit its fields | Allowed, as long as the credential type doesn't change. |
+| Change its type to a blocked type | Refused. |
+| Test it, or use it in a workflow | Refused. |
+| Sign in with OAuth | Refused if the instance policy blocks the type. Refer to the [limitation for OAuth sign-in](#limitations). |
+| Move it to another project | Checked against the target project's policy. |
+
+## Limitations
+
+- **No wildcards:** a `name` rule matches one exact node type or credential type. To match many, use a `package` rule or, for credential types, an `extends` rule.
+- **Rules for types that aren't installed:** n8n saves a rule for a package, node, or credential type that isn't installed and returns a `notLoaded` warning. For example, you can block a community node before anyone installs it. n8n rejects only a `package` rule on `n8n-creds-base`.
+- **No nodes are exempt:** if a node type policy denies by default, it also blocks nodes like **Manual Trigger** and **Sticky Note**. Add `allow` rules for every node your users need.
+- **Not a data boundary:** a policy limits what workflows can do in n8n. It doesn't block the service behind a node or a credential type.
+  - **Node type policy:** blocking a node doesn't block the service behind it. Users can still reach the same API with the **HTTP Request** or **Code** node.
+  - **Credential type policy:** blocking a credential type stops workflows from using stored credentials of that type, also in the **HTTP Request** node. Users can still reach the same API with a token that they enter in the **HTTP Request** or **Code** node, or with a generic credential type such as header authentication.
+  - On self-hosted instances, to stop n8n from loading a node at all, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes).
+- **OAuth sign-in ignores the project policy:** n8n doesn't use the credential's project when it checks OAuth sign-in. It uses only the instance policy. A project policy that blocks an OAuth credential type doesn't stop the sign-in, but the credential still can't be used. If the instance policy delegates an OAuth credential type, sign-in fails even when the project allows the type.
+- **Source control pulls:** n8n skips a pulled workflow that uses a blocked node or credential type and reports it in the pull result. The workflow in Git and in n8n stay different until you allow the node or credential type, or remove it.
+- **Sub-workflows inside node parameters:** n8n doesn't check nodes in a sub-workflow that's defined inside another node's parameters.
+
+## Related resources
+
+* [Manage users and access](../)
+* [Set up user management](../manage-users/set-up-user-management.md)
+* [Add and remove users](../manage-users/add-and-remove-users.md)
+* [Understand instance roles](../set-permissions-and-roles-rbac/understand-instance-roles.md)
+* [Set permissions and roles (RBAC)](../set-permissions-and-roles-rbac/README.md)
+* [Verify user identity](../verify-user-identity/README.md)
+* [Follow best practices](../follow-best-practices.md)
+* [Organize work in projects](../organize-work-in-projects/README.md)
+* [Node type policies](node-type-policies.md)
+* [Credential type policies](credential-type-policies.md)
+* [Set a policy in the UI](set-a-policy-in-the-ui.md)
+* [Set a policy with the API](set-a-policy-with-the-api.md)
+* [Block specific nodes](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes)
+* [Node type policy endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy)
+* [Credential type policy endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy)

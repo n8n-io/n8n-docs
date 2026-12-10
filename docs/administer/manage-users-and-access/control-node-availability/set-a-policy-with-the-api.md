@@ -1,0 +1,154 @@
+---
+description: Use the n8n public API to set node type policies and credential type policies for an instance or a project.
+status: preview
+tags:
+  - tag: preview
+    primary: true
+layout:
+  description:
+    visible: false
+---
+
+# Set a policy with the API
+
+You can set node type policies and credential type policies with the n8n public API. Both kinds have the same endpoints.
+
+## Authentication and permissions
+
+Send an API key in the `X-N8N-API-KEY` header. The key needs the scope for the kind of policy you change. Refer to [Create an API key](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/authentication#create-an-api-key).
+
+| Policy | Scope | Endpoints |
+|--------|-------|-----------|
+| Node type policy | `nodeTypePolicy:manage` | `/api/v1/node-type-policies` |
+| Credential type policy | `credentialTypePolicy:manage` | `/api/v1/credential-type-policies` |
+
+Both kinds have the same endpoints. Replace the path prefix to switch between them.
+
+| Endpoint | Who can call it |
+|----------|-----------------|
+| `GET` and `PUT /instance` | Instance owners and admins |
+| `GET` and `PUT /projects/<project-id>` | Instance owners and admins, and admins of that project |
+
+To find a project ID, open the project in n8n. The ID is the part of the URL after `/projects/`.
+
+The endpoints return `503 Service Unavailable` if policies are turned off on the instance. A `PUT` for a personal project returns `400 Bad Request`.
+
+## Read, change, then write the policy
+
+Every policy has a `version`. A `PUT` must send the version you last read. This stops two admins from overwriting each other's changes.
+
+To change a policy:
+
+1. Read the current policy with `GET` for the instance or a project. For credential type policies, use the [instance](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#get-credential-type-policies-instance) or [project](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#get-credential-type-policies-projects-projectid) endpoint. For node type policies, use the [instance](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#get-node-type-policies-instance) or [project](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#get-node-type-policies-projects-projectid) endpoint.
+2. Change the `rules` or the `defaultAction`.
+3. Send the whole policy back with `PUT` and the same `version`.
+
+A policy that was never set returns `version: 0`, so the first `PUT` sends `0`. If someone changed the policy after you read it, n8n returns `409 Conflict`. Read the policy again and retry.
+
+A `PUT` also returns `409 Conflict` if the scope has more than one attached policy, or if its policy is shared with another scope. In that case, update the shared policy or the scope's attachments instead. Refer to [Share one policy across scopes](#share-one-policy-across-scopes).
+
+A `PUT` replaces every rule in the policy. To add one rule, send the existing rules plus the new one.
+
+The response returns the saved policy with its new `version`. It can also include `warnings`. A warning lists a rule that an earlier rule already covers, or a rule for a node, package, or credential type that isn't installed on the instance. n8n saves such a rule. The change takes effect within about one second.
+
+## Example: Block nodes for the whole instance
+
+This instance policy blocks the **Execute Command** node and lets project admins turn on the **SSH** node for their own project. Send it with [`PUT /node-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-instance), with the current `version`:
+
+```json
+{
+	"version": 0,
+	"defaultAction": "allow",
+	"rules": [
+		{
+			"id": "block-execute-command",
+			"action": "deny",
+			"selector": { "kind": "name", "value": "n8n-nodes-base.executeCommand" }
+		},
+		{
+			"id": "ssh-on-request",
+			"action": "delegate",
+			"selector": { "kind": "name", "value": "n8n-nodes-base.ssh" }
+		}
+	]
+}
+```
+
+## Example: Turn on a delegated node in one project
+
+The instance policy above delegates the **SSH** node. This project policy turns it on for one project. Send it with [`PUT /node-type-policies/projects/<project-id>`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-projects-projectid), with the current `version`:
+
+```json
+{
+	"version": 0,
+	"defaultAction": "allow",
+	"rules": [
+		{
+			"id": "allow-ssh",
+			"action": "allow",
+			"selector": { "kind": "name", "value": "n8n-nodes-base.ssh" }
+		}
+	]
+}
+```
+
+The `allow` rule is necessary. The project's `defaultAction: allow` doesn't turn on a delegated node.
+
+## Example: Block credential types for the whole instance
+
+This instance policy blocks every OAuth2 credential type except Google Sheets, blocks the `slackApi` credential type, and lets project admins turn on `githubApi` for their own project. Send it with [`PUT /credential-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#put-credential-type-policies-instance), with the current `version`:
+
+```json
+{
+	"version": 0,
+	"defaultAction": "allow",
+	"rules": [
+		{
+			"id": "allow-google-sheets",
+			"action": "allow",
+			"selector": { "kind": "name", "value": "googleSheetsOAuth2Api" }
+		},
+		{
+			"id": "block-oauth2",
+			"action": "deny",
+			"selector": { "kind": "extends", "value": "oAuth2Api" }
+		},
+		{
+			"id": "block-slack",
+			"action": "deny",
+			"selector": { "kind": "name", "value": "slackApi" }
+		},
+		{
+			"id": "github-on-request",
+			"action": "delegate",
+			"selector": { "kind": "name", "value": "githubApi" }
+		}
+	]
+}
+```
+
+The `allow` rule comes first. n8n uses the first rule that matches, so the `deny` rule never reaches `googleSheetsOAuth2Api`.
+
+## Example: Turn on a delegated credential type in one project
+
+The instance policy above delegates `githubApi`. This project policy turns it on for one project. Send it with [`PUT /credential-type-policies/projects/<project-id>`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#put-credential-type-policies-projects-projectid), with the current `version`:
+
+```json
+{
+	"version": 0,
+	"defaultAction": "allow",
+	"rules": [
+		{
+			"id": "allow-github",
+			"action": "allow",
+			"selector": { "kind": "name", "value": "githubApi" }
+		}
+	]
+}
+```
+
+The `allow` rule is necessary. The project's `defaultAction: allow` doesn't turn on a delegated credential type.
+
+## Share one policy across scopes
+
+The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/node-type-policies` and `/credential-type-policies`, let instance admins reuse one set of rules in more than one project. Most setups don't need them. A `GET` on the attachments endpoint returns the attached policies and the `version` that the `PUT` needs. Refer to the endpoint reference for [node type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) and [credential type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy) for details.

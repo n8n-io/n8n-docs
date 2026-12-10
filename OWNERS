@@ -25,6 +25,10 @@
 # Default catch-all: advisory reviewer recommendation for every file.
 *                                                       @n8n-io/docs-admins
 
+# Repository configuration. The docs team approves every change.
+OWNERS                                                  @n8n-io/docs-admins required
+.github/workflows/                                      @n8n-io/docs-admins required
+
 # Space navigation (sidebar). The docs team approves every change.
 docs/administer/SUMMARY.md                              @n8n-io/docs-admins required
 docs/build/SUMMARY.md                                   @n8n-io/docs-admins required

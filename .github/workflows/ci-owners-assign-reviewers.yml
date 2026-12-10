@@ -1,10 +1,10 @@
 name: 'CI: Owners Assign Reviewers'
 
-# Requests a review from the OWNERS teams when a pull request is ready for review.
+# Requests a review from the required OWNERS teams of a non-draft pull request.
 # pull_request_target is safe here: no job checks out or runs code from the pull request.
 on:
   pull_request_target: # zizmor: ignore[dangerous-triggers]
-    types: [opened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions: {}
 
@@ -31,4 +31,4 @@ jobs:
         uses: n8n-io/github-actions/ownership-checks/actions/assign-reviewers@cd133ad4821feef6947a75dd6449940e054005e0 # ownership-checks/v1.5.0
         with:
           token: ${{ steps.app-token.outputs.token }}
-          owners: all
+          owners: required

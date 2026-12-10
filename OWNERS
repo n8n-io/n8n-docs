@@ -16,10 +16,24 @@
 #   involved(k)  k team members must review. A PR author in the team counts
 #                as one, so `involved` needs no approval from a team author.
 # `k` is from 1 to 5. Without `(k)`, the count is 1.
-# All other entries are advisory (reviewer recommendations and reviewer
-# auto-assignment in ci-owners-assign-reviewers.yml).
+# All other entries are advisory (reviewer recommendations only).
+# ci-owners-assign-reviewers.yml requests reviews only from required and involved teams.
 #
-# Validated by ci-owners-validation.yml.
+# Validated by ci-owners-validation.yml. Patterns are exact paths or directories
+# with a trailing "/"; globs are not supported.
 
-# Default catch-all (ensures every file gets at least one reviewer).
+# Default catch-all: advisory reviewer recommendation for every file.
 *                                                       @n8n-io/docs-admins
+
+# Space navigation (sidebar). The docs team approves every change.
+docs/administer/SUMMARY.md                              @n8n-io/docs-admins required
+docs/build/SUMMARY.md                                   @n8n-io/docs-admins required
+docs/changelog/SUMMARY.md                               @n8n-io/docs-admins required
+docs/connect/SUMMARY.md                                 @n8n-io/docs-admins required
+docs/contribute/SUMMARY.md                              @n8n-io/docs-admins required
+docs/deploy/SUMMARY.md                                  @n8n-io/docs-admins required
+docs/get-started/SUMMARY.md                             @n8n-io/docs-admins required
+docs/integrations/SUMMARY.md                            @n8n-io/docs-admins required
+docs/n8n-community-license/SUMMARY.md                   @n8n-io/docs-admins required
+docs/privacy-and-security/SUMMARY.md                    @n8n-io/docs-admins required
+docs/reusable-content/SUMMARY.md                        @n8n-io/docs-admins required

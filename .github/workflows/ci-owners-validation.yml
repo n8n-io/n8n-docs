@@ -1,10 +1,13 @@
 name: 'CI: Validate OWNERS'
 
 # Checks OWNERS syntax, duplicate patterns, and patterns that point at no file.
+# The paths cover every path that OWNERS points at, so a move or delete that
+# orphans an entry fails here.
 on:
   pull_request:
     paths:
       - OWNERS
+      - 'docs/*/SUMMARY.md'
       - .github/workflows/ci-owners-validation.yml
 
 permissions:

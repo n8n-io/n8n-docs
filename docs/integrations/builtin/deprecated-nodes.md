@@ -45,6 +45,9 @@ If your workflows use any of these nodes, update them to use an alternative or r
 
 | Node | n8n version | Final node version |
 |------|:-----------:|:-----------------:|
+| Embeddings Google PaLM | 1.61.0 | 1 |
+| Google PaLM Chat Model | 1.61.0 | 1 |
+| Google PaLM Language Model | 1.61.0 | 1 |
 | Automizy | 2.0 | 1 |
 | crowd.dev | 2.0 | 1 |
 | Kitemaker | 2.0 | 1 |

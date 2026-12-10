@@ -16,7 +16,7 @@ The codex file contains metadata about your node. This file is the JSON file at 
 
 The codex filename must match the node base filename. For example, for a node base file named `GithubIssues.node.ts`, name the codex `GithubIssues.node.json`.
 
-| Parameter | Required | Description |
+| Field | Required | Description |
 | -------- | -------- | ----------- |
 | `node`    | Yes | Identifies the node, in the format `<package-name>.<node-name>`. See [Node identifier](#node-identifier). |
 | `nodeVersion` | Yes | The version of your node, for example `"1.0"`. See [Node version](#node-version). |

@@ -34,15 +34,16 @@ Module 1.0 moves a deployment from n8n 2.x to n8n 3.x.
 {% hint style="warning" %}
 **The upgrade to n8n 3.0 is one way**
 
-n8n 3.0 changes the database on its first start, and n8n 2.x can't run on the changed database. The only way back is to restore a database backup from before the upgrade.
+n8n 3.0 changes the database on its first start, and n8n 2.x can't run on the changed database. To go back, you restore a database backup from before the upgrade and return to the module version you upgraded from.
 {% endhint %}
 
 Before you apply:
 
-1. In n8n, open **Instance settings** > **Migration report** as an instance owner or admin. Fix the issues marked **Upgrade blocked** and **Executions will fail**. See [n8n 3.0 migration tool](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-migration-tool).
-2. Back up the database, and keep the n8n encryption key with the backup.
-3. If you set `n8n_image_tag`, remove it or change it to an n8n 3.x version. An n8n 2.x tag fails the plan.
-4. Change the module's `version` to `"~> 1.0"`.
+1. Update n8n to the latest 2.x version by setting `n8n_image_tag`. Newer 2.x versions check more of the changes in n8n 3.0.
+2. In n8n, open **Instance settings** > **Migration report** as an instance owner or admin. Fix the issues marked **Upgrade blocked** and **Executions will fail**. See [n8n 3.0 migration tool](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-migration-tool).
+3. Back up the database, and keep the n8n encryption key with the backup.
+4. Remove `n8n_image_tag`, or change it to an n8n 3.x version. An n8n 2.x tag fails the plan.
+5. Change the module's `version` to `"~> 1.0"`.
 
 Module 1.0 also changes these defaults:
 
@@ -50,8 +51,9 @@ Module 1.0 also changes these defaults:
 |---|---|
 | JavaScript tasks in the Code node stop after 60 seconds instead of 300. | Set `n8n_task_runner_timeout = 300`. |
 | Each worker runs 10 executions at a time instead of 100. | Set `n8n_execution_concurrency_limit = 100`. |
-| The module rejects `EXECUTIONS_DATA_PRUNE` in `n8n_extra_env`. | Set `n8n_pruning_enabled = false` in the same change, or pruning turns on. |
-| A failed apply no longer rolls the n8n release back. | Keep this default for the upgrade. A rollback would start n8n 2.x on a database that n8n 3.x has already changed. |
+| The module rejects `EXECUTIONS_DATA_PRUNE` in `n8n_extra_env` and `n8n_worker_extra_env`. | Set `n8n_pruning_enabled = false` in the same change, or pruning turns on. |
+
+A failed apply also no longer rolls the n8n release back. Keep that default for this upgrade, because a rollback would start n8n 2.x on a database that n8n 3.x has already changed.
 
 Then follow the steps in [Upgrade the module](#upgrade-the-module). The module's [changelog](https://github.com/n8n-io/terraform-aws-n8n/blob/main/CHANGELOG.md) lists every change in 1.0. For what changes in n8n itself, see [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes).
 

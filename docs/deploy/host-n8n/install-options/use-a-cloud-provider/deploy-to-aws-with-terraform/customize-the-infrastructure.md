@@ -102,7 +102,7 @@ If rebuilding an image for every package change isn't practical, `n8n_extra_volu
 
 ## Infrastructure-only mode
 
-By default, one `terraform apply` builds the AWS infrastructure and installs n8n. Set `create_kubernetes_resources = false` if Terraform should only build the AWS infrastructure, and you install the cluster controllers and n8n yourself, for example with Helm, Argo CD, or Flux:
+By default, one `terraform apply` builds the AWS infrastructure and installs n8n. To build only the AWS infrastructure, set `create_kubernetes_resources = false`:
 
 ```hcl
 module "n8n" {
@@ -112,15 +112,31 @@ module "n8n" {
 }
 ```
 
-The module then creates nothing inside the cluster. You create the n8n encryption key, the other Secrets, the Ingress, and its DNS records. The `n8n_helm_values` output holds the Helm values to install n8n with.
+The module then creates nothing inside the cluster. You install n8n with the official n8n Helm chart, using your own tooling, such as Helm, Argo CD, or Flux. The module's outputs give you what the chart needs:
+
+| Output | Use |
+|---|---|
+| `n8n_helm_values` | The values for the chart. They point n8n at the database, Redis, and S3 bucket the module created. |
+| `n8n_chart_repository`, `n8n_chart_version` | The chart to install. The values match this chart version. |
+
+`n8n_helm_values` is a sensitive output. If you write it to a file, check the file before you commit it to Git.
+
+To install n8n in the cluster:
+
+1. Install the cluster controllers: the AWS Load Balancer Controller, Cluster Autoscaler, metrics-server, and KEDA.
+2. Create the namespace and the Secrets that the values refer to, including the n8n encryption key. Back up the encryption key outside the cluster.
+3. Install the chart with the values from `n8n_helm_values`. [Install with Helm](../../install-with-helm.md) explains how to install the chart and check that n8n is running.
+4. Create the Ingress, then the DNS record for your n8n domain.
+
+The module's [`infrastructure-only`](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/infrastructure-only) example has the commands for each step, with the name and keys of each Secret.
+
+After that, you manage the n8n release with Helm instead of the module. To upgrade n8n, see [Upgrade the Helm chart](../../install-with-helm.md#upgrade-the-helm-chart).
 
 {% hint style="danger" %}
 **Use infrastructure-only mode on new deployments only**
 
-Setting `create_kubernetes_resources = false` on a running deployment uninstalls n8n and deletes the Secrets the module created, including the n8n encryption key.
+Setting `create_kubernetes_resources = false` on a running deployment uninstalls n8n and deletes the Secrets the module created, including the n8n encryption key. If the module created the namespace, which is the default, Terraform also deletes the namespace and everything else in it.
 {% endhint %}
-
-The [`infrastructure-only`](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/infrastructure-only) example walks through the full installation.
 
 ## Pod DNS at scale
 

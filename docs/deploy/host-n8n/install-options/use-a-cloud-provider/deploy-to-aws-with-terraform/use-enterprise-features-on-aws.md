@@ -14,7 +14,7 @@ The [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module prov
 {% hint style="info" %}
 **Feature availability**
 
-Storing execution data in S3 requires an Enterprise license with the `feat:executionDataS3` entitlement.
+Storing execution data in S3 requires a Business or Enterprise license with the `feat:executionDataS3` entitlement.
 {% endhint %}
 
 The module always stores n8n's binary data in S3. You can store execution data in the same bucket instead of PostgreSQL, which helps when database writes limit your throughput:

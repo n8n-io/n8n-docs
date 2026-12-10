@@ -391,7 +391,7 @@ N8N_INSTANCE_AI_SEARXNG_URL=http://searxng:8080
 
 If you configure both, Brave Search takes priority over SearXNG. Free or unauthenticated providers, including SearXNG, can hit rate limits, so use Brave Search for a more reliable setup.
 
-If an instance admin selects a Brave Search or SearXNG credential in the AI settings UI, n8n uses that credential instead of these environment variables.
+When you set either variable, n8n uses it instead of a search credential that an instance admin selected in **Instance settings > Assistant**.
 
 ## Enable instance context
 
@@ -548,7 +548,7 @@ To control n8n Assistant from the environment and keep its module loaded, set `N
 N8N_INSTANCE_AI_ENABLED=false
 ```
 
-When you set this variable, it overrides the choice in **Instance settings > Assistant**, and admins can't change it there. Leave it unset to let admins decide. If no one has made a choice, n8n Assistant is off on the Enterprise plan and on for all other plans.
+When you set this variable, it overrides the choice in **Instance settings > Assistant**, and admins can't change it there. Leave it unset to let admins decide. If no one has made a choice, n8n Assistant is off on the Enterprise plan and on for all other plans. An Enterprise instance that already has n8n Assistant conversations stays on.
 
 ## Troubleshooting
 
@@ -556,7 +556,7 @@ If n8n Assistant doesn't appear or doesn't work, check for these issues.
 
 **General**
 
-* n8n Assistant is on. On the Enterprise plan, it's off until an admin turns it on in **Instance settings > Assistant** or you set `N8N_INSTANCE_AI_ENABLED` to `true`.
+* n8n Assistant is on. On the Enterprise plan, it's off by default on an instance with no n8n Assistant conversations. Turn it on in **Instance settings > Assistant**, or set `N8N_INSTANCE_AI_ENABLED` to `true`.
 * `N8N_DISABLED_MODULES` doesn't include `instance-ai` or `agents`. n8n Assistant needs both modules. If `agents` is missing, the n8n log shows `The Assistant agent needs the agents module, so it is not registered`.
 * The model value uses `provider/model` format if you set `N8N_INSTANCE_AI_MODEL`.
 * The API key is valid for the selected provider.

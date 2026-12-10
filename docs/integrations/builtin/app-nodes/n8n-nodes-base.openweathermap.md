@@ -32,6 +32,22 @@ Refer to [OpenWeatherMap credentials](../credentials/openweathermap.md) for guid
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/6vuTxJwns2nA8U7V56ij/" %}
 
+## Node versions
+
+This page describes **node version 1.1**, the default for new **OpenWeatherMap** nodes.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [1.1](#node-version-1.1) | Default | n8n 2.47.0 and n8n 3.1.0 | Authentication changed | Supports credential base URLs so the node can use Gateway credits. |
+| 1 | Supported | n8n 0.2.0 | Not documented yet | Not documented yet |
+
+For what each status means and how to move to a newer node version, refer to [Node versions](../node-versions.md).
+
+### Choose a node version
+
+* **New workflows**: use node version 1.1.
+* **Existing workflows on node version 1**: there are no **Security** or **Breaking** entries, and parameters and outputs don't change. Workflows that use your own **OpenWeatherMap API** credential keep working on node version 1. To use node version 1.1, for example to use [Gateway credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/gateway-credits) when available for **OpenWeatherMap**, add a new **OpenWeatherMap** node and set it up again.
+
 ## Operations <a href="#operations" id="operations"></a>
 
 * Returns the current weather data
@@ -41,3 +57,17 @@ Refer to [OpenWeatherMap credentials](../credentials/openweathermap.md) for guid
 
 
 [Browse OpenWeatherMap node documentation integration templates](https://n8n.io/integrations/openweathermap) or [search all templates](https://n8n.io/workflows/)
+
+## Version history
+
+Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](../node-versions.md#move-to-a-newer-node-version).
+
+Earlier node versions aren't documented yet.
+
+### Node version 1.1
+
+Available from n8n 2.47.0 and n8n 3.1.0. Default for new nodes.
+
+* **Authentication changed**: marks support for a credential-provided base URL in the **OpenWeatherMap API** credential, so the node meets the minimum node version check when [Gateway credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/gateway-credits) support **OpenWeatherMap**. Parameters, credentials, and outputs don't change compared with node version 1.
+
+**Upgrade from node version 1**: you don't need to change any parameters or credentials if you use your own **OpenWeatherMap API** credential. Add a new **OpenWeatherMap** node and set it up again if you need node version 1.1 to use [Gateway credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/gateway-credits).

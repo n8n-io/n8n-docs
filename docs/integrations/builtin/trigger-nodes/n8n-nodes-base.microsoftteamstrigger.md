@@ -76,7 +76,7 @@ Instead of one team, channel, or chat, the trigger can watch them all. The optio
 * For **New Channel Message**, a channel created after you publish the workflow isn't watched. This applies to **Watch All Teams** and **Watch All Channels**.
 * For **New Channel**, a channel created in a watched team after you publish the workflow still starts the workflow.
 
-To make sure the trigger watches a new team or channel, unpublish the workflow and publish it again. Refer to [One subscription for each watched resource](#one-subscription-for-each-watched-resource) for when the trigger also adds a new channel by itself.
+To make sure the trigger watches a new team, or a new channel for **New Channel Message**, unpublish the workflow and publish it again. Refer to [One subscription for each watched resource](#one-subscription-for-each-watched-resource) for when the trigger also adds a new channel by itself.
 
 **Watch All Chats** uses one subscription for all the chats of the signed-in account. A chat created after you publish the workflow is watched too. **New Chat** always watches all the chats of the signed-in account in the same way.
 

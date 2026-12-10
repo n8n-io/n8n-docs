@@ -164,7 +164,7 @@ If you don't select anything, Oracle Database selects all rows.
 {% hint style="info" %}
 **Feature availability**
 
-The **Start After** parameter of the Oracle Database node is available from n8n 3.4.1.
+The **Start After** parameter of the **Oracle Database** node is available from n8n 3.4.1. No n8n 2.x release includes it.
 {% endhint %}
 
 **Start After** lets the **Select** operation of the Oracle Database node read a large table one page at a time. **Limit** sets the page size. Each run returns the rows that come after the last row of the previous page.

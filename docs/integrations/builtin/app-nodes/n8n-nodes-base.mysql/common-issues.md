@@ -25,11 +25,11 @@ Here are some common errors and issues with the [MySQL node](README.md) and step
 
 ## Update rows by composite key <a href="#update-rows-by-composite-key" id="update-rows-by-composite-key"></a>
 
-The MySQL node's **Update** operation lets you to update rows in a table by providing a **Column to Match On** and a value. This works for tables where single column values can uniquely identify individual rows.
+The MySQL node's **Update** and **Insert or Update** operations match rows on one column only. Select that column in **Columns** > **Column to match on** (node version 2.7 and higher) or **Column to Match On** (node version 2.6 and earlier). This works for tables where a single column uniquely identifies each row.
 
-You can't use this pattern for tables that use [composite keys](https://en.wikipedia.org/wiki/Composite_key), where you need multiple columns to uniquely identify a row. A example of this is MySQL's [`user` table](https://mariadb.com/kb/en/mysql-user-table/) in the `mysql` database, where you need both the `user` and `host` columns to uniquely identify rows.
+You can't use this pattern for tables that use [composite keys](https://en.wikipedia.org/wiki/Composite_key), where you need multiple columns to uniquely identify a row. In **Insert or Update** on node version 2.7 and higher, columns that belong only to a composite key aren't offered in **Column to match on**. An example of a table with a composite key is MySQL's [`user` table](https://mariadb.com/kb/en/mysql-user-table/) in the `mysql` database, where you need both the `user` and `host` columns to uniquely identify rows.
 
-To update tables with composite keys, write the query manually with the **Execute SQL** operation instead. There, you can match on multiple values, like in this example which matches on both `customer_id` and `product_id`: 
+To update tables with composite keys, write the query manually with the **Execute SQL** operation instead. There, you can match on multiple values, like in this example which matches on both `customer_id` and `product_id`:
 
 ```sql
 UPDATE orders SET quantity = 3 WHERE customer_id = 538 AND product_id = 800;

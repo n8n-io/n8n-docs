@@ -327,7 +327,7 @@ The Function node is deprecated from n8n 0.198.0. Use the Code node instead.
 
 When n8n removes the node, change the hint to "The Function node is removed from n8n 3.0."
 
-Don’t edit the [Deprecated nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes) and Versioned nodes tables by hand, an automation updates them. Add removed nodes to the Removed nodes table by hand.
+Don’t edit the [Deprecated nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes) and Versioned nodes tables by hand because an automation updates them. Add removed nodes to the Removed nodes table by hand.
 
 ### Versioning wording
 

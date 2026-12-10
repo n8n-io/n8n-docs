@@ -16,7 +16,7 @@ Instance owners and admins can also set the model, sandbox, and web search conne
 
 n8n treats a connection as set by the environment when one of these variables has a value:
 
-* **Model:** `N8N_INSTANCE_AI_MODEL_API_KEY`, `N8N_INSTANCE_AI_MODEL_URL`, or the standard API key variable of the model's provider.
+* **Model:** `N8N_INSTANCE_AI_MODEL_API_KEY`, `N8N_INSTANCE_AI_MODEL_URL`, or the standard API key variable of the model's provider. For a Google Vertex AI model, it's the project ID, plus the service account key for a `google-vertex/` model.
 * **Sandbox:** `N8N_SANDBOX_SERVICE_URL`, or `DAYTONA_API_KEY` with the `daytona` provider.
 * **Web search:** `INSTANCE_AI_BRAVE_SEARCH_API_KEY` or `N8N_INSTANCE_AI_SEARXNG_URL`.
 

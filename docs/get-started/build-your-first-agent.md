@@ -65,12 +65,12 @@ You don't need any coding experience. The weather data comes from Mockingbird, a
 
 ## Before you start
 
-You need an n8n instance with n8n Assistant set up. Either:
+You need an n8n instance:
 
 - **n8n Cloud:** [sign up for a free trial](https://go.n8n.io/7fbx9N), or
-- **Self-hosted:** follow the [host n8n](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n) guide to install n8n, then [set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) with your own AI provider account
+- **Self-hosted:** follow the [host n8n](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n) guide to install n8n
 
-n8n Assistant is available on n8n Cloud Starter and Pro, and on self-hosted Community, Registered Community, and Business. On Enterprise, contact your Customer Success Manager about Preview access.
+To build the agent with n8n Assistant, you also need n8n Assistant set up. On self-hosted, [set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) with your own AI provider account. n8n Assistant is available on n8n Cloud Starter and Pro, and on self-hosted Community, Registered Community, and Business. On Enterprise, contact your Customer Success Manager about Preview access. You don't need n8n Assistant to build the agent yourself.
 
 Your agent also needs an AI model to answer questions, whichever way you build it. On n8n Cloud, you can use n8n's [Gateway credits](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/use-gateway-credits). On self-hosted, bring an API key from a provider like OpenAI or Anthropic. If you haven't set up an AI credential yet, n8n Assistant asks which one to use while it builds the agent.
 
@@ -135,8 +135,8 @@ Open **Weather Buddy** in the Agent Builder and you'll see the three parts n8n A
 
 | Part | What it does |
 | --- | --- |
-| Model | The [language model](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#choose-a-model) that reads each question, decides what to do, and writes the reply. |
-| Instructions | The [instructions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#write-instructions) that tell the agent its job: answer weather questions in one or two sentences with practical advice, and say so when it can't answer. |
+| **Model** | The [language model](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#choose-a-model) that reads each question, decides what to do, and writes the reply. |
+| **Instructions** | The [instructions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#write-instructions) that tell the agent its job: answer weather questions in one or two sentences with practical advice, and say so when it can't answer. |
 | Weather tool | A [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#add-tools) that fetches today's weather for a city from Mockingbird. The agent picks the city from the question. |
 
 {% hint style="info" %}
@@ -226,7 +226,7 @@ You'll use: **Model**
 
 The first question to answer is: "What model does the thinking?" The model is the language model that reads each message, decides which tools to call, and writes the reply. Different providers and models vary in speed, cost, and how well they follow instructions.
 
-1. Open the **Model** field and select a provider and model, or create a credential for one.
+1. Open the **Model** field and select a provider and model. If the provider needs credentials, follow the prompt to create one.
 
     ![The Model field with a provider and model selected](.gitbook/assets/build-your-first-agent-optional-02-01.png)
 

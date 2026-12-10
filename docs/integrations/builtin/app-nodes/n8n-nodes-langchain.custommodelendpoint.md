@@ -191,7 +191,7 @@ Only on **Chat Completions**.
 
 ### Previous Response ID
 
-The ID of the response to continue from, so the model keeps the thread. n8n sends it as `previous_response_id`.
+The ID of the response to continue from, so the model keeps the thread. n8n sends it as `previous_response_id`. This works only when the gateway kept that response. See [Store Response](#store-response).
 
 Only on **Responses**, available from n8n 3.6.0.
 
@@ -221,7 +221,9 @@ Only on **Chat Completions**.
 
 Whether the gateway may keep the response, so a later call can refer to it. Off by default.
 
-When you add this option and leave it off, n8n sends `store: false`. When you don't add this option, n8n doesn't send `store`, and your gateway's own default applies.
+When you add this option and turn it on, n8n sends `store: true`. When you add this option and leave it off, n8n sends `store: false`. When you don't add this option, n8n doesn't send `store`, and your gateway's own default applies.
+
+A later call can continue a response with **Previous Response ID** only if the gateway kept that response. For a response you plan to continue, turn this option on, or leave it out if your gateway keeps responses by default.
 
 Only on **Responses**, available from n8n 3.6.0.
 

@@ -49,7 +49,7 @@ Set the credential's **Authentication** field to one of:
 
 ## Related resources
 
-Refer to the [OpenAI API reference](https://platform.openai.com/docs/api-reference/chat) for the request and response format these endpoints follow.
+Refer to the OpenAI API reference for the request and response format these endpoints follow: [Chat Completions](https://platform.openai.com/docs/api-reference/chat) for the default format, and [Responses](https://platform.openai.com/docs/api-reference/responses) when you set a node's **API Format** to **Responses**.
 
 ## Base URL
 

@@ -55,7 +55,7 @@ You: Do I need my umbrella in Berlin?
 Weather Buddy: Yes, take an umbrella-there's drizzle in Berlin today. It's 1.9°C and feels like 1.8°C, so wear a warm coat too.
 ```
 
-You'll build it with n8n Assistant, which turns a prompt into a working agent. That takes about five minutes. Then you'll call your agent from a workflow, so it can work alongside the rest of your automations.
+You'll build it with n8n Assistant, which turns a prompt into a working agent. Then you'll call your agent from a workflow, so it can work alongside the rest of your automations.
 
 This guide follows on from [Build your first workflow](build-your-first-workflow.md), but you don't need to have done it first. If you'd rather build the agent by hand, an optional section at the end walks you through the same agent in the Agent Builder.
 
@@ -75,17 +75,6 @@ n8n Assistant is available on n8n Cloud Starter and Pro, and on self-hosted Comm
 Your agent also needs an AI model to answer questions, whichever way you build it. On n8n Cloud, you can use n8n's [Gateway credits](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/use-gateway-credits). On self-hosted, bring an API key from a provider like OpenAI or Anthropic. If you haven't set up an AI credential yet, n8n Assistant asks which one to use while it builds the agent.
 
 ## Build the agent with n8n Assistant
-
-{% hint style="info" %}
-**Feature availability**
-
-n8n Assistant is available on:
-
-- **n8n Cloud:** Starter, Pro
-- **Self-hosted:** Community, Registered Community, Business
-
-On n8n Cloud Enterprise and self-hosted Enterprise, contact your Customer Success Manager about Preview access.
-{% endhint %}
 
 {% hint style="info" %}
 Your agent's replies may differ from the ones in this guide, and so may the screenshots.
@@ -128,7 +117,7 @@ n8n Assistant builds agents from prompts. You describe what the agent should do,
 
     ![Weather Buddy's reply to the shorts question](.gitbook/assets/build-your-first-agent-assistant-05.png)
 
-6. Ask `What about New York?`. This step is optional. Mockingbird doesn't have weather for New York, so Weather Buddy should say it can't answer.
+6. Ask `What about New York?`. Mockingbird doesn't have weather for New York, so Weather Buddy should say it can't answer.
 
     ![Weather Buddy saying New York isn't supported](.gitbook/assets/build-your-first-agent-assistant-06.png)
 
@@ -146,8 +135,8 @@ Open **Weather Buddy** in the Agent Builder and you'll see the three parts n8n A
 
 | Part | What it does |
 | --- | --- |
-| **Model** | The [language model](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#choose-a-model) that reads each question, decides what to do, and writes the reply. |
-| **Instructions** | The [instructions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#write-instructions) that tell the agent its job: answer weather questions in one or two sentences with practical advice, and say so when it can't answer. |
+| Model | The [language model](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#choose-a-model) that reads each question, decides what to do, and writes the reply. |
+| Instructions | The [instructions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#write-instructions) that tell the agent its job: answer weather questions in one or two sentences with practical advice, and say so when it can't answer. |
 | Weather tool | A [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#add-tools) that fetches today's weather for a city from Mockingbird. The agent picks the city from the question. |
 
 {% hint style="info" %}
@@ -185,7 +174,7 @@ The **Message an Agent** node only lists agents in the same project as the workf
 
 5. Select the node's name at the top of the panel and change it to `Every day at 8 AM`. Then close the Node details view.
 
-    ![The Every day at 8 AM node with Trigger at Hour set to 8am](.gitbook/assets/build-your-first-agent-workflow-04.png)
+    ![The Every day at 8 AM node with Trigger at Hour set to 8 AM](.gitbook/assets/build-your-first-agent-workflow-04.png)
 
 6. Select **+** after the trigger, then select **AI**, then select **Message an Agent**. Or type `message an agent` in the **Search nodes** box and select it from the results.
 
@@ -237,11 +226,9 @@ You'll use: **Model**
 
 The first question to answer is: "What model does the thinking?" The model is the language model that reads each message, decides which tools to call, and writes the reply. Different providers and models vary in speed, cost, and how well they follow instructions.
 
-1. Open the **Model** field and select a provider and model. On n8n Cloud, n8n fills in a model for you, which uses n8n's Gateway credits. On self-hosted, select one yourself.
+1. Open the **Model** field and select a provider and model, or create a credential for one.
 
     ![The Model field with a provider and model selected](.gitbook/assets/build-your-first-agent-optional-02-01.png)
-
-2. Follow the prompt to add your API key, if you're on self-hosted.
 
 ### 3. Write the instructions
 
@@ -310,9 +297,9 @@ Your agent is complete. Test it, give it a schedule so it checks the weather eve
 
 4. Enter `What's the weather like in Berlin?` in the **What to do** field. Set **Schedule** to **Daily** at **8:00 AM** in your time zone, then select **Save**.
 
-    ![The New schedule dialog, set to run daily at 8 AM](.gitbook/assets/build-your-first-agent-optional-schedule-04.png)
+    ![The New schedule dialog, set to run every day at 8 AM](.gitbook/assets/build-your-first-agent-optional-schedule-04.png)
 
-5. Select **Publish** in the header. The schedule only runs once the agent is published.
+5. Select **Publish** in the header. The schedule only runs once you publish the agent.
 
     ![The Publish button in the Agent Builder header](.gitbook/assets/build-your-first-agent-optional-05-03.png)
 
@@ -322,7 +309,7 @@ To message Weather Buddy 2 from a workflow, follow [Use your agent from a workfl
 
 - Chat with Weather Buddy outside the Agent Builder: make it available in the **n8n Chat** channel and publish it, then select **New chat** and switch from n8n Assistant to Weather Buddy. See [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
 - Take the [Introduction to Agents](https://go.n8n.io/zY4dbN) course at n8n Academy.
-- Explore more examples in [workflo/w templates](https://n8n.io/workflows/).
+- Explore more examples in [workflow templates](https://n8n.io/workflows/).
 
 ## Related resources
 

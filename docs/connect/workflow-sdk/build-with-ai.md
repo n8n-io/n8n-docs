@@ -26,7 +26,13 @@ The SDK itself ships inside n8n as the `@n8n/workflow-sdk` package. Your agent d
 
 ## The builder tools
 
-These tools on the n8n MCP server read and write Workflow SDK code. Parameters and output are in the [MCP server tools reference](../connect-to-n8n-mcp-server/mcp-server-tools-reference.md#workflow-builder). The tools are available from n8n 2.12.0 unless the table says otherwise.
+{% hint style="info" %}
+**Feature availability**
+
+The Workflow SDK builder tools are available from n8n 2.12.0. Some tools need a later version, which the table lists.
+{% endhint %}
+
+These tools on the n8n MCP server read and write Workflow SDK code. Parameters and output are in the [MCP server tools reference](../connect-to-n8n-mcp-server/mcp-server-tools-reference.md#workflow-builder).
 
 | Tool | What it returns |
 | --- | --- |

@@ -1,5 +1,5 @@
 ---
-description: Set instance and project execution limits, manage named policies, and read execution usage with the n8n public API.
+description: Set instance, project, and personal project execution limits, manage named policies, and read execution usage with the n8n public API.
 status: preview
 tags:
   - tag: preview
@@ -30,7 +30,7 @@ Workflow execution limits are available on:
 Workflow execution limits are available from n8n TBD.
 {% endhint %}
 
-This page covers the API: how the limits fit together, which requests to send, and how to read usage. For what counts as an execution and what happens when a limit refuses one, refer to [Limit workflow executions](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/limit-workflow-executions).
+This page covers the API for limits on the instance, team projects, and personal projects: how the limits fit together, which requests to send, and how to read usage. For what counts as an execution and what happens when a limit refuses one, refer to [Limit workflow executions](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/limit-workflow-executions).
 
 ## How instance limits, project limits, and policies fit together
 
@@ -162,7 +162,7 @@ To assign a policy to one project, you can also send `PUT /api/v1/execution-limi
 
 - **Change it:** send `PATCH /api/v1/execution-limits/policies/<policy-id>` with the fields to change, for example `{ "maxExecutions": 2000 }`. The new values apply to every project of the policy.
 - **Remove it from projects:** send `DELETE /api/v1/execution-limits/policies/<policy-id>/projects?projectIds=<project-id-1>,<project-id-2>`. A project that has a different policy keeps it. A removed project has no limit.
-- **Delete it:** send `DELETE /api/v1/execution-limits/policies/<policy-id>`. If a project or the `newProjects` scope still uses the policy, n8n returns `409`. Remove the policy from them first.
+- **Delete it:** send `DELETE /api/v1/execution-limits/policies/<policy-id>`. If a project, the `newProjects` scope, or the `personalProjects` scope still uses the policy, n8n returns `409`. Remove the policy from them first.
 - **Copy it:** send `POST /api/v1/execution-limits/policies/<policy-id>/duplicate` with `{ "name": "<new-name>" }`. The copy has the same period and maximum, and no projects.
 
 ## Give a project its own limits

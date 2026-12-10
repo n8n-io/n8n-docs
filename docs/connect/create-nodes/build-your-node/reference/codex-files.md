@@ -108,22 +108,25 @@ You must match the syntax. For example, `Data & Storage` not `data and storage`.
 
 The `subcategories` field is an object with a category name as the key and an array of subcategories as the value. Community nodes use it for the `AI` category. If your node is in the `AI` category, set `subcategories.AI` to one or more of these subcategories:
 
-* `Agents`
-* `Chains`
-* `Language Models`
-* `Memory`
-* `Output Parsers`
-* `Tools`
-* `Vector Stores`
-* `Retrievers`
-* `Embeddings`
-* `Document Loaders`
-* `Text Splitters`
-* `Root Nodes`
-* `Model Context Protocol`
-* `Human in the Loop`
-* `Evaluation`
-* `Miscellaneous`
+| Subcategory | Use it for |
+| ----------- | ---------- |
+| `Agents` | Autonomous nodes that interact and make decisions. |
+| `Chains` | Structured assemblies for specific tasks. |
+| `Language Models` | AI models that understand and generate language. |
+| `Memory` | Storing and retrieving information during execution. |
+| `Output Parsers` | Making sure the output follows a defined format. |
+| `Tools` | Utility components that give an agent extra capabilities. |
+| `Vector Stores` | Storing and accessing vector data in services like Supabase, Pinecone and MongoDB. |
+| `Retrievers` | Fetching relevant information from a source. |
+| `Rerankers` | Reordering retrieved documents by relevance, for example the results of a vector store. |
+| `Embeddings` | Turning text into vector representations. |
+| `Document Loaders` | Loading documents for processing. |
+| `Text Splitters` | Breaking text into smaller parts. |
+| `Root Nodes` | AI nodes that run in the main workflow rather than as a sub-node. |
+| `Model Context Protocol` | Adding a set of tools from an external MCP server. |
+| `Human in the Loop` | Asking for approval through services like Slack and Telegram before making tool calls. |
+| `Evaluation` | Testing and scoring the output of AI workflows. |
+| `Miscellaneous` | Other AI-related nodes. |
 
 You must match the syntax, as with categories. An AI node that runs in the main workflow, rather than as a sub-node of another node, also needs `Root Nodes` to appear in the regular nodes panel search. For example:
 

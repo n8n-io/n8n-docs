@@ -27,6 +27,8 @@ Here are some common errors and issues with the [MySQL node](README.md) and step
 
 The MySQL node's **Update** operation lets you to update rows in a table by providing a **Column to Match On** and a value. This works for tables where single column values can uniquely identify individual rows.
 
+From n8n 3.6.0, on node version 2.7 and higher, you choose this column in **Column to match on** in the **Columns** parameter. The node matches on one column only, and stops with `Select only one column to match on` if **Columns** has more than one. The **Insert or Update** operation has the same limit. On node version 2.7 and higher, it only offers a column that has the primary key or a unique index on that column alone.
+
 You can't use this pattern for tables that use [composite keys](https://en.wikipedia.org/wiki/Composite_key), where you need multiple columns to uniquely identify a row. A example of this is MySQL's [`user` table](https://mariadb.com/kb/en/mysql-user-table/) in the `mysql` database, where you need both the `user` and `host` columns to uniquely identify rows.
 
 To update tables with composite keys, write the query manually with the **Execute SQL** operation instead. There, you can match on multiple values, like in this example which matches on both `customer_id` and `product_id`: 

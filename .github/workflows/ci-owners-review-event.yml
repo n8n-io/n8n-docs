@@ -1,0 +1,22 @@
+name: 'CI: Owners Review Event'
+
+# Starts 'CI: Owners Required Reviews' through workflow_run, so the check runs from main.
+# This workflow gets no secrets and no permissions.
+
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  review-event:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Record the review event
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REVIEW_STATE: ${{ github.event.review.state }}
+        run: |
+          echo "Review on PR #${PR_NUMBER}: ${REVIEW_STATE}"

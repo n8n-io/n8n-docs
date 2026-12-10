@@ -1,11 +1,11 @@
-name: owners-validation
+name: 'CI: Validate OWNERS'
 
 # Checks OWNERS syntax, duplicate patterns, and patterns that point at no file.
 on:
   pull_request:
     paths:
       - OWNERS
-      - .github/workflows/owners-validation.yml
+      - .github/workflows/ci-owners-validation.yml
 
 permissions:
   contents: read

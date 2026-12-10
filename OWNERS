@@ -1,13 +1,25 @@
 # n8n-docs OWNERS
 #
 # Format: <pattern> <@org/team> [required[(k)] | involved[(k)]]
-# Last match wins: put specific rules after general rules.
 #
-# An entry without an option is advisory: DevHub recommends and requests the team.
-# required(k): k team members other than the PR author must approve.
-# involved(k): k team members must review. A team author counts as one.
+# Examples:
+#   docs/foo/        @n8n-io/team-a              advisory reviewer recommendation
+#   docs/foo/bar.md  @n8n-io/team-b required     team approval blocks merge
+#   docs/foo/baz.md  @n8n-io/team-c involved     team approval blocks merge, unless a team member is the author
+#   docs/foo/qux.md  @n8n-io/team-d required(2)  two team approvals block merge
 #
-# The "Required Reviews" status comes from owners-required-reviews.yml.
-# owners-validation.yml checks this file.
+# Last-match-wins: specific rules MUST come AFTER general rules.
+#
+# DevHub enforces the review options with the "Required Reviews" commit status
+# (ci-owners-required-reviews.yml):
+#   required(k)  k team members other than the PR author must approve.
+#   involved(k)  k team members must review. A PR author in the team counts
+#                as one, so `involved` needs no approval from a team author.
+# `k` is from 1 to 5. Without `(k)`, the count is 1.
+# All other entries are advisory (reviewer recommendations and reviewer
+# auto-assignment in ci-owners-assign-reviewers.yml).
+#
+# Validated by ci-owners-validation.yml.
 
+# Default catch-all (ensures every file gets at least one reviewer).
 *                                                       @n8n-io/docs-admins

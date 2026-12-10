@@ -1,4 +1,4 @@
-name: owners-assign-reviewers
+name: 'CI: Owners Assign Reviewers'
 
 # Requests a review from the OWNERS teams when a pull request is ready for review.
 # pull_request_target is safe here: no job checks out or runs code from the pull request.

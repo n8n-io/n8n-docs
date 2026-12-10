@@ -70,7 +70,7 @@ Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH
 
 **Released:** 2026-10-27 in [n8n 3.0](release-notes.md#n8n30)
 
-You can now set a Slack agent to reply only when someone @mentions it. Until now, an agent could reply to any message in the channels it was in, which got noisy in busy ones. Open the Slack channel settings on the agent and turn on **Reply only when @mentioned**. Channel messages, thread replies, and group DMs then need a mention before the agent responds, while one-to-one DMs work as before. The option is off by default, so existing connections don't change. The same update groups Slack settings into Conversations and Agent permissions sections, and renames the approval control to Ask before certain actions.
+You can now set a Slack agent to reply only when someone @mentions it. Until now, an agent could reply to any message in the channels it was in, which got noisy in busy ones. Open the Slack channel settings on the agent and turn on **Reply only when @mentioned**. Channel messages, thread replies, and group DMs then need a mention before the agent responds, while one-to-one DMs work as before. The option is off by default, so existing connections don't change. The same update groups Slack settings into **Conversations** and **Agent permissions** sections, and renames the approval control to **Ask before certain actions**.
 
 {% hint style="warning" %}
 **Preview status**

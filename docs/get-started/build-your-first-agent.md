@@ -59,7 +59,7 @@ You'll build it with n8n Assistant, which turns a prompt into a working agent. T
 
 This guide follows on from [Build your first workflow](build-your-first-workflow.md), but you don't need to have done it first. If you'd rather build the agent by hand, an optional section at the end walks you through the same agent in the Agent Builder.
 
-<!-- TODO: once the companion video is published, add "You can also follow along with this video:" and its embed, as {% embed url="https://www.youtube.com/embed/<video-id>" %} -->
+{% embed url="https://youtu.be/BX8XrZW120s" %}
 
 You don't need any coding experience. The weather data comes from Mockingbird, a sample-data service n8n provides for tutorials, so you'll get similar results to this guide.
 
@@ -70,7 +70,7 @@ You need an n8n instance:
 - **n8n Cloud:** [sign up for a free trial](https://go.n8n.io/7fbx9N), or
 - **Self-hosted:** follow the [host n8n](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n) guide to install n8n
 
-To build the agent with n8n Assistant, you also need n8n Assistant set up. On self-hosted, [set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) with your own AI provider account. n8n Assistant is available on n8n Cloud Starter and Pro, and on self-hosted Community, Registered Community, and Business. On Enterprise, contact your Customer Success Manager about Preview access. You don't need n8n Assistant to build the agent yourself.
+To build the agent with n8n Assistant, you also need n8n Assistant set up. On self-hosted, [set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) with your own AI provider account. n8n Assistant is available on n8n Cloud Starter, Pro, and Enterprise, and on self-hosted Community, Registered Community, Business, and Enterprise. You don't need n8n Assistant to build the agent yourself.
 
 Your agent also needs an AI model to answer questions, whichever way you build it. On n8n Cloud, you can use n8n's [Gateway credits](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/use-gateway-credits). On self-hosted, bring an API key from a provider like OpenAI or Anthropic. If you haven't set up an AI credential yet, n8n Assistant asks which one to use while it builds the agent.
 

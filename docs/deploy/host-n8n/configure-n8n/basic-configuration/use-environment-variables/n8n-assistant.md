@@ -7,7 +7,7 @@ layout:
 
 # n8n Assistant environment variables
 
-These environment variables configure n8n Assistant on a self-hosted instance: the model, the sandbox, and web search. For step-by-step setup, see [Set up n8n Assistant](../../set-up-n8n-assistant.md).
+These environment variables configure n8n Assistant on a self-hosted instance: the model, the sandbox, web search, and approvals. For step-by-step setup, see [Set up n8n Assistant](../../set-up-n8n-assistant.md).
 
 {% hint style="info" %}
 **Environment variables and instance settings**
@@ -20,7 +20,7 @@ n8n treats a connection as set by the environment when one of these variables ha
 * **Sandbox:** `N8N_SANDBOX_SERVICE_URL`, or `DAYTONA_API_KEY` with the `daytona` provider.
 * **Web search:** `INSTANCE_AI_BRAVE_SEARCH_API_KEY` or `N8N_INSTANCE_AI_SEARXNG_URL`.
 
-The on/off variables work the same way. When you set `N8N_INSTANCE_AI_ENABLED` or `N8N_INSTANCE_AI_SANDBOX_ENABLED`, the variable overrides the saved choice, and admins can't change it in the settings.
+The on/off variables work the same way. When you set `N8N_INSTANCE_AI_ENABLED`, `N8N_INSTANCE_AI_SANDBOX_ENABLED`, or `N8N_INSTANCE_AI_MCP_ACCESS_ENABLED`, the variable overrides the saved choice, and admins can't change it in the settings. `N8N_INSTANCE_AI_PERMISSIONS` does the same for each action that it lists.
 {% endhint %}
 
 Restart n8n after you change any of these variables.
@@ -126,8 +126,72 @@ Web search is optional. See [Enable web search](../../set-up-n8n-assistant.md#en
 | :------- | :--- | :------ | :---------- |
 | `INSTANCE_AI_BRAVE_SEARCH_API_KEY` | String | - | Brave Search API key. This variable doesn't use the `N8N_` prefix. When you also set `N8N_INSTANCE_AI_SEARXNG_URL`, Brave Search takes priority. |
 | `N8N_INSTANCE_AI_SEARXNG_URL` | String | - | URL of a SearXNG instance, for example `http://searxng:8080`. SearXNG needs no API key. |
-| `N8N_INSTANCE_AI_DEFAULT_TRUSTED_DOMAINS_ENABLED` | Boolean | `true` | Whether n8n Assistant can fetch pages from n8n's built-in list of about 150 documentation sites without asking the user first. Set to `false` to make these sites follow the **Fetch URLs** permission in **Instance settings > Assistant**, like any other site. Available from n8n 3.7.0. |
+| `N8N_INSTANCE_AI_DEFAULT_TRUSTED_DOMAINS_ENABLED` | Boolean | `true` | Whether n8n Assistant can fetch pages from n8n's built-in list of about 150 documentation sites without asking the user first. Set to `false` to make these sites follow the **Fetch URLs** permission, like any other site. You set that permission in **Instance settings > Assistant** or with `fetchUrl` in `N8N_INSTANCE_AI_PERMISSIONS`. Available from n8n 3.7.0. |
 | `N8N_INSTANCE_AI_TRUSTED_DOMAINS` | String | - | Comma-separated list of extra domains that n8n Assistant can fetch pages from without asking the user first, for example `docs.example.com,wiki.example.com`. Each domain includes its subdomains. To use only your own list, also set `N8N_INSTANCE_AI_DEFAULT_TRUSTED_DOMAINS_ENABLED` to `false`. Available from n8n 3.7.0. |
+
+## Approvals and MCP access
+
+These variables set which actions n8n Assistant can take without asking, and whether users can connect MCP servers to it. For how approvals look to users, see [Review AI-generated changes](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#review-ai-generated-changes).
+
+| Variable | Type | Default | Description |
+| :------- | :--- | :------ | :---------- |
+| `N8N_INSTANCE_AI_PERMISSIONS` | String | - | Approval settings for n8n Assistant actions, as a comma-separated list of `action=mode` pairs, for example `fetchUrl=blocked,webSearch=blocked`. Each action you list overrides its choice under **Permissions** in **Instance settings > Assistant**, and admins can't change it there. Actions you don't list keep the saved choice. See the modes and actions below. |
+| `N8N_INSTANCE_AI_MCP_ACCESS_ENABLED` | Boolean | `true` | Whether users can connect n8n Assistant to servers from the MCP registry. When set, it overrides **Let users connect MCP servers** in **Instance settings > Assistant**, and admins can't change it there. It's separate from `N8N_MCP_ACCESS_ENABLED`, which controls n8n's own MCP server. |
+
+### Set approvals with N8N_INSTANCE_AI_PERMISSIONS
+
+```bash
+# Block web access, and let n8n Assistant create workflows without asking
+N8N_INSTANCE_AI_PERMISSIONS=fetchUrl=blocked,webSearch=blocked,createWorkflow=always_allow
+```
+
+Each mode matches an option under **Permissions** in **Instance settings > Assistant**:
+
+| Mode | Option in the settings | Result |
+| :--- | :--------------------- | :----- |
+| `require_approval` | **Ask first** | Someone confirms the action before n8n Assistant runs it. |
+| `always_allow` | **Allow** | n8n Assistant runs the action without asking. |
+| `blocked` | **Block** | n8n Assistant can't run the action. |
+
+n8n applies these rules to the list:
+
+* `createPreference` accepts only `always_allow` and `blocked`.
+* `runWorkflow=blocked` also blocks `executeNode`, unless you list `executeNode` yourself.
+* n8n ignores a pair with an unknown action or mode, and a second pair for the same action. It logs a warning that lists the known actions.
+
+Without a saved choice or a pair in this variable, every action uses `require_approval`, except `mcpRead` and `createPreference`, which use `always_allow`.
+
+These are the actions, with the name of each one in the settings:
+
+| Action | Name in the settings |
+| :----- | :------------------- |
+| `createWorkflow` | **Create workflows** |
+| `updateWorkflow` | **Update workflows** |
+| `runWorkflow` | **Run workflows** |
+| `publishWorkflow` | **Activate workflows** |
+| `deleteWorkflow` | **Delete workflows** |
+| `restoreWorkflowVersion` | **Restore workflow versions** |
+| `tagWorkflow` | **Tag workflows** |
+| `moveWorkflowToFolder` | **Move workflows to folders** |
+| `executeNode` | **Execute a node** |
+| `cleanupTestExecutions` | **Clean up test executions** |
+| `createFolder` | **Create folders** |
+| `deleteFolder` | **Delete folders** |
+| `createDataTable` | **Create data tables** |
+| `deleteDataTable` | **Delete data tables** |
+| `mutateDataTableSchema` | **Modify data table schema** |
+| `mutateDataTableRows` | **Modify data table rows** |
+| `createCredential` | **Create credentials from a browser session** |
+| `deleteCredential` | **Delete credentials** |
+| `fetchUrl` | **Fetch URLs** |
+| `webSearch` | **Search the web** |
+| `createPreference` | **Save preferences from chat** |
+| `createSkill` | **Create skills** |
+| `updateSkill` | **Update skills** |
+| `deleteSkill` | **Delete skills** |
+| `mcpRead` | **Use read-only tools** |
+| `mcpWrite` | **Use write and delete tools** |
+| `deleteMcpServer` | **Delete MCP servers** |
 
 ## Instance context and suggestions
 

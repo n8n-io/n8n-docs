@@ -44,6 +44,28 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/iFLUKG9zJaouigaM7IOo/" %}
 
+## Promote selected workflows between instances through Git
+
+**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
+
+You can now choose exactly which workflows move from one n8n instance to the next, and review every change before it lands. This is the next generation of Environments. It appears in the product as Environments, and the previous version becomes Environments (Classic).
+
+On the source instance, open a team project, select the workflows to promote, and check each change in a canvas diff. n8n brings along the credentials, variables, data table schemas, folders, and tags they use. On the target instance, a **Blockers** tab lists anything missing, such as credentials, variables, or access, before you apply. Missing credentials and variables are created once and stay there for future promotions, and credential secrets never go to the repository. Changes that would remove data table columns or delete projects need your confirmation first. You can also promote a whole instance to set up a new one.
+
+To get started, go to **Settings** > **Environments** on the source instance and add a promote environment pointing to a Git repository and branch. On the target, add an apply environment pointing to the same repository and branch. Generic Git works with any host over SSH or HTTPS, and GitLab adds a merge request flow you review inside n8n. Only instance owners and instance admins can set up environments, promote, apply, and review. Instances on Environments (Classic) can upgrade from **Settings** > **Environments (Classic)** and switch back while Environments is in Preview.
+
+Learn more in the [Environments documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments).
+
+{% hint style="warning" %}
+**Preview feature**
+
+Git-Based Promotion is in Preview on Enterprise. Behavior and APIs may change before general availability. Test on non-production instances before upgrading a production setup.
+{% endhint %}
+
+{% hint style="info" %}
+**Availability:** Enterprise.
+{% endhint %}
+
 ## Control which nodes and credentials teams can use
 
 **Released:** 2026-11-26 in [n8n 3.4.1](release-notes.md#n8n34)
@@ -93,27 +115,19 @@ Agents, including archive and restore, are in [Preview](https://app.gitbook.com/
 
 Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
 
-## Promote selected workflows between instances through Git
+## Make Slack agents reply only when mentioned
 
-**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
+**Released:** 2026-10-27 in [n8n 3.0](release-notes.md#n8n30)
 
-You can now choose exactly which workflows move from one n8n instance to the next, and review every change before it lands. This is the next generation of Environments. It appears in the product as Environments, and the previous version becomes Environments (Classic).
-
-On the source instance, open a team project, select the workflows to promote, and check each change in a canvas diff. n8n brings along the credentials, variables, data table schemas, folders, and tags they use. On the target instance, a **Blockers** tab lists anything missing, such as credentials, variables, or access, before you apply. Missing credentials and variables are created once and stay there for future promotions, and credential secrets never go to the repository. Changes that would remove data table columns or delete projects need your confirmation first. You can also promote a whole instance to set up a new one.
-
-To get started, go to **Settings** > **Environments** on the source instance and add a promote environment pointing to a Git repository and branch. On the target, add an apply environment pointing to the same repository and branch. Generic Git works with any host over SSH or HTTPS, and GitLab adds a merge request flow you review inside n8n. Only instance owners and instance admins can set up environments, promote, apply, and review. Instances on Environments (Classic) can upgrade from **Settings** > **Environments (Classic)** and switch back while Environments is in Preview.
-
-Learn more in the [Environments documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments).
+You can now set a Slack agent to reply only when someone @mentions it. Until now, an agent could reply to any message in the channels it was in, which got noisy in busy ones. Open the Slack channel settings on the agent and turn on **Reply only when @mentioned**. Channel messages, thread replies, and group DMs then need a mention before the agent responds, while one-to-one DMs work as before. The option is off by default, so existing connections don't change. The same update groups Slack settings into **Conversations** and **Agent permissions** sections, and renames the approval control to **Ask before certain actions**.
 
 {% hint style="warning" %}
-**Preview feature**
+**Preview status**
 
-Git-Based Promotion is in Preview on Enterprise. Behavior and APIs may change before general availability. Test on non-production instances before upgrading a production setup.
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
 {% endhint %}
 
-{% hint style="info" %}
-**Availability:** Enterprise.
-{% endhint %}
+Learn more in [Reach agents from other places](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#reach-agents-from-other-places).
 
 ## Use your personal credentials in team projects
 

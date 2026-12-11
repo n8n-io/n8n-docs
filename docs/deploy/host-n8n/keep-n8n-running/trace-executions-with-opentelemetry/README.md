@@ -37,7 +37,7 @@ Watch an overview of OpenTelemetry tracing in n8n:
 When you turn on tracing, n8n exports two kinds of spans for each execution:
 
 - **`workflow.execute`**: One span per workflow execution. It records the workflow ID, name, version, project, node count, execution mode, status, and any error type.
-- **`node.execute`**: One span per node execution, nested inside its workflow span. It records the node ID, name, type, version, the number of input and output items, and the execution, workflow, and project it belongs to.
+- **`node.execute`**: One span per node execution, nested inside its workflow span. It records the node ID, name, type, version, the number of input and output items, and the execution, workflow, and project it belongs to. From n8n TODO: version, a [sub-node](https://app.gitbook.com/s/CxSeOtVxqqhfxMSac0AV/key-concept-glossary#sub-node-n8n) span nests inside the span of the node that called it instead, such as an **AI Agent** node. Refer to [Span hierarchy](span-reference.md#span-hierarchy).
 
 n8n exports a span when it ends. To see a run while it's still going, turn on [start spans](choose-which-spans-n8n-exports.md#start-spans).
 
@@ -53,7 +53,7 @@ To turn on tracing, refer to [Set up OpenTelemetry tracing](set-up-tracing.md).
 - [Choose which spans n8n exports](choose-which-spans-n8n-exports.md): see which spans reach your OTLP endpoint, reduce their volume, and turn on extra tracing sources.
 - [Propagate trace context](propagate-trace-context.md): link n8n traces to upstream callers and downstream services.
 - [Add custom span attributes](add-custom-span-attributes.md): add your own attributes to project, workflow, and node spans, or with an external hook.
-- [Span reference](span-reference.md): look up the attributes on each span, and read the span of a crashed execution.
+- [Span reference](span-reference.md): look up how n8n nests spans and the attributes on each span, and read the span of a crashed execution.
 - [Troubleshoot OpenTelemetry tracing](troubleshoot-tracing.md): fix missing traces, spans, and attributes.
 
 ## Related resources <a href="#related-resources" id="related-resources"></a>

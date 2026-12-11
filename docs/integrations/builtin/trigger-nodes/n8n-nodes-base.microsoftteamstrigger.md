@@ -72,11 +72,11 @@ Instead of one team, channel, or chat, the trigger can watch them all. The optio
 
 **Watch All Teams** and **Watch All Channels** watch the teams and channels that exist when you publish the workflow. The trigger lists them at that moment and creates one subscription for each. What the trigger misses depends on the event:
 
-* With **Watch All Teams**, a team created after you publish the workflow isn't watched.
-* For **New Channel Message**, a channel created after you publish the workflow isn't watched. This applies to **Watch All Teams** and **Watch All Channels**.
+* With **Watch All Teams**, a team created after you publish the workflow isn't watched until the trigger next cleans up its subscriptions.
+* For **New Channel Message**, a channel created after you publish the workflow isn't watched until the trigger next cleans up its subscriptions. This applies to **Watch All Teams** and **Watch All Channels**.
 * For **New Channel**, a channel created in a watched team after you publish the workflow still starts the workflow.
 
-To make sure the trigger watches a new team, or a new channel for **New Channel Message**, unpublish the workflow and publish it again. Refer to [One subscription for each watched resource](#one-subscription-for-each-watched-resource) for when the trigger also adds a new channel by itself.
+To make sure the trigger watches a new team, or a new channel for **New Channel Message**, unpublish the workflow and publish it again. Refer to [One subscription for each watched resource](#one-subscription-for-each-watched-resource) for when the trigger cleans up its subscriptions.
 
 **Watch All Chats** uses one subscription for all the chats of the signed-in account. A chat created after you publish the workflow is watched too. **New Chat** always watches all the chats of the signed-in account in the same way.
 
@@ -248,7 +248,7 @@ From n8n 2.47.0 and n8n 3.1.0, the Microsoft Teams Trigger node keeps one Micros
 
 Before n8n 2.47.0, and in n8n 3.0.x, unpublishing the workflow can leave subscriptions behind. A leftover subscription can cause the [Microsoft Graph subscription limit error](#microsoft-graph-subscription-limit-error).
 
-With **Watch All Channels** turned on, the trigger subscribes to channels created after you publish the workflow only when it cleans up its subscriptions. A renewal that finds no problem doesn't add new channels. To make sure the trigger watches a new channel, unpublish the workflow and publish it again.
+With **Watch All Teams** or **Watch All Channels** turned on, the trigger subscribes to teams and channels created after you publish the workflow only when it cleans up its subscriptions. A renewal that finds no problem doesn't add new teams or channels. To make sure the trigger watches a new team or channel, unpublish the workflow and publish it again.
 
 ### Microsoft Graph subscription limit error
 

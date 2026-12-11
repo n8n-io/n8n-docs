@@ -367,6 +367,7 @@ Agents share the same execution quota as workflows. Executions from your agents 
 
 * [Build](../README.md)
 * [Understand workflows](../understand-workflows/README.md)
+* [Build apps](../build-apps/README.md)
 * [Ways of building workflows](../ways-of-building-workflows/README.md)
 * [Manage workflows](../manage-workflows/README.md)
 * [Flow logic](../flow-logic/README.md)

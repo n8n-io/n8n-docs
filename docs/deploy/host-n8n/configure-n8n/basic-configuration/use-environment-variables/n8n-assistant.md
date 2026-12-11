@@ -131,7 +131,7 @@ Web search is optional. See [Enable web search](../../set-up-n8n-assistant.md#en
 
 ## Approvals and MCP access
 
-These variables set the approval mode of n8n Assistant actions, and whether users can connect n8n Assistant to servers from the [MCP registry](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/mcp-servers). For how approvals look to users, see [Review AI-generated changes](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#review-ai-generated-changes).
+These variables set the approval mode of n8n Assistant actions and whether users can connect n8n Assistant to servers from the [MCP registry](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/mcp-servers). For how approvals look to users, see [Review AI-generated changes](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#review-ai-generated-changes).
 
 | Variable | Type | Default | Description |
 | :------- | :--- | :------ | :---------- |
@@ -149,7 +149,7 @@ Each mode matches an option under **Permissions** in **Instance settings > Assis
 
 | Mode | Option in the settings | Result |
 | :--- | :--------------------- | :----- |
-| `require_approval` | **Ask first** | n8n Assistant asks for approval before it runs the action. The user approves it, or n8n Assistant approves a routine action itself when the user chose the **Approve for me** [approval mode](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#choose-an-approval-mode-for-n8n-assistant). |
+| `require_approval` | **Ask first** | n8n Assistant asks for approval before it runs the action. The user approves it, or n8n Assistant approves a routine action itself when the user chooses the **Approve for me** [approval mode](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#choose-an-approval-mode-for-n8n-assistant). |
 | `always_allow` | **Allow** | n8n Assistant runs the action without asking. |
 | `blocked` | **Block** | n8n Assistant can't run the action. |
 

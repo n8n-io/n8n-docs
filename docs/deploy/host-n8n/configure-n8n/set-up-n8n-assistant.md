@@ -586,7 +586,8 @@ If n8n Assistant doesn't appear or doesn't work, check for these issues.
 
 **Instance context**
 
-* The `114_instance_activity_context` flag is on for your instance. Set `N8N_FEATURE_FLAG_OVERRIDES` to `{"114_instance_activity_context":true}` to force it on.
+* From n8n 3.5.0, `N8N_ACTIVITY_LOG_ENABLED` isn't set to `false`.
+* On earlier versions, the `114_instance_activity_context` flag is on for your instance. Set `N8N_FEATURE_FLAG_OVERRIDES` to `{"114_instance_activity_context":true}` to force it on.
 * Nothing changed in the project yet. The activity log only records changes made after the flag went on.
 * The project is empty, and nothing has run in it. n8n Assistant reports nothing rather than an empty summary.
 

@@ -21,7 +21,7 @@ An n8n app is a small web app, such as a dashboard, form, or tracker, that n8n A
 Apps are available on:
 
 - **n8n Cloud:** Starter, Pro
-- **Self-hosted:** Community, Registered Community, Business, Enterprise
+- **Self-hosted:** All plans
 
 Apps aren't available on n8n Cloud Enterprise. On self-hosted n8n, an instance admin needs to set up apps before people can use them. Apps are available from n8n 3.7.0. On n8n Cloud, they're rolling out gradually, so you might not see them in your instance yet.
 {% endhint %}
@@ -40,7 +40,6 @@ Use an app when you want to give people a simple screen on top of the work you'v
 * A lead form that saves each lead to a data table and runs a workflow to send a follow-up email.
 * A chat page where people talk to one of your agents.
 * A list of overdue invoices with a button that runs a workflow to send a reminder.
-* A page that shows which of your workflows failed or slowed down this week.
 
 ## How apps work
 

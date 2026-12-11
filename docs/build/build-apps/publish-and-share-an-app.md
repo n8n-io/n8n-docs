@@ -18,7 +18,7 @@ Publish an app to make it available at its own web address to everyone in its pr
 Apps are available on:
 
 - **n8n Cloud:** Starter, Pro
-- **Self-hosted:** Community, Registered Community, Business, Enterprise
+- **Self-hosted:** All plans
 
 Apps aren't available on n8n Cloud Enterprise. On self-hosted n8n, an instance admin needs to set up apps before people can use them. Apps are available from n8n 3.7.0. On n8n Cloud, they're rolling out gradually, so you might not see them in your instance yet.
 {% endhint %}

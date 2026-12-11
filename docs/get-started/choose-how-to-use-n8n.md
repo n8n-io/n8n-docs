@@ -150,5 +150,6 @@ For the current plans, editions, licenses, and prices, always check the [pricing
 
 * [n8n Docs](./)
 * [Build your first workflow](build-your-first-workflow.md)
+* [Build your first agent](build-your-first-agent.md)
 * [Learning paths](learning-paths.md)
 * [Key concept glossary](key-concept-glossary.md)

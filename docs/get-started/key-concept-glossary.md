@@ -195,4 +195,5 @@ Queue mode is a self-hosted scaling setup. A main instance receives triggers and
 * [n8n Docs](./)
 * [Choose how to use n8n](choose-how-to-use-n8n.md)
 * [Build your first workflow](build-your-first-workflow.md)
+* [Build your first agent](build-your-first-agent.md)
 * [Learning paths](learning-paths.md)

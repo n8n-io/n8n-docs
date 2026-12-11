@@ -11,7 +11,7 @@ layout:
 
 # Set a policy in the UI
 
-Instance owners and admins can set the instance policy for nodes and credential types in the n8n UI. The UI sets the access of one node or one credential type at a time.
+Instance owners and admins can set the instance policy for nodes and credential types in the n8n UI. In the UI, you change the access of one node or credential type at a time, or of many at once.
 
 {% hint style="info" %}
 **Preview status**
@@ -27,7 +27,7 @@ To set a project policy, or to use a rule that the UI doesn't support, use the [
 2. In the **Access control** section, select **Configure** on **Node and credential policies**.
 3. Select **Global instance policy**.
 
-The **Node and credential policies** page shows how many nodes and credential types the instance policy restricts. For example: `3 of 120 nodes restricted · 1 of 80 credential restricted`.
+The **Node and credential policies** page shows how many nodes and how many credential types the instance policy restricts, out of all of each.
 
 ## Find a node or credential type
 
@@ -51,7 +51,7 @@ To change the access of one type, use the dropdown in the **Access** column and 
 
 The UI writes a rule for that exact type name in the instance policy. If a package or `extends` rule already decides the type, the UI adds a rule for the type above it. The other types in the package don't change.
 
-The UI doesn't offer **Projects decide**. This access means the instance delegates the type and each project can opt in. If the instance policy delegates a type, the table shows **Projects decide**. Use the API to change it.
+The UI doesn't offer **Projects decide**. This access means the instance delegates the type. A user with the **Admin** role in a team project can then allow it in that project's policy. Personal projects always follow the instance policy. If the instance policy delegates a type, the table shows **Projects decide**. Use the API to change it.
 
 Some rows are read-only. For example, a rule that the UI can't edit can decide the type. Use the API to change those rows.
 
@@ -97,3 +97,10 @@ Use the [public API](set-a-policy-with-the-api.md) for these tasks:
 - Write a rule with a `package` selector, or with an `extends` selector for credential types.
 - Change the order of rules.
 - Change a policy that uses several policy documents.
+
+## Related resources
+
+* [Control node and credential availability](README.md)
+* [Node type policies](node-type-policies.md)
+* [Credential type policies](credential-type-policies.md)
+* [Set a policy with the API](set-a-policy-with-the-api.md)

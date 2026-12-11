@@ -11,6 +11,12 @@ layout:
 
 # Set a policy with the API
 
+{% hint style="info" %}
+**Preview status**
+
+Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production.
+{% endhint %}
+
 You can set node type policies and credential type policies with the n8n public API. Both kinds have the same endpoints.
 
 ## Authentication and permissions
@@ -53,7 +59,7 @@ The response returns the saved policy with its new `version`. It can also includ
 
 ## Example: Block nodes for the whole instance
 
-This instance policy blocks the **Execute Command** node and lets project admins turn on the **SSH** node for their own project. Send it with [`PUT /node-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-instance), with the current `version`:
+This instance policy blocks the **Execute Command** node and lets users with the **Admin** role in a project turn on the **SSH** node for their own project. Send it with [`PUT /node-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-instance), with the current `version`:
 
 ```json
 {
@@ -96,7 +102,7 @@ The `allow` rule is necessary. The project's `defaultAction: allow` doesn't turn
 
 ## Example: Block credential types for the whole instance
 
-This instance policy blocks every OAuth2 credential type except Google Sheets, blocks the `slackApi` credential type, and lets project admins turn on `githubApi` for their own project. Send it with [`PUT /credential-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#put-credential-type-policies-instance), with the current `version`:
+This instance policy blocks every OAuth2 credential type except Google Sheets, blocks the `slackApi` credential type, and lets users with the **Admin** role in a project turn on `githubApi` for their own project. Send it with [`PUT /credential-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#put-credential-type-policies-instance), with the current `version`:
 
 ```json
 {
@@ -152,3 +158,10 @@ The `allow` rule is necessary. The project's `defaultAction: allow` doesn't turn
 ## Share one policy across scopes
 
 The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/node-type-policies` and `/credential-type-policies`, let instance admins reuse one set of rules in more than one project. Most setups don't need them. A `GET` on the attachments endpoint returns the attached policies and the `version` that the `PUT` needs. Refer to the endpoint reference for [node type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) and [credential type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy) for details.
+
+## Related resources
+
+* [Control node and credential availability](README.md)
+* [Node type policies](node-type-policies.md)
+* [Credential type policies](credential-type-policies.md)
+* [Set a policy in the UI](set-a-policy-in-the-ui.md)

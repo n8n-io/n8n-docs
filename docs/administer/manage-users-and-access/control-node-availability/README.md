@@ -32,10 +32,17 @@ Type policies are available on:
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-Node type policies are available from n8n 2.45.0. Credential type policies, with the restrictions that builders see in the editor, are available from n8n 2.50.0.
+Node type policies are available from n8n 2.44.0. Credential type policies, with the restrictions that builders see in the editor, are available from n8n 2.50.0.
 {% endhint %}
 
-An instance owner or admin sets an instance policy. A project admin can then restrict their project further. You can set an instance policy [in the UI](set-a-policy-in-the-ui.md). You can set instance and project policies with the [public API](set-a-policy-with-the-api.md).
+An instance owner or admin sets an instance policy. A user with the **Admin** role in a project can then restrict that project further. You can set an instance policy [in the UI](set-a-policy-in-the-ui.md). You can set instance and project policies with the [public API](set-a-policy-with-the-api.md).
+
+## In this section
+
+* [Node type policies](node-type-policies.md): the node selectors, and what users see when a node is blocked.
+* [Credential type policies](credential-type-policies.md): the credential selectors, including `extends`, and what users see when a credential type is blocked.
+* [Set a policy in the UI](set-a-policy-in-the-ui.md): allow or restrict nodes and credential types for the instance.
+* [Set a policy with the API](set-a-policy-with-the-api.md): set instance and project policies, with examples.
 
 ## How type policies work
 
@@ -59,7 +66,7 @@ n8n evaluates the instance policy first, then the project policy:
 | `allow` | The project policy decides. A project can only restrict further. |
 | `delegate` | The node or credential type is blocked unless the project has an explicit `allow` rule for it. The project's `defaultAction` doesn't count. |
 
-Use `delegate` for nodes or credential types you want blocked by default but that a project admin can turn on for their project. Only the instance policy accepts `delegate`.
+Use `delegate` for nodes or credential types you want blocked by default but that a user with the **Admin** role in a project can turn on for that project. Only the instance policy accepts `delegate`.
 
 A personal project always follows the instance policy. You can't set a policy for a personal project.
 
@@ -161,10 +168,6 @@ For a credential of a blocked type:
 * [Verify user identity](../verify-user-identity/README.md)
 * [Follow best practices](../follow-best-practices.md)
 * [Organize work in projects](../organize-work-in-projects/README.md)
-* [Node type policies](node-type-policies.md)
-* [Credential type policies](credential-type-policies.md)
-* [Set a policy in the UI](set-a-policy-in-the-ui.md)
-* [Set a policy with the API](set-a-policy-with-the-api.md)
 * [Block specific nodes](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes)
 * [Node type policy endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy)
 * [Credential type policy endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy)

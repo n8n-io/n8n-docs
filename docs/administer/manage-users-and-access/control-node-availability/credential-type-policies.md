@@ -11,6 +11,12 @@ layout:
 
 # Credential type policies
 
+{% hint style="info" %}
+**Preview status**
+
+Credential type policies are in Preview and may change in future releases. Avoid relying on them in production.
+{% endhint %}
+
 Credential type policies decide which credential types workflows can use. They work like all type policies. Refer to [Control node and credential availability](README.md) for how rules, defaults, and instance and project policies combine.
 
 ## Credential selectors
@@ -33,7 +39,7 @@ To find a credential type's name, copy a node that uses the credential and paste
 
 ## Credential-only nodes
 
-Some nodes, such as **VirusTotal**, **Sysdig**, and **Zabbix**, are an **HTTP Request** node with one credential type attached. n8n shows such a node only if both the **HTTP Request** node and its credential type are available.
+Some nodes, such as **VirusTotal**, **Sysdig**, and **Zabbix**, are built on the **HTTP Request** node with one credential type attached. n8n shows such a node only if both the **HTTP Request** node and its credential type are available.
 
 To hide one of these nodes, write a credential type rule for its credential type. For example, a rule on `virusTotalApi` hides the **VirusTotal** node and leaves **HTTP Request** and **Sysdig** in place. n8n rejects a node type rule on `n8n-creds-base.*` for these nodes. Write a credential type rule instead.
 
@@ -46,7 +52,7 @@ When a credential type is blocked in a project, users in that project see:
 - **Credential modal:** a callout at the top of the modal says that the credential type is restricted and that workflows can't use it. The callout names the reason:
   - The credential type is restricted on the instance.
   - The credential type is restricted in this project.
-  - The credential type needs approval in this project. A project admin can allow it.
+  - The credential type needs approval in this project. A user with the **Admin** role in the project can allow it.
 - **Create a credential:** n8n refuses to create a credential of a blocked type.
 - **Publish and run:** n8n refuses the action and lists each blocked credential type.
 
@@ -55,3 +61,10 @@ A credential also shows as restricted when a node policy blocks every node that 
 ## Set a credential type policy
 
 To set a credential type policy, use the [UI](set-a-policy-in-the-ui.md) or the [public API](set-a-policy-with-the-api.md).
+
+## Related resources
+
+* [Control node and credential availability](README.md)
+* [Node type policies](node-type-policies.md)
+* [Set a policy in the UI](set-a-policy-in-the-ui.md)
+* [Set a policy with the API](set-a-policy-with-the-api.md)

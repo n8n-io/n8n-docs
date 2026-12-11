@@ -11,6 +11,12 @@ layout:
 
 # Node type policies
 
+{% hint style="info" %}
+**Preview status**
+
+Node type policies are in Preview and may change in future releases. Avoid relying on them in production.
+{% endhint %}
+
 Node type policies decide which nodes users can add, publish, and run. They work like all type policies. Refer to [Control node and credential availability](README.md) for how rules, defaults, and instance and project policies combine.
 
 ## Node selectors
@@ -31,7 +37,7 @@ A `name` rule also matches the tool versions of that node. For example, a rule o
 When a node is blocked in a project, users in that project see:
 
 - **Nodes panel:** blocked nodes don't appear when browsing. They still appear in search, at the end of the list, with a lock. Users can't add them.
-- **Canvas:** a blocked node already in a workflow shows a restricted label.
+- **Canvas:** a blocked node already in a workflow shows a **Restricted** label.
 - **Node details:** the parameters are read-only. Users can contact an instance admin or replace the node.
 - **Publish and run:** n8n refuses the action and shows a message that lists each blocked node, with a link to find it in the workflow. n8n refuses a save in the same way if the save adds a blocked node.
 
@@ -45,3 +51,10 @@ When a node is blocked in a project, users in that project see:
 ## Set a node type policy
 
 To set a node type policy, use the [UI](set-a-policy-in-the-ui.md) or the [public API](set-a-policy-with-the-api.md).
+
+## Related resources
+
+* [Control node and credential availability](README.md)
+* [Credential type policies](credential-type-policies.md)
+* [Set a policy in the UI](set-a-policy-in-the-ui.md)
+* [Set a policy with the API](set-a-policy-with-the-api.md)

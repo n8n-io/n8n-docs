@@ -27,7 +27,7 @@ To set a project policy, or to use a rule that the UI doesn't support, use the [
 2. In the **Access control** section, select **Configure** on **Node and credential policies**.
 3. Select **Global instance policy**.
 
-The **Node and credential policies** page shows how many nodes and how many credential types the instance policy restricts, out of all of each.
+The **Node and credential policies** page shows how many nodes and credential types the instance policy restricts, out of the total available.
 
 ## Find a node or credential type
 
@@ -100,7 +100,7 @@ Use the [public API](set-a-policy-with-the-api.md) for these tasks:
 
 ## Related resources
 
-* [Control node and credential availability](README.md)
+* [Control node and credential availability](./)
 * [Node type policies](node-type-policies.md)
 * [Credential type policies](credential-type-policies.md)
 * [Set a policy with the API](set-a-policy-with-the-api.md)

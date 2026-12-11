@@ -161,7 +161,7 @@ The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/nod
 
 ## Related resources
 
-* [Control node and credential availability](README.md)
+* [Control node and credential availability](./)
 * [Node type policies](node-type-policies.md)
 * [Credential type policies](credential-type-policies.md)
 * [Set a policy in the UI](set-a-policy-in-the-ui.md)

@@ -17,7 +17,7 @@ layout:
 Node type policies are in Preview and may change in future releases. Avoid relying on them in production.
 {% endhint %}
 
-Node type policies decide which nodes users can add, publish, and run. They work like all type policies. Refer to [Control node and credential availability](README.md) for how rules, defaults, and instance and project policies combine.
+Node type policies decide which nodes users can add, publish, and run. They work like all type policies. Refer to [Control node and credential availability](./) for how rules, defaults, and instance and project policies combine.
 
 ## Node selectors
 
@@ -54,7 +54,7 @@ To set a node type policy, use the [UI](set-a-policy-in-the-ui.md) or the [publi
 
 ## Related resources
 
-* [Control node and credential availability](README.md)
+* [Control node and credential availability](./)
 * [Credential type policies](credential-type-policies.md)
 * [Set a policy in the UI](set-a-policy-in-the-ui.md)
 * [Set a policy with the API](set-a-policy-with-the-api.md)

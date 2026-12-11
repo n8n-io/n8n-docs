@@ -17,7 +17,7 @@ layout:
 Credential type policies are in Preview and may change in future releases. Avoid relying on them in production.
 {% endhint %}
 
-Credential type policies decide which credential types workflows can use. They work like all type policies. Refer to [Control node and credential availability](README.md) for how rules, defaults, and instance and project policies combine.
+Credential type policies decide which credential types workflows can use. They work like all type policies. Refer to [Control node and credential availability](./) for how rules, defaults, and instance and project policies combine.
 
 ## Credential selectors
 
@@ -64,7 +64,7 @@ To set a credential type policy, use the [UI](set-a-policy-in-the-ui.md) or the 
 
 ## Related resources
 
-* [Control node and credential availability](README.md)
+* [Control node and credential availability](./)
 * [Node type policies](node-type-policies.md)
 * [Set a policy in the UI](set-a-policy-in-the-ui.md)
 * [Set a policy with the API](set-a-policy-with-the-api.md)

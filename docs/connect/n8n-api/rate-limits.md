@@ -208,5 +208,6 @@ In a multi-main setup, all main instances share one count for each API key throu
 * [Authentication](authentication.md)
 * [Pagination](pagination.md)
 * [Idempotency](idempotency.md)
+* [Execution limits and usage](execution-limits.md)
 * [Use an API playground](use-an-api-playground.md)
 * [Endpoint reference](api-reference.md)

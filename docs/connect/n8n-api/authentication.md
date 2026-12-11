@@ -145,6 +145,15 @@ The following tables list the scopes available when you create a scoped API key,
 | `execution:stop` | Stop a running execution. |
 | `execution:delete` | Delete an execution. |
 
+### Execution limit scopes <a href="#execution-limit-scopes" id="execution-limit-scopes"></a>
+
+These scopes need an Enterprise plan. Refer to [Execution limits and usage](execution-limits.md) for feature availability.
+
+| Scope | Description |
+|-------|-------------|
+| `executionLimit:read` | Read execution limits, named policies, and execution usage. |
+| `executionLimit:update` | Set and remove execution limits, and create, change, assign, and delete named policies. |
+
 ### Execution tags scopes <a href="#execution-tags-scopes" id="execution-tags-scopes"></a>
 
 | Scope | Description |
@@ -244,6 +253,7 @@ The following tables list the scopes available when you create a scoped API key,
 * [Pagination](pagination.md)
 * [Idempotency](idempotency.md)
 * [Rate limits](rate-limits.md)
+* [Execution limits and usage](execution-limits.md)
 * [Use an API playground](use-an-api-playground.md)
 * [Endpoint reference](api-reference.md)
 

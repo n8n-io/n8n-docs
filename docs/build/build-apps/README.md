@@ -21,8 +21,9 @@ An n8n app is a small web app, such as a dashboard, form, or tracker, that n8n A
 Apps are available on:
 
 - **n8n Cloud:** Starter, Pro
+- **Self-hosted:** Community, Registered Community, Business, Enterprise
 
-Apps aren't available on n8n Cloud Enterprise or self-hosted n8n. Apps are available from n8n 3.7.0 and are rolling out gradually, so you might not see them in your instance yet.
+Apps aren't available on n8n Cloud Enterprise. On self-hosted n8n, an instance admin needs to set up apps before people can use them. Apps are available from n8n 3.7.0. On n8n Cloud, they're rolling out gradually, so you might not see them in your instance yet.
 {% endhint %}
 
 {% hint style="info" %}

@@ -18,8 +18,9 @@ This page lists the limits that apply to n8n apps and explains how to fix the er
 Apps are available on:
 
 - **n8n Cloud:** Starter, Pro
+- **Self-hosted:** Community, Registered Community, Business, Enterprise
 
-Apps aren't available on n8n Cloud Enterprise or self-hosted n8n. Apps are available from n8n 3.7.0 and are rolling out gradually, so you might not see them in your instance yet.
+Apps aren't available on n8n Cloud Enterprise. On self-hosted n8n, an instance admin needs to set up apps before people can use them. Apps are available from n8n 3.7.0. On n8n Cloud, they're rolling out gradually, so you might not see them in your instance yet.
 {% endhint %}
 
 {% hint style="info" %}
@@ -29,6 +30,8 @@ Apps are in Preview. They may change in future releases, so avoid relying on the
 {% endhint %}
 
 ## App limits
+
+These are the default limits. On self-hosted n8n, an instance admin can change most of them.
 
 ### Limits for each app
 

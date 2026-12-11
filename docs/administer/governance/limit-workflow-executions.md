@@ -115,7 +115,7 @@ When an instance or project reaches its execution limit, most polling triggers m
 
 ## What happens when you move a workflow to another project
 
-When you [move a workflow to another project](organize-work-in-projects/move-workflows-and-credentials.md) during a period:
+When you [move a workflow to another project](../manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials.md) during a period:
 
 - Past executions stay counted against the original project. Moving a workflow doesn't transfer past usage.
 - The target project's limit applies from the workflow's next execution. For a personal project, that's the shared personal project limit, if you set one.
@@ -136,14 +136,11 @@ Because refused executions don't appear in the **Executions** list, use [log str
 
 ## Related resources
 
-* [Manage users and access](./)
-* [Manage users](manage-users/README.md)
-* [Organize work in projects](organize-work-in-projects/README.md)
-* [Set permissions and roles (RBAC)](set-permissions-and-roles-rbac/README.md)
-* [Verify user identity](verify-user-identity/README.md)
-* [Control node availability](control-node-availability.md)
-* [Follow best practices](follow-best-practices.md)
-* [Move workflows and credentials](organize-work-in-projects/move-workflows-and-credentials.md)
+* [Governance](./)
+* [Control node availability](../manage-users-and-access/control-node-availability.md)
+* [Manage users and access](../manage-users-and-access/README.md)
+* [Organize work in projects](../manage-users-and-access/organize-work-in-projects/README.md)
+* [Move workflows and credentials](../manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials.md)
 * [Track usage with Insights](../observe-and-log/track-usage-with-insights.md)
 * [Stream logs to external systems](../observe-and-log/stream-logs-to-external-systems.md)
 * [Execution limits and usage API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits)

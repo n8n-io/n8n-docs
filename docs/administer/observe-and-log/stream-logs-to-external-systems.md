@@ -266,7 +266,7 @@ To stream all three, subscribe your destination to `n8n.audit.public-api-rate-li
 
 ### Policy events
 
-The `n8n.audit.policy.decision.blocked` event records when a policy blocks an action or when a policy check fails to answer. It covers policy-enforced features such as [node type policies](../manage-users-and-access/control-node-availability.md) and [workflow execution limits](../manage-users-and-access/limit-workflow-executions.md).
+The `n8n.audit.policy.decision.blocked` event records when a policy blocks an action or when a policy check fails to answer. It covers policy-enforced features such as [node type policies](../manage-users-and-access/control-node-availability.md) and [workflow execution limits](../governance/limit-workflow-executions.md).
 
 To stream this event, subscribe your destination to `n8n.audit.policy.decision.blocked` (or `n8n.audit`). In **Instance settings** > **Log streaming** > **Events**, it appears in the **Audit** group as **Policy decision blocked**.
 

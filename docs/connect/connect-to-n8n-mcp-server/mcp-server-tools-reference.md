@@ -2617,7 +2617,7 @@ A skill has these limits:
 
 Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
 
-The three skill source tools appear only when importing skills from GitHub is on for the current user (`136_skill_sync`).
+The three skill source tools appear only when the **Skill Sync** setting is on for the instance, and importing skills from GitHub is on for the current user (`136_skill_sync`). Instance owners and admins [turn Skill Sync on or off](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#turn-skill-sync-on-or-off) in **Instance settings** > **Context** > **Skills**. While Skill Sync is off, MCP clients don't get these tools, and the OAuth consent screen doesn't list them. The consent screen checks only the instance setting, so it can list these tools for a user who doesn't get them.
 
 ### search\_n8n\_skills
 

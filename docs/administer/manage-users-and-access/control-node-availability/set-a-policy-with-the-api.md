@@ -1,9 +1,6 @@
 ---
 description: Use the n8n public API to set node type policies and credential type policies for an instance or a project.
 status: preview
-tags:
-  - tag: preview
-    primary: true
 layout:
   description:
     visible: false

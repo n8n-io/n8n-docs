@@ -1,9 +1,6 @@
 ---
 description: Use credential type policies to control which credential types workflows can use in an instance or a project.
 status: preview
-tags:
-  - tag: preview
-    primary: true
 layout:
   description:
     visible: false

@@ -1,9 +1,6 @@
 ---
 description: Use the n8n UI to allow or restrict nodes and credential types for the whole instance.
 status: preview
-tags:
-  - tag: preview
-    primary: true
 layout:
   description:
     visible: false

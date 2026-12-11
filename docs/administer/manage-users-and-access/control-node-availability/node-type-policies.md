@@ -1,9 +1,6 @@
 ---
 description: Use node type policies to control which nodes users can add, publish, and run in an instance or a project.
 status: preview
-tags:
-  - tag: preview
-    primary: true
 layout:
   description:
     visible: false

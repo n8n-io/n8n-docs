@@ -424,7 +424,7 @@ n8n doesn't look up which model a deployment runs. It reads the deployment name:
 
 * A name that starts with `claude-`, for example `claude-opus-5-5`, runs as that Claude model.
 * A Claude deployment with any other name needs the `anthropic/` prefix, for example `azure-openai/anthropic/opus-prod`. It runs without extended thinking.
-* A name that starts like an OpenAI model name, such as `gpt-` or `o4`, uses the Responses API. Any other name uses Chat Completions. To change this, set `N8N_INSTANCE_AI_MODEL_API_FORMAT`.
+* For a deployment that isn't Claude, a name that starts like an OpenAI model name, such as `gpt-` or `o4`, uses the Responses API. Any other name, `gpt-oss` included, uses Chat Completions. To change this, set `N8N_INSTANCE_AI_MODEL_API_FORMAT`.
 
 For details on each variable, see [Microsoft Foundry](basic-configuration/use-environment-variables/n8n-assistant.md#microsoft-foundry).
 

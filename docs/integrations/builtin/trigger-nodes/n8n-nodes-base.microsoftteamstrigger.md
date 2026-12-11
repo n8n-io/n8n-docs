@@ -117,10 +117,10 @@ Set **Keyword** to text that isn't empty, or remove the filter.
 
 To find the signed-in user, the node reads it from Microsoft Graph. This needs the `User.Read` delegated permission:
 
-* The default `User.Read.All` scope of the **Teams OAuth2** credential covers it.
+* The default `User.Read.All` scope of the **Teams OAuth2** credential covers it. If the credential uses **Custom Scopes**, keep `User.Read.All` or add `User.Read` to **Enabled Scopes**, then reconnect the credential.
 * With the **Microsoft OAuth2 (Graph)** credential, add the permission to the **Scope** field and reconnect the credential.
 
-The **Service Principal (App-Only)** credential has no signed-in user. If you turn on **Mentions Me** with this credential, publishing the workflow fails with this error:
+The **Service Principal (App-Only)** credential has no signed-in user. If you turn on **Mentions Me** with this credential, publishing the workflow or listening for a test event fails with this error:
 
 ```text
 Mentions Me needs a delegated credential

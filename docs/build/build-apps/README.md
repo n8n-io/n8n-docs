@@ -36,7 +36,7 @@ Apps are in Preview. They may change in future releases, so avoid relying on the
 
 Use an app when you want to give people a simple screen on top of the work you've already built in n8n. For example:
 
-* A dashboard that shows key numbers from your data tables and how they change week over week.
+* A dashboard that shows sales, sign-ups, or other numbers from your data tables.
 * A lead form that saves each lead to a data table and runs a workflow to send a follow-up email.
 * A chat page where people talk to one of your agents.
 * A list of overdue invoices with a button that runs a workflow to send a reminder.

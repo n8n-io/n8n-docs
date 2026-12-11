@@ -31,7 +31,7 @@ Apps are in Preview. They may change in future releases, so avoid relying on the
 
 ## Publish an app
 
-n8n Assistant can't publish apps for you. When the app is ready, publish it yourself:
+When the app is ready, publish it:
 
 1. Open the app and test the latest version in the **Preview** tab.
 2. Select **Publish**.

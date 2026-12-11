@@ -57,9 +57,11 @@ The Assistant builds the app in stages. It creates the layout first, then create
 A specific prompt gives you a better first version and fewer rounds of changes:
 
 ```
-Build a lead form with name, email, company, and message fields. Save each
-lead to our Leads data table, and run the "Send follow-up email" workflow
-after each new lead. Add a second page that lists the 20 most recent leads.
+Build a tracker for our support requests. List the requests from the Support
+requests data table, with filters for status and priority. Let me open a
+request, change its status, and assign it to someone on the team. When I mark
+a request as resolved, run the "Notify customer" workflow. Add a summary page
+that shows how many requests are open for each priority.
 ```
 
 ## Approve the resources an app uses

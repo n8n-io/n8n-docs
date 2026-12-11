@@ -67,10 +67,6 @@ An app can run a connected workflow, pass it inputs, and show the result. A work
 
 The workflow's result is what the last node returns. To show a clear error message in the app when something goes wrong, end the failing branch with a **Stop and Error** node. For any other error, people using the app only see "The workflow failed."
 
-### Executions from apps
-
-Each time an app runs a workflow, n8n creates an execution. n8n follows the workflow's **Save successful production executions** and **Save failed production executions** settings, so you find app runs in the workflow's executions list only if the workflow saves them. See [Configure workflow settings](../manage-workflows/configure-workflow-settings.md).
-
 ## Connect a data table
 
 An app can work with the rows of a connected [data table](../work-with-data/data-tables.md) directly, without a workflow. Each data table connection has one or more of these permissions:
@@ -86,15 +82,7 @@ When you add a data table yourself in the **Configure** tab, the connection gets
 
 ### Keep data private to each person
 
-Everyone who can open the app sees every row in a connected data table. This works well when everyone shares the same data, such as a team dashboard. If each person should only see or change their own rows, don't connect the data table directly. Instead, ask n8n Assistant to connect a workflow that reads and writes the table on behalf of each person. For example:
-
-```
-Each person should only see the requests they submitted. Don't connect the
-Requests table to the app. Use a workflow that saves and lists requests for
-the person using the app.
-```
-
-n8n tells the workflow who's using the app, so the workflow can filter rows by person. The person using the app can't change this value.
+By default, everyone who can open the app sees every row in a connected data table. If each person should only see or change their own data, tell n8n Assistant, for example "Each person should only see the requests they submitted." The Assistant sets up the app so each person only gets their own rows.
 
 ## Connect an agent
 

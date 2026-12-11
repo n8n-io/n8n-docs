@@ -19,7 +19,7 @@ layout:
 
 # Ask n8n AI environment variables <a href="#ai-assistant-environment-variables" id="ai-assistant-environment-variables"></a>
 
-This variable configures Ask n8n AI, the built-in AI help assistant. For the variables of n8n Assistant, see [n8n Assistant environment variables](n8n-assistant.md).
+This variable configures Ask n8n AI. For n8n Assistant variables, see [n8n Assistant environment variables](n8n-assistant.md).
 
 | Variable | Type  | Default  | Description |
 | :------- | :---- | :------- | :---------- |

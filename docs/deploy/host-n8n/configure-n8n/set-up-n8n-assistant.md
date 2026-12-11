@@ -336,10 +336,10 @@ N8N_INSTANCE_AI_MODEL_API_FORMAT=chat
 
 | Variable | Description |
 | --- | --- |
-| `N8N_INSTANCE_AI_MODEL_HEADERS` | Extra HTTP headers for every model request, as a JSON object of header names and values. n8n ignores a value that isn't a JSON object. |
+| `N8N_INSTANCE_AI_MODEL_HEADERS` | Extra HTTP headers for every model request, as a JSON object of header names and values. n8n doesn't send them for Google Vertex AI or OpenRouter models, or for a model connection saved in **Instance settings > Assistant**. n8n ignores a value that isn't a JSON object. |
 | `N8N_INSTANCE_AI_MODEL_API_FORMAT` | API format for an `openai/` model on a custom endpoint. `auto` (default) tries the Responses API first and then Chat Completions. `responses` uses the Responses API only. `chat` uses Chat Completions. |
 
-For request labels, output token limits, and stream timeouts, see [Custom endpoints and model gateways](basic-configuration/use-environment-variables/n8n-assistant.md#custom-endpoints-and-model-gateways).
+For request labels and stream timeouts, see [Custom endpoints and model gateways](basic-configuration/use-environment-variables/n8n-assistant.md#custom-endpoints-and-model-gateways). For output token limits, see [Model](basic-configuration/use-environment-variables/n8n-assistant.md#model).
 
 ### Use Google Vertex AI
 
@@ -394,6 +394,12 @@ If you configure both, Brave Search takes priority over SearXNG. Free or unauthe
 When you set either variable, n8n uses it instead of a search credential that an instance admin selected in **Instance settings > Assistant**.
 
 ## Enable instance context
+
+{% hint style="info" %}
+**Feature availability**
+
+From n8n 3.5.0, instance context is on by default and n8n no longer uses the `114_instance_activity_context` flag. To turn instance context off, set `N8N_ACTIVITY_LOG_ENABLED` to `false`. The flag instructions in this section apply to earlier versions.
+{% endhint %}
 
 {% hint style="info" %}
 **Feature availability**

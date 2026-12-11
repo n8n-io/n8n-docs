@@ -67,7 +67,7 @@ People open a published app at its own web address and sign in with their n8n ac
 * Members of the app's project whose role lets them view apps.
 * Instance owners and admins.
 
-To let more people use an app, add them to the app's project. An app in your personal project can only be opened by you and by instance owners and admins.
+To let more people use an app, add them to the app's project. Only you and instance owners and admins can open an app in your personal project.
 
 ## In this section
 

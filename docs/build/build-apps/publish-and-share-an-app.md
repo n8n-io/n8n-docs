@@ -37,13 +37,13 @@ When the app is ready, publish it:
 2. Select **Publish**.
 3. In the **Publish app** dialog, enter a **Version name**. You can also add a description in **Describe changes (optional)**.
 4. Check the connections listed in the dialog:
-	* Connections under **When you publish the app, these connections will be published too** are workflows and agents that have never been published. n8n publishes them with the app.
+	* Connections under **When you publish the app, these connections will be published too** are workflows and agents that aren't published yet. n8n publishes them with the app.
 	* Connections under **These connections can't be published yet, so they'll be skipped** are workflows or agents you don't have permission to publish. Parts of the app that use them show an error until someone with permission publishes them.
 5. Select **Publish**.
 
-After you publish, the button shows **Published** until you make another change. You can only publish a version that built successfully.
+After you publish, the button shows **Published** until you make another change. You can only publish a version that built without errors.
 
-Publishing an app doesn't publish new changes to workflows and agents that were already published. If you changed a connected workflow or agent, publish it separately. See [Connect workflows, data tables, and agents](connect-workflows-data-tables-and-agents.md#publish-connected-workflows-and-agents).
+Publishing an app doesn't publish new changes to workflows and agents that were already published. If you changed a connected workflow or agent, publish it from its own editor. See [Connect workflows, data tables, and agents](connect-workflows-data-tables-and-agents.md#publish-connected-workflows-and-agents).
 
 ## Open and share a published app
 
@@ -60,7 +60,7 @@ From a version's actions menu, you can:
 * **Publish version**: make this version the published app. Use this to roll back the published app to an earlier version.
 * **Restore**: create a new version with the same code and connections as this version, then build it. Use this to undo changes and continue editing from an earlier version.
 
-n8n keeps the 20 most recent versions of each app. It always keeps the published version, the latest version, and the latest version that built successfully.
+n8n keeps the 20 most recent versions of each app. It always keeps the published version, the latest version, and the latest version that built without errors.
 
 ## Unpublish an app
 
@@ -93,11 +93,11 @@ There are no public apps. To open an app, people must sign in with an account on
 | Project viewer | Yes | No |
 | Chat user | No | No |
 
-An app in a personal project can only be opened by the project's owner and by instance owners and admins. To share an app with others, build it in a team project and add people to that project. You can't make an app available to everyone on the instance. See [Understand project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles) and [Organize work in projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects).
+Only the project's owner and instance owners and admins can open an app in a personal project. To share an app with others, build it in a team project and add people to that project. You can't make an app available to everyone on the instance. See [Understand project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles) and [Organize work in projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects).
 
 When you add someone to a project, remove them, or change their role, the change applies to apps within about 30 seconds.
 
-Everyone who can open an app can use all of its connections, and workflows run with the project's credentials. Check what an app can do before you add people to its project. See [Connect workflows, data tables, and agents](connect-workflows-data-tables-and-agents.md#how-connections-work).
+Everyone who can open an app can use all its connections, and workflows run with the project's credentials. Check what an app can do before you add people to its project. See [Connect workflows, data tables, and agents](connect-workflows-data-tables-and-agents.md#how-connections-work).
 
 ## How people sign in to an app
 

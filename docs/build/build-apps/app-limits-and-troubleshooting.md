@@ -10,7 +10,7 @@ layout:
 
 # App limits and troubleshooting
 
-This page lists the limits that apply to n8n apps and explains how to fix the errors you and the people using your apps are most likely to see.
+This page lists the limits that apply to n8n apps and explains how to fix common errors you and the people using your apps might see.
 
 {% hint style="info" %}
 **Feature availability**
@@ -38,7 +38,7 @@ These are the default limits. On self-hosted n8n, an instance admin can change m
 | Limit | Value |
 |-------|-------|
 | Connections | 50 |
-| Versions n8n keeps | 20 most recent, plus the published version and the latest version that built successfully |
+| Versions n8n keeps | 20 most recent, plus the published version and the latest version that built without errors |
 | **App title** length | 128 characters |
 | **App URL** length | 54 characters, minus the length of your instance name on n8n Cloud |
 | Build time | 10 minutes. A build that takes longer fails. |
@@ -57,7 +57,7 @@ These are the default limits. On self-hosted n8n, an instance admin can change m
 
 A new message to an agent and an answer to a question the agent asked both count as messages.
 
-n8n also limits how many requests and sign-ins can come from one network address each minute. These limits are high enough for normal use. If many people use an app from the same office network, they share the same network address and the same limits.
+n8n also limits how many requests and sign-ins can come from one network address each minute. These limits are high enough for normal use. People who use an app from the same office network share the same network address and the same limits.
 
 ### Long-running workflows
 
@@ -90,7 +90,7 @@ You can't delete an app while it's building. Wait for the build to finish, then 
 
 ## Troubleshoot errors when using an app
 
-How an app shows errors depends on how n8n Assistant built it. The app usually shows the message n8n sends, so the messages below are what people most often see.
+How an app shows errors depends on how n8n Assistant built it. Most apps show the message n8n sends, so the messages below are what people most often see.
 
 ### No access to an app
 
@@ -112,7 +112,7 @@ The app isn't published, or someone changed its **App URL**. Check that the app 
 
 ### Workflow or agent isn't published
 
-The app shows `The bound workflow is not published. Publish it so the app can run it.` or `The bound agent is not published. Publish it so the app can chat with it.` Publish the workflow or agent, or publish the app again to publish workflows and agents that have never been published.
+The app shows `The bound workflow is not published. Publish it so the app can run it.` or `The bound agent is not published. Publish it so the app can chat with it.` Publish the workflow or agent, or publish the app again to publish connected workflows and agents that aren't published yet.
 
 ### Workflow doesn't allow the app to call it
 

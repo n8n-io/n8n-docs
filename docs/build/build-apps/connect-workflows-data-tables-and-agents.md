@@ -31,7 +31,7 @@ Apps are in Preview. They may change in future releases, so avoid relying on the
 
 ## How connections work
 
-A connection gives an app access to one workflow, data table, or agent. n8n Assistant usually creates connections for you while it builds the app, and asks for your approval first. See [Create and edit an app](create-and-edit-an-app.md#approve-the-resources-an-app-uses).
+A connection gives an app access to one workflow, data table, or agent. n8n Assistant creates most connections for you while it builds the app, and asks for your approval first. See [Create and edit an app](create-and-edit-an-app.md#approve-the-resources-an-app-uses).
 
 Connections follow these rules:
 
@@ -41,7 +41,7 @@ Connections follow these rules:
 * The app's code refers to each connection by name. If you add a connection yourself, the app doesn't use it until you ask n8n Assistant to update the app.
 
 {% hint style="warning" %}
-Everyone who can open an app can use all of its connections. Workflows and data tables run on behalf of the app's project and use the project's credentials, not the visitor's. For example, if a connected workflow sends email from a shared Gmail account, anyone who can open the app can trigger those emails. Only connect what the app needs, and control who can open it. See [Publish and share an app](publish-and-share-an-app.md#who-can-open-an-app).
+Everyone who can open an app can use all its connections. Workflows and data tables run on behalf of the app's project and use the project's credentials, not the visitor's. For example, if a connected workflow sends email from a shared Gmail account, anyone who can open the app can trigger those emails. Only connect what the app needs, and control who can open it. See [Publish and share an app](publish-and-share-an-app.md#who-can-open-an-app).
 {% endhint %}
 
 ## View and change connections
@@ -58,7 +58,7 @@ If a connection needs your attention, for example because the resource isn't pub
 
 ## Connect a workflow
 
-An app can run a connected workflow, pass it inputs, and show the result. A workflow needs all of these before an app can run it:
+An app can run a connected workflow, pass it inputs, and show the result. Before an app can run a workflow, the workflow needs to meet these requirements:
 
 * **The right trigger.** The workflow must start with an [Execute Sub-workflow Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.executeworkflowtrigger), shown on the canvas as **When Executed by Another Workflow**. The trigger's input fields define what the app can send to the workflow.
 * **No Form nodes.** A workflow that contains a Form node can't run from an app.
@@ -95,13 +95,13 @@ An app can chat with a connected [agent](../build-and-manage-agents/README.md), 
 
 When you add an agent yourself in the **Configure** tab, the connection gets the **chat** permission only.
 
-The agent must be published. The app chats with the published version.
+Publish the agent before the app uses it. The app always chats with the published version.
 
 Each person who uses the app gets their own conversations with the agent. People never see each other's conversations. Messages to the agent can be up to 8,000 characters, and n8n limits how often each person can send messages. See [App limits and troubleshooting](app-limits-and-troubleshooting.md).
 
 ## Publish connected workflows and agents
 
-When you publish an app, n8n also publishes any connected workflows and agents that have never been published. Workflows and agents that are already published keep their current published version. If you've changed one of them since you last published it, publish it yourself to make those changes reach the app.
+When you publish an app, n8n also publishes any connected workflows and agents that aren't published yet. Workflows and agents that are already published keep their current published version. If you've changed one of them since you last published it, publish it yourself to make those changes reach the app.
 
 To publish a workflow or agent, you need permission to publish it. If you don't have that permission, n8n skips it, and parts of the app that use it show an error until someone publishes it. See [Publish and share an app](publish-and-share-an-app.md#publish-an-app).
 

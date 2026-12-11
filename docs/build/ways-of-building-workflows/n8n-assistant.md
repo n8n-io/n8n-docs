@@ -64,23 +64,17 @@ You interact with n8n Assistant in a chat. It can use tools inside n8n to help y
 You can ask n8n Assistant to:
 
 * **Create workflows:** describe the automation you want, and n8n Assistant can generate a workflow.
-* **Build agents:** describe the agent you want, and n8n Assistant can suggest instructions, tools, and skills to add. Agents also run on self-hosted with the `agents` module. See [Build and manage agents](../build-and-manage-agents/) and [Enable agents](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-agents).
+* **Build and manage agents:** describe the agent you want, and n8n Assistant can suggest instructions, tools, and skills to add. It can also archive agents you no longer need, after you confirm each one. Agents also run on self-hosted with the `agents` module. See [Build and manage agents](../build-and-manage-agents/) and [Enable agents](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-agents).
 * **Connect MCP servers:** connect a server from the [MCP servers](../integrate-ai/mcp-servers.md) registry directly to the assistant, both to perform tasks and to gather context while it builds workflows for you.
 * **Work in your browser:** connect [Browser Use](n8n-assistant/browser-use.md) so n8n Assistant can browse sites, fill in forms, and set up credentials for you.
 * **Edit workflows:** ask it to change a workflow, add nodes, update logic, or adjust configuration.
-* **Test and troubleshoot workflows:** ask it to run checks, inspect relevant errors, and suggest fixes.
+* **Test and troubleshoot workflows and agents:** ask it to run checks, inspect relevant errors, and suggest fixes. From the agent builder, you can send agent sessions that ended in errors to n8n Assistant to investigate.
 * **Help with credentials:** prompt you to select an existing credential or create a new one, without pasting secrets into chat.
 * **Use n8n resources:** create or update supporting resources such as [Data Tables](../work-with-data/data-tables.md) when needed.
 * **Research approved websites:** when web access is enabled, n8n Assistant asks for permission before accessing a domain.
-* **Pick up recent work:** ask about a workflow you built earlier or an execution that failed, and n8n Assistant can find it without you naming it.
+* **Pick up recent work:** ask about a workflow you built earlier or an execution that failed, and n8n Assistant can find it from instance context without you naming it.
 
 ## What n8n Assistant knows about your instance
-
-{% hint style="info" %}
-**Preview status**
-
-Instance context is in Preview and may change in future releases. n8n hasn't enabled instance context for all instances. Avoid relying on instance context for production work.
-{% endhint %}
 
 At the start of a conversation, n8n Assistant receives instance context: a short summary of the project you opened it in. This helps n8n Assistant respond to prompts such as "find the last failed execution" without you naming a workflow.
 
@@ -94,7 +88,15 @@ Instance context draws on three sources:
 
 n8n Assistant gets an initial summary with your first message in a conversation. The summary limits the number of workflows, activity entries, and execution records it includes. n8n Assistant can retrieve more details when needed. After that, each message carries only what changed since then. Start a new conversation for unrelated work, and n8n Assistant reads the project again from the start.
 
-On n8n Cloud, n8n controls access to instance context. On self-hosted instances, an instance admin can override the feature flag to enable instance context. See [Enable instance context](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-instance-context).
+Instance context, activity recording, node context, folder exploration, and Assistant skills are on for every instance that has n8n Assistant. You don't need a feature flag to turn them on. This includes self-hosted instances with telemetry turned off.
+
+### Turn off activity recording
+
+n8n records workflow and credential changes in the instance activity log by default. On a self-hosted instance, set the `N8N_ACTIVITY_LOG_ENABLED` environment variable to `false` to stop activity recording. The default is `true`.
+
+With activity recording off, n8n doesn't add new entries to the activity log, so instance context can't report recent changes.
+
+The `N8N_INSTANCE_AI_NODE_CONTEXT_ENABLED` and `N8N_INSTANCE_AI_FOLDER_EXPLORATION_ENABLED` environment variables no longer exist. You don't need to set them. For the rest of the self-hosted configuration, see [Set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant).
 
 ### What n8n Assistant can look up from instance context
 
@@ -107,9 +109,7 @@ Activity entries follow your [activity log retention settings](https://app.gitbo
 
 ### How n8n Assistant learns which nodes you use
 
-Node type counting is a separate setting from instance context. An instance admin must enable it. See [Enable node type counting](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-node-type-counting).
-
-With it on, n8n Assistant can ask how many workflows in a project use each node type, instead of reading every workflow to work out your conventions. It reports counts of node types, never parameter values, so it can tell that 10 of your 10 workflows use the **Slack** node, never how you configured any of them. To follow a convention rather than just name it, n8n Assistant reads one workflow in full.
+n8n Assistant can ask how many workflows in a project use each node type, instead of reading every workflow to work out your conventions. It reports counts of node types, never parameter values, so it can tell that 10 of your 10 workflows use the **Slack** node, never how you configured any of them. To follow a convention rather than name it, n8n Assistant reads one workflow in full.
 
 ### What instance context doesn't include
 
@@ -197,6 +197,12 @@ Update this workflow so failed orders are sent to Slack,
 then retry the API request after 10 minutes.
 ```
 
+### Archive an agent
+
+```
+Archive the Support triage agent. I don't use it anymore.
+```
+
 ## Review AI-generated changes
 
 n8n Assistant can take actions in your n8n instance, but you stay in control.
@@ -209,20 +215,81 @@ Before you use an AI-generated workflow in production:
 * Check execution results and error handling.
 * Confirm that the workflow doesn't perform unintended actions.
 
-Some actions need approval before they run, such as running or publishing a workflow, changing rows in a data table, or deleting something. For these actions, n8n Assistant shows an approval card in the chat.
+n8n Assistant asks for confirmation before high-impact actions, such as publishing, deleting, or making other important changes.
 
-### Choose an approval mode for n8n Assistant
+## Approve Assistant actions and respect project limits
 
-{% hint style="info" %}
-**Feature availability**
+n8n Assistant only takes destructive actions after you approve them, and only within the permissions you have in the current project. Archiving an agent shows how these limits work.
 
-Approval modes are available from n8n 2.49.1.
-{% endhint %}
+### Archive an agent from the chat
 
-Use the approval mode selector in the chat input to choose who approves the actions that need approval:
+Ask n8n Assistant to archive an agent, and it unpublishes the agent. n8n keeps the agent's data.
 
-* **Ask for approval:** you approve each action on its approval card before it runs.
-* **Approve for me:** n8n Assistant checks each action against what you asked for. It runs routine actions without a card and marks each one as **Approved automatically** in the chat. When it's unsure, it shows the approval card with the reason. Some actions always show the card, such as deleting a credential or a data table, or archiving or unpublishing a workflow.
+To archive an agent from the chat, you need:
+
+* The `agent:delete` permission in the current project.
+* Agents turned on for your instance. See [Enable agents](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-agents).
+* A writable instance. n8n Assistant can't archive agents on read-only or protected instances.
+
+n8n Assistant shows a separate confirmation for each agent it archives. If you deny a confirmation, n8n Assistant doesn't archive that agent.
+
+If more than one agent has the name you gave, n8n Assistant asks which one you mean before it continues.
+
+Archiving fails if:
+
+* The agent is already archived.
+* Someone is editing the agent.
+
+## Use n8n Assistant on protected instances
+
+On a protected instance, n8n Assistant can read Skills but can't change them. A protected instance is one connected to a read-only branch in source control.
+
+n8n blocks every Skill write on a protected instance, including:
+
+* Creating, editing, deleting, or moving Skills.
+* Accepting source updates.
+* Importing Skill packages.
+
+If you try one of these actions, n8n shows the error `Cannot modify Skills on a protected instance.`
+
+On a protected instance, n8n Assistant can still:
+
+* List Skills.
+* Get a Skill.
+* List Skill sources.
+* Discover a Skill source.
+
+To change Skills, make the change on a writable instance, then sync it to the protected instance through source control. n8n Assistant suggests this when you ask it to change a Skill on a protected instance.
+
+## Fix agent session errors with n8n Assistant
+
+When agent sessions end in errors, the agent builder flags them and lets you send them to n8n Assistant to investigate.
+
+### Find flagged sessions
+
+When at least one session has an error flag, the **Sessions** tab in the agent builder shows an error icon. Hover over the icon to see a tooltip.
+
+Open the **Sessions** tab to see a card above the session list. The card shows how many sessions have errors. It updates automatically while you have the tab open.
+
+If you don't have permission to update the agent, the card doesn't appear. The session list still works.
+
+### Act on flagged sessions
+
+The card offers three actions:
+
+* **Fix errors:** sends the flagged sessions to n8n Assistant, which reviews each session and looks closely at the turns that failed. After you send them, the button disappears.
+* **View sessions:** filters the session list to the flagged sessions. It doesn't dismiss the flags.
+* **Dismiss:** clears the flags and hides the card.
+
+Sending sessions to n8n Assistant doesn't clear the flags. The card stays visible until you dismiss it.
+
+The **Fix errors** button only appears when n8n Assistant is available on your instance. Without it, the card still shows **View sessions** and **Dismiss**.
+
+One **Fix errors** action sends a limited number of sessions to n8n Assistant. n8n also checks your access to each session, and n8n Assistant only receives the sessions you can access.
+
+### Filter sessions by ID
+
+**View sessions** fills in the **Session IDs** filter with the flagged sessions. You can remove IDs from the filter one at a time. When you remove the last ID, the filter turns off and the list shows all sessions again. The filter indicator counts **Session IDs** as an active filter while it has values.
 
 ## Credential handling
 
@@ -256,7 +323,7 @@ Availability, supported actions, and behavior of n8n Assistant may change.
 Be aware that:
 
 * n8n Assistant may not support some actions yet.
-* Some capabilities may roll out gradually.
+* Some features may roll out gradually.
 * n8n Assistant may ask for clarification more often than expected.
 * Generated workflows may need manual review and correction.
 * UI, credit usage, and supported resources may change.
@@ -270,6 +337,7 @@ Depending on the task, this can include:
 * your prompts and chat messages,
 * workflow structure and node configuration,
 * selected execution and error details used for troubleshooting,
+* agent sessions you send to it from the agent builder,
 * credential names, types, descriptions, or connection status,
 * approved web pages or domains, when you enable web access,
 * the names of the workflows in the project you opened it in,
@@ -318,3 +386,4 @@ Self-hosted n8n doesn't use Assistant credits. On a self-hosted instance, n8n As
 * [Use Ask n8n AI](use-the-ai-assistant.md)
 * [Use Chat Hub](chat-hub.md)
 * [Preferences](../agentic-context-management/preferences.md)
+* [Build and manage agents](../build-and-manage-agents/)

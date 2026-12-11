@@ -46,16 +46,16 @@ Model names differ between gateways. The same underlying model might be `gpt-4o`
 
 ### API Format
 
-Which API of your gateway to call:
-
-- **Chat Completions**: the default. The node sends the request to `/chat/completions` and takes a list of **Messages**.
-- **Responses**: the node sends the request to `/responses` and takes one **Instructions** field and one **Input** field. Not every gateway serves `/responses`, so check that yours does.
-
 {% hint style="info" %}
 **Feature availability**
 
 The **API Format** field and **Responses** mode of the **Custom Model Endpoint** node are available from n8n 3.6.0. No n8n 2.x release includes them.
 {% endhint %}
+
+Which API of your gateway to call:
+
+- **Chat Completions**: the default. The node sends the request to `/chat/completions` and takes a list of **Messages**.
+- **Responses**: the node sends the request to `/responses` and takes one **Instructions** field and one **Input** field. Not every gateway serves `/responses`, so check that yours does.
 
 The choice changes which fields and node options apply, and n8n hides the ones that don't apply to your choice. A node saved before n8n 3.6.0 uses **Chat Completions**.
 
@@ -166,7 +166,7 @@ Only on **Responses**, available from n8n 3.6.0.
 
 The cap on the tokens generated, sent as `max_tokens`.
 
-Both token caps exist because a gateway in front of several providers may accept only one of the two, whatever the model name suggests. Set whichever your gateway expects, or use **Extra Body** for a field neither covers.
+**Max Completion Tokens** and **Maximum Number of Tokens** both exist because a gateway in front of several providers may accept only one of the two, whatever the model name suggests. Set whichever your gateway expects, or use **Extra Body** for a field neither covers.
 
 Only on **Chat Completions**. On **Responses**, use **Max Output Tokens** instead.
 
@@ -219,7 +219,7 @@ Only on **Chat Completions**.
 
 ### Store Response
 
-Whether the gateway may keep the response, so a later call can refer to it. Off by default.
+Whether the gateway may keep the response, so a later call can refer to it. When you add this option, it starts off.
 
 When you add this option and turn it on, n8n sends `store: true`. When you add this option and leave it off, n8n sends `store: false`. When you don't add this option, n8n doesn't send `store`, and your gateway's own default applies.
 

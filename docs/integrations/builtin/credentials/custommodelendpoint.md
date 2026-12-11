@@ -59,7 +59,7 @@ Every method needs a **Base URL**. Set it to the root your gateway serves the Op
 https://gateway.example.com/v1
 ```
 
-The node appends the route, so `/chat/completions`, `/responses`, and `/models` hang off whatever you set here. A node calls `/responses` instead of `/chat/completions` when you set its **API Format** to **Responses**. The **API Format** field of the **Custom Model Endpoint** node is available from n8n 3.6.0. If you leave the version off when your gateway expects it, requests fail with a 404 from the gateway rather than an n8n error.
+The node appends the route, so `/chat/completions`, `/responses`, and `/models` hang off whatever you set here. A node calls `/responses` instead of `/chat/completions` when you set its **API Format** to **Responses**. If you leave the version off when your gateway expects it, requests fail with a 404 from the gateway rather than an n8n error.
 
 ## Using bearer token
 

@@ -43,6 +43,7 @@ You can provide a [configuration file](../../basic-configuration.md) for n8n. Yo
 * [Insights](insights.md): variables for the Insights usage tracking feature.
 * [Logs](logs.md): variables for logging level, format, and destinations.
 * [License](license.md): variables for activating and managing your n8n license.
+* [n8n Assistant](n8n-assistant.md): variables for the model, sandbox, and web search of n8n Assistant.
 * [Nodes](nodes.md): variables for excluding or including specific nodes.
 * [OpenTelemetry](opentelemetry.md): variables for exporting execution traces.
 * [Queue mode](queue-mode.md): variables for running n8n across multiple worker processes.

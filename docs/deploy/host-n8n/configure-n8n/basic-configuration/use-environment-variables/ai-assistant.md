@@ -19,6 +19,8 @@ layout:
 
 # Ask n8n AI environment variables <a href="#ai-assistant-environment-variables" id="ai-assistant-environment-variables"></a>
 
+This variable configures Ask n8n AI. For n8n Assistant variables, see [n8n Assistant environment variables](n8n-assistant.md).
+
 | Variable | Type  | Default  | Description |
 | :------- | :---- | :------- | :---------- |
 | `N8N_AI_ASSISTANT_BASE_URL` | String | (empty) | Base URL of the AI assistant service, specified as `https://ai-assistant.n8n.io `. Required if you self-host n8n and want to enable Ask n8n AI. |

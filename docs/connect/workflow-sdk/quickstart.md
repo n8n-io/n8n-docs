@@ -202,3 +202,8 @@ To change the workflow you created, don't create a second one. Call `update_work
 * Call `get_workflow_best_practices` with `technique: "list"` to see the use cases with a guide, such as chatbots, scheduling, and data extraction.
 * To convert code to workflow JSON without the MCP server, refer to the [SDK README](https://github.com/n8n-io/n8n/blob/master/packages/@n8n/workflow-sdk/README.md#convert-code-to-workflow-json).
 * Set up your coding agent with [Build with AI](build-with-ai.md).
+
+## Related resources
+
+* [Workflow SDK](./)
+* [Build with AI](build-with-ai.md)

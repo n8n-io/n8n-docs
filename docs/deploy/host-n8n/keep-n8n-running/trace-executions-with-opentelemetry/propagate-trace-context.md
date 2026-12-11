@@ -35,7 +35,7 @@ n8n handles trace context propagation in these cases:
 Sending the `baggage` header on outbound requests and the `OTEL_PROPAGATORS` environment variable are available from n8n 2.47.0.
 {% endhint %}
 
-**Send outbound trace headers** decides whether n8n adds any tracing header to outbound requests. It's on by default. Set it under **Settings > OpenTelemetry**, or with the `N8N_OTEL_TRACES_INJECT_OUTBOUND` environment variable. As with the other fields in **Settings > OpenTelemetry**, n8n disables the field when you set the environment variable.
+**Send outbound trace headers** decides whether n8n adds any tracing header to outbound requests. It's on by default. Set it under **Instance settings > OpenTelemetry**, or with the `N8N_OTEL_TRACES_INJECT_OUTBOUND` environment variable. As with the other fields in **Instance settings > OpenTelemetry**, n8n disables the field when you set the environment variable.
 
 `OTEL_PROPAGATORS` names which headers n8n writes while the toggle is on:
 

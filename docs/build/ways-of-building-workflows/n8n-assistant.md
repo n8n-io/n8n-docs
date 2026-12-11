@@ -142,9 +142,9 @@ In a conversation, n8n Assistant applies the **Global** preferences, your own pr
 
 To see which preferences n8n Assistant applied to its latest reply, open the **+** menu in the chat input, then select **Preferences**.
 
-When you state a lasting rule in the chat, for example "From now on, always add an error workflow", n8n Assistant saves it as a preference that applies only to you, in every project. It shows a card with the saved text. Select **Edit** on the card to change the text or the scope, or to remove the preference. Instance owners and admins can stop n8n Assistant from saving preferences with the **Save preferences from chat** permission in **Settings** > **Assistant** > **Permissions**.
+When you state a lasting rule in the chat, for example "From now on, always add an error workflow", n8n Assistant saves it as a preference that applies only to you, in every project. It shows a card with the saved text. Select **Edit** on the card to change the text or the scope, or to remove the preference. Instance owners and admins can stop n8n Assistant from saving preferences with the **Save preferences from chat** permission in **Instance settings** > **Assistant** > **Permissions**.
 
-To manage all your preferences, go to **Settings** > **Context** > **Preferences**.
+To manage all your preferences, go to **Instance settings** > **Context** > **Preferences**.
 
 From n8n 2.50.0, instance owners and admins can turn preferences off for the whole instance. With preferences off, n8n Assistant doesn't read or save preferences, and doesn't show the preference card. n8n keeps the saved preferences. Refer to [Turn preferences on or off for your instance](../agentic-context-management/preferences.md#turn-preferences-on-or-off-for-your-instance).
 
@@ -209,7 +209,20 @@ Before you use an AI-generated workflow in production:
 * Check execution results and error handling.
 * Confirm that the workflow doesn't perform unintended actions.
 
-n8n Assistant asks for confirmation before high-impact actions, such as publishing, deleting, or making other important changes.
+Some actions need approval before they run, such as running or publishing a workflow, changing rows in a data table, or deleting something. For these actions, n8n Assistant shows an approval card in the chat.
+
+### Choose an approval mode for n8n Assistant
+
+{% hint style="info" %}
+**Feature availability**
+
+Approval modes are available from n8n 2.49.1.
+{% endhint %}
+
+Use the approval mode selector in the chat input to choose who approves the actions that need approval:
+
+* **Ask for approval:** you approve each action on its approval card before it runs.
+* **Approve for me:** n8n Assistant checks each action against what you asked for. It runs routine actions without a card and marks each one as **Approved automatically** in the chat. When it's unsure, it shows the approval card with the reason. Some actions always show the card, such as deleting a credential or a data table, or archiving or unpublishing a workflow.
 
 ## Credential handling
 

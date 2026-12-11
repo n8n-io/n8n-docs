@@ -53,7 +53,7 @@ Promoting a workflow marked **Deleted** removes it from the branch, and applying
 
 An instance promote sends every team project and overwrites the project content on the branch to match the instance. Personal projects aren't included.
 
-1. Go to **Settings** > **Environments**.
+1. Go to **Instance settings** > **Environments**.
 2. On the environment under **Promote changes to**, select **Promote**.
 3. Optional: enter a **Commit message**. If you leave it empty, n8n generates one.
 4. Select **Promote**.

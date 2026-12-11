@@ -46,7 +46,7 @@ The commands on this page assume a release named `n8n` in the namespace `n8n`, a
 
 ## Prepare your release for n8n 3.0
 
-1. Update n8n to the latest 2.x version, and fix the issues in the migration report. As an instance owner or admin, open it in n8n at **Settings > Migration Report**. Fix the issues marked **Upgrade blocked** and **Executions will fail** first. Newer 2.x versions check more of the changes in n8n 3.0, so update before you read the report. For details, see [n8n 3.0 migration tool](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-migration-tool).
+1. Update n8n to the latest 2.x version, and fix the issues in the migration report. As an instance owner or admin, open it in n8n at **Instance settings > Migration report**. Fix the issues marked **Upgrade blocked** and **Executions will fail** first. Newer 2.x versions check more of the changes in n8n 3.0, so update before you read the report. For details, see [n8n 3.0 migration tool](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-migration-tool).
 2. Find your current values file. If you no longer have it, export the values you set:
 
     ```bash

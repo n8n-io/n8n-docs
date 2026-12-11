@@ -22,7 +22,7 @@ When SAML is enabled, you can exempt individual users from SAML sign-in and remo
 
 You can allow users to log in without using SAML. To do this:
 
-1. Go to **Settings** > **Users**.
+1. Go to **Instance settings** > **Users**.
 2. Select the menu icon by the user you want to exempt from SAML.
 3. Select **Allow Manual Login**.
 

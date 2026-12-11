@@ -36,7 +36,7 @@ With Browser Use connected, you can ask n8n Assistant to:
 ## Requirements
 
 - Google Chrome or another Chromium-based browser, such as Microsoft Edge or Brave. Browser Use isn't available on phones and tablets.
-- An instance admin must turn on **Browser use** in **Settings** > **Assistant**.
+- An instance admin must turn on **Browser use** in **Instance settings** > **Assistant**.
 
 ## Connect Browser Use
 
@@ -72,7 +72,7 @@ The secret goes straight from the page into the n8n credential. n8n Assistant ne
 - **Tabs:** n8n Assistant can only use tabs it opens itself and tabs you share when you connect. Shared tabs apply to the current connection only.
 - **Sites:** before n8n Assistant uses a new site, it asks for permission. Select **Allow once** for the current response, **Allow for session** for the rest of the conversation, or **Deny**.
 - **Secrets on pages:** n8n hides API keys, passwords, and other secrets from n8n Assistant when it reads a page. It also blocks screenshots of pages that show secrets.
-- **Admin permissions:** instance admins can change these in **Settings** > **Assistant** > **Permissions**. Each can be **Allow**, **Ask first** (default), or **Block**:
+- **Admin permissions:** instance admins can change these in **Instance settings** > **Assistant** > **Permissions**. Each can be **Allow**, **Ask first** (default), or **Block**:
   - **Fetch URLs** (in **Web**): controls the site prompt above. **Allow** skips it, and **Block** stops n8n Assistant from opening sites. This setting also applies to n8n Assistant's web access outside Browser Use.
   - **Create credentials from a browser session** (in **Credentials**): controls whether n8n Assistant asks before it saves a credential it set up in your browser.
 

@@ -68,7 +68,7 @@ On n8n 2.x, turn the feature on yourself:
 
 2. Restart all instances. On startup, n8n automatically generates the initial data encryption key and stores it, encrypted, in your database.
 
-To confirm the feature is active, go to **Settings** > **Data Encryption Keys**. You should see the active key listed.
+To confirm the feature is active, go to **Instance settings** > **Data encryption keys**. You should see the active key listed.
 
 ## Rotate the active key <a href="#rotate-the-active-key" id="rotate-the-active-key"></a>
 
@@ -76,7 +76,7 @@ Once the feature is enabled, you can rotate to a new data encryption key at any 
 
 ### Using the UI <a href="#using-the-ui" id="using-the-ui"></a>
 
-Go to **Settings** > **Data Encryption Keys** and select **Rotate key**.
+Go to **Instance settings** > **Data encryption keys** and select **Rotate key**.
 
 ### Using the API <a href="#using-the-api" id="using-the-api"></a>
 

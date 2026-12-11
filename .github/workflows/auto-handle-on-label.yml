@@ -20,72 +20,81 @@ jobs:
     steps:
       - name: Set label config
         id: config
+        # Pass every value through env, never as a template expression inside the script,
+        # so no context value can become shell code.
+        # AUTHOR, ORG_NAME and CONTRIBUTING_LINK come from the workflow-level env.
+        env:
+          LABEL: ${{ github.event.label.name }}
+          BLOCK_PAT: ${{ secrets.GH_ORG_BLOCK_USER_PAT }}
+          WEBHOOK_USER: ${{ secrets.WEBHOOK_USER }}
+          WEBHOOK_PASSWORD: ${{ secrets.WEBHOOK_PASSWORD }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
         run: |
           # Webhook calls trigger an n8n workflow that tracks warnings per user.
           # Once a user accumulates enough warnings, the workflow blocks them automatically.
-          case "${{ github.event.label.name }}" in
+          case "$LABEL" in
             "block")
-              echo "comment=@${{ env.AUTHOR }} Due to a violation of our contributing guidelines, you are now blocked. Please review n8n's [contributing](${{ env.CONTRIBUTING_LINK }}) guidelines." >> $GITHUB_OUTPUT
-              echo "should_close=true" >> $GITHUB_OUTPUT
+              echo "comment=@${AUTHOR} Due to a violation of our contributing guidelines, you are now blocked. Please review n8n's [contributing](${CONTRIBUTING_LINK}) guidelines." >> "$GITHUB_OUTPUT"
+              echo "should_close=true" >> "$GITHUB_OUTPUT"
               curl -L \
               -X PUT \
               -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer ${{ secrets.GH_ORG_BLOCK_USER_PAT }}" \
+              -H "Authorization: Bearer ${BLOCK_PAT}" \
               -H "X-GitHub-Api-Version: 2022-11-28" \
-              "https://api.github.com/orgs/${{ env.ORG_NAME }}/blocks/${{ env.AUTHOR }}"
+              "https://api.github.com/orgs/${ORG_NAME}/blocks/${AUTHOR}"
               ;;
             "quality:unusable")
               curl -s -X POST \
-              -u "${{ secrets.WEBHOOK_USER }}:${{ secrets.WEBHOOK_PASSWORD }}" \
+              -u "${WEBHOOK_USER}:${WEBHOOK_PASSWORD}" \
               -H "Content-Type: application/json" \
-              -d "$(printf '{"user": %s, "label": "quality:unusable"}' "$(printf '%s' "${{ env.AUTHOR }}" | jq -Rs .)")" \
-              "${{ secrets.WEBHOOK_URL }}"
-              echo "comment=@${{ env.AUTHOR }} This contribution doesn't improve the doc, or meet our quality standards. Please review n8n's [contributing](${{ env.CONTRIBUTING_LINK }}) guidelines." >> $GITHUB_OUTPUT
-              echo "should_close=true" >> $GITHUB_OUTPUT
+              -d "$(printf '{"user": %s, "label": "quality:unusable"}' "$(printf '%s' "${AUTHOR}" | jq -Rs .)")" \
+              "${WEBHOOK_URL}"
+              echo "comment=@${AUTHOR} This contribution doesn't improve the doc, or meet our quality standards. Please review n8n's [contributing](${CONTRIBUTING_LINK}) guidelines." >> "$GITHUB_OUTPUT"
+              echo "should_close=true" >> "$GITHUB_OUTPUT"
               ;;
             "quality:disruptive")
-              echo "comment=@${{ env.AUTHOR }} This contribution appears to be low-quality, AI-generated, or proposes changes that are disruptive or outside the scope of n8n's documentation. Please review n8n's [contributing](${{ env.CONTRIBUTING_LINK }}) guidelines." >> $GITHUB_OUTPUT
-              echo "should_close=true" >> $GITHUB_OUTPUT
+              echo "comment=@${AUTHOR} This contribution appears to be low-quality, AI-generated, or proposes changes that are disruptive or outside the scope of n8n's documentation. Please review n8n's [contributing](${CONTRIBUTING_LINK}) guidelines." >> "$GITHUB_OUTPUT"
+              echo "should_close=true" >> "$GITHUB_OUTPUT"
               curl -L \
               -X PUT \
               -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer ${{ secrets.GH_ORG_BLOCK_USER_PAT }}" \
+              -H "Authorization: Bearer ${BLOCK_PAT}" \
               -H "X-GitHub-Api-Version: 2022-11-28" \
-              "https://api.github.com/orgs/${{ env.ORG_NAME }}/blocks/${{ env.AUTHOR }}"
+              "https://api.github.com/orgs/${ORG_NAME}/blocks/${AUTHOR}"
               ;;
             "quality:low-effort-usable")
               curl -s -X POST \
-              -u "${{ secrets.WEBHOOK_USER }}:${{ secrets.WEBHOOK_PASSWORD }}" \
+              -u "${WEBHOOK_USER}:${WEBHOOK_PASSWORD}" \
               -H "Content-Type: application/json" \
-              -d "$(printf '{"user": %s, "label": "quality:low-effort-usable"}' "$(printf '%s' "${{ env.AUTHOR }}" | jq -Rs .)")" \
-              "${{ secrets.WEBHOOK_URL }}"
-              echo "comment=@${{ env.AUTHOR }} Thank you for contributing. This is a minor contribution, but good quality. Please review n8n's [contributing](${{ env.CONTRIBUTING_LINK }}) guidelines, and keep low-effort contributions to a minimum." >> $GITHUB_OUTPUT
-              echo "should_close=false" >> $GITHUB_OUTPUT
+              -d "$(printf '{"user": %s, "label": "quality:low-effort-usable"}' "$(printf '%s' "${AUTHOR}" | jq -Rs .)")" \
+              "${WEBHOOK_URL}"
+              echo "comment=@${AUTHOR} Thank you for contributing. This is a minor contribution, but good quality. Please review n8n's [contributing](${CONTRIBUTING_LINK}) guidelines, and keep low-effort contributions to a minimum." >> "$GITHUB_OUTPUT"
+              echo "should_close=false" >> "$GITHUB_OUTPUT"
               ;;
             "status:duplicate")
-              echo "comment=@${{ env.AUTHOR }} This duplicates another issue or PR, or the work was already done elsewhere. Please review n8n's [contributing](${{ env.CONTRIBUTING_LINK }}) guidelines." >> $GITHUB_OUTPUT
-              echo "should_close=true" >> $GITHUB_OUTPUT
+              echo "comment=@${AUTHOR} This duplicates another issue or PR, or the work was already done elsewhere. Please review n8n's [contributing](${CONTRIBUTING_LINK}) guidelines." >> "$GITHUB_OUTPUT"
+              echo "should_close=true" >> "$GITHUB_OUTPUT"
               ;;
             "scope:old-course")
               curl -s -X POST \
-              -u "${{ secrets.WEBHOOK_USER }}:${{ secrets.WEBHOOK_PASSWORD }}" \
+              -u "${WEBHOOK_USER}:${WEBHOOK_PASSWORD}" \
               -H "Content-Type: application/json" \
-              -d "$(printf '{"user": %s, "label": "scope:old-course"}' "$(printf '%s' "${{ env.AUTHOR }}" | jq -Rs .)")" \
-              "${{ secrets.WEBHOOK_URL }}"
-              echo "comment=Hi @${{ env.AUTHOR }}! Thanks for your contribution, but we are no longer updating the course. We expect to fully replace it in the coming months. Please review n8n's [contributing](${{ env.CONTRIBUTING_LINK }}) guidelines." >> $GITHUB_OUTPUT
-              echo "should_close=true" >> $GITHUB_OUTPUT
+              -d "$(printf '{"user": %s, "label": "scope:old-course"}' "$(printf '%s' "${AUTHOR}" | jq -Rs .)")" \
+              "${WEBHOOK_URL}"
+              echo "comment=Hi @${AUTHOR}! Thanks for your contribution, but we are no longer updating the course. We expect to fully replace it in the coming months. Please review n8n's [contributing](${CONTRIBUTING_LINK}) guidelines." >> "$GITHUB_OUTPUT"
+              echo "should_close=true" >> "$GITHUB_OUTPUT"
               ;;
             "status:dev-cancelled")
-              echo "comment=Hi @${{ env.AUTHOR }}, thanks for the pull request! It looks like the PR in the main repo was closed. I'm going to go ahead and close this one too since this depends on the main repo submission being accepted. Please let me know if the status changes, however, and we can re-open as needed." >> $GITHUB_OUTPUT
-              echo "should_close=true" >> $GITHUB_OUTPUT
+              echo "comment=Hi @${AUTHOR}, thanks for the pull request! It looks like the PR in the main repo was closed. I'm going to go ahead and close this one too since this depends on the main repo submission being accepted. Please let me know if the status changes, however, and we can re-open as needed." >> "$GITHUB_OUTPUT"
+              echo "should_close=true" >> "$GITHUB_OUTPUT"
               ;;
             "status:pending-dev")
-              echo "comment=Thanks @${{ env.AUTHOR }}! We'll hold off on reviewing this until the PR is ready to go in the main repo." >> $GITHUB_OUTPUT
-              echo "should_close=false" >> $GITHUB_OUTPUT
+              echo "comment=Thanks @${AUTHOR}! We'll hold off on reviewing this until the PR is ready to go in the main repo." >> "$GITHUB_OUTPUT"
+              echo "should_close=false" >> "$GITHUB_OUTPUT"
               ;;
             "status:awaiting-release")
-              echo "comment=Holding off on merging until this is released." >> $GITHUB_OUTPUT
-              echo "should_close=false" >> $GITHUB_OUTPUT
+              echo "comment=Holding off on merging until this is released." >> "$GITHUB_OUTPUT"
+              echo "should_close=false" >> "$GITHUB_OUTPUT"
               ;;
           esac
       - name: Add comment
@@ -98,7 +107,7 @@ jobs:
       - name: Close issue or PR
         if: steps.config.outputs.should_close == 'true'
         run: |
-          if [ "${{ github.event_name }}" = "issues" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "issues" ]; then
             gh issue close "$NUMBER"
           else
             gh pr close "$NUMBER"

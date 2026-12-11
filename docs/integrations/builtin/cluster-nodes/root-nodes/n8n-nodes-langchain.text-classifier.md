@@ -20,7 +20,7 @@ layout:
 
 # Text Classifier node <a href="#text-classifier-node" id="text-classifier-node"></a>
 
-Use the Text Classifier node to classify (categorize) incoming data. Using the categories provided in the parameters (see below), each item is passed to the model to determine its category.
+Use the Text Classifier node to classify (categorize) incoming data. The node passes each item to the model, which assigns it to one or more of the categories you define in the **Categories** parameter.
 
 On this page, you'll find the node parameters for the Text Classifier node, and links to more resources.
 

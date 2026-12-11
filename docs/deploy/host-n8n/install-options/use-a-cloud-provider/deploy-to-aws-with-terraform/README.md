@@ -46,9 +46,9 @@ AWS grants pods permissions (for the Load Balancer Controller, Cluster Autoscale
 - **Terraform CLI 1.11 or later**, with the `aws`, `kubernetes`, and `helm` providers configured.
 - A DNS option: either a Route 53 hosted zone (`route53_zone_id`), which lets the module issue the ACM certificate and manage the DNS record itself, or a pre-validated certificate from another provider (`certificate_arn`).
 
-## Usage
+## Minimum module configuration
 
-For a step-by-step walkthrough that takes you from an empty folder to a running instance, see [Deploy your first n8n instance on AWS](deploy-your-first-instance.md). The configuration below is the minimum set of inputs:
+The following configuration shows the minimum set of inputs the `terraform-aws-n8n` module needs to deploy n8n on AWS. For a step-by-step walkthrough that takes you from an empty folder to a running instance, see [Deploy your first n8n instance on AWS](deploy-your-first-instance.md).
 
 ```hcl
 module "n8n" {

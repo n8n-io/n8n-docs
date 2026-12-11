@@ -30,7 +30,7 @@ Environments (Classic) are available from n8n 1.1.0.
 {% hint style="info" %}
 **New version available**
 
-These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
 {% endhint %}
 
 
@@ -184,7 +184,7 @@ If you need different credentials on different n8n environments, use [external s
 
 ### Cannot push onto read-only branch
 
-n8n shows this error when **Protected instance** is on for the instance. It doesn't come from a rule on the Git branch. A protected instance can pull but can't push, such as a production instance. Push from your development instance instead, or clear **Protected instance** under **Instance settings** in **Settings** > **Environments** and select **Save settings**. This also lets people edit workflows on that instance.
+n8n shows this error when **Protected instance** is on for the instance. It doesn't come from a rule on the Git branch. A protected instance can pull but can't push, such as a production instance. Push from your development instance instead, or clear **Protected instance** under **Instance settings** > **Environments** and select **Save settings**. This also lets people edit workflows on that instance.
 
 ## Related resources
 

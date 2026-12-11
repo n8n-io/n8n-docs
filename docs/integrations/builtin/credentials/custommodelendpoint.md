@@ -18,6 +18,12 @@ You can use these credentials to authenticate the following nodes:
 
 Use these credentials to reach any endpoint that speaks the OpenAI API, such as an AI gateway, an API management proxy, or a self-hosted model. Examples include LiteLLM, Portkey, Kong AI Gateway, Azure API Management, vLLM, and NVIDIA NIM.
 
+{% hint style="info" %}
+**Feature availability**
+
+The **Custom Model Endpoint** credential is available from n8n 2.47.0 and n8n 3.1.0.
+{% endhint %}
+
 The gateway's address, its login method, and the headers it needs on every call live on the credential, not on the node. When your company changes its gateway, you edit one credential rather than every node. A workflow can still need a change of its own: model names differ between gateways, and so can the per-request headers a node sends.
 
 {% hint style="info" %}
@@ -43,7 +49,7 @@ Set the credential's **Authentication** field to one of:
 
 ## Related resources
 
-Refer to the [OpenAI API reference](https://platform.openai.com/docs/api-reference/chat) for the request and response format these endpoints follow.
+Refer to the OpenAI API reference for the request and response format these endpoints follow: [Chat Completions](https://platform.openai.com/docs/api-reference/chat) for the default format, and [Responses](https://platform.openai.com/docs/api-reference/responses) when you set a node's **API Format** to **Responses**.
 
 ## Base URL
 
@@ -53,7 +59,7 @@ Every method needs a **Base URL**. Set it to the root your gateway serves the Op
 https://gateway.example.com/v1
 ```
 
-The node appends the route, so `/chat/completions` and `/models` hang off whatever you set here. If you leave the version off when your gateway expects it, requests fail with a 404 from the gateway rather than an n8n error.
+The node appends the route, so `/chat/completions`, `/responses`, and `/models` hang off whatever you set here. A node calls `/responses` instead of `/chat/completions` when you set its **API Format** to **Responses**. If you leave the version off when your gateway expects it, requests fail with a 404 from the gateway rather than an n8n error.
 
 ## Using bearer token
 
@@ -86,7 +92,7 @@ Set **Authentication** to **OAuth2 Client Credentials**. Use this when your gate
 {% hint style="info" %}
 **Feature availability**
 
-OAuth2 client credentials are available from n8n 2.50.0.
+OAuth2 client credentials are available from n8n 2.50.0 and n8n 3.4.0.
 {% endhint %}
 
 This login method works only with the **Custom Model Endpoint** and **Custom Endpoint Chat Model** nodes, which perform the token exchange themselves. No other node does it for you.
@@ -176,7 +182,9 @@ The node has no credential selected. Choose a **Custom Model Endpoint** credenti
 
 ### The gateway returns 404 Not Found
 
-Your **Base URL** is probably missing the version segment your gateway expects. The node appends `/chat/completions`, so a base of `https://gateway.example.com` sends requests to `https://gateway.example.com/chat/completions`, not `https://gateway.example.com/v1/chat/completions`.
+Your **Base URL** is probably missing the version segment your gateway expects. The node appends `/chat/completions`, so a base of `https://gateway.example.com` sends requests to `https://gateway.example.com/chat/completions`, not `https://gateway.example.com/v1/chat/completions`. With **API Format** set to **Responses**, the node appends `/responses` the same way.
+
+If the **Base URL** is right and only **Responses** fails with a 404, your gateway might not serve `/responses`. Set **API Format** to **Chat Completions**.
 
 ### The gateway rejects the key
 

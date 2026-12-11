@@ -33,7 +33,11 @@ Refer to [MySQL credentials](../../credentials/mysql.md) for guidance on setting
 {% hint style="info" %}
 **The credential sets the default database**
 
-The node connects to the database named in the credential, and every operation uses that database by default. The **From List** option of the **Table** field, and the column lists of each operation, only cover that database. To reach another database on the same server, write a qualified name like `other_database.table_name` in the **Name** option of the **Table** field, or in an **Execute SQL** query. Set the columns with an expression. The user in the credential needs permission for that database. Another server needs another credential.
+The node connects to the database named in the credential, and every operation uses that database by default. From n8n 3.5.0, the **Delete**, **Insert**, **Insert or Update**, **Select**, and **Update** operations have a **Database** parameter that sets another database on the same server. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
+
+**Execute SQL** has no **Database** parameter. In an **Execute SQL** query, and in the table operations on earlier releases, write a qualified name like `other_database.table_name`. For a table operation, enter it in the **Name** option of the **Table** field. The **From List** option of **Table** and the column lists then only cover the credential's database, so set the columns with an expression.
+
+The user in the credential needs permission for the other database. Another server needs another credential.
 {% endhint %}
 
 ## Operations <a href="#operations" id="operations"></a>
@@ -53,6 +57,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Delete**.
+- **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
 - **Command**: The deletion action to take:
     - **Truncate**: Removes the table's data and keeps the table's structure. This is the default.
@@ -105,6 +110,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Insert**.
+- **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
 - **Data Mode**: How to map incoming data to the table columns:
     - **Auto-Map Input Data to Columns**: Use this when the names of the incoming fields match the column names. This is the default.
@@ -136,6 +142,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Insert or Update**.
+- **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
 - **Data Mode**: How to map incoming data to the table columns:
     - **Auto-Map Input Data to Columns**: Use this when the names of the incoming fields match the column names. This is the default.
@@ -163,6 +170,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Select**.
+- **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
 - **Return All**: Whether to return all the rows that match, or only up to **Limit**. Default is off.
 - **Limit**: The maximum number of rows to return. Default is 50. Available when **Return All** is off.
@@ -236,6 +244,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Update**.
+- **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
 - **Data Mode**: How to map incoming data to the table columns:
     - **Auto-Map Input Data to Columns**: Use this when the names of the incoming fields match the column names. This is the default.
@@ -254,6 +263,35 @@ Enter these parameters:
     - **Independent**: One query for each incoming item.
     - **Transaction**: All queries in one transaction. If one query fails, the node rolls back every change.
 - **Replace Empty Strings with NULL**: Whether to replace empty strings in the input with NULL. Default is off.
+
+## Use a table in another MySQL database
+
+{% hint style="info" %}
+**Feature availability**
+
+The **Database** parameter of the MySQL node is available from n8n 3.5.0, on node version 2 and higher. No n8n 2.x release includes it.
+{% endhint %}
+
+The **Delete**, **Insert**, **Insert or Update**, **Select**, and **Update** operations of the MySQL node have a **Database** parameter. It sets the database that contains the table, on the server that the credential connects to. **Database** is empty by default, and the node then uses the database named in the credential. **Execute SQL** has no **Database** parameter.
+
+To use a table in another database:
+
+1. In **Database**, select **From List** and choose the database, or select **Name** and enter the database name. The list shows the databases that the user in the credential can see.
+2. In **Table**, choose the table. **From List** shows the tables of the database you set. If you use **Name**, enter the table name without the database name.
+3. Set the columns. The column lists show the columns of that table.
+
+The user in the credential needs permission for the database. Another server needs another credential.
+
+You can set **Database** with an expression, for example `{{ $json.database }}`. The node resolves it for each item.
+
+The node stops with one of these errors when it can't build the table name:
+
+| Error | Cause | Fix |
+| --- | --- | --- |
+| `The Table value already contains a database name` | **Database** has a value and **Table** has a qualified name like `other_database.table_name`. | Remove the database name from **Table**, or clear **Database**. |
+| `The Database value did not resolve to a name` | An expression in **Database** resolves to an empty value. | Make sure the expression returns a non-empty string. |
+| `The Table value did not resolve to a name` | **Database** has a value and **Table** resolves to an empty value. | Make sure **Table** returns a non-empty string. |
+| `The Database or Table value is not the same for all items` | In the **Insert** operation, with **Query Batching** set to **Single Query**, **Database** uses an expression, and the database or table differs between items. **Single Query** inserts all items into one table. | Set **Options** > **Query Batching** to **Independent** or **Transaction** to insert each item into its own table. |
 
 ## How long the node waits to connect <a href="#how-long-the-node-waits-to-connect" id="how-long-the-node-waits-to-connect"></a>
 

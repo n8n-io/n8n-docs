@@ -27,21 +27,21 @@ layout:
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro
-- **Self-hosted:** Community, Registered Community, Business
+- **n8n Cloud:** Starter, Pro, Enterprise
+- **Self-hosted:** Community, Registered Community, Business, Enterprise
 {% endhint %}
 
 {% hint style="info" %}
 **Limited enterprise readiness**
 
-n8n Assistant has **Limited enterprise readiness**. It partially supports the following Enterprise capabilities:
+n8n Assistant has Limited enterprise readiness. It partially supports the following Enterprise capabilities:
 
 - **RBAC and project scoping**
 - **Data residency**
 - **Queue mode and multi-main**
 - **Environments and source control**
 
-It doesn't yet support all other relevant Enterprise capabilities.
+Other Enterprise capabilities either don't apply to n8n Assistant or it doesn't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 
 ## What n8n Assistant needs
@@ -63,6 +63,7 @@ Make sure you have:
 * Access to configure environment variables for the n8n instance.
 * A recent version of n8n. Run the latest stable release or later; older versions may work, but newer is better.
 * An API key for a supported LLM provider: Anthropic, OpenAI, or OpenRouter.
+* The `instance-ai` and `agents` modules loaded. Both load by default. n8n Assistant runs on the agents runtime, so it needs the `agents` module too. Make sure `N8N_DISABLED_MODULES` doesn't include either of them.
 
 ## Pick your setup
 
@@ -424,21 +425,23 @@ Agents are on by default on all self-hosted plans, including Enterprise.
 
 You build agents manually with just the `agents` module: you pick the model, write the instructions, and attach the tools and skills yourself. n8n Assistant (`instance-ai`) is optional and adds AI-assisted building, where you describe an agent and n8n scaffolds it for you.
 
+n8n Assistant itself runs on the agents runtime, so it needs the `agents` module loaded. You can still turn agents off in **Settings > Agents** and keep using n8n Assistant, but don't unload the `agents` module.
+
 To change the instance setting:
 
 1. Sign in as an instance owner or admin.
-2. Open **Settings > Agents**.
+2. Open **Instance settings > Agents**.
 3. Turn **Enable Agents** on or off.
 
-n8n saves this choice across restarts and license changes. The setting is separate from **Settings > Assistant**. Turning agents off blocks new runs and cancels queued messages for future runs. Active runs can finish. See [Enable or disable agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#enable-or-disable-agents) for details.
+n8n saves this choice across restarts and license changes. The setting is separate from **Instance settings > Assistant**. Turning agents off blocks new runs and cancels queued messages for future runs. Active runs can finish. See [Enable or disable agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#enable-or-disable-agents) for details.
 
-The `agents` module loads by default. If you disabled it with `N8N_DISABLED_MODULES`, remove `agents` from that list and restart n8n to restore the settings page. Module environment variables don't override the saved agents setting.
+The `agents` module loads by default. If you disabled it with `N8N_DISABLED_MODULES`, remove `agents` from that list and restart n8n to restore the settings page and n8n Assistant. Module environment variables don't override the saved agents setting.
 
 ### Shared sandbox and optional features
 
-Use **Settings > Agents > Shared sandbox** to [configure the sandbox connection](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#configure-the-shared-sandbox). Agents and n8n Assistant use the same connection. Changes affect both features. You can configure it while either feature is off.
+Use **Instance settings > Agents > Shared sandbox** to [configure the sandbox connection](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#configure-the-shared-sandbox). Agents and n8n Assistant use the same connection. Changes affect both features. You can configure it while either feature is off.
 
-The shared sandbox editor requires the `instance-ai` module, which also loads by default. If you excluded it with `N8N_DISABLED_MODULES`, remove it from that list and restart n8n. You can keep n8n Assistant off in **Settings > Assistant**. You can also configure the sandbox with environment variables.
+The shared sandbox editor requires the `instance-ai` module, which also loads by default. If you excluded it with `N8N_DISABLED_MODULES`, remove it from that list and restart n8n. You can keep n8n Assistant off in **Instance settings > Assistant**. You can also configure the sandbox with environment variables.
 
 Enabling the shared sandbox also enables the agent knowledge base. For an environment-based setup, use these optional settings:
 
@@ -473,13 +476,15 @@ For a full deployment example, see [Installation options](../install-options/REA
 
 ## Disable n8n Assistant
 
-To turn n8n Assistant off, use **Settings > Assistant**. To unload its module, add `instance-ai` to `N8N_DISABLED_MODULES` and restart n8n:
+To turn n8n Assistant off, use **Instance settings > Assistant**. To unload its module, add `instance-ai` to `N8N_DISABLED_MODULES` and restart n8n:
 
 ```bash
 N8N_DISABLED_MODULES=instance-ai
 ```
 
-Unloading `instance-ai` also removes the shared sandbox editor from **Settings > Agents**. You can still configure the sandbox with environment variables.
+Unloading `instance-ai` also removes the shared sandbox editor from **Instance settings > Agents**. You can still configure the sandbox with environment variables.
+
+Adding `agents` to `N8N_DISABLED_MODULES` also stops n8n Assistant, because it runs on the agents runtime. To turn off only agents, use **Settings > Agents** instead.
 
 ## Troubleshooting
 
@@ -487,7 +492,7 @@ If n8n Assistant doesn't appear or doesn't work, check for these issues.
 
 **General**
 
-* `N8N_DISABLED_MODULES` doesn't include `instance-ai`.
+* `N8N_DISABLED_MODULES` doesn't include `instance-ai` or `agents`. n8n Assistant needs both modules. If `agents` is missing, the n8n log shows `The Assistant agent needs the agents module, so it is not registered`.
 * The model value uses `provider/model` format if you set `N8N_INSTANCE_AI_MODEL`.
 * The API key is valid for the selected provider.
 * `N8N_INSTANCE_AI_SANDBOX_ENABLED` is set to `true`.

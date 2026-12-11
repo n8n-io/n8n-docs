@@ -51,7 +51,7 @@ Apply matches projects, workflows, credentials, and data tables by ID. Content y
 
 The apply level decides what happens to content that isn't on the branch:
 
-- **Project apply:** changes only the workflows you select in one project and their dependencies, and never deletes projects. Use it to keep the content on the target. If a project isn't on the target yet, an instance owner or admin [adds it from the environment](apply-changes.md#add-missing-projects) first, next to the instance **Apply** in **Settings** > **Environments**, so it keeps the source's ID. A project you create by hand gets a different ID, and Apply doesn't match it. Start with the projects that others depend on, such as a project with shared sub-workflows or credentials. See [Cross-project dependencies](known-limitations.md#cross-project-dependencies).
+- **Project apply:** changes only the workflows you select in one project and their dependencies, and never deletes projects. Use it to keep the content on the target. If a project isn't on the target yet, an instance owner or admin [adds it from the environment](apply-changes.md#add-missing-projects) first, next to the instance **Apply** in **Instance settings** > **Environments**, so it keeps the source's ID. A project you create by hand gets a different ID, and Apply doesn't match it. Start with the projects that others depend on, such as a project with shared sub-workflows or credentials. See [Cross-project dependencies](known-limitations.md#cross-project-dependencies).
 - **Instance apply:** makes every team project match the branch. After you confirm, it deletes projects that aren't on the branch, such as projects created by hand.
 
 {% hint style="warning" %}

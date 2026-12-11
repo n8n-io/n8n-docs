@@ -60,12 +60,12 @@ Instance owners and instance admins can change a user's instance role.
 
 To assign an instance role:
 
-1. Go to **Settings** > **Users**.
+1. Go to **Instance settings** > **Users**.
 2. Find the user you want to update.
 3. Select the user's current role to open the role dropdown.
 4. Select the new role.
 
-You can't change your own role or the owner's role. While SAML or OIDC assigns instance roles, n8n blocks role changes in **Settings** > **Users**. Refer to [Verify user identity](../verify-user-identity/README.md).
+You can't change your own role or the owner's role. While SAML or OIDC assigns instance roles, n8n blocks role changes in **Instance settings** > **Users**. Refer to [Verify user identity](../verify-user-identity/README.md).
 
 To assign a custom instance role, refer to [Assign a custom instance role to users](create-custom-instance-roles.md#assign-a-custom-instance-role-to-users).
 

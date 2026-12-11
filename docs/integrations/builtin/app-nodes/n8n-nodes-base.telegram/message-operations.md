@@ -532,7 +532,7 @@ Telegram restricts the following options in channels and for messages sent on be
 
 If you select **Reply Markup > Force Reply**, choose from these **Force Reply** parameters:
 
-* **Force Reply**: Turn on to show the reply interface to the user, as described above.
+* **Force Reply**: Turn on to show the reply interface to the user, as if they had selected the bot's message and tapped **Reply**.
 * **Selective**: Turn this on if you want to force reply from these users only:
   * Users that are `@mentioned` in the text of the message.
   * The sender of the original message, if this Send Animation message is a reply to a message.

@@ -35,7 +35,27 @@ layout:
 
 Use the Wait node pause your workflow's execution. When the workflow pauses it offloads the execution data to the database. When the resume condition is met, the workflow reloads the data and the execution continues.
 
+## Node versions
+
+This page describes **node version 1.2**, the default for new **Wait** nodes.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [1.2](#node-version-1.2) | Default | n8n 2.50.0 and n8n 3.4.0 | Behavior changed | A **Custom HTML** form element shows expression values unchanged. |
+| [1.1](#node-version-1.1) | Supported | n8n 1.32.0 | Behavior changed, Default changed, Removed | Waits 5 seconds by default. Receives files on webhook resume automatically. |
+| [1](#node-version-1) | Supported | n8n 0.135.0 | Initial | First node version. |
+
+For what each status means and how to move to a newer node version, refer to [Node versions](../node-versions.md).
+
+### Choose a node version
+
+* **New workflows**: use node version 1.2.
+* **Existing workflows on node version 1.1**: add a new **Wait** node on node version 1.2 if a **Custom HTML** form element uses an expression whose value can contain `$`. There are no **Security** or **Breaking** entries.
+* **Existing workflows on node version 1**: to use node version 1.2, add a new **Wait** node and set it up again. There are no **Security** or **Breaking** entries. If the old node waits for the default of 1 hour, set **Wait Amount** and **Wait Unit** in the new node, because its default is 5 seconds.
+
 ## Operations <a href="#operations" id="operations"></a>
+
+These parameters apply to node version 1.2.
 
 The Wait node can **Resume** on the following conditions:
 
@@ -52,12 +72,14 @@ Wait for a certain amount of time.
 
 This parameter includes two more fields:
 
-* **Wait Amount**: Enter the amount of time to wait.
-* **Wait Unit**: Select the unit of measure for the **Wait Amount**. Choose from:
+* **Wait Amount**: Enter the amount of time to wait. The default is 5.
+* **Wait Unit**: Select the unit of measure for the **Wait Amount**. The default is **Seconds**. Choose from:
   * **Seconds**
   * **Minutes**
   * **Hours**
   * **Days**
+
+From node version 1.1, a new node waits 5 seconds. Node version 1 defaults to 1 hour.
 
 Refer to [Time-based operations](n8n-nodes-base.wait.md#time-based-operations) for more detail on how these intervals work and the timezone used.
 
@@ -126,9 +148,9 @@ Set whether the workflow will automatically resume execution after a specific li
 
 #### On Webhook Call options <a href="#on-webhook-call-options" id="on-webhook-call-options"></a>
 
-* **Binary Property**: Enter the name of the binary property to write the data of the received file to. This option's only relevant if binary data is received.
+* **Field Name for Binary Data**: Enter the name of the binary property to write the data of the received file to. This option's only relevant if binary data is received. From node version 1.1, the node receives files without extra settings.
 * **Ignore Bots**: Set whether to ignore requests from bots like link previewers and web crawlers (turned on) or not (turned off).
-* **IP(s) Whitelist**: Enter IP addresses here to limit who (or what) can invoke the webhook URL. Enter a comma-separated list of allowed IP addresses. Access from IPs outside the whitelist throws a 403 error. If left blank, all IP addresses can invoke the webhook URL.
+* **IP(s) Allowlist**: Enter IP addresses here to limit who (or what) can invoke the webhook URL. Enter a comma-separated list of allowed IP addresses. Access from IPs outside the allowlist throws a 403 error. If left blank, all IP addresses can invoke the webhook URL.
 * **No Response Body**: Set whether n8n should send a body in the response (turned off) or prevent n8n from sending a body in the response (turned on).
 * **Raw Body**: Set whether to return the body in a raw format like JSON or XML (turned on) or not (turned off).
 * **Response Data**: Enter any custom data you want to send in the response.
@@ -198,7 +220,7 @@ If turned on, also set:
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 
-[Browse Wait integration templates](https://n8n.io/integrations/wait) or [search all templates](https://n8n.io/workflows/)
+[Browse Wait integration templates](https://n8n.io/integrations/wait) or [search all templates](https://n8n.io/workflows/).
 
 ## Time-based operations <a href="#time-based-operations" id="time-based-operations"></a>
 
@@ -206,3 +228,33 @@ For the time-based resume operations, note that:
 
 * For wait times less than 65 seconds, the workflow doesn't offload execution data to the database. Instead, the process continues to run and the execution resumes after the specified interval passes.
 * The n8n server time is always used regardless of the timezone setting. Workflow timezone settings, and any changes made to them, don't affect the Wait node interval or specified time.
+
+## Version history
+
+Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](../node-versions.md#move-to-a-newer-node-version).
+
+### Node version 1.2
+
+Available from n8n 2.50.0 and n8n 3.4.0. Default for new nodes.
+
+* **Behavior changed**: with **Resume** set to **On Form Submitted**, a **Custom HTML** form element shows the value of each `{{ }}` expression unchanged. In earlier node versions, `$&`, `$$`, `$'`, and `` $` `` in a value change the text. For example, `$$` shows as `$`, and `$&` shows the expression itself.
+
+**Upgrade from node version 1.1**: if you doubled `$` signs in an expression value to work around this, remove the extra `$` signs.
+
+### Node version 1.1
+
+Available from n8n 1.32.0.
+
+* **Default changed**: **Wait Amount** defaults to 5 and **Wait Unit** to **Seconds**. Node version 1 defaults to 1 hour.
+* **Behavior changed**: with **Resume** set to **On Webhook Call**, when n8n can't parse the request body, for example an image or a PDF, the node stores it as binary data. Node version 1 needs the **Binary File** option for this.
+* **Behavior changed**: with **Resume** set to **On Webhook Call**, the node reads a text body as data. Node version 1 with **Binary File** on stores it as binary data.
+* **Removed**: the **Binary File** option.
+* **Renamed**: **Put Output File in Field** becomes **Field Name for Binary Data**, for every HTTP method.
+
+**Upgrade from node version 1**: if the old node waits for the default of 1 hour, set **Wait Amount** to 1 and **Wait Unit** to **Hours** in the new node. If you doubled `$` signs in a **Custom HTML** expression value to work around the behavior that node version 1.2 fixes, remove the extra `$` signs. If the old node uses **Binary File** with **Resume** set to **On Webhook Call**, check **Field Name for Binary Data** in the new node.
+
+### Node version 1
+
+Available from n8n 0.135.0.
+
+* **Initial**: the first node version.

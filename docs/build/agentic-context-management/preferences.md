@@ -38,9 +38,11 @@ Preferences are available on:
 * **n8n Cloud:** Starter, Pro, Enterprise
 * **Self-hosted:** Community, Registered Community, Business, Enterprise
 
-Preferences are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.50.0. On a new Enterprise instance, preferences start off until an instance owner or admin turns them on.
+Preferences are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.50.0.
 
 Preferences are available from n8n 2.40.0. Saving preferences from n8n Assistant, and the preferences tools on the n8n MCP server, are available from n8n 2.42.0.
+
+On a new Enterprise instance, preferences start off until an instance owner or admin turns them on.
 {% endhint %}
 
 {% hint style="info" %}
@@ -113,7 +115,7 @@ When a scope is full, delete a preference before you add another.
 
 ## Create a preference in settings
 
-1. Select **Settings** > **Context**.
+1. Select **Instance settings** > **Context**.
 2. Select **Preferences**.
 3. Select **Create preference**.
 4. In **Preference**, write the instruction. Write it as you'd tell a colleague, for example "Always connect an error workflow, so that I'm notified on Slack if anything fails".
@@ -124,7 +126,7 @@ n8n Assistant applies the new preference from your next message. MCP clients app
 
 ## Edit or delete preferences in settings
 
-**Settings** > **Context** > **Preferences** lists every preference you can see. The list shows each preference's **Scope**, **Created by**, and **Last updated** values. **Created by** names the person who created the preference, followed by its origin in parentheses when an AI tool saved it, for example "Jane Doe (MCP)" or "Jane Doe (n8n assistant)".
+**Instance settings** > **Context** > **Preferences** lists every preference you can see. The list shows each preference's **Scope**, **Created by**, and **Last updated** values. **Created by** names the person who created the preference, followed by its origin in parentheses when an AI tool saved it, for example "Jane Doe (MCP)" or "Jane Doe (n8n assistant)".
 
 * **To edit a preference:** open the preference's **Options** menu, select **Edit**, change the text or the scope, then select **Save**.
 * **To delete a preference:** open the preference's **Options** menu, then select **Delete**.
@@ -145,7 +147,7 @@ After it saves a preference, n8n Assistant shows a card in the chat with the sav
 
 To see which preferences n8n Assistant applied to its latest reply, open the **+** menu in the chat input, then select **Preferences**.
 
-Instance owners and admins control whether n8n Assistant can save preferences. In **Settings** > **Assistant** > **Permissions**, set **Save preferences from chat** to **Allow** (the default) or **Block**. With **Block** set, n8n Assistant still applies saved preferences but can't save new ones.
+Instance owners and admins control whether n8n Assistant can save preferences. In **Instance settings** > **Assistant** > **Permissions**, set **Save preferences from chat** to **Allow** (the default) or **Block**. With **Block** set, n8n Assistant still applies saved preferences but can't save new ones.
 
 ## Save preferences from an MCP client
 
@@ -158,7 +160,7 @@ An MCP client connected to the n8n MCP server can read and save preferences thro
 | `update_user_preference` | Changes a preference's text, its scope, or both                   |
 | `undo_user_preference`   | Removes a preference that an MCP client saved for you             |
 
-`undo_user_preference` can't remove a preference you wrote in settings, or one saved for a project or the whole instance. Remove those in **Settings** > **Context** > **Preferences**.
+`undo_user_preference` can't remove a preference you wrote in settings, or one saved for a project or the whole instance. Remove those in **Instance settings** > **Context** > **Preferences**.
 
 If your MCP client supports MCP elicitation, n8n shows you a review form after `save_user_preference` saves a preference. In the form, you can:
 
@@ -206,7 +208,7 @@ The instance switch for preferences is available from n8n 2.50.0.
 
 Instance owners and admins turn preferences on and off for everyone on the instance:
 
-1. Select **Settings** > **Context**.
+1. Select **Instance settings** > **Context**.
 2. Select **Preferences**.
 3. Use the switch next to the **Preferences** title.
 
@@ -214,7 +216,7 @@ Preferences start on for a new instance. On an Enterprise plan, a new instance s
 
 When preferences are off:
 
-* **Settings** > **Context** shows **Disabled** for **Preferences**, and only users who can change the switch see the **Preferences** row.
+* **Instance settings** > **Context** shows **Disabled** for **Preferences**, and only users who can change the switch see the **Preferences** row.
 * The **Preferences** page shows **Preferences are off**.
 * n8n Assistant doesn't read or save preferences.
 * The n8n MCP server doesn't offer the preferences tools.
@@ -241,7 +243,7 @@ Restart n8n to apply the change.
 
 The value must be the string `"variant"`. A boolean value, such as `true`, doesn't turn preferences on.
 
-With preferences off, n8n hides **Preferences** in **Settings** > **Context**, n8n Assistant doesn't read or save preferences, and the n8n MCP server doesn't offer the preferences tools. n8n keeps preferences saved earlier, and applies them again when you turn preferences back on.
+With preferences off, n8n hides **Preferences** in **Instance settings** > **Context**, n8n Assistant doesn't read or save preferences, and the n8n MCP server doesn't offer the preferences tools. n8n keeps preferences saved earlier, and applies them again when you turn preferences back on.
 
 ## Troubleshoot preferences
 
@@ -249,7 +251,7 @@ With preferences off, n8n hides **Preferences** in **Settings** > **Context**, n
 
 Check that your instance runs n8n 2.40.0 or later. On an Enterprise plan, check that your instance runs n8n 2.50.0 or later. On a self-hosted instance with telemetry turned off, see [Turn on preferences on a self-hosted instance](preferences.md#turn-on-preferences-on-a-self-hosted-instance).
 
-From n8n 2.50.0, check that an instance owner or admin hasn't turned preferences off. When preferences are off, only users who can turn them on see **Preferences** in **Settings** > **Context**. Preferences also stay off when both n8n Assistant and instance-level MCP access are off. See [Turn preferences on or off for your instance](preferences.md#turn-preferences-on-or-off-for-your-instance).
+From n8n 2.50.0, check that an instance owner or admin hasn't turned preferences off. When preferences are off, only users who can turn them on see **Preferences** in **Instance settings** > **Context**. Preferences also stay off when both n8n Assistant and instance-level MCP access are off. See [Turn preferences on or off for your instance](preferences.md#turn-preferences-on-or-off-for-your-instance).
 
 ### An MCP client doesn't list the preferences tools
 
@@ -257,7 +259,7 @@ Check that preferences are on for your instance, then check that the client has 
 
 ### n8n Assistant says saving preferences is blocked
 
-An instance owner or admin has set **Save preferences from chat** to **Block** in **Settings** > **Assistant** > **Permissions**, or the instance is connected to a protected source control branch. Create the preference in **Settings** > **Context** > **Preferences** instead, if you have permission.
+An instance owner or admin has set **Save preferences from chat** to **Block** in **Instance settings** > **Assistant** > **Permissions**, or the instance is connected to a protected source control branch. Create the preference in **Instance settings** > **Context** > **Preferences** instead, if you have permission.
 
 ### An AI tool ignores a preference
 

@@ -77,6 +77,19 @@ All verified community node authors should use the [`n8n-node` tool](../using-th
 * Both the node interface and all documentation must be in **English** only.
 * This includes parameter names, descriptions, help text, error messages and **README** content.
 
+## Official nodes and integration pages
+
+An official node is a community node built and published by the company that owns the service it integrates with. Once n8n approves an official node, it gets a page on [n8n.io/integrations](https://n8n.io/integrations). It also gets access to the Verified Node Marketing Hub, where you can apply to collaborate with n8n on marketing initiatives. n8n can still verify non-official nodes, but they don't get an integration page or Hub access.
+
+To submit an official node, select the **I am an official representative of this integration** checkbox when you submit your package in the [n8n Creator Portal](https://creators.n8n.io/nodes). n8n then looks at the following evidence together to confirm that the node comes from the company behind the service:
+
+* **Email domain:** an email address connected to the node uses the service's domain. This can be the email on your Creator Portal account, the package author's email, or an npm maintainer's email, and they don't need to belong to the same person. For example, `you@acme.com` for a service at `acme.com`. A personal address, such as a Gmail address, doesn't provide evidence of a connection to the service.
+* **npm scope:** you publish your package under the service's official npm organization. For example, `@acme/n8n-nodes-acme`. Anyone can publish an unscoped package such as `n8n-nodes-acme`, so an unscoped name doesn't show who owns it.
+* **GitHub organization:** the repository in your package's provenance statement belongs to the service's official GitHub organization. For example, `github.com/acme/n8n-nodes-acme`, not a personal account such as `github.com/<your-username>/n8n-nodes-acme`.
+* **Listing by the service:** the service lists your node on its own website or in its documentation. For example, an integrations page on `acme.com` that links to your package.
+
+You don't need to match every point, but each one you match makes it easier for n8n to confirm your node as official.
+
 ## Related resources
 
 * [Node building reference](./)

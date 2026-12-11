@@ -85,7 +85,7 @@ With the **New Channel Message** and **New Chat Message** events, you can use **
 |---|---|
 | **Keyword** | Only trigger when the message text or subject contains this text. The match ignores case. |
 | **Mentions Me** | Only trigger when the message mentions you by name. Needs the **Teams OAuth2** or **Microsoft OAuth2 (Graph)** credential with the `User.Read` permission. Doesn't work with the **Service Principal (App-Only)** credential. |
-| **Skip Bot Messages** | Skip messages that a bot or app sent. |
+| **Skip Bot Messages** | Skip messages that a bot or app sent. Doesn't skip system messages, which have no sender. |
 | **Skip System Messages** | Skip system messages, for example the message that Teams posts when someone adds a member. |
 
 A message must pass every filter that you turn on. A message that a filter skips starts no execution. The filters don't change the fields of the output items.
@@ -128,19 +128,9 @@ Mentions Me needs a delegated credential
 
 Remove the **Mentions Me** filter, or use the **Teams OAuth2** or **Microsoft OAuth2 (Graph)** credential.
 
-### Skip Bot Messages and Skip System Messages filters
-
-**Skip Bot Messages** skips messages that a bot or app sent. A system message has no sender, so **Skip Bot Messages** doesn't skip it. To skip system messages too, turn on **Skip System Messages**.
-
-**Skip System Messages** skips system messages, for example the message that Teams posts when someone adds a member.
-
 ### Microsoft Graph reads for filters
 
-A notification from Microsoft Graph contains only IDs, so the node reads the message to apply the filters:
-
-* With all filters off, the node sends no extra requests to Microsoft Graph.
-* With one or more filters on, the node reads each message once. All filters share this read.
-* With **Mentions Me** on, the node also sends one `GET /v1.0/me` request for each delivery from Microsoft Graph. One delivery can carry more than one notification.
+Microsoft Graph sends notifications in batches, called deliveries. One delivery can carry more than one notification. A notification contains only IDs, so with one or more filters on, the node reads each message from Microsoft Graph to apply the filters. With **Mentions Me** on, the node also reads the signed-in user once for each delivery. With all filters off, the node sends no extra requests.
 
 The message read needs the same permission as the event, as listed in [Required scopes](#required-scopes).
 
@@ -160,9 +150,10 @@ The result depends on the other messages in the same delivery:
 
 If the message no longer exists when the node reads it, the node skips it.
 
-If Microsoft Graph throttles a read, or the read fails with a server error (5xx), a timeout, or a network error, the node waits and tries the read once more. It waits as long as Microsoft Graph asks, or one second if Microsoft Graph doesn't say. All waits for one delivery share a 10-second budget. With the **Service Principal (App-Only)** credential, n8n sends a failed read a second time right away, with a new access token. If that read also fails, the node waits in the same way, but doesn't send a third read.
+If Microsoft Graph throttles a read, or the read fails with a server error (5xx), a timeout, or a network error, the node waits and tries the read once more. If the read still fails, the node skips the message. The instance log shows one of these warnings:
 
-If the read still fails after the wait, or the wait doesn't fit in the budget, the node skips the message. The instance log shows `Microsoft Teams Trigger: failed to read message, notification skipped`. If Microsoft Graph asks for a wait that doesn't fit in the budget, the node also skips the next messages of the delivery while that wait lasts, without reading them. The instance log then shows `Microsoft Teams Trigger: Graph asked to wait, notifications skipped without a read`.
+* `Microsoft Teams Trigger: failed to read message, notification skipped`
+* `Microsoft Teams Trigger: Graph asked to wait, notifications skipped without a read`, when Microsoft Graph asks for a long wait. The node then also skips the next messages of the delivery without reading them.
 
 If **Mentions Me** can't read the signed-in user for a reason other than a refused permission, the node skips all messages in the delivery. The instance log shows `Microsoft Teams Trigger: could not read the signed-in user, Mentions Me notifications skipped`.
 

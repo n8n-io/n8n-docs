@@ -11,6 +11,7 @@ n8n lets you build AI workflows that connect different LLM providers such as Ope
 ## In this section
 
 * [MCP servers](mcp-servers.md): connect an AI agent to an MCP registry server in one click.
+* [Build custom MCP servers](build-custom-mcp-servers.md): package workflows, agents, nodes, and skills into an MCP server for your project.
 * [Understand AI components](understand-ai-components/README.md): learn about agents, chains, tools, memory, and vector databases.
 * [LangChain in n8n](langchain-in-n8n.md): understand how n8n implements LangChain concepts.
 * [Test and improve AI workflows](test-and-improve-ai-workflows/README.md): use evaluations to build reliable AI workflows.

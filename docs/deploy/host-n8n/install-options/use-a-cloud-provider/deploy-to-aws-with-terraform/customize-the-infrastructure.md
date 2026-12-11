@@ -1,5 +1,5 @@
 ---
-description: Bring your own VPC, database, cache, or cluster, split ingress, or use a custom n8n image with the terraform-aws-n8n module.
+description: Bring your own VPC, database, cache, or cluster, split ingress, use a custom n8n image, or install n8n yourself with the terraform-aws-n8n module.
 layout:
   description:
     visible: false
@@ -7,7 +7,7 @@ layout:
 
 # Customize the AWS infrastructure
 
-The [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module can provision every layer of the deployment, or point at infrastructure you already run. This page covers the main customization points: pointing the module at existing infrastructure, splitting ingress traffic, and using a custom n8n image.
+The [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module can provision every layer of the deployment, or point at infrastructure you already run. This page covers the main customization points: pointing the module at existing infrastructure, splitting ingress traffic, using a custom n8n image, and installing n8n yourself.
 
 ## Customer-managed infrastructure
 
@@ -75,17 +75,17 @@ A complete, runnable example of a split ingress, including the certificate and b
 
 ## Custom n8n images
 
-Set `n8n_image_repository` to point the Helm release at an image you build instead of the default n8n image. Common reasons include an internal base image or community nodes baked into the image:
+Set `n8n_image_repository` to point the Helm release at an image you build instead of the default n8n image. Common reasons include an internal base image or community nodes baked into the image. Build the image from n8n 3.x: an `n8n_image_tag` that names an n8n 2.x version fails the plan.
 
 ```hcl
 module "n8n" {
   # ...other inputs...
 
   n8n_image_repository = "123456789012.dkr.ecr.eu-west-1.amazonaws.com/n8n"
-  n8n_image_tag        = "2.27.4-mypackages"
+  n8n_image_tag        = "3.4.1-mypackages"
 
   # Pin to the n8n version the custom image is built from.
-  n8n_task_runner_image_tag = "2.27.4"
+  n8n_task_runner_image_tag = "3.4.1"
 
   # Not needed when packages are already in the image.
   n8n_reinstall_missing_packages = false
@@ -99,6 +99,53 @@ n8n only loads community nodes from a directory set by `N8N_CUSTOM_EXTENSIONS`, 
 {% endhint %}
 
 If rebuilding an image for every package change isn't practical, `n8n_extra_volumes` and `n8n_extra_volume_mounts` mount the same directory from a ConfigMap, Secret, or persistent volume claim instead of baking it into the image.
+
+## Infrastructure-only mode
+
+By default, one `terraform apply` builds the AWS infrastructure and installs n8n. To build only the AWS infrastructure, set `create_kubernetes_resources = false`:
+
+```hcl
+module "n8n" {
+  # ...other inputs...
+
+  create_kubernetes_resources = false
+}
+```
+
+The module then creates nothing inside the cluster. You install n8n with the [official n8n Helm chart](../../install-with-helm.md), using your own tooling, such as Helm, Argo CD, or Flux. The module's outputs give you what the chart needs:
+
+| Output | Use |
+|---|---|
+| `n8n_helm_values` | The values for the chart. They point n8n at your database, Redis, and S3 bucket. |
+| `n8n_chart_repository`, `n8n_chart_version` | The chart to install. The values match this chart version. |
+
+`terraform output` only reads the outputs of your root module, so declare the ones you need next to the module call:
+
+```hcl
+output "n8n_helm_values" {
+  value     = module.n8n.n8n_helm_values
+  sensitive = true
+}
+```
+
+`n8n_helm_values` is a sensitive output. If you write it to a file, check the file before you commit it to Git.
+
+To install n8n in the cluster:
+
+1. Install the cluster controllers: the AWS Load Balancer Controller, Cluster Autoscaler, metrics-server, and KEDA.
+2. Create the namespace and the Secrets that the values refer to, including the n8n encryption key. Back up the encryption key outside the cluster.
+3. Install the chart with the values from `n8n_helm_values`. [Install with Helm](../../install-with-helm.md) explains how to install the chart and check that n8n is running.
+4. Create the Ingress, then the DNS record for your n8n domain.
+
+The module's [`infrastructure-only`](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/infrastructure-only) example has the commands for each step, with the name and keys of each Secret.
+
+After that, you manage the n8n release with your own tooling instead of the module. To upgrade n8n, see [Upgrade the Helm chart](../../install-with-helm.md#upgrade-the-helm-chart).
+
+{% hint style="danger" %}
+**Use infrastructure-only mode on new deployments only**
+
+Setting `create_kubernetes_resources = false` on a running deployment uninstalls n8n and deletes the Secrets the module created, including the n8n encryption key. If the module created the namespace, which is the default, Terraform also deletes the namespace and everything else in it.
+{% endhint %}
 
 ## Pod DNS at scale
 

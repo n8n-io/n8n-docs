@@ -93,6 +93,28 @@ Agents, including archive and restore, are in [Preview](https://app.gitbook.com/
 
 Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
 
+## Review and approve promotions through GitLab merge requests
+
+**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
+
+You can now connect an environment to GitLab and have every promotion open a merge request, turning it into a promotion review that lives alongside workflow reviews in the Reviews section of your n8n instance. Both gitlab.com and self-managed GitLab work: you enter a base URL and an access token, then pick the repository and branch from a list rather than pasting raw URLs.
+
+When a promotion opens a merge request, reviewers open the review in n8n and see a canvas diff of every changed workflow and dependency, with the before and after states side by side. Selecting Approve and merge in n8n approves the merge request on GitLab, merges it, deletes the branch, and records the approving user's name in a note on the merge request. The target instance sees the changes only after that approval. While a review is open for a project, you can't promote that project again, keeping the branch clean until the current review is resolved. Approve and merge is disabled automatically when a reviewer has requested changes on GitLab, when there are conflicts, or when new commits have been pushed since you loaded the review.
+
+The merge request gate is optional per environment. Turn on Open a merge request in GitLab when you want a review step before changes reach the branch, or leave it off to commit directly. Nothing about your repository setup changes either way.
+
+Learn more in the [GitLab setup](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/git-based-promotion/gitlab) and [Promotion reviews with GitLab](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/promotion-reviews#promotion-reviews-with-gitlab).
+
+{% hint style="warning" %}
+**Preview feature**
+
+This feature is in Preview as part of the Environments release. Test it in a non-production environment before relying on it for production promotions.
+{% endhint %}
+
+{% hint style="info" %}
+**Availability:** Enterprise.
+{% endhint %}
+
 ## Promote selected workflows between instances through Git
 
 **Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
@@ -147,27 +169,25 @@ Both variables are now deprecated, and n8n logs a warning at startup if you set 
 
 Poll triggers and system tasks stay on their current schedulers. Learn more in the [durable scheduler documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/durable-scheduler).
 
-## Review and approve promotions through GitLab merge requests
+## Control how agents fill workflow tool inputs
 
-**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
+**Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)
 
-You can now connect an environment to GitLab and have every promotion open a merge request, turning it into a promotion review that lives alongside workflow reviews in the Reviews section of your n8n instance. Both gitlab.com and self-managed GitLab work: you enter a base URL and an access token, then pick the repository and branch from a list rather than pasting raw URLs.
+You can now decide, input by input, how an agent fills a workflow tool. Until now, the agent supplied every input itself, and the only way to steer it was to describe each parameter in the tool's overall description. When you add or edit a workflow tool on an agent, open the **Advanced** section to see the workflow's inputs. For each one, choose where its value comes from:
 
-When a promotion opens a merge request, reviewers open the review in n8n and see a canvas diff of every changed workflow and dependency, with the before and after states side by side. Selecting Approve and merge in n8n approves the merge request on GitLab, merges it, deletes the branch, and records the approving user's name in a note on the merge request. The target instance sees the changes only after that approval. While a review is open for a project, you can't promote that project again, keeping the branch clean until the current review is resolved. Approve and merge is disabled automatically when a reviewer has requested changes on GitLab, when there are conflicts, or when new commits have been pushed since you loaded the review.
+* **Let the agent fill it:** the default, as before. Add an optional description to tell the agent what belongs there.
+* **Set a fixed value:** the input always gets the value you enter, such as a sheet ID or a team name.
+* **Use an expression:** the value is worked out on each call, with the same expression editor you use in nodes.
 
-The merge request gate is optional per environment. Turn on Open a merge request in GitLab when you want a review step before changes reach the branch, or leave it off to commit directly. Nothing about your repository setup changes either way.
-
-Learn more in the [GitLab setup](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/git-based-promotion/gitlab) and [Promotion reviews with GitLab](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/promotion-reviews#promotion-reviews-with-gitlab).
+Existing tools keep working, because inputs default to the agent filling them. The **Return all node outputs** option has moved into the same section. Your settings are checked when you save, and they're kept across reopens, version restores, and runs that resume after a **Wait**.
 
 {% hint style="warning" %}
-**Preview feature**
+**Preview status**
 
-This feature is in Preview as part of the Environments release. Test it in a non-production environment before relying on it for production promotions.
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
 {% endhint %}
 
-{% hint style="info" %}
-**Availability:** Enterprise.
-{% endhint %}
+Learn more in [Add tools](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#add-tools).
 
 ## Control which nodes users can add and run, per instance or per project
 

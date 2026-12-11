@@ -48,6 +48,8 @@ You can run n8n in different modes depending on your needs. Queue mode provides 
 | `QUEUE_WORKER_MAX_STALLED_COUNT` (**deprecated**) | Number | `1` | **Deprecated** Removed in n8n 2.0. Setting this has no effect. See [Remove QUEUE_WORKER_MAX_STALLED_COUNT](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v20-breaking-changes#remove-queueworkermaxstalledcount) for migration details. |
 | `N8N_EXECUTIONS_QUEUE_RECOVERY_INTERVAL` | Number | `180` | How often, in minutes, n8n checks the queue for executions that need recovery. |
 | `N8N_EXECUTIONS_QUEUE_RECOVERY_BATCH` | Number | `100` | How many executions n8n checks per queue recovery run. |
+| `N8N_WORKER_POOLS_ENABLED` | Boolean | `false` | Whether to turn on [worker pools](../../scaling/use-worker-pools.md). Set on every main and worker process. Available from n8n 2.39.0. |
+| `N8N_WORKER_POOL_NAME` | String | - | The [worker pool](../../scaling/use-worker-pools.md) this worker joins. Use lowercase letters, numbers, and hyphens, from 1 to 63 characters, starting with a letter or number. If unset or empty, the worker stays on the default queue. Available from n8n 2.39.0. |
 
 ## Webhook responses
 

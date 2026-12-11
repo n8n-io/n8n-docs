@@ -35,6 +35,7 @@ If you configure multiple binary data modes, binary data pruning operates on the
 * [Measure performance](measure-performance.md)
 * [Enable queue mode](enable-queue-mode.md)
 * [Control concurrency](control-concurrency.md)
+* [Use worker pools](use-worker-pools.md)
 * [Manage execution data](manage-execution-data.md)
 * [Use external storage](use-external-storage.md)
 * [Fix memory issues](fix-memory-issues.md)

@@ -121,6 +121,7 @@
     * [Scaling](host-n8n/configure-n8n/scaling.md)
       * [Measure performance](host-n8n/configure-n8n/scaling/measure-performance.md)
       * [Enable queue mode](host-n8n/configure-n8n/scaling/enable-queue-mode.md)
+      * [Use worker pools](host-n8n/configure-n8n/scaling/use-worker-pools.md)
       * [Control concurrency](host-n8n/configure-n8n/scaling/control-concurrency.md)
       * [Manage execution data](host-n8n/configure-n8n/scaling/manage-execution-data.md)
       * [Handle binary data](host-n8n/configure-n8n/scaling/handle-binary-data.md)

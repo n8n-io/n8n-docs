@@ -124,6 +124,7 @@ If you run n8n using the default SQLite database, the disk space of any pruned d
 * [Measure performance](measure-performance.md)
 * [Enable queue mode](enable-queue-mode.md)
 * [Control concurrency](control-concurrency.md)
+* [Use worker pools](use-worker-pools.md)
 * [Handle binary data](handle-binary-data.md)
 * [Use external storage](use-external-storage.md)
 * [Fix memory issues](fix-memory-issues.md)

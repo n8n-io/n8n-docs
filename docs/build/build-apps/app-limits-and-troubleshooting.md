@@ -65,26 +65,26 @@ When an app runs a workflow, n8n waits up to 60 seconds for the result. If the w
 
 ## Troubleshoot errors in the app editor
 
-### "App build failed"
+### App build failed
 
-n8n couldn't build the latest version of the app. Ask n8n Assistant to fix it, for example "The build failed, please fix it". The published app isn't affected. If the Assistant can't fix the build after three tries, it stops and explains the problem. Describe the change you want in a different way, or restore an earlier version from **View versions**.
+The preview shows `App build failed`. n8n couldn't build the latest version of the app. Ask n8n Assistant to fix it, for example "The build failed, please fix it". The published app isn't affected. If the Assistant can't fix the build after three tries, it stops and explains the problem. Describe the change you want in a different way, or restore an earlier version from **View versions**.
 
-### "You can't preview this app"
+### Can't preview an app
 
-Only people who can edit an app can preview it. Ask a project admin to give you the project editor or admin role. You can still open the published app.
+The **Preview** tab shows `You can't preview this app`. Only people who can edit an app can preview it. Ask a project admin to give you the project editor or admin role. You can still open the published app.
 
 ### A connection needs your attention
 
 The **Configure** tab shows a badge when a connection has a problem:
 
-* **This workflow hasn't been published yet** or **This agent hasn't been published yet**: publish the workflow or agent. Parts of the app that use it show an error until you do.
-* **This resource is no longer in the project**: someone deleted the resource or moved it to another project. Move it back, or ask n8n Assistant to change the app so it doesn't use the resource, then remove the connection.
+* `This workflow hasn't been published yet` or `This agent hasn't been published yet`: publish the workflow or agent. Parts of the app that use it show an error until you do.
+* `This resource is no longer in the project`: someone deleted the resource or moved it to another project. Move it back, or ask n8n Assistant to change the app so it doesn't use the resource, then remove the connection.
 
-### "The app draft changed"
+### App draft changed
 
-Someone else changed the app while you were working on it. Reload the page to get the latest version, then make your change again.
+n8n shows `The app draft changed` followed by a request to reload. Someone else changed the app while you were working on it. Reload the page to get the latest version, then make your change again.
 
-### The app can't be deleted
+### Can't delete an app
 
 You can't delete an app while it's building. Wait for the build to finish, then try again.
 
@@ -92,47 +92,53 @@ You can't delete an app while it's building. Wait for the build to finish, then 
 
 How an app shows errors depends on how n8n Assistant built it. The app usually shows the message n8n sends, so the messages below are what people most often see.
 
-### "You don't have access to this app. Contact your project administrator."
+### No access to an app
 
-The person doesn't have access to the app's project, or their project role doesn't let them view apps, for example the Chat user role. Add them to the project with the viewer, editor, or admin role. The change applies within about 30 seconds. See [Who can open an app](publish-and-share-an-app.md#who-can-open-an-app).
+The app shows `You don't have access to this app. Contact your project administrator.` The person doesn't have access to the app's project, or their project role doesn't let them view apps, for example the Chat user role. Add them to the project with the viewer, editor, or admin role. The change applies within about 30 seconds. See [Who can open an app](publish-and-share-an-app.md#who-can-open-an-app).
 
-### "App sign-in expired or is invalid" or "App sign-in was canceled"
+### Sign-in didn't finish
 
-Sign-in didn't finish, or it started in a different browser or tab that has since closed. Open the app again to restart sign-in. If the message says "Restart app sign-in in this browser.", open the app again in the browser you're using now.
+The app shows one of these messages:
 
-### The app address doesn't open
+* `App sign-in expired or is invalid. Open the app again to restart sign-in.`
+* `App sign-in was canceled. Open the app again to restart sign-in.`
+* `Restart app sign-in in this browser.`
+
+Sign-in didn't finish, or it started in a different browser or tab that has since closed. Open the app again in the browser you're using now to restart sign-in.
+
+### App address doesn't open
 
 The app isn't published, or someone changed its **App URL**. Check that the app shows **Published**, and share the current link from the share icon next to **Publish**.
 
-### "The bound workflow is not published"
+### Workflow or agent isn't published
 
-Publish the workflow, or publish the app again to publish workflows that have never been published. The same applies to "The bound agent is not published" for agents.
+The app shows `The bound workflow is not published. Publish it so the app can run it.` or `The bound agent is not published. Publish it so the app can chat with it.` Publish the workflow or agent, or publish the app again to publish workflows and agents that have never been published.
 
-### "The bound workflow does not allow this app to call it"
+### Workflow doesn't allow the app to call it
 
-Open the workflow's settings and change **This workflow can be called by** so it allows workflows from the app's project. See [Configure workflow settings](../manage-workflows/configure-workflow-settings.md#this-workflow-can-be-called-by).
+The app shows `The bound workflow does not allow this app to call it. Check its "This workflow can be called by" setting.` Open the workflow's settings and change **This workflow can be called by** so it allows workflows from the app's project. See [Configure workflow settings](../manage-workflows/configure-workflow-settings.md#this-workflow-can-be-called-by).
 
-### "The bound workflow cannot run from an app"
+### Workflow can't run from an app
 
-The workflow doesn't start with an **Execute Sub-workflow Trigger**, or it contains a Form node. See [Connect a workflow](connect-workflows-data-tables-and-agents.md#connect-a-workflow) for the requirements.
+The app shows `The bound workflow cannot run from an app. Check its trigger and nodes in n8n.` The workflow doesn't start with an **Execute Sub-workflow Trigger**, or it contains a Form node. See [Connect a workflow](connect-workflows-data-tables-and-agents.md#connect-a-workflow) for the requirements.
 
-### "The workflow failed."
+### Workflow failed
 
-The workflow ran but stopped with an error. For security, the app doesn't show the details. Open the workflow's executions to find the error, if the workflow saves failed executions. To show a specific message in the app, end the failing branch with a **Stop and Error** node.
+The app shows `The workflow failed.` The workflow ran but stopped with an error. For security, the app doesn't show the details. Open the workflow's executions to find the error, if the workflow saves failed executions. To show a specific message in the app, end the failing branch with a **Stop and Error** node.
 
 ### Agent errors
 
 | Message | Cause and fix |
 |---------|---------------|
-| "The agent is busy. Try again in a moment." | The instance has reached its limit of 20 agent replies in progress from apps. Wait and try again. |
-| "Too many agent chats are in progress. Wait for one to finish, then try again." | The person already has two replies in progress with agents in this app. Wait for a reply to finish. |
-| "You sent too many messages to the agent. Try again later." | The person reached the limit of 100 messages an hour in this app. Wait and try again. |
-| "The agent is waiting for an answer in this session." | The agent asked a question. Answer it before you send a new message. |
-| "The agent could not answer." | The agent ran into an error. Check the agent's sessions in n8n for details. |
+| `The agent is busy. Try again in a moment.` | The instance has reached its limit of 20 agent replies in progress from apps. Wait and try again. |
+| `Too many agent chats are in progress. Wait for one to finish, then try again.` | The person already has two replies in progress with agents in this app. Wait for a reply to finish. |
+| `You sent too many messages to the agent. Try again later.` | The person reached the limit of 100 messages an hour in this app. Wait and try again. |
+| `The agent is waiting for an answer in this session. Resume it before you send a new message.` | The agent asked a question. Answer it before you send a new message. |
+| `The agent could not answer.` | The agent ran into an error. Check the agent's sessions in n8n for details. |
 
-### "The bound workflow is no longer in the app project"
+### Resource is no longer in the project
 
-Someone deleted the workflow or moved it to another project. The same applies to "The bound data table is no longer in the app project" and "The bound agent is no longer in the app project". Move it back, or ask n8n Assistant to change the app.
+The app shows `The bound workflow is no longer in the app project.` The same applies to data tables and agents, with `data table` or `agent` in place of `workflow`. Someone deleted the resource or moved it to another project. Move it back, or ask n8n Assistant to change the app.
 
 ## Related resources
 

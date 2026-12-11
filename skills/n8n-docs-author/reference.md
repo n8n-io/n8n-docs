@@ -384,7 +384,9 @@ actual code snippet, command, or file path (`n8n@2.30.0`, a Docker tag, a
   stores data between executions".
 - **A single table row** (one environment variable, one hook): the description
   cell, or a dedicated **Available on** / **Available from** column when many
-  rows differ.
+  rows differ. The cell doesn't repeat the identifier from the first column. A
+  bold-labeled list item, such as an option in a node's options list, follows
+  the same rule (see Labeled list items and table rows, below).
 
 **Name the subject in the body, every time.** The hint's title is always the
 generic literal string `**Feature availability**`; it never says what's
@@ -475,7 +477,8 @@ tags:
 **Inline or passing mention**: a small control, option, field, role, or a
 whole feature/node with no heading of its own. One full sentence, naming the
 specific thing (never "this feature" or "this option"; the sentence must
-stand on its own out of context):
+stand on its own out of context). In prose, write a full sentence, not a bare
+"Available from n8n X" fragment:
 
 ```markdown
 The **Scopes** option is available on n8n Cloud Pro and Enterprise, and self-hosted Enterprise.
@@ -493,6 +496,21 @@ tiers within a platform with "and" ("n8n Cloud Pro and Enterprise, and
 self-hosted Business and Enterprise"); the comma-only rule is for hint bullets.
 More than two sentences, or both platform bullets: promote it to a scoped hint
 instead.
+
+**Labeled list items and table rows**: when the limit goes in the description
+of an item that already names the thing, in its bold label or its first column,
+don't name it again. The label and its description are one unit, so neither a
+reader nor a search tool sees one without the other. Write a short "Available
+from n8n X." or "Deprecated from n8n X." in the description. Name the subject
+only when the sentence is about something other than the item's label:
+
+```markdown
+- **Load Rows With COPY**: Whether to send all rows in one `COPY` statement. It's off by default. Available from n8n 2.50.0.
+```
+
+```markdown
+| `N8N_RUNNERS_ENABLED` (deprecated) | Boolean | `false` | Whether task runners are enabled. Deprecated from n8n 2.0; you no longer need to set it. |
+```
 
 **Node status.** Deprecated, removed, and versioned nodes are tracked on one page:
 [Deprecated and versioned nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes).

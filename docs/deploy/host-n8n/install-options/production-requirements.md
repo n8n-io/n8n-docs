@@ -23,7 +23,7 @@ n8n needs a database to store workflows, credentials, and execution history.
 - **SQLite:** n8n doesn't support SQLite in queue mode, and doesn't recommend it for multi-user production use.
 - **Database user permissions:** the n8n database user must be able to connect to the database, use and create objects in the configured schema, and alter or drop n8n's tables during migrations. The simplest setup is to let the n8n user own the tables it creates. Refer to [Required permissions](../configure-n8n/choose-n8ns-database.md#required-permissions) for an example.
 
-Refer to [Choose n8n's database](../configure-n8n/choose-n8ns-database.md) for the environment variables that configure PostgreSQL.
+Refer to [Choose n8n's database](../configure-n8n/choose-n8ns-database.md) for the environment variables that configure PostgreSQL, how n8n [uses PostgreSQL connections](../configure-n8n/choose-n8ns-database.md#size-postgresql-connections), and how n8n behaves during a [PostgreSQL failover](../configure-n8n/choose-n8ns-database.md#postgresql-failover).
 
 ## Operating system and runtime
 
@@ -44,7 +44,7 @@ For those deployments, plan for the following:
 
 This section applies only if you [enable queue mode](../configure-n8n/scaling/enable-queue-mode.md).
 
-In queue mode, Redis holds the queue state for pending executions between the main n8n instance and its workers. PostgreSQL holds your workflows and execution data. If Redis loses queued jobs, n8n doesn't rebuild them from PostgreSQL. It marks the affected executions as crashed instead. Configure Redis persistence and availability to match how much lost work you can tolerate. Provision a Redis instance that the main instance and every worker can reach. Refer to [Start Redis](../configure-n8n/scaling/enable-queue-mode.md#start-redis) for the connection settings.
+In queue mode, Redis holds the queue state for pending executions between the main n8n instance and its workers. PostgreSQL holds your workflows and execution data. If Redis loses queued jobs, n8n doesn't rebuild them from PostgreSQL. It marks the affected executions as crashed instead. Configure Redis persistence and availability to match how much lost work you can tolerate. Provision a Redis instance that the main instance and every worker can reach. Refer to [Start Redis](../configure-n8n/scaling/enable-queue-mode.md#start-redis) for the connection settings, and to [Redis Cluster, Sentinel, and failover](../configure-n8n/scaling/enable-queue-mode.md#redis-cluster-sentinel-and-failover) for what n8n supports.
 
 ## Network
 

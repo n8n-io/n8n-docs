@@ -1,0 +1,139 @@
+---
+description: >-
+  Limits that apply to n8n apps, such as connections, versions, agent messages,
+  and request rates, and how to fix common app errors.
+status: preview
+layout:
+  description:
+    visible: false
+---
+
+# App limits and troubleshooting
+
+This page lists the limits that apply to n8n apps and explains how to fix the errors you and the people using your apps are most likely to see.
+
+{% hint style="info" %}
+**Feature availability**
+
+Apps are available on:
+
+- **n8n Cloud:** Starter, Pro
+
+Apps aren't available on n8n Cloud Enterprise or self-hosted n8n. Apps are available from n8n 3.7.0 and are rolling out gradually, so you might not see them in your instance yet.
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+Apps are in Preview. They may change in future releases, so avoid relying on them for critical work. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+{% endhint %}
+
+## App limits
+
+### Limits for each app
+
+| Limit | Value |
+|-------|-------|
+| Connections | 50 |
+| Versions n8n keeps | 20 most recent, plus the published version and the latest version that built successfully |
+| **App title** length | 128 characters |
+| **App URL** length | 54 characters, minus the length of your instance name on n8n Cloud |
+| Build time | 10 minutes. A build that takes longer fails. |
+
+### Limits for people using an app
+
+| Limit | Value |
+|-------|-------|
+| Rows inserted into a data table in one request | 100 |
+| Size of one request from the app, such as workflow inputs or new rows | 1 MB |
+| Length of one message to an agent | 8,000 characters |
+| Messages to an agent, for each person in each app | 100 an hour |
+| Agent replies in progress at once, for each person in each app | 2 |
+| Agent replies in progress at once, across all apps on the instance | 20 |
+| Workflow runs in progress at once, across all apps on the instance | 20 |
+
+A new message to an agent and an answer to a question the agent asked both count as messages.
+
+n8n also limits how many requests and sign-ins can come from one network address each minute. These limits are high enough for normal use. If many people use an app from the same office network, they share the same network address and the same limits.
+
+### Long-running workflows
+
+When an app runs a workflow, n8n waits up to 60 seconds for the result. If the workflow takes longer, it keeps running, and the app checks for the result until the workflow finishes. Design the app to show that the workflow is still running, for example by asking n8n Assistant to add a loading message.
+
+## Troubleshoot errors in the app editor
+
+### "App build failed"
+
+n8n couldn't build the latest version of the app. Ask n8n Assistant to fix it, for example "The build failed, please fix it". The published app isn't affected. If the Assistant can't fix the build after three tries, it stops and explains the problem. Describe the change you want in a different way, or restore an earlier version from **View versions**.
+
+### "You can't preview this app"
+
+Only people who can edit an app can preview it. Ask a project admin to give you the project editor or admin role. You can still open the published app.
+
+### A connection needs your attention
+
+The **Configure** tab shows a badge when a connection has a problem:
+
+* **This workflow hasn't been published yet** or **This agent hasn't been published yet**: publish the workflow or agent. Parts of the app that use it show an error until you do.
+* **This resource is no longer in the project**: someone deleted the resource or moved it to another project. Move it back, or ask n8n Assistant to change the app so it doesn't use the resource, then remove the connection.
+
+### "The app draft changed"
+
+Someone else changed the app while you were working on it. Reload the page to get the latest version, then make your change again.
+
+### The app can't be deleted
+
+You can't delete an app while it's building. Wait for the build to finish, then try again.
+
+## Troubleshoot errors when using an app
+
+How an app shows errors depends on how n8n Assistant built it. The app usually shows the message n8n sends, so the messages below are what people most often see.
+
+### "You don't have access to this app. Contact your project administrator."
+
+The person doesn't have access to the app's project, or their project role doesn't let them view apps, for example the Chat user role. Add them to the project with the viewer, editor, or admin role. The change applies within about 30 seconds. See [Who can open an app](publish-and-share-an-app.md#who-can-open-an-app).
+
+### "App sign-in expired or is invalid" or "App sign-in was canceled"
+
+Sign-in didn't finish, or it started in a different browser or tab that has since closed. Open the app again to restart sign-in. If the message says "Restart app sign-in in this browser.", open the app again in the browser you're using now.
+
+### The app address doesn't open
+
+The app isn't published, or someone changed its **App URL**. Check that the app shows **Published**, and share the current link from the share icon next to **Publish**.
+
+### "The bound workflow is not published"
+
+Publish the workflow, or publish the app again to publish workflows that have never been published. The same applies to "The bound agent is not published" for agents.
+
+### "The bound workflow does not allow this app to call it"
+
+Open the workflow's settings and change **This workflow can be called by** so it allows workflows from the app's project. See [Configure workflow settings](../manage-workflows/configure-workflow-settings.md#this-workflow-can-be-called-by).
+
+### "The bound workflow cannot run from an app"
+
+The workflow doesn't start with an **Execute Sub-workflow Trigger**, or it contains a Form node. See [Connect a workflow](connect-workflows-data-tables-and-agents.md#connect-a-workflow) for the requirements.
+
+### "The workflow failed."
+
+The workflow ran but stopped with an error. For security, the app doesn't show the details. Open the workflow's executions to find the error, if the workflow saves failed executions. To show a specific message in the app, end the failing branch with a **Stop and Error** node.
+
+### Agent errors
+
+| Message | Cause and fix |
+|---------|---------------|
+| "The agent is busy. Try again in a moment." | The instance has reached its limit of 20 agent replies in progress from apps. Wait and try again. |
+| "Too many agent chats are in progress. Wait for one to finish, then try again." | The person already has two replies in progress with agents in this app. Wait for a reply to finish. |
+| "You sent too many messages to the agent. Try again later." | The person reached the limit of 100 messages an hour in this app. Wait and try again. |
+| "The agent is waiting for an answer in this session." | The agent asked a question. Answer it before you send a new message. |
+| "The agent could not answer." | The agent ran into an error. Check the agent's sessions in n8n for details. |
+
+### "The bound workflow is no longer in the app project"
+
+Someone deleted the workflow or moved it to another project. The same applies to "The bound data table is no longer in the app project" and "The bound agent is no longer in the app project". Move it back, or ask n8n Assistant to change the app.
+
+## Related resources
+
+* [Build apps](./)
+* [Create and edit an app](create-and-edit-an-app.md)
+* [Connect workflows, data tables, and agents](connect-workflows-data-tables-and-agents.md)
+* [Publish and share an app](publish-and-share-an-app.md)

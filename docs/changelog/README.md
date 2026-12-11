@@ -54,7 +54,7 @@ To restrict a type, find it on the **Nodes** or **Credential types** tab and set
 
 Usage counts load once per tab visit. If you've had the tab open for a while, reload the page to see current numbers.
 
-Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/governance/control-node-availability).
 
 {% hint style="info" %}
 **Preview status**
@@ -181,7 +181,7 @@ n8n checks policies when workflows are saved, published, and run, and when agent
 
 To get started, create an API key with the `nodeTypePolicy:manage` scope and read the current policy with `GET /api/v1/node-type-policies/instance`. Add your rules, then send the whole policy back with `PUT`, including the `version` you read. Changes take effect within about one second.
 
-Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/governance/control-node-availability).
 
 {% hint style="info" %}
 **Availability:** Enterprise.

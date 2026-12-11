@@ -137,7 +137,7 @@ Because refused executions don't appear in the **Executions** list, use [log str
 ## Related resources
 
 * [Governance](./)
-* [Control node availability](../manage-users-and-access/control-node-availability.md)
+* [Control node availability](control-node-availability.md)
 * [Manage users and access](../manage-users-and-access/README.md)
 * [Organize work in projects](../manage-users-and-access/organize-work-in-projects/README.md)
 * [Move workflows and credentials](../manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials.md)

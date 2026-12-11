@@ -27,8 +27,10 @@ layout:
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro, Enterprise
+- **n8n Cloud:** Starter, Pro
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
+
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later.
 {% endhint %}
 
 {% hint style="info" %}
@@ -37,6 +39,7 @@ n8n Assistant is available on:
 n8n Assistant has Limited enterprise readiness. It partially supports the following Enterprise capabilities:
 
 - **RBAC and project scoping**
+- **Audit events and log streaming**
 - **Data residency**
 - **Queue mode and multi-main**
 - **Environments and source control**
@@ -52,6 +55,8 @@ Every self-hosted n8n Assistant setup needs three things:
 * **A sandbox (required):** An isolated environment where n8n Assistant runs code.
 * **A search provider (optional):** Lets n8n Assistant look things up on the web.
 
+On self-hosted Business and Enterprise plans, n8n Assistant is available in public beta from n8n 3.6.0. On Enterprise, it's off by default. An instance owner or admin can [enable it](#enable-n8n-assistant) in **Instance settings** > **Assistant**.
+
 How you provide the sandbox is the main decision. For self-hosted production, n8n recommends running the n8n sandbox service (`n8n-sandbox`) with Sysbox runners, ideally on Kubernetes. If you can send workflow data to a third party, Daytona is a managed alternative. The bundled sandbox that the [one-line setup command](../install-options/one-line-setup.md) and [Docker Compose guide](../install-options/install-using-docker-compose.md) set up automatically is for development and testing only. Its privileged runner gives weak isolation.
 
 [Pick your setup](#pick-your-setup) below based on how you installed n8n and where you're running it.
@@ -61,7 +66,7 @@ How you provide the sandbox is the main decision. For self-hosted production, n8
 Make sure you have:
 
 * Access to configure environment variables for the n8n instance.
-* A recent version of n8n. Run the latest stable release or later; older versions may work, but newer is better.
+* A recent version of n8n. Run the latest stable release or later. Older versions may work, but newer is better. On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Before upgrading from n8n 2.x, review the [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes).
 * An API key for a supported LLM provider: Anthropic, OpenAI, or OpenRouter.
 * The `instance-ai` and `agents` modules loaded. Both load by default. n8n Assistant runs on the agents runtime, so it needs the `agents` module too. Make sure `N8N_DISABLED_MODULES` doesn't include either of them.
 
@@ -111,6 +116,7 @@ Provider notes:
    | `N8N_SANDBOX_SERVICE_API_KEY` | Must match a value in `SANDBOX_API_KEYS` on the sandbox API. |
 
 3. Add your model key (see [Choose a model provider](#choose-a-model-provider)) and restart n8n.
+4. [Finish setup and check the connection](#enable-n8n-assistant).
 
 {% hint style="warning" %}
 Some distributions, such as Talos and Bottlerocket, use an immutable root filesystem and can't run Sysbox. The quickstart describes a fallback that uses a privileged runner. That runner has the same weak isolation as the bundled sandbox in [setup 3](#setup-3-bundled-sandbox-for-development-and-testing): code that escapes the sandbox reaches the node. Use it only on a dedicated node pool with no other workloads, keep it private, and proceed only if your security team accepts that risk.
@@ -177,7 +183,7 @@ Daytona is a third-party service. You need your own Daytona account, and workflo
          INSTANCE_AI_BRAVE_SEARCH_API_KEY: BSA-xxx
    ```
 
-2. Restart n8n, open the editor, and confirm n8n Assistant appears and responds.
+2. Restart n8n, then [finish setup and check the connection](#enable-n8n-assistant).
 
 **Optional: tune the sandbox lifecycle**
 
@@ -205,7 +211,7 @@ If you installed n8n with the [one-line setup command](../install-options/one-li
 
 **Steps:**
 
-The quickest way: open the editor, go to the instance's AI settings, and add your model key there. Prefer `.env`?  Use the steps below.
+The quickest way: open **Instance settings** > **Assistant** and add your model key there. Prefer `.env`? Use the steps below.
 
 1. Add your model key to `.env`:
 
@@ -214,7 +220,7 @@ The quickest way: open the editor, go to the instance's AI settings, and add you
    ```
 
 2. Restart n8n.
-3. Open the editor and confirm n8n Assistant appears and responds.
+3. [Finish setup and check the connection](#enable-n8n-assistant).
 
 `N8N_INSTANCE_AI_MODEL` defaults to `anthropic/claude-opus-5-5` from n8n 2.48.0. Earlier versions default to `anthropic/claude-opus-4-8`. Set it explicitly only if you want a different model (see [Choose a model provider](#choose-a-model-provider)).
 
@@ -253,6 +259,7 @@ This means hosting two extra containers yourself: the sandbox API and a privileg
    | `N8N_SANDBOX_SERVICE_API_KEY` | Must match `SANDBOX_API_KEYS` on the API container. |
 
 3. Add your model key (see [Choose a model provider](#choose-a-model-provider)) and restart n8n.
+4. [Finish setup and check the connection](#enable-n8n-assistant).
 
 **Verify:**
 
@@ -316,6 +323,16 @@ N8N_INSTANCE_AI_MODEL_API_KEY=optional-key
 ```
 
 Some local servers don't require an API key.
+
+## Enable n8n Assistant
+
+After configuring your sandbox and model provider, restart n8n if you changed environment variables. Then complete these steps:
+
+1. Sign in as an instance owner or admin. Open **Instance settings** > **Assistant**. If n8n Assistant is off, select **Enable n8n Assistant**.
+2. Complete any setup prompts. If you don't want web search, select **Disable web search** and save your choice.
+3. Open n8n Assistant in a project and send a message to check the connection.
+
+You can override the UI toggle with the `N8N_INSTANCE_AI_ENABLED` environment variable. Set it to `true` to enable n8n Assistant or `false` to disable it, then restart n8n. To use the toggle again, remove the variable and restart n8n.
 
 ## Enable web search
 

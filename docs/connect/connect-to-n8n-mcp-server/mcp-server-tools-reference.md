@@ -56,6 +56,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `sortBy`            | `string`   | No       | `"updatedAt:desc"` | Sort order for results. One of: `"updatedAt:desc"`, `"updatedAt:asc"`, `"createdAt:desc"`, `"createdAt:asc"`, `"name:asc"`, `"name:desc"`                              |
 | `folderId`          | `string`   | No       |                    | Filter by folder. Pass `"0"` to match only workflows that sit at the project root rather than in a folder.                                                             |
 | `includeSubfolders` | `boolean`  | No       | `true`             | Whether a `folderId` search also covers that folder's subfolders. Set to `false` to match only workflows directly inside the folder. Ignored when `folderId` is `"0"`. |
+| `availableInMCP`    | `boolean`  | No       |                    | Filter by MCP access. Pass `true` to return only workflows that MCP tools can read, execute, or change. Pass `false` to return only workflows without MCP access. Omit it to return both. `availableInMCP` is available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -82,6 +83,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 * Results no longer include `scopes` or `canExecute` from n8n 2.35.0. Use `get_workflow_details` to check permissions for a single workflow.
 * Filtering by `folderId`, and the `parentFolderId` field in results, are available from n8n 2.37.0. Use `search_folders` to resolve a folder name to an ID, or pass the `parentFolderId` of a workflow you already found to list its siblings.
 * **IMPORTANT**: This tool can list all workflows a user has access to, regardless of their `Available in MCP` setting.
+* Other MCP tools refuse a workflow with `availableInMCP: false` until the user enables MCP access for it in n8n. Pass `availableInMCP: true` to list only workflows that MCP tools can use. Filtering by `availableInMCP` is available from n8n 3.7.0.
 
 ### get\_workflow\_details <a href="#getworkflowdetails" id="getworkflowdetails"></a>
 
@@ -1266,7 +1268,7 @@ Create a workflow in n8n from validated SDK code. Parses the code into a workflo
 #### Output <a href="#output" id="output"></a>
 
 | Field                                      | Type                   | Description                                                                                                                                                                                                                                                                                                                                                        |
-| ------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `workflowId`                               | `string`               | The ID of the created workflow                                                                                                                                                                                                                                                                                                                                     |
 | `name`                                     | `string`               | The name of the created workflow                                                                                                                                                                                                                                                                                                                                   |
 | `nodeCount`                                | `number`               | The number of nodes in the workflow                                                                                                                                                                                                                                                                                                                                |

@@ -978,13 +978,26 @@ The response holds per-user data and n8n serves it uncached. Two users who read 
 `get_workflow_sdk_reference` is available from n8n 2.12.0.
 {% endhint %}
 
-Get the n8n Workflow SDK reference documentation including patterns, expression syntax, functions, rules, import syntax, guidelines, and design guidance. For an introduction to the SDK and a worked example, refer to [Workflow SDK](../workflow-sdk/README.md).
+Get the n8n Workflow SDK reference documentation. It covers `workflow()`, `trigger()` and `node()`, `.add()` and `.to()`, `expr()`, credential patterns, and the rules that workflow code must follow. For an introduction to the SDK and a worked example, refer to [Workflow SDK](../workflow-sdk/README.md).
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
 | Name      | Type     | Required | Default | Description                                                                                                                                                                                                        |
 | --------- | -------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `section` | `string` | No       | `"all"` | Documentation section to retrieve. One of: `"patterns"`, `"patterns_detailed"`, `"expressions"`, `"functions"`, `"rules"`, `"import"`, `"guidelines"`, `"design"`, `"groups"` (available from n8n 2.41.0), `"all"` |
+| `section` | `string` | No       | `"all"` | Documentation section to retrieve. Omit it for the full reference, which is what a workflow build needs. From n8n 3.7.0, values include `"nodes"`, `"wiring"`, `"parameters"`, `"expressions"`, `"ai"`, `"rules"`, `"groups"` (available from n8n 2.41.0), and `"all"`. The earlier values `"patterns"`, `"patterns_detailed"`, `"functions"`, `"import"`, `"guidelines"`, and `"design"` still work. `"nodes"`, `"wiring"`, `"parameters"`, and `"ai"` are available from n8n 3.7.0. |
+
+**Earlier `section` values:**
+
+From n8n 3.7.0, each earlier `section` value returns the sections of the guide that now hold its content:
+
+| `section` value       | Returns                                       |
+| --------------------- | --------------------------------------------- |
+| `"patterns"`          | `"nodes"`, `"wiring"`, `"ai"`, and `"rules"`  |
+| `"patterns_detailed"` | `"nodes"`, `"wiring"`, `"ai"`, and `"rules"`  |
+| `"functions"`         | `"wiring"`, `"parameters"`, and `"ai"`        |
+| `"import"`            | `"wiring"`                                    |
+| `"guidelines"`        | `"nodes"` and `"parameters"`                  |
+| `"design"`            | `"expressions"` and `"rules"`                 |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -994,9 +1007,10 @@ Get the n8n Workflow SDK reference documentation including patterns, expression 
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* Should be called first before building any workflows.
+* Call it once, without `section`, before you write workflow code.
+* From n8n 3.7.0, the tool returns one short Workflow SDK guide. The full reference holds every rule a workflow build needs, so you don't need to call the tool again for a section.
 * Omit `section`, or set it to `"all"`, to retrieve the full reference.
-* Use `"patterns_detailed"` for expanded workflow pattern examples.
+* Use a `section` only to read one part of the reference again.
 * Use `"groups"` for the rules that node groups must follow. The full reference also covers them.
 * Renamed from `get_sdk_reference` in n8n 2.34.0.
 

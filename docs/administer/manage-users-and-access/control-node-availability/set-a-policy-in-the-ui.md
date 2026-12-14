@@ -73,7 +73,7 @@ When you restrict a type that workflows use, or when n8n can't load how many wor
 
 Select **Restrict** to save the change, or **Cancel** to keep the old access. If no workflow uses the type, n8n saves the change without a dialog. Allowing a type never opens a dialog.
 
-When you change an allowed type that workflows use to **Projects decide**, n8n opens a similar review dialog first, because the type becomes restricted in every project that doesn't allow it. Select **Let projects decide** to save the change. Changing a restricted type to **Projects decide** never opens a dialog.
+When you change an allowed type to **Projects decide**, and workflows use it or n8n can't load how many do, n8n opens a similar review dialog first, because the type becomes restricted in every project that doesn't allow it. Select **Let projects decide** to save the change. Changing a restricted type to **Projects decide** never opens a dialog.
 
 ## Change several types at once
 

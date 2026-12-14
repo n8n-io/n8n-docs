@@ -32,10 +32,10 @@ Type policies are available on:
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-Node type policies and credential type policies are available from n8n 2.45.0. The restrictions that builders see in the editor are available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The project policy pages are available from n8n 3.7.0.
+Node type policies and credential type policies are available from n8n 2.45.0. The restrictions that builders see in the editor are available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The project policy pages are available from n8n 3.7.0. n8n 3.4.1 to 3.5 have an earlier version of them, with fewer features. In n8n 3.6, set project policies with the API.
 {% endhint %}
 
-An instance owner or admin sets the instance policy and can restrict a team project further. They can do both in the UI, for the [instance](set-a-policy-in-the-ui.md) or a [project](set-a-project-policy-in-the-ui.md), or with the [public API](set-a-policy-with-the-api.md). A user with the **Admin** role in a project can restrict that project with the public API.
+An instance owner or admin sets the instance policy and can restrict a team project further. They can do both in the UI or with the [public API](set-a-policy-with-the-api.md). For the UI, refer to [Set an instance policy in the UI](set-a-policy-in-the-ui.md) and [Set a project policy in the UI](set-a-project-policy-in-the-ui.md). A user with the **Admin** role in a project can set that project's policy with the public API.
 
 ## In this section
 

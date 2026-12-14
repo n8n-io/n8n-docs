@@ -19,7 +19,7 @@ Node type policies and credential type policies are in Preview and may change in
 {% hint style="info" %}
 **Feature availability**
 
-The project policy pages are available from n8n 3.7.0. In earlier versions, use the [public API](set-a-policy-with-the-api.md) to set a project policy.
+The project policy pages are available from n8n 3.7.0. n8n 3.4.1 to 3.5 have an earlier version of these pages, with fewer features. In n8n 3.6, use the [public API](set-a-policy-with-the-api.md) to set a project policy.
 {% endhint %}
 
 Only instance owners and admins can use these pages. A user with the **Admin** role in a project can set their own project's policy with the [public API](set-a-policy-with-the-api.md). Personal projects always follow the instance policy and can't have their own. Refer to [How instance and project policies combine](./#how-instance-and-project-policies-combine) for the full rules, and to [Set an instance policy in the UI](set-a-policy-in-the-ui.md) for the instance policy.
@@ -108,7 +108,7 @@ The **Global instance policy** page shows the same information from the other si
 
 When a project policy restricts a node or credential type, builders in that project see it as restricted. They can't add it, publish a workflow that uses it, or run that workflow. Refer to [Node type policies](node-type-policies.md#what-users-see-when-a-node-is-blocked-in-the-editor) and [Credential type policies](credential-type-policies.md#what-users-see-when-a-credential-type-is-blocked) for what builders see in the editor.
 
-Builders can contact an admin to ask for access. For a type that the project policy restricts, or that the instance leaves to projects, they see **Contact project admin**, and n8n lists the members with the **Admin** role in the project. Refer to [Ask an admin for access to a blocked type](./#ask-an-admin-for-access-to-a-blocked-type) for every case.
+Builders can contact an admin to ask for access. For a type that the project policy restricts, or that the instance leaves to projects, they see **Contact project admin**, and n8n lists the members with the **Admin** role in the project. If the project has no such member, n8n lists the instance owners and admins instead. Refer to [Ask an admin for access to a blocked type](./#ask-an-admin-for-access-to-a-blocked-type) for every case.
 
 ## Related resources
 

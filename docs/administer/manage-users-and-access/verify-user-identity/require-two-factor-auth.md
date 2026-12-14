@@ -28,6 +28,32 @@ To enable 2FA in n8n:
 5. Select **Continue**. n8n displays recovery codes.
 6. Save the recovery codes. You need these to regain access to your account if you lose your authenticator.
 
+## Turn off or change your 2FA
+
+To turn off 2FA, you must prove you still have your second factor. n8n doesn't accept your password alone.
+
+1. Select your name or avatar at the bottom of the left menu, then select **Personal settings**.
+2. Select **Disable 2FA**.
+3. Enter a code from your authenticator app, or select **Enter a recovery code** and enter one of your recovery codes.
+
+Turning off 2FA deletes your 2FA secret and recovery codes, and signs you out of your other sessions.
+
+n8n has no separate option to move 2FA to a new authenticator app. To change it, turn off 2FA as described above, then [enable 2FA](#enable-2fa) again and scan the new QR code. n8n generates new recovery codes each time you enable 2FA.
+
+If your instance [enforces 2FA](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/manage-security-policies#enforce-two-factor-authentication), you can still turn off 2FA, but you must set it up again before you can keep using n8n.
+
+When a user turns off 2FA, n8n emits the `n8n.audit.user.mfa.disabled` audit event, which you can send to a SIEM with [log streaming](../../observe-and-log/stream-logs-to-external-systems.md).
+
+### Reset 2FA for a user who lost their authenticator
+
+If a user loses both their authenticator app and their recovery codes, they can't turn off 2FA themselves. On self-hosted instances, an administrator with server access can turn it off with the `n8n mfa:disable --email=<user-email>` command. Refer to [CLI commands](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/use-the-command-line) for details. On n8n Cloud, contact n8n support.
+
+## Enforce MFA through your identity provider
+
+n8n's own 2FA and its 2FA enforcement only apply to users who sign in with email and password. To manage MFA centrally, for example with Microsoft Entra ID or Okta, set up [SAML](use-saml/README.md) or [OIDC](use-oidc/README.md) single sign-on and enforce MFA in your identity provider, for example with Entra ID Conditional Access policies. Your identity provider's rules then decide how users register, change, or reset their MFA methods, and how users must verify their identity before they make those changes.
+
+When you turn on SAML or OIDC, n8n turns off password sign-in for everyone except the instance owner and users with **Allow Manual Login**. Those accounts still sign in with email and password, so protect them with n8n's own 2FA, and [enforce 2FA](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/manage-security-policies#enforce-two-factor-authentication) to require it.
+
 ## Disable 2FA for your instance <a href="#disable-2fa-for-your-instance" id="disable-2fa-for-your-instance"></a>
 
 Self-hosted users can configure their n8n instance to disable 2FA for all users by setting `N8N_MFA_ENABLED` to false. Note that n8n ignores this if existing users have 2FA enabled. Refer to [Configuration methods](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration) for more information on configuring your n8n instance with environment variables.

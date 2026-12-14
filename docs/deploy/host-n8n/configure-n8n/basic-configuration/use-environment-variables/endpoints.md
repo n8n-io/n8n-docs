@@ -65,7 +65,7 @@ This page lists environment variables for customizing endpoints in n8n.
 | `N8N_METRICS_INCLUDE_ENCRYPTION_METRICS` | Boolean | `false` | Whether to include metrics for decryption and key-lookup latency. Available from n8n 2.40.0. |
 | `N8N_METRICS_INCLUDE_MCP_POST_SAVE_METRICS` | Boolean | `false` | Whether to include metrics for failures after the MCP workflow builder saves a workflow. Available from n8n 2.41.0. |
 | `N8N_METRICS_INCLUDE_AGENT_METRICS` | Boolean | `false` | Whether to include metrics for agent runs, including n8n Assistant runs. They cover run counts and duration, tool calls, token use, and estimated cost. Available from n8n 2.50.0. |
-| `N8N_METRICS_INCLUDE_EXECUTION_LEDGER_METRICS` | Boolean | `false` | Whether to include the `n8n_execution_ledger_*` metrics: rows not yet processed, the time of the last successful run, and failures by step. Main instances only, and only when you enable the execution ledger. Available from n8n 2.50.0. |
+| `N8N_METRICS_INCLUDE_EXECUTION_LEDGER_METRICS` | Boolean | `false` | Whether to expose [execution ledger metrics](../../../keep-n8n-running/troubleshoot-execution-counts.md#execution-ledger-metrics), including the backlog, fold activity, and parked rows by step. Only exposed on main instances when the execution ledger is on. This setting is available from n8n 2.50.0. |
 | `N8N_ENDPOINT_REST` | String | `rest` | The path used for REST endpoint. |
 | `N8N_ENDPOINT_WEBHOOK` | String | `webhook` | The path used for webhook endpoint. |
 | `N8N_ENDPOINT_WEBHOOK_TEST` | String | `webhook-test` | The path used for test-webhook endpoint. |

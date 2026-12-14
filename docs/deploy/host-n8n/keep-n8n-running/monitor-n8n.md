@@ -75,6 +75,8 @@ QUEUE_HEALTH_CHECK_ACTIVE=true
 
 Refer to [Configuration methods](../configure-n8n/basic-configuration.md) for more information on how to configure your instance using environment variables.
 
+To diagnose missing execution counts, [enable and check execution ledger metrics](troubleshoot-execution-counts.md#execution-ledger-metrics).
+
 ## Related resources
 
 * [Keep n8n running](./)

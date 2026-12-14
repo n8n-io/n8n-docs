@@ -107,13 +107,13 @@ Most data is sent to n8n as the events that generate it occur. Workflow executio
 
 We do not sell telemetry data, and we do not share it for anyone else's commercial purposes.
 
-### How long we keep telemetry
+### How long n8n keeps telemetry
 
-We keep telemetry events for up to 13 months, then delete them.
+n8n keeps telemetry events for up to 13 months, then deletes them.
 
-When an n8n Cloud account is deleted or closed, we remove the identifiers that link its telemetry to a person, such as email address and user ID, within 100 days. After that, the usage events that stay can't be tied back to you.
+When an n8n Cloud account closes, or its owner deletes it, n8n removes the identifiers that link its telemetry to a person, such as email address and user ID, within 100 days. After that, the remaining usage events no longer identify you.
 
-If you ask us to delete your data, we remove these identifiers as part of your request.
+If you request deletion of your data, n8n removes these identifiers as part of the request.
 
 ### Turning telemetry off
 
@@ -199,7 +199,7 @@ If you delete your n8n account in the Cloud console, n8n deletes the workflow, c
 
 If your account is closed without a deletion request, n8n deletes your customer data within 100 days of closure, with backups deleted within 90 days.
 
-Telemetry linked to your account follows the retention in [Telemetry](#telemetry): identifiers are removed within 100 days, and events are kept for up to 13 months.
+For telemetry linked to your account, n8n removes the identifiers within 100 days and keeps the events for up to 13 months, as described in [Telemetry](#telemetry).
 
 ### Self-hosted <a href="#self-hosted" id="self-hosted"></a>
 

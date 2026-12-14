@@ -21,13 +21,17 @@ Rules (every one must hold for `merge`):
   * Deprecated: same rows in the same order, same names; only the version cell may
     change, and only upwards;
   * Versioned: every base row is kept, in the same relative order, with the same
-    name. The current version may only go up. The previous versions keep all old
-    values (plus the old current version when it changed), and every previous
+    name. A changed row must have a higher current version; any other change to a
+    row escalates. The previous versions are the old list unchanged, in the same
+    order, followed only by new values: the old current version must be one of them,
+    none is below the old current version, none appears twice, and every previous
     version is lower than the new current one;
   * a new Versioned row has 3 cells, a name found in no base table and only once in
-    the head, at least one previous version, a current version above every previous
-    one, and sits at its alphabetical place (case-insensitive, like the flow);
-  * every version is a number like 2 or 1.10, compared part by part;
+    the head (both case-insensitive, so a case-only copy or rename escalates),
+    at least one previous version, a current version above every previous one, and
+    sits at its alphabetical place (case-insensitive, like the flow);
+  * every version is a number like 2 or 1.10 (at most 6 digits per part), compared
+    part by part;
   * at most 80 changed rows and 15 new rows;
   * raw text of an unchanged cell stays byte-identical (alignment is kept).
 
@@ -51,7 +55,8 @@ SECTIONS = (
     ("removed", "## Removed nodes", 3),
     ("versioned", "## Versioned nodes", 3),
 )
-VERSION_RE = re.compile(r"^[0-9]+(\.[0-9]+)?$")
+# Bounded digits, so int() in vkey can never hit Python's digit limit and raise.
+VERSION_RE = re.compile(r"^[0-9]{1,6}(\.[0-9]{1,6})?$")
 SEPARATOR_CELL_RE = re.compile(r"^:?-{3,}:?$")
 MAX_CHANGED_ROWS = 80
 MAX_ADDED_ROWS = 15
@@ -162,9 +167,11 @@ def check_versioned(base_rows, head_rows, known_names):
     for r in base_rows:
         base_by.setdefault(r["cells"][0], r)
     head_names = [r["cells"][0] for r in head_rows]
-    dupe = next((n for n in head_names if head_names.count(n) > 1), None)
+    head_lower = [n.lower() for n in head_names]
+    dupe = next((head_names[i] for i, n in enumerate(head_lower) if head_lower.count(n) > 1),
+                None)
     if dupe:
-        return None, None, f"'{dupe}' appears twice in the Versioned table"
+        return None, None, f"'{dupe}' appears twice in the Versioned table (case-insensitive)"
     # Every base row kept, same relative order.
     kept = [n for n in head_names if n in base_by]
     if kept != [r["cells"][0] for r in base_rows]:
@@ -192,7 +199,7 @@ def check_versioned(base_rows, head_rows, known_names):
             if not prevs:
                 return None, None, f"new Versioned row '{name}' has no previous version"
             low = name.lower()
-            if idx > 0 and head_rows[idx - 1]["cells"][0].lower() > low:
+            if idx > 0 and head_rows[idx - 1]["cells"][0].lower() >= low:
                 return None, None, f"new Versioned row '{name}' is not at its alphabetical place"
             if idx + 1 < len(head_rows) and head_rows[idx + 1]["cells"][0].lower() <= low:
                 return None, None, f"new Versioned row '{name}' is not at its alphabetical place"
@@ -208,15 +215,27 @@ def check_versioned(base_rows, head_rows, known_names):
         c = vcmp(cur, old_cur)
         if c < 0:
             return None, None, f"Versioned row '{name}' version goes down from {old_cur} to {cur}"
-        need = set(prev_list(old_prev_cell))
-        if c > 0:
-            need.add(old_cur)
-        lost = sorted(need - set(prevs), key=vkey)
-        if lost:
+        if c == 0:
+            # The line differs but the current version doesn't go up: a history rewrite,
+            # a reorder or a cell edit. Only a person may make it.
+            return None, None, (f"Versioned row '{name}' changed without a new current "
+                                f"version")
+        old_prevs = prev_list(old_prev_cell)
+        if any(bad_version(p) for p in old_prevs):
+            return None, None, (f"Versioned row '{name}' on main has a previous version "
+                                f"that is not a number")
+        if prevs[:len(old_prevs)] != old_prevs:
+            return None, None, (f"Versioned row '{name}' changes its previous versions; "
+                                f"the old list must stay as is, in the same order")
+        new_prevs = prevs[len(old_prevs):]
+        if old_cur not in new_prevs:
             return None, None, (f"Versioned row '{name}' drops previous version(s) "
-                                f"{', '.join(lost)}")
-        if c == 0 and b["seg"][1] != h["seg"][1]:
-            return None, None, f"Versioned row '{name}' current cell changed without a new version"
+                                f"{old_cur}")
+        if len(set(prevs)) != len(prevs):
+            return None, None, f"Versioned row '{name}' lists a previous version twice"
+        if any(vcmp(p, old_cur) < 0 for p in new_prevs):
+            return None, None, (f"Versioned row '{name}' adds a previous version below "
+                                f"its old current version {old_cur}")
         changed += 1
     return changed, added, None
 

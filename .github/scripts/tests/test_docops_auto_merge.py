@@ -301,8 +301,13 @@ def main():
           dep["paths"] == ["docs/integrations/builtin/deprecated-nodes.md"])
     check("deprecated-nodes branches match docfather/doc-<n>",
           bool(dep["branch_re"].match("docfather/doc-2760")))
+    # Use the real page, so the verdict reaches the identical-page guard instead of
+    # failing to parse.
+    live_dep = (HERE.parents[2] / "docs/integrations/builtin/deprecated-nodes.md").read_text(
+        encoding="utf-8")
+    same = dep["verdict"](live_dep, live_dep, {})
     check("deprecated-nodes verdict escalates an identical page",
-          dep["verdict"]("same", "same", {})["verdict"] == "escalate")
+          same["verdict"] == "escalate" and "identical" in same["reason"])
 
     # --- shadow mode (DOC-2757): only deprecated-nodes, the others are unchanged ---
     check("deprecated-nodes starts in shadow mode", dep.get("shadow") is True)

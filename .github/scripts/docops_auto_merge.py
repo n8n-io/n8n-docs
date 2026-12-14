@@ -19,9 +19,9 @@ verdict is a pure function from a check_*_pr.py module.
 
 Shadow mode (a profile with `"shadow": True`): the gates and the verdict run as usual,
 but nothing acts. The script reports what it WOULD do (merge, close or escalate) as a
-neutral check run, one PR comment per head SHA and an outcome POST with the verdict
-`shadow_<action>`. It never approves, enables auto-merge, closes, or adds a label, so a
-person merges. Shadow runs never turn the run red.
+neutral check run, one PR comment per head SHA and proposed action, and an outcome
+POST with the verdict `shadow_<action>`. It never approves, enables auto-merge,
+closes, or adds a label, so a person merges. Shadow runs never turn the run red.
 
 Exit codes: 0 = handled (armed / closed / ignored / shadow); 3 = escalated (visibly red).
 

@@ -9,7 +9,8 @@ name: DocOps auto-merge
 #
 # A profile in shadow mode ("shadow": True in docops_automations.py) runs the gates and
 # the verdict but only reports what it would do (neutral check run, one PR comment per
-# head SHA, outcome POST `shadow_<action>`). It never approves or merges; a person does.
+# head SHA and proposed action, outcome POST `shadow_<action>`). It never approves or
+# merges; a person does.
 #
 # Each acts ONLY on PRs carrying its own body marker
 # (<!-- docops:automation=<name> -->), written by the n8n flow that opens the PR.

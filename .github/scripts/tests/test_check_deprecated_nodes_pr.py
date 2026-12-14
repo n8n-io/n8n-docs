@@ -134,6 +134,45 @@ def main():
     base_many = page(ver=[f"| Node {i:03d} | 1.1 | 1 |" for i in range(90)])
     head_many = page(ver=[f"| Node {i:03d} | 1.2 | 1, 1.1 |" for i in range(90)])
     check("more than 80 changed rows escalates", verdict(base_many, head_many) == "escalate")
+    check("exactly 15 new rows merges",
+          verdict(page(ver=[]), page(ver=many[:15])) == "merge")
+    base_80 = page(ver=[f"| Node {i:03d} | 1.1 | 1 |" for i in range(80)])
+    head_80 = page(ver=[f"| Node {i:03d} | 1.2 | 1, 1.1 |" for i in range(80)])
+    check("exactly 80 changed rows merges", verdict(base_80, head_80) == "merge")
+
+    # --- previous versions of an existing row: only appended after a version up ---
+    rewrite = cdn.evaluate(BASE, page(ver=with_ver(3, "| Wait | 1.2 | 0.5, 1, 1.1 |")))
+    check("a new previous version without a version up escalates for that reason",
+          rewrite["verdict"] == "escalate"
+          and "without a new current version" in rewrite["reason"])
+    check("reordered previous versions with a version up escalate",
+          verdict(BASE, page(ver=with_ver(3, "| Wait | 1.3 | 1.1, 1, 1.2 |"))) == "escalate")
+    check("reordered previous versions escalate",
+          verdict(BASE, page(ver=with_ver(3, "| Wait | 1.2 | 1.1, 1 |"))) == "escalate")
+    check("a repeated previous version escalates",
+          verdict(BASE, page(ver=with_ver(3, "| Wait | 1.2 | 1, 1, 1.1 |"))) == "escalate")
+    check("a made-up old previous version slipped in with a version up escalates",
+          verdict(BASE, page(ver=with_ver(3, "| Wait | 1.3 | 0.5, 1, 1.1, 1.2 |"))) == "escalate")
+    check("a version up that adds every version in between merges",
+          verdict(BASE, page(ver=with_ver(3, "| Wait | 1.4 | 1, 1.1, 1.2, 1.3 |"))) == "merge")
+
+    # --- names compare case-insensitively ---
+    check("a case-only duplicate of a Versioned row escalates",
+          verdict(BASE, page(ver=VER[:1] + ["| ai agent | 3.1 | 1, 2, 3 |"] + VER[1:])) == "escalate")
+    check("a case-only rename of a Versioned row escalates",
+          verdict(BASE, page(ver=with_ver(0, "| ai agent | 3.1 | 1, 2, 3 |"))) == "escalate")
+    two_new = cdn.evaluate(BASE, page(ver=VER[:2] + ["| Nextcloud | 1.1 | 1 |",
+                                                     "| nextcloud | 1.1 | 1 |"] + VER[2:]))
+    check("two new rows that differ only in case escalate as a duplicate",
+          two_new["verdict"] == "escalate" and "appears twice" in two_new["reason"])
+
+    # --- a huge version escalates instead of raising ---
+    huge = "9" * 5000
+    try:
+        huge_verdict = verdict(BASE, page(ver=with_ver(3, f"| Wait | {huge} | 1, 1.1, 1.2 |")))
+    except Exception:  # noqa: BLE001 - any raise is the failure this test is for
+        huge_verdict = "raised"
+    check("a 5000-digit version escalates without raising", huge_verdict == "escalate")
 
     # --- the live page in this repo parses cleanly ---
     live = (REPO_ROOT / "docs/integrations/builtin/deprecated-nodes.md").read_text(encoding="utf-8")

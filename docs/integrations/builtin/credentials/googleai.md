@@ -2,8 +2,7 @@
 title: Google Gemini(PaLM) credentials
 description: >-
   Documentation for the Google Gemini(PaLM) credentials. Use these credentials
-  to authenticate Google Gemini and Google PaLM AI nodes in n8n, a workflow
-  automation platform.
+  to authenticate Google Gemini AI nodes in n8n, a workflow automation platform.
 contentType:
   - integration
   - reference
@@ -28,7 +27,6 @@ You can use these credentials to authenticate the following nodes:
 * [Embeddings Google Gemini](../cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingsgooglegemini.md)
 * [Google Gemini](../app-nodes/n8n-nodes-langchain.googlegemini.md)
 * [Google Gemini Chat Model](../cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatgooglegemini.md)
-* [Embeddings Google PaLM](../cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingsgooglepalm.md)
 
 ## Prerequisites <a href="#prerequisites" id="prerequisites"></a>
 

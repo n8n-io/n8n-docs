@@ -11,10 +11,10 @@ layout:
 {% hint style="info" %}
 **Preview status**
 
-Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production.
+Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
-You can set node type policies and credential type policies with the n8n public API. Both kinds have the same endpoints.
+You can set node type policies and credential type policies with the n8n public API.
 
 ## Authentication and permissions
 
@@ -52,11 +52,17 @@ A `PUT` also returns `409 Conflict` if the scope has more than one attached poli
 
 A `PUT` replaces every rule in the policy. To add one rule, send the existing rules plus the new one.
 
-The response returns the saved policy with its new `version`. It can also include `warnings`. A warning lists a rule that an earlier rule already covers, or a rule for a node, package, or credential type that isn't installed on the instance. n8n saves such a rule. The change takes effect within about one second.
+The response returns the saved policy with its new `version`. It can also include `warnings`. n8n saves the rules anyway:
+
+- `shadowed`: an earlier rule already matches everything this rule matches, so it never applies.
+- `notLoaded`: the rule names a node, package, or credential type that isn't installed on the instance.
+- `blockedByInstance`: a project `allow` rule for a type that the instance policy denies.
+
+The change takes effect within about one second.
 
 ## Example: Block nodes for the whole instance
 
-This instance policy blocks the **Execute Command** node and lets users with the **Admin** role in a project turn on the **SSH** node for their own project. Send it with [`PUT /node-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-instance), with the current `version`:
+This instance policy blocks the **Read/Write Files from Disk** node and lets users with the **Admin** role in a project turn on the **SSH** node for their own project. Send it with [`PUT /node-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-instance), with the current `version`:
 
 ```json
 {
@@ -64,9 +70,9 @@ This instance policy blocks the **Execute Command** node and lets users with the
 	"defaultAction": "allow",
 	"rules": [
 		{
-			"id": "block-execute-command",
+			"id": "block-read-write-files",
 			"action": "deny",
-			"selector": { "kind": "name", "value": "n8n-nodes-base.executeCommand" }
+			"selector": { "kind": "name", "value": "n8n-nodes-base.readWriteFile" }
 		},
 		{
 			"id": "ssh-on-request",
@@ -158,7 +164,7 @@ The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/nod
 
 ## Related resources
 
-* [Control node and credential availability](./)
+* [Node and credential policies](./)
 * [Node type policies](node-type-policies.md)
 * [Credential type policies](credential-type-policies.md)
 * [Set a policy in the UI](set-a-policy-in-the-ui.md)

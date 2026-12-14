@@ -8,19 +8,25 @@ layout:
 
 # Set a policy in the UI
 
-Instance owners and admins can set the instance policy for nodes and credential types in the n8n UI. In the UI, you change the access of one node or credential type at a time, or of many at once.
+Instance owners and admins can set the instance policy for nodes and credential types in the n8n UI. You can change one type at a time, or many at once.
 
 {% hint style="info" %}
 **Preview status**
 
-The policy pages are in Preview and may change in future releases.
+Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
-To set a project policy, or to use a rule that the UI doesn't support, use the [public API](set-a-policy-with-the-api.md). Refer to [What the UI can't do](#what-the-ui-cant-do).
+{% hint style="info" %}
+**Feature availability**
+
+The **Node and credential policies** settings page is available from n8n 2.50.0 and 3.4.0.
+{% endhint %}
+
+This page covers the instance policy. To set a project policy, use the [public API](set-a-policy-with-the-api.md). For rules that the UI doesn't support, refer to [What the UI can't do](#what-the-ui-cant-do).
 
 ## Open the policy pages
 
-1. Go to **Settings** > **Security**.
+1. Go to **Settings** > **Policies**.
 2. In the **Access control** section, select **Configure** on **Node and credential policies**.
 3. Select **Global instance policy**.
 
@@ -39,18 +45,16 @@ The **Global instance policy** page has a **Nodes** tab and a **Credentials** ta
 To find a type:
 
 - Use the search box. It matches the display name and the type name.
-- Use **Filter by access** to show **All**, **Allowed**, **Projects decide**, or **Restricted** types. n8n shows **Projects decide** only if a type has that access.
-- On the **Nodes** tab, filter by source: **All**, **Built-in**, or **Community**.
+- Use the access filter to show **All**, **Allowed**, **Projects decide**, or **Restricted** types. Each option shows how many types have that access.
+- On the **Nodes** tab, the same filter also has a source section: **All**, **Built-in**, or **Community**. The source section is available from n8n 3.6.0.
 
 ## Allow or restrict a type
 
-To change the access of one type, use the dropdown in the **Access** column and select **Allowed** or **Restricted**. n8n saves the change at once. There is no **Save** button.
+To change the access of one type, use the dropdown in the **Access** column and select **Allowed**, **Projects decide**, or **Restricted**. n8n saves the change at once. There's no **Save** button.
 
 The UI writes a rule for that exact type name in the instance policy. If a package or `extends` rule already decides the type, the UI adds a rule for the type above it. The other types in the package don't change.
 
-The UI doesn't offer **Projects decide**. This access means the instance delegates the type. A user with the **Admin** role in a team project can then allow it in that project's policy. Personal projects always follow the instance policy. If the instance policy delegates a type, the table shows **Projects decide**. Use the API to change it.
-
-Some rows are read-only. For example, a rule that the UI can't edit can decide the type. Use the API to change those rows.
+**Projects decide** means the instance delegates the type. The type stays blocked until a user with the **Admin** role in a team project allows it in that project's policy. Personal projects always follow the instance policy, so the type stays blocked there. In n8n 3.5 and earlier, the table and the dropdown call this access **Open to project opt-in**. In n8n 3.6, the dropdown still uses that name.
 
 ### Review a change before you restrict
 
@@ -58,7 +62,7 @@ When you restrict a type that workflows use, n8n opens a review dialog before it
 
 - How many uses of the type exist, in how many workflows.
 - How many of those workflows are active.
-- What happens next: affected workflows can't be published. Active workflows stay published, but their runs fail.
+- What happens next: affected workflows can't be published. Published workflows stay published, but their executions fail.
 
 Select **Restrict** to save the change, or **Cancel** to keep the old access. If no workflow uses the type, n8n saves the change without a dialog. Allowing a type never opens a dialog.
 
@@ -66,10 +70,10 @@ Select **Restrict** to save the change, or **Cancel** to keep the old access. If
 
 To change many types in one step:
 
-1. Select the checkbox of each row, or select the checkbox in the table header. To select every row that matches the search and filter, select **Select all** with the number of rows.
+1. Select the checkbox of each row. The checkbox in the table header selects every row on the current page. To select every row that matches the search and filter, select **Select all** with the number of rows.
 2. In the bar that appears, select **Restrict** or **Allow**.
 
-n8n saves the change in one write. It changes all the selected types or none. The selection stays when you change page, search, or filter. Rows that you can't edit can't be selected.
+n8n saves the change in one write. It changes all the selected types or none. The selection stays when you change page, search, or filter.
 
 ## See the details of a type
 
@@ -89,15 +93,13 @@ If n8n shows **Could not save the policy**, the UI can't change that policy. Thi
 
 Use the [public API](set-a-policy-with-the-api.md) for these tasks:
 
-- Set a project policy.
-- Delegate a type to projects.
 - Write a rule with a `package` selector, or with an `extends` selector for credential types.
 - Change the order of rules.
 - Change a policy that uses several policy documents.
 
 ## Related resources
 
-* [Control node and credential availability](./)
+* [Node and credential policies](./)
 * [Node type policies](node-type-policies.md)
 * [Credential type policies](credential-type-policies.md)
 * [Set a policy with the API](set-a-policy-with-the-api.md)

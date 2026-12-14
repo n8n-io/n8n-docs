@@ -27,7 +27,7 @@
       * [Set up OIDC](manage-users-and-access/verify-user-identity/use-oidc/set-up-oidc.md)
       * [Troubleshoot OIDC](manage-users-and-access/verify-user-identity/use-oidc/troubleshoot-oidc.md)
     * [Provision users with SCIM](manage-users-and-access/verify-user-identity/provision-users-with-scim.md)
-  * [Control node and credential availability](manage-users-and-access/control-node-availability/README.md)
+  * [Node and credential policies](manage-users-and-access/control-node-availability/README.md)
     * [Node type policies](manage-users-and-access/control-node-availability/node-type-policies.md)
     * [Credential type policies](manage-users-and-access/control-node-availability/credential-type-policies.md)
     * [Set a policy in the UI](manage-users-and-access/control-node-availability/set-a-policy-in-the-ui.md)

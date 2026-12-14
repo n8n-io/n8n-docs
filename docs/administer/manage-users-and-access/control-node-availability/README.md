@@ -9,7 +9,7 @@ layout:
     visible: false
 ---
 
-# Control node and credential availability with type policies
+# Node and credential policies
 
 Type policies are rules that decide which nodes and which credential types users can use, for the whole instance or for one project.
 
@@ -21,7 +21,7 @@ There are two kinds of policy:
 {% hint style="info" %}
 **Preview status**
 
-Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production.
+Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 {% hint style="info" %}
@@ -32,7 +32,7 @@ Type policies are available on:
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-Node type policies are available from n8n 2.44.0. Credential type policies, with the restrictions that builders see in the editor, are available from n8n 2.50.0.
+Node type policies are available from n8n 2.44.0. Credential type policies, with the restrictions that builders see in the editor, are available from n8n 2.50.0. The **Node and credential policies** settings page is available from n8n 2.50.0 and 3.4.0.
 {% endhint %}
 
 An instance owner or admin sets an instance policy. A user with the **Admin** role in a project can then restrict that project further. You can set an instance policy [in the UI](set-a-policy-in-the-ui.md). You can set instance and project policies with the [public API](set-a-policy-with-the-api.md).
@@ -94,11 +94,12 @@ n8n checks node types and credential types at these points:
 | Save a workflow | Refused if the save adds a blocked node type. | Refused if the save adds a blocked credential type. |
 | Publish a workflow | Refused if the workflow has a blocked node type. | Refused if a node uses a blocked credential type. |
 | Run a workflow, including from a trigger or as a sub-workflow | Refused. n8n records a failed execution. | Refused. n8n records a failed execution. |
-| Move a workflow to another project | Checked against the target project's policy. | Checked against the target project's policy. |
+| Move a workflow to another project | Allowed. n8n warns you first. If the workflow is published and the target project blocks one of its node types, n8n unpublishes it. | Allowed. n8n warns you first. If the workflow is published and the target project blocks one of its credential types, n8n unpublishes it. |
 | Import a workflow | Checked against the project that receives it. | Checked against the project that receives it. |
 | Create a credential | Not checked. | Refused if the type is blocked. |
 | Change the type of a credential | Not checked. | Refused if the new type is blocked. |
-| Move a credential to another project | Not checked. | Checked against the target project's policy. |
+| Move a credential to another project | Not checked. | Allowed. n8n warns you first. Workflows can't use the credential if the target project blocks its type. |
+| Delete a user or a project and transfer their work | Refused if the target project blocks a node type that a transferred workflow uses. | Refused if the target project blocks the type of a transferred credential. |
 | Use a credential | Refused if the node that asks for it is blocked. | Refused if the credential's type is blocked, for any node. |
 
 n8n checks a credential type each time something uses the credential. This includes:
@@ -128,9 +129,9 @@ For a workflow that has a blocked node or credential type:
 | Save | Allowed, as long as the save doesn't add a new blocked node type or credential type. |
 | Publish | Refused. |
 | Run, including from a trigger or as a sub-workflow | Refused. n8n records the run as a failed execution. |
-| Move to another project | Checked against the target project's policy. |
+| Move to another project | Allowed. n8n warns you first. If the target project blocks the type, n8n unpublishes the workflow. |
 
-Published workflows stay published, but their executions fail until you allow the node or credential type, or remove it from the workflow.
+Published workflows stay marked as published, but they don't run. n8n refuses each execution and records it as failed. When n8n restarts, it also refuses to activate them, so their triggers and webhooks don't start. To run them again, allow the node or credential type, or remove it from the workflow.
 
 A disabled node still counts. Users can't add a blocked node as disabled and turn it on later.
 
@@ -143,12 +144,12 @@ For a credential of a blocked type:
 | Change its type to a blocked type | Refused. |
 | Test it, or use it in a workflow | Refused. |
 | Sign in with OAuth | Refused if the instance policy blocks the type. Refer to the [limitation for OAuth sign-in](#limitations). |
-| Move it to another project | Checked against the target project's policy. |
+| Move it to another project | Allowed. n8n warns you first. Workflows can't use it if the target project blocks its type. |
 
 ## Limitations
 
 - **No wildcards:** a `name` rule matches one exact node type or credential type. To match many, use a `package` rule or, for credential types, an `extends` rule.
-- **Rules for types that aren't installed:** n8n saves a rule for a package, node, or credential type that isn't installed and returns a `notLoaded` warning. For example, you can block a community node before anyone installs it. n8n rejects only a `package` rule on `n8n-creds-base`.
+- **Rules for types that aren't installed:** n8n saves a rule for a package, node, or credential type that isn't installed and returns a `notLoaded` warning. For example, you can block a community node before anyone installs it. n8n rejects two kinds of rule for credential-only nodes: a `package` rule on `n8n-creds-base`, and a node type `name` rule on `n8n-creds-base.<credential-type>`. Write a credential type rule instead.
 - **No nodes are exempt:** if a node type policy denies by default, it also blocks nodes like **Manual Trigger** and **Sticky Note**. Add `allow` rules for every node your users need.
 - **Not a data boundary:** a policy limits what workflows can do in n8n. It doesn't block the service behind a node or a credential type.
   - **Node type policy:** blocking a node doesn't block the service behind it. Users can still reach the same API with the **HTTP Request** or **Code** node.
@@ -161,8 +162,6 @@ For a credential of a blocked type:
 ## Related resources
 
 * [Manage users and access](../)
-* [Set up user management](../manage-users/set-up-user-management.md)
-* [Add and remove users](../manage-users/add-and-remove-users.md)
 * [Understand instance roles](../set-permissions-and-roles-rbac/understand-instance-roles.md)
 * [Set permissions and roles (RBAC)](../set-permissions-and-roles-rbac/README.md)
 * [Verify user identity](../verify-user-identity/README.md)

@@ -11,10 +11,10 @@ layout:
 {% hint style="info" %}
 **Preview status**
 
-Credential type policies are in Preview and may change in future releases. Avoid relying on them in production.
+Credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
-Credential type policies decide which credential types workflows can use. They work like all type policies. Refer to [Control node and credential availability](./) for how rules, defaults, and instance and project policies combine.
+Credential type policies decide which credential types workflows can use. They work like all type policies. Refer to [Node and credential policies](./) for how rules, defaults, and instance and project policies combine.
 
 ## Credential selectors
 
@@ -53,7 +53,7 @@ When a credential type is blocked in a project, users in that project see:
 - **Create a credential:** n8n refuses to create a credential of a blocked type.
 - **Publish and run:** n8n refuses the action and lists each blocked credential type.
 
-A credential also shows as restricted when a node policy blocks every node that can use it. In this case, you can create the credential, but workflows can't use it.
+A credential also shows as restricted when a node type policy blocks every node that can use it, and the **HTTP Request** node is blocked or can't use that credential type. You can still create the credential, but workflows can't use it.
 
 ## Set a credential type policy
 
@@ -61,7 +61,7 @@ To set a credential type policy, use the [UI](set-a-policy-in-the-ui.md) or the 
 
 ## Related resources
 
-* [Control node and credential availability](./)
+* [Node and credential policies](./)
 * [Node type policies](node-type-policies.md)
 * [Set a policy in the UI](set-a-policy-in-the-ui.md)
 * [Set a policy with the API](set-a-policy-with-the-api.md)

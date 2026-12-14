@@ -36,7 +36,7 @@ You can provide a [configuration file](../../basic-configuration.md) for n8n. Yo
 * [Deployment](deployment.md): variables for instance identity, encryption, and the public API.
 * [Endpoints](endpoints.md): variables for customizing n8n's REST and webhook endpoint paths.
 * [Executions](executions.md): variables for execution timeouts, data pruning, and process modes.
-* [Expression engine](expression-engine.md): variables for controlling expression evaluation.
+* [Expression engine](expression-engine.md): variables for choosing the expression engine and controlling expression evaluation.
 * [External data storage](external-data-storage.md): variables for storing data outside the n8n database.
 * [External hooks](external-hooks.md): variables for the external hooks file location.
 * [External secrets](external-secrets.md): variables for external secrets vaults.

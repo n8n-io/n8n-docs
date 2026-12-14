@@ -30,7 +30,30 @@ If a workflow uses the Schedule node as a trigger, make sure that you save and p
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/ttmJg4aaEfjB4LyKpCzt/" %}
 
+## Node versions
+
+This page describes **node version 1.4**, the default for new **Schedule Trigger** nodes.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [1.4](#node-version-1.4) | Default | n8n 2.36.0 | Added | Adds settings for executions missed while the instance is down. |
+| [1.3](#node-version-1.3) | Supported | n8n 1.121.0 | Behavior changed | An interval out of range stops the trigger with an error. |
+| [1.2](#node-version-1.2) | Supported | n8n 1.39.0 | Behavior changed | An empty **Trigger at Minute** counts as 0. |
+| [1.1](#node-version-1.1) | Supported | n8n 0.233.0 | Behavior changed | Cron expressions use standard month and weekday numbers. |
+| [1](#node-version-1) | Supported | n8n 0.199.0 | Initial | First node version. |
+
+For what each status means and how to move to a newer node version, refer to [Node versions](../../node-versions.md).
+
+### Choose a node version
+
+* **New workflows**: use node version 1.4.
+* **Existing workflows on node version 1 to 1.3**: to choose what happens with missed executions, add a new **Schedule Trigger** node on node version 1.4 and set the rules again. There are no **Security** or **Breaking** entries on the way.
+    * Check that each interval is in range. From node version 1.3, a value out of range stops the trigger with an error when you publish the workflow.
+    * The **Behavior changed** entries for node versions 1.1 and 1.2 don't apply from n8n 1.51.0, because all node versions run the same scheduling code. On an older n8n release, read them before you move a node version 1 workflow, because a **Custom (Cron)** month like `11` changes meaning.
+
 ## Node parameters <a href="#node-parameters" id="node-parameters"></a>
+
+These parameters apply to node version 1.4.
 
 Add **Trigger Rules** to determine when the trigger should run.
 
@@ -47,6 +70,8 @@ Use the **Trigger Interval** to select the time interval unit of measure to sche
 You can add multiple **Trigger Rules** to run the node on different schedules.
 
 Refer to the sections below for more detail on configuring each **Trigger Interval**. Refer to [Templates and examples](#templates-and-examples) for further examples.
+
+From node version 1.3, the node checks each interval when you publish the workflow. If a value is out of range, the trigger stops with the error `Invalid interval`. The ranges are: seconds 1 to 59, minutes 1 to 59, hours 1 to 23, days 1 to 31, and months 1 or more.
 
 {% hint style="info" %}
 **Default timing from n8n 2.45.0**
@@ -75,9 +100,7 @@ For example, if you enter `6` **Hours Between Triggers** and `30` **Trigger at M
 * **Trigger at Hour**: Select the hour of the day to trigger the node.
 * **Trigger at Minute**: Enter the minute past the hour to trigger the node when it runs, from `0` to `59`.
 
-
 For example, if you enter `2` **Days Between Triggers**, **9am** for **Trigger at Hour**, and `15` **Trigger at Minute**, the node will run every two days at 9:15am.
-
 
 ### Weeks trigger interval <a href="#weeks-trigger-interval" id="weeks-trigger-interval"></a>
 
@@ -105,7 +128,6 @@ To generate a Cron expression, you can use [crontab guru](https://crontab.guru).
 
 #### Examples <a href="#examples" id="examples"></a>
 
-
 |Type|Cron Expression|Description|
 |---|---|---|
 |Every X Seconds|`*/10 * * * * *`|Every 10 seconds.|
@@ -118,7 +140,6 @@ To generate a Cron expression, you can use [crontab guru](https://crontab.guru).
 |Only Weekdays|`0 9 * * 1-5`|At 9:00 AM Monday through Friday.|
 |Custom Hourly Range|`0 9-17 * * *`|Every hour from 9:00 AM to 5:00 PM every day.|
 |Quarterly|`0 0 1 1,4,7,10 *`|At midnight on the 1st of January, April, July, and October.|
-
 
 {% hint style="warning" %}
 **Using variables in the Cron expression**
@@ -136,7 +157,7 @@ The sixth asterisk in the Cron expression represents seconds. Setting this is op
 
 ## Node options <a href="#node-options" id="node-options"></a>
 
-The node's **Settings** tab offers options controlling what happens when an execution misses its scheduled time, for example because the instance was down:
+The node's **Settings** tab offers options controlling what happens when an execution misses its scheduled time, for example because the instance was down. From node version 1.4:
 
 * **If Execution Is Missed**: What to do with missed executions. Choose from:
     * **Don't Run Missed Executions** (default): Discard missed executions and resume on schedule.
@@ -152,9 +173,50 @@ These options are available from n8n 2.36, on Schedule Trigger nodes added from 
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 
-
-[Browse n8n-nodes-base.scheduletrigger integration templates](https://n8n.io/integrations/schedule-trigger) or [search all templates](https://n8n.io/workflows/)
+[Browse n8n-nodes-base.scheduletrigger integration templates](https://n8n.io/integrations/schedule-trigger) or [search all templates](https://n8n.io/workflows/).
 
 ## Common issues <a href="#common-issues" id="common-issues"></a>
 
 For common questions or issues and suggested solutions, refer to [Common Issues](common-issues.md).
+
+## Version history
+
+Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](../../node-versions.md#move-to-a-newer-node-version).
+
+### Node version 1.4
+
+Available from n8n 2.36.0. Default for new nodes.
+
+* **Added**: **If Execution Is Missed** and **Missed Execution Grace Period (Seconds)** in the **Settings** tab. They decide what happens to executions that come due while the instance is down. They work only with the durable scheduler. The default, **Don't Run Missed Executions**, matches what earlier node versions do with the durable scheduler from n8n 2.36.0.
+
+**Upgrade from node version 1.3**: nothing changes until you pick another option in **If Execution Is Missed**.
+
+### Node version 1.3
+
+Available from n8n 1.121.0.
+
+* **Behavior changed**: when you publish the workflow, the node checks that each interval is in range, for example 1 to 23 for **Hours Between Triggers**. A value out of range stops the trigger with the error `Invalid interval`. Earlier node versions accept the value, and the schedule doesn't run as you expect.
+
+**Upgrade from node version 1.2**: check that every **Trigger Rules** interval is in range before you publish the workflow.
+
+### Node version 1.2
+
+Available from n8n 1.39.0.
+
+* **Behavior changed**: an empty **Trigger at Minute** counts as minute 0.
+
+From n8n 1.51.0, node versions 1 to 1.2 run the same scheduling code, so this difference no longer exists. In current releases (tested on n8n 3.4.5), if you clear **Trigger at Minute** in the editor, it goes back to 0 and the node runs at minute 0. If the workflow JSON sets the minute to `null`, for example in a workflow built through the API, every node version picks a fixed minute that differs per workflow.
+
+### Node version 1.1
+
+Available from n8n 0.233.0.
+
+* **Behavior changed**: in a **Custom (Cron)** expression, months use the standard numbers 1 to 12, and both 0 and 7 mean Sunday. In node version 1, the node passed the expression to a library that counted months from 0.
+
+From n8n 1.51.0, node versions 1 to 1.2 run the same scheduling code, so this difference no longer exists. This changed existing node version 1 nodes: in n8n 1.50.0, month `11` in a node version 1 cron expression means December. From n8n 1.51.0, it means November.
+
+### Node version 1
+
+Available from n8n 0.199.0.
+
+* **Initial**: the first node version.

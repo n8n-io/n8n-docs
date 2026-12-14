@@ -80,11 +80,11 @@ CHECK_CLOUD_DNS=true bash preflight.sh YOUR_PROJECT_ID
 ```
 {% endhint %}
 
-## Usage
+## What this guide deploys
 
-This guide deploys the `small` tier. Instead of cloning a repository, it references the published [n8n-io/n8n/google](https://registry.terraform.io/modules/n8n-io/n8n/google/0.2.0) module from the Terraform Registry, pinned to v0.2.0. `terraform init` downloads the module for you.
+This guide deploys n8n to Google Cloud using the `small` tier of the `terraform-google-n8n` module. Instead of cloning a repository, it references the published [n8n-io/n8n/google](https://registry.terraform.io/modules/n8n-io/n8n/google/0.2.0) module from the Terraform Registry, pinned to v0.2.0. `terraform init` downloads the module for you.
 
-You create a single `main.tf`, set your project, domain, and license key, and run `terraform init`, `terraform plan`, and `terraform apply`.
+You create a single `main.tf`, set your Google Cloud project, domain, and n8n license key, and run `terraform init`, `terraform plan`, and `terraform apply`.
 
 ## Step 1: Create a project folder
 

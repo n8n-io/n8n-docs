@@ -48,6 +48,12 @@ The [remaining variables](basic-configuration/use-environment-variables/schedule
 
 ### Use the in-memory scheduler
 
+{% hint style="warning" %}
+**Feature availability**
+
+The in-memory scheduler and `N8N_SCHEDULER_ENABLED` are deprecated from n8n 2.45.0. They remain available as a fallback, but a future version will remove them.
+{% endhint %}
+
 To keep or restore in-memory scheduling, set this environment variable and restart n8n:
 
 ```bash
@@ -56,9 +62,9 @@ export N8N_SCHEDULER_ENABLED=false
 
 This applies to all Schedule Trigger and legacy Cron nodes on the instance. In a multi-main setup, use the same value on every main instance.
 
-n8n 2.45.0 deprecates the in-memory scheduler and `N8N_SCHEDULER_ENABLED`. They remain available as a fallback, but a future version will remove them. If you set `N8N_SCHEDULER_ENABLED` or `N8N_SCHEDULER_TRIGGER_NODE_MODE`, n8n logs a deprecation warning at startup. If the value matches the new default, remove the variable.
+If you set `N8N_SCHEDULER_ENABLED` or `N8N_SCHEDULER_TRIGGER_NODE_MODE`, n8n logs a deprecation warning at startup. If the value matches the new default, remove the variable.
 
-n8n 2.45.0 also removes the **Skip Durable Scheduler** node setting and `N8N_ENV_FEAT_SKIP_DURABLE_SCHEDULER`. Existing node settings no longer keep individual triggers in memory. Use `N8N_SCHEDULER_ENABLED=false` to switch the whole instance instead.
+The **Skip Durable Scheduler** node setting and `N8N_ENV_FEAT_SKIP_DURABLE_SCHEDULER` are removed from n8n 2.45.0. Existing node settings no longer keep individual triggers in memory. Use `N8N_SCHEDULER_ENABLED=false` to switch the whole instance instead.
 
 ### Poll triggers and system tasks
 

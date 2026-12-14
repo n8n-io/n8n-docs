@@ -8,7 +8,7 @@ layout:
 
 # Protect a production instance
 
-On instances that only apply changes, such as production, turn on **Protected instance** in **Settings** > **Environments**.
+On instances that only apply changes, such as production, turn on **Protected instance** in **Instance settings** > **Environments**.
 
 {% hint style="info" %}
 **Feature availability**

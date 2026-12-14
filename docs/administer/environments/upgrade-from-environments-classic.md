@@ -69,7 +69,7 @@ Try this on test instances first. Your Classic setup stays connected in the back
 Before you start:
 
 1. Switch any CI pipelines that call the Classic endpoints of the public API to the promotion endpoints. Upgrading only changes the UI, so those endpoints keep running Classic push and pull. n8n plans to block them on instances that use Environments.
-2. On every instance, such as development and production, go to **Settings** > **Environments (Classic)**, select **Upgrade**, and confirm.
+2. On every instance, such as development and production, go to **Instance settings** > **Environments**, which opens **Environments (Classic)**, select **Upgrade**, and confirm.
 3. Create a new repository or an empty branch for the Production environment.
 4. Add the environment configurations, as in [Development and production](plan-your-environments.md#development-and-production). Don't apply on production while the branch is empty.
 
@@ -83,7 +83,7 @@ If development has no changes that you aren't ready to bring to production, foll
 
 If development has changes that aren't ready for production, fill the branch from production instead. The branch then matches production, and you promote changes from development when they're ready.
 
-![Migration from Environments (Classic): 1, the production instance runs one instance promote to the Production environment's Git branch. 2, the development instance promotes changes to the branch. 3, the production instance applies them.](../.gitbook/assets/environments-migrate-from-classic.png)
+![Production promotes its whole instance to its Git branch once, development promotes changes, then production applies them](../.gitbook/assets/environments-migrate-from-classic.png)
 
 1. On production, add a Production promote environment configuration, pointing to the same repository and branch, and run an [instance promote](promote-changes.md#instance-promote). Then remove the promote environment configuration from production.
 2. From then on, promote changes from development with a [project promote](promote-changes.md#project-promote) when they're ready. An instance promote would also send the changes that aren't ready.
@@ -93,7 +93,7 @@ In both cases, Classic pull kept the source's IDs, so Apply updates the content 
 
 ## Switch back to Environments (Classic)
 
-1. Go to **Settings** > **Environments**.
+1. Go to **Instance settings** > **Environments**.
 2. Select **Switch back**, then confirm.
 
 Switching back affects only this instance. You can upgrade again at any time.

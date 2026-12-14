@@ -113,10 +113,10 @@ Set either `N8N_SSO_SAML_METADATA` (inline XML) or `N8N_SSO_SAML_METADATA_URL` (
 {% hint style="info" %}
 **Feature availability**
 
-Managing the security policy from environment variables is available from n8n 2.18.0.
+Managing the security policy from environment variables is available from n8n 2.18.0. `N8N_DATA_REDACTION_ENFORCEMENT_SCOPE` is available from n8n 2.50.7 and n8n 3.7.0, and requires an Enterprise license with the data redaction feature. n8n 3.0.x to 3.6.x don't include it.
 {% endhint %}
 
-Manage the instance security policy from environment variables, including MFA enforcement and personal space restrictions.
+Manage the instance security policy from environment variables, including MFA enforcement, personal space restrictions, and the data redaction enforcement scope.
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/xVIddGVtWAPFZlRYTrwL/" %}
 
@@ -183,6 +183,7 @@ export N8N_SECURITY_POLICY_MANAGED_BY_ENV=true
 export N8N_MFA_ENFORCED_ENABLED=true
 export N8N_PERSONAL_SPACE_PUBLISHING_ENABLED=false
 export N8N_PERSONAL_SPACE_SHARING_ENABLED=false
+export N8N_DATA_REDACTION_ENFORCEMENT_SCOPE=production
 
 # Log streaming <a href="#log-streaming" id="log-streaming"></a>
 export N8N_LOG_STREAMING_MANAGED_BY_ENV=true

@@ -59,11 +59,11 @@ You need an n8n instance. Either:
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro
-- **Self-hosted:** Community, Registered Community, Business
-
-On n8n Cloud Enterprise and self-hosted Enterprise, contact your Customer Success Manager about preview access.
+- **n8n Cloud:** Starter, Pro, Enterprise
+- **Self-hosted:** Community, Registered Community, Business, Enterprise
 {% endhint %}
+
+n8n Assistant has Limited enterprise readiness. Refer to [n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant) for the Enterprise capabilities it supports.
 
 {% hint style="info" %}
 Your results may differ from the screenshots in this guide.

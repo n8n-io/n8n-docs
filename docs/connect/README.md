@@ -76,3 +76,12 @@ Start with [Connect to n8n MCP server](connect-to-n8n-mcp-server.md).
 {% endtabs %}
 
 You can also describe workflows as code with the [Workflow SDK](workflow-sdk/README.md). To let AI tools search the docs, connect an MCP client to [the n8n docs MCP server](connect-to-n8n-docs-mcp-server.md). To add a custom integration to n8n, [create your own node](create-nodes/README.md).
+
+## In this section
+
+* [n8n API](n8n-api/README.md): use the public REST API to manage workflows, executions, and credentials programmatically.
+* [n8n CLI](n8n-cli.md): interact with n8n from your terminal through the public API.
+* [Workflow SDK](workflow-sdk/README.md): describe n8n workflows as TypeScript code.
+* [Connect to n8n MCP server](connect-to-n8n-mcp-server.md): connect MCP clients to build and execute n8n workflows.
+* [Connect to the n8n docs MCP server](connect-to-n8n-docs-mcp-server.md): let AI tools search and answer questions from the n8n documentation.
+* [Create nodes](create-nodes/README.md): plan, build, test, and deploy a custom n8n node.

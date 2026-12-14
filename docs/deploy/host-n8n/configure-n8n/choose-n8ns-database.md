@@ -42,13 +42,17 @@ n8n supports:
 - The latest two actively maintained PostgreSQL major versions (**17** and **18**, as of July 2026).
 - One additional major version for compatibility (**16**).
 
+{% hint style="warning" %}
+PostgreSQL 16 support ends when PostgreSQL 19.1 comes out, expected in February 2027. After that, n8n supports PostgreSQL 18 and 19, with 17 for compatibility. Upgrade to PostgreSQL 17 or newer before then.
+{% endhint %}
+
 Run the latest minor release within your major version.
 
 Amazon Aurora PostgreSQL is **experimental**. n8n's hosting templates offer it for high-availability setups, where Aurora recovers faster when the primary database goes down. n8n doesn't test or certify Aurora, and n8n's PostgreSQL version support doesn't extend to it. Use upstream PostgreSQL unless you specifically need what Aurora offers.
 
 n8n doesn't support other PostgreSQL-compatible derivatives, such as AlloyDB, CockroachDB, or YugabyteDB.
 
-The PostgreSQL project retires its oldest maintained major version and releases a new one every November, so n8n's supported version range shifts each year. Check this page for the current supported versions, rather than relying on a specific version number you've seen elsewhere.
+n8n's supported version range shifts once a year, when a new PostgreSQL major version gets its first minor release. In most years, this happens in November. Check this page for the current supported versions, rather than relying on a specific version number you've seen elsewhere.
 
 To use PostgresDB as the database, you can provide the following environment variables:
 

@@ -21,8 +21,9 @@ A profile is:
   verdict             fn(base_text, head_text, io) -> {verdict, reason, ...}
   merged_extra        optional fn(get_file) -> dict merged into the sweep's ctx
 
-`io` carries the orchestrator's I/O helpers (currently just npm_dist_tags) so the
-verdict modules themselves stay pure and network-free.
+`io` carries the orchestrator's I/O helpers (currently just registry_versions, the
+Docker Hub `stable` / `beta` lookup) so the verdict modules themselves stay pure and
+network-free.
 
 Stdlib only.
 """
@@ -67,11 +68,14 @@ def _value_from_snippet(text, regex):
 
 
 def _version_snippet_verdict(base_text, head_text, io):
-    npm_stable, npm_beta = io["npm_dist_tags"]()
-    if not npm_stable or not npm_beta:
+    # Fail closed: if Docker Hub can't say exactly which version `stable` and `beta`
+    # are, a human decides.
+    reg_stable, reg_beta, error = io["registry_versions"]()
+    if error or not reg_stable or not reg_beta:
         return {"verdict": "escalate",
-                "reason": "could not read npm dist-tags (stable/beta)"}
-    return _snippet_evaluate(base_text, head_text, npm_stable, npm_beta)
+                "reason": ("could not resolve the Docker Hub stable/beta versions: "
+                           f"{error or 'empty result'}")}
+    return _snippet_evaluate(base_text, head_text, reg_stable, reg_beta)
 
 
 def _version_snippet_merged_extra(get_file):
@@ -99,7 +103,8 @@ PROFILES = {
         "check_name": "DocOps / auto-merge",
         "approve_body": (
             "Automated version-snippet update: the two version numbers were verified "
-            "against npm dist-tags. Auto-merges once all required checks pass."),
+            "against the n8nio/n8n Docker Hub stable and beta tags. "
+            "Auto-merges once all required checks pass."),
         "supports_close": True,
         "verdict": _version_snippet_verdict,
         "merged_extra": _version_snippet_merged_extra,

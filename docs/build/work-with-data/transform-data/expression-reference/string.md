@@ -167,7 +167,7 @@ The path that <code>extractUrlPath()</code> returns follows these rules:
 * An <code>http</code> or <code>https</code> URL with no path returns <code>/</code>.
 * Paths resolve <code>.</code> and <code>..</code> segments: <code>/v1/../v2</code> becomes <code>/v2</code>.
 * Spaces and non-ASCII characters use <code>%XX</code> encoding. Existing encoded characters stay unchanged.
-* Host names with non-ASCII characters and <code>file:</code> URLs can give different results across [expression engines](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/expression-engine). This can cause differences between editor previews and workflow runs.
+* Host names with non-ASCII characters and <code>file:</code> URLs can give different results across [expression engines](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/expression-engines). This can cause differences between editor previews and workflow runs.
 
 **Syntax:** _`String`_.extractUrlPath()
 

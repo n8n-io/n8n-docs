@@ -7,7 +7,7 @@ layout:
 
 # Manage users
 
-You manage who can access your n8n instance from the **Settings** > **Users** page, which lists all users, including ones with pending invitations.
+You manage who can access your n8n instance from the **Instance settings** > **Users** page, which lists all users, including ones with pending invitations.
 
 {% hint style="info" %}
 **Feature availability**

@@ -47,7 +47,7 @@ n8n's built-in MCP server lets supported clients, such as Lovable or Claude Desk
 **Connecting a chat client such as Claude Desktop?**
 
 1. [Enable MCP access](connect-to-n8n-mcp-server.md#enabling-mcp-access) on your instance.
-2. Copy the **Server URL** from **Settings > Instance-level MCP > Connect a client**. It ends in `/mcp-server/http`.
+2. Copy the **Server URL** from **Instance settings > Instance-level MCP > Connect a client**. It ends in `/mcp-server/http`.
 3. Paste it into your client. For the exact steps per client, see [MCP client connection examples](connect-to-n8n-mcp-server/mcp-client-examples.md).
 
 The rest of this page covers the settings, permissions, and troubleshooting behind those steps.
@@ -76,7 +76,7 @@ The settings layout described below (**Connection details**, **Access**, **Conne
 
 ### For Cloud and self-hosted instances <a href="#for-cloud-and-self-hosted-instances" id="for-cloud-and-self-hosted-instances"></a>
 
-1. Navigate to **Settings > Instance-level MCP**.
+1. Navigate to **Instance settings > Instance-level MCP**.
 2. Select **Enable MCP access** (requires instance owner or admin permissions).
 
 ![The Instance-level MCP page before you enable MCP access, showing the Enable MCP access button](.gitbook/assets/mcp-enable-screen.png)
@@ -117,7 +117,7 @@ In **Connection details**, select **Connect** to open the **Connect a client** d
 
 ### Using OAuth (recommended) <a href="#using-oauth2" id="using-oauth2"></a>
 
-1. Navigate to **Settings > Instance-level MCP**.
+1. Navigate to **Instance settings > Instance-level MCP**.
 2. In **Connection details**, select **Connect** to open the **Connect a client** dialog.
 3. Confirm you're on the **OAuth (recommended)** tab.
 4. In the **Your client** dropdown, pick your AI assistant, IDE, or CLI. n8n groups clients into **CLI** (Claude Code, Codex, Gemini CLI), **Web** (Claude.ai, ChatGPT, Mistral Vibe), and **IDE** (Cursor, VS Code, Windsurf), and shows setup steps tailored to your choice.
@@ -131,14 +131,14 @@ In **Connection details**, select **Connect** to open the **Connect a client** d
 
 Each connected client only has the permissions you granted it when it connected, for example reading workflows without being able to create or run them. To review or revoke a client's access:
 
-1. Navigate to **Settings > Instance-level MCP**.
+1. Navigate to **Instance settings > Instance-level MCP**.
 2. In **Connected clients**, select a previewed client to open its details, or **Revoke access** to disconnect it. Select **View all** for clients not previewed. Switch to the all-users view for other users' clients. This shows a table of connected OAuth clients, their access level, and when they connected. Clients using an API key don't appear here, since they authenticate with a bearer token rather than an OAuth connection.
 3. Select a client's row to open its details and see every permission you granted it, or select **Revoke access** directly on the row to skip straight to revoking.
 4. Confirm the revocation. n8n disconnects the client at once; it must reconnect and sign in again to regain access.
 
 ### Using API key <a href="#using-access-token" id="using-access-token"></a>
 
-1. Navigate to **Settings > Instance-level MCP**.
+1. Navigate to **Instance settings > Instance-level MCP**.
 2. In **Connection details**, select **Connect** to open the **Connect a client** dialog.
 3. Switch to the **API key** tab. n8n automatically generates a personal access token tied to your user account the first time you open it.
 4. Copy what you need: the **Configuration JSON** block, already filled in with your server URL and an `Authorization: Bearer` header carrying your token, or the individual **Server URL** and access token values if your client doesn't use that JSON format (for example, Codex's TOML configuration). Once you leave this tab, n8n only shows a redacted token value, and you won't be able to copy it again unless you [rotate it](connect-to-n8n-mcp-server.md#rotating-your-token).
@@ -148,7 +148,7 @@ Each connected client only has the permissions you granted it when it connected,
 
 If you lose your token or need to rotate it:
 
-1. Navigate to **Settings > Instance-level MCP**.
+1. Navigate to **Instance settings > Instance-level MCP**.
 2. In **Connection details**, select **Connect** to open the **Connect a client** dialog.
 3. Switch to the **API key** tab.
 4.  Generate a new token using the button next to the redacted value.
@@ -166,7 +166,7 @@ MCP clients can discover previews of all workflows the current user has access t
 
 From the **Workflows enabled** page (available from n8n 2.2.0; renamed from **Workflows exposed** in n8n 2.42.0), you can enable access for individual workflows:
 
-1. Navigate to **Settings > Instance-level MCP**.
+1. Navigate to **Instance settings > Instance-level MCP**.
 2. Select **Workflows enabled**.
 3. Click the **Enable workflows** button (in the workflows table header or in the table's empty state).
 4. Search for the desired workflow (by name or description) and select it from the list.
@@ -217,7 +217,7 @@ Auto-exposing new workflows is rolling out gradually from n8n 2.36.0. The settin
 
 Instead of enabling MCP access for each workflow individually, you can expose every newly created workflow automatically:
 
-1. Navigate to **Settings > Instance-level MCP**.
+1. Navigate to **Instance settings > Instance-level MCP**.
 2. Turn on **Auto-expose new workflows**.
 
 This setting is off by default. Turning it on only affects workflows created afterward. Workflows that already exist keep their current setting, so use [Enabling access for individual workflows](connect-to-n8n-mcp-server.md#enabling-access-for-individual-workflows) or [Enabling access for projects/folders](connect-to-n8n-mcp-server.md#enabling-access-for-projectsfolders) to expose those.
@@ -244,7 +244,7 @@ The **Workflows enabled** page (**Access > Workflows enabled**) lists every work
 To help MCP clients identify workflows, you can add free-text descriptions as follows:
 
 1. Option 1: From the **Workflows enabled** page
-   1. Navigate to **Settings > Instance-level MCP**.
+   1. Navigate to **Instance settings > Instance-level MCP**.
    2. Select **Workflows enabled**.
    3. Use the action menu in the desired workflow's row and select the **Edit description** action.
    4. Alternatively, click the description text directly to open the edit dialog.
@@ -276,7 +276,7 @@ If your instance has the agents feature, the **Access** section also shows **Age
 
 #### Option 1: From the MCP settings page <a href="#option-1-from-the-mcp-settings-page-agents" id="option-1-from-the-mcp-settings-page-agents"></a>
 
-1. Navigate to **Settings > Instance-level MCP**.
+1. Navigate to **Instance settings > Instance-level MCP**.
 2. Select **Agents exposed**.
 3. Select **Enable agents**.
 4. Search for the desired agent by name and select it from the list.
@@ -300,7 +300,7 @@ The **Agents exposed** page shows every agent enabled for MCP clients to access,
 
 Instance owners and admins can restrict which URLs an OAuth client can redirect to after it signs in. By default, n8n allows any callback URL, which is less secure.
 
-1. Navigate to **Settings > Instance-level MCP**.
+1. Navigate to **Instance settings > Instance-level MCP**.
 2. In **Access**, select **Allowed callback URLs**.
 3. Choose a mode:
    * **All callback URLs**: any URL can complete an OAuth sign-in.

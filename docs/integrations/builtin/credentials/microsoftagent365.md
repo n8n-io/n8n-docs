@@ -22,15 +22,9 @@ You can use these credentials to authenticate the following nodes:
 
 - [Microsoft Agent 365 Trigger](../cluster-nodes/root-nodes/n8n-nodes-langchain.microsoftagent365trigger.md)
 
-{% hint style="info" %}
-**Preview status**
-
-Microsoft Agent 365 is an early preview feature. You need to be part of the [Frontier preview program](https://adoption.microsoft.com/copilot/frontier-program/) to get early access.
-{% endhint %}
-
 ## Prerequisites <a href="#prerequisites" id="prerequisites"></a>
 
-- Enrollment in the [Microsoft Frontier preview program](https://adoption.microsoft.com/copilot/frontier-program/)
+- Enrollment in the [Microsoft Frontier preview program](https://adoption.microsoft.com/copilot/frontier-program/). Microsoft requires this for the agent user account that the trigger uses to receive notifications. Refer to the [Microsoft quickstart](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/get-started) for details.
 - A [Microsoft Azure](https://azure.microsoft.com/) account
 - An Agent 365 blueprint created using the Agent 365 CLI
 

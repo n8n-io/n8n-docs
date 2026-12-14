@@ -27,8 +27,76 @@ layout:
 
 The Code node lets you run your own JavaScript or Python inside a workflow, so you can transform data or add logic the built-in nodes don't cover.
 
+## Node versions
+
+This page describes **node version 2**, the default for new **Code** nodes.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [2](#node-version-2) | Default | n8n 0.228.0 | Added | Adds **Language**, so you can write Python as well as JavaScript. |
+| [1](#node-version-1) | Supported | n8n 0.198.0 | Initial | JavaScript only. |
+
+For what each status means and how to move to a newer node version, refer to [Node versions](../../node-versions.md).
+
+### Choose a node version
+
+* **New workflows**: use node version 2.
+* **Existing workflows on node version 1**: your JavaScript code works the same in node version 2. To use Python, add a new **Code** node, which uses node version 2. Node version 2 has no **Security** or **Breaking** changes.
+* **Existing workflows with Python code**: the Python options changed in n8n releases without a new node version. Check [Changes without a new node version](#changes-without-a-new-node-version) before you update n8n.
+
+## Node parameters
+
+These parameters apply to node version 2.
+
+### Mode
+
+* **Run Once for All Items**: the default. The code runs once, no matter how many input items there are.
+* **Run Once for Each Item**: the code runs once for every input item.
+
+### Language
+
+From node version 2, choose **JavaScript** or **Python**. Node version 1 always runs JavaScript.
+
+Python runs on the native Python task runner. It needs a running Python task runner, and it doesn't run if your instance sets `N8N_PYTHON_ENABLED` to `false`.
+
+### JavaScript or Python
+
+Enter the code to run. The editor matches the **Language** you chose.
+
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/A6AUEJWQnhjgrypgRNwY/" %}
+
+## Templates and examples
+
+[Browse Code integration templates](https://n8n.io/integrations/code/) or [search all templates](https://n8n.io/workflows/).
 
 ## Common issues <a href="#common-issues" id="common-issues"></a>
 
 For common questions or issues and suggested solutions, refer to [Common Issues](common-issues.md).
+
+## Version history
+
+Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](../../node-versions.md#move-to-a-newer-node-version).
+
+### Node version 2
+
+Available from n8n 0.228.0. Default for new nodes from n8n 1.0.0.
+
+* **Added**: **Language**, with **JavaScript** and **Python**. Node version 1 has no language choice and always runs JavaScript.
+
+**Upgrade from node version 1**: in the new node, set **Mode** to the value of the old node and paste your JavaScript code. **Language** is **JavaScript** by default.
+
+### Node version 1
+
+Available from n8n 0.198.0.
+
+* **Initial**: the first node version. It replaced the Function and Function Item nodes.
+
+### Changes without a new node version
+
+These changes apply to node version 2, because they didn't need a new node version:
+
+* **Added** from n8n 0.228.0: **Python (Beta)**, which ran Python in the browser-based Pyodide runtime.
+* **Added** from n8n 1.111.0: **Python (Native) (Beta)**, which runs Python on a native Python task runner.
+* **Behavior changed** from n8n 2.0.0: Pyodide no longer runs. The native option is called **Python (Native)**, and the native Python runner is on by default, so nodes set to **Python (Beta)** run on the native runner. Code that uses Pyodide-only names like `_input` fails with the error `name '_input' is not defined`.
+* **Removed** from n8n 2.3.0: the **Python (Beta)** option. The list has one **Python** option, which runs on the native runner. In n8n 2.3.0 and 2.4.x, a node saved with **Python (Beta)** fails with the error `Could not get parameter`.
+* **Behavior changed** from n8n 2.5.0: a node saved with **Python (Beta)** runs on the native Python runner. Native Python doesn't support every Pyodide feature, so check the code of these nodes. Refer to [Python (Native)](#python-native) for the differences.

@@ -33,7 +33,7 @@ Instance owners and instance admins can create custom instance roles.
 
 To create a custom instance role:
 
-1. Go to **Settings** > **Roles** > **Instance roles**.
+1. Go to **Instance settings** > **Roles** > **Instance roles**.
 2. Select **Create role**.
 3. Enter a role name and optional description.
 4. Optionally, select a **Preset** (**Admin**, **Member**) to pre-fill permissions based on a built-in role, then adjust as needed.
@@ -56,7 +56,7 @@ Users with the **Roles: Manage all roles** permission can assign custom instance
 
 To assign a custom instance role:
 
-1. Go to **Settings** > **Users**.
+1. Go to **Instance settings** > **Users**.
 2. Find the user you want to update.
 3. Select the user's current role to open the role dropdown.
 4. Under **Custom roles**, select the role you want to assign.
@@ -65,7 +65,7 @@ To assign a custom instance role:
 
 To update an existing custom instance role:
 
-1. Go to **Settings** > **Roles** > **Instance roles**.
+1. Go to **Instance settings** > **Roles** > **Instance roles**.
 2. Find the custom role you want to edit.
 3. Select the **three-dot menu** > **Edit**.
 4. Update the role name, description, or permissions.
@@ -81,7 +81,7 @@ Changes to a custom instance role take effect for all users with that role acros
 
 To create a new role based on an existing one:
 
-1. Go to **Settings** > **Roles** > **Instance roles**.
+1. Go to **Instance settings** > **Roles** > **Instance roles**.
 2. Find the role you want to duplicate.
 3. Select the **three-dot menu** > **Duplicate**.
 4. Update the role name and permissions as needed.
@@ -91,7 +91,7 @@ To create a new role based on an existing one:
 
 To delete a custom instance role:
 
-1. Go to **Settings** > **Roles** > **Instance roles**.
+1. Go to **Instance settings** > **Roles** > **Instance roles**.
 2. Find the role you want to delete.
 3. Select the **three-dot menu** > **Delete**.
 4. Confirm the deletion.

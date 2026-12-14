@@ -24,7 +24,7 @@ User management, including adding and removing users, is available on:
 
 You must be an instance owner or instance admin to add and remove users. On Enterprise, custom instance roles with the **Members** > **Manage** permission can too.
 
-The **Settings** > **Users** page shows all users, including ones with pending invitations.
+The **Instance settings** > **Users** page shows all users, including ones with pending invitations.
 
 If you use SAML or OIDC single sign-on on an Enterprise plan with SCIM enabled, your identity provider can create, update, and deactivate n8n users for you. See [Provision users with SCIM](../verify-user-identity/provision-users-with-scim.md).
 

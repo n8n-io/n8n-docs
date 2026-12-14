@@ -71,6 +71,160 @@ openid offline_access Team.ReadBasic.All Channel.ReadBasic.All Chat.Read Channel
 
 The **Service Principal (App-Only)** credential uses application permissions instead. Refer to [Required application permissions by node](../credentials/microsoftentraserviceprincipal.md#required-application-permissions-by-node) in the Microsoft Entra Service Principal credentials documentation for the permission each event needs. Chat events aren't available with this credential.
 
+## Filters
+
+{% hint style="info" %}
+**Feature availability**
+
+Message **Filters** in the **Microsoft Teams Trigger** node are available from n8n 3.6.0. No n8n 2.x release includes them.
+{% endhint %}
+
+With the **New Channel Message** and **New Chat Message** events, you can use **Filters** to start the workflow only for some messages. Select **Add Filter** and choose one or more filters. All filters are off by default.
+
+| Filter | Description |
+|---|---|
+| **Keyword** | Only trigger when the message text or subject contains this text. The match ignores case. |
+| **Mentions Me** | Only trigger when the message mentions you by name. Needs the **Teams OAuth2** or **Microsoft OAuth2 (Graph)** credential with the `User.Read` permission. Doesn't work with the **Service Principal (App-Only)** credential. |
+| **Skip Bot Messages** | Skip messages that a bot or app sent. Doesn't skip system messages, which have no sender. |
+| **Skip System Messages** | Skip system messages, for example the message that Teams posts when someone adds a member. |
+
+A message must pass every filter that you turn on. A message that a filter skips starts no execution. The filters don't change the fields of the output items.
+
+### Keyword filter
+
+The **Keyword** match ignores case. A run of spaces, line breaks, or no-break spaces counts as one space. The node checks the subject and the body of the message one at a time, so a keyword doesn't match text that starts in the subject and ends in the body.
+
+For a message body in HTML, the node matches the text that you see in Teams:
+
+* It matches the text of a link, but not the link target.
+* It ignores images.
+* It matches the alt text of an emoji.
+* In a reply that quotes another message, it ignores the quoted message and matches only the new text.
+
+The node doesn't check attachments, so a keyword doesn't match the text of an adaptive card.
+
+If **Keyword** has an expression that resolves to empty text, for example a variable with no value, the execution fails with this error:
+
+```text
+The Keyword filter did not resolve to text
+```
+
+Set **Keyword** to text that isn't empty, or remove the filter.
+
+### Mentions Me filter
+
+**Mentions Me** counts only mentions of the signed-in user of the credential by name. `@channel`, `@team`, and tag mentions don't count, even if they include you.
+
+To find the signed-in user, the node reads it from Microsoft Graph. This needs the `User.Read` delegated permission:
+
+* The default `User.Read.All` scope of the **Teams OAuth2** credential covers it. If the credential uses **Custom Scopes**, keep that scope in **Enabled Scopes** or add the permission there, then reconnect the credential.
+* With the **Microsoft OAuth2 (Graph)** credential, add the permission to the **Scope** field and reconnect the credential.
+
+The **Service Principal (App-Only)** credential has no signed-in user. If you turn on **Mentions Me** with this credential, publishing the workflow or listening for a test event fails with this error:
+
+```text
+Mentions Me needs a delegated credential
+```
+
+Remove the **Mentions Me** filter, or use the **Teams OAuth2** or **Microsoft OAuth2 (Graph)** credential.
+
+### Microsoft Graph reads for filters
+
+Microsoft Graph sends notifications in batches, called deliveries. One delivery can carry more than one notification. A notification contains only IDs, so with one or more filters on, the node reads each message from Microsoft Graph to apply the filters. With **Mentions Me** on, the node also reads the signed-in user once for each delivery. With all filters off, the node sends no extra requests.
+
+The message read needs the same permission as the event, as listed in [Required scopes](#required-scopes).
+
+### Filter errors and retries
+
+If Microsoft Graph refuses a read with a 403 error, the node reports one of these errors:
+
+* `Microsoft Teams Trigger could not read the message`, when the node can't read a message.
+* `Microsoft Teams Trigger could not read the signed-in user`, when **Mentions Me** can't read the signed-in user.
+
+The error description names the permission to grant to the credential: `ChannelMessage.Read.All` for a channel message, `Chat.Read` for a chat message, or `User.Read` for the signed-in user. A rejected or revoked credential also gives an error, with its own error text.
+
+The result depends on the other messages in the same delivery:
+
+* If no message in the delivery passes the filters, the execution fails with the error. This is always the case when **Mentions Me** can't read the signed-in user.
+* If one or more messages pass the filters, the workflow runs with those messages and the execution doesn't fail. The instance log shows the error as a warning.
+
+If the message no longer exists when the node reads it, the node skips it.
+
+If Microsoft Graph throttles a read, or the read fails with a server error (5xx), a timeout, or a network error, the node waits and tries the read once more. If the read still fails, the node skips the message. The instance log shows one of these warnings:
+
+* `Microsoft Teams Trigger: failed to read message, notification skipped`
+* `Microsoft Teams Trigger: Graph asked to wait, notifications skipped without a read`, when Microsoft Graph asks for a long wait. The node then also skips the next messages of the delivery without reading them.
+
+If **Mentions Me** can't read the signed-in user for a reason other than a refused permission, the node skips all messages in the delivery. The instance log shows `Microsoft Teams Trigger: could not read the signed-in user, Mentions Me notifications skipped`.
+
+Microsoft Graph doesn't send a skipped notification again, so a skipped message never starts the workflow.
+
+## Output
+
+{% hint style="info" %}
+**Feature availability**
+
+The `changeType`, `resource`, and parsed ID fields in the **Microsoft Teams Trigger** node are available from n8n 3.4.1. No n8n 2.x release includes them.
+{% endhint %}
+
+The **Microsoft Teams Trigger** node outputs one item for each change notification from Microsoft Graph. Each item has the fields of the notification's `resourceData`, plus these fields:
+
+| Field | Description |
+|---|---|
+| `changeType` | The change that Microsoft Graph reports, for example `created`. |
+| `resource` | The Microsoft Graph path of the resource that changed, for example `teams('<team-id>')/channels('<channel-id>')/messages('<message-id>')`. |
+| ID fields | The IDs that the trigger reads from `resource`. The table in [IDs parsed from the resource path](#ids-parsed-from-the-resource-path) lists them. |
+
+If `resourceData` already has a field with the same name as one of these fields, the item keeps the `resourceData` value.
+
+### IDs parsed from the resource path
+
+The **Microsoft Teams Trigger** node reads the IDs in the `resource` path of each notification and adds them to the item. The fields depend on the segments in the path. The table lists the segment names and leaves out the IDs. For example, `chats/messages` stands for `chats('<chat-id>')/messages('<message-id>')`.
+
+| Segments in resource | Event | ID fields |
+|---|---|---|
+| `chats` | **New Chat** | `chatId` |
+| `chats/messages` | **New Chat Message** | `chatId`, `messageId` |
+| `teams/channels` | **New Channel** | `teamId`, `channelId` |
+| `teams/channels/messages` | **New Channel Message** | `teamId`, `channelId`, `messageId` |
+| `teams/channels/messages/replies` | **New Channel Message**, for a reply | `teamId`, `channelId`, `parentMessageId`, `messageId` |
+| `teams/members` | **New Team Member** | `teamId` |
+
+For a reply in a channel, `messageId` is the ID of the reply and `parentMessageId` is the ID of the message it replies to. For example, a reply gives an item like this:
+
+```json
+{
+	"changeType": "created",
+	"resource": "teams('<team-id>')/channels('<channel-id>')/messages('<parent-message-id>')/replies('<message-id>')",
+	"teamId": "<team-id>",
+	"channelId": "<channel-id>",
+	"parentMessageId": "<parent-message-id>",
+	"messageId": "<message-id>"
+}
+```
+
+The item also has the fields of `resourceData`, which the example leaves out. If `resource` has another path, the item has no ID fields, but it still has `resource`.
+
+### New output fields after an upgrade
+
+From n8n 3.4.1, a published workflow with a **Microsoft Teams Trigger** node gets the `changeType`, `resource`, and parsed ID fields in each item, even if you published it before the upgrade. The node has no setting to turn them off. The new fields reach every node that reads all the fields of the item.
+
+A **Postgres** node with the **Insert**, **Insert or Update**, or **Update** operation and **Mapping Column Mode** set to **Map Automatically** fails if the table has no `changeType` column. In node versions 2 and 2.1, the setting is **Data Mode** set to **Auto-Map Input Data to Columns**. The node shows this error:
+
+```
+Column 'changeType' does not exist in selected table
+```
+
+To fix the error, set **Mapping Column Mode** to **Map Each Column Manually**, or remove the new fields before the **Postgres** node.
+
+A **Google Sheets** node with the **Append Row**, **Append or Update Row**, or **Update Row** operation and **Mapping Column Mode** set to **Map Automatically** doesn't fail. With the default **Handling extra fields in input** option, **Insert in New Column(s)**, it adds the new fields to the sheet as new columns. To keep the columns of the sheet as they are, select **Add option** > **Handling extra fields in input** and set it to **Ignore Them**, or remove the new fields before the **Google Sheets** node.
+
+To remove the new fields, add an [**Edit Fields (Set)**](../core-nodes/n8n-nodes-base.set.md) node before the node that reads them:
+
+1. Turn on **Include Other Input Fields**.
+2. Set **Input Fields to Include** to **All Except**.
+3. In **Fields to Exclude**, enter the fields to remove as a comma-separated list. To remove all the new fields, enter `changeType, resource, chatId, teamId, channelId, parentMessageId, messageId`.
+
 ## Subscription renewal
 
 {% hint style="info" %}
@@ -94,7 +248,7 @@ The trigger doesn't renew subscriptions for a workflow that has no stored subscr
 Renewal can also fail for other reasons, for example a Microsoft Graph rate limit, an expired refresh token, or revoked consent. The trigger doesn't retry, and the workflow shows no failed execution. The instance log shows one of these lines:
 
 * `Microsoft Teams Trigger: failed to renew subscription`
-* `Microsoft Teams Trigger: failed to re-create subscription`
+* `Microsoft Teams Trigger: failed to re-create subscription` (from n8n 2.47.0 and n8n 3.1.0, `Microsoft Teams Trigger: failed to create subscription`)
 * `Microsoft Teams Trigger: failed to list subscriptions or resolve resources, skipped re-create`
 
 If no renewal succeeds before the subscription expires, the trigger stops receiving events. If the trigger fails to re-create a subscription, it has already stopped receiving events for that resource.
@@ -104,6 +258,53 @@ For an expired refresh token, reconnect the credential. For revoked consent, a M
 With the default log settings, these log lines don't include the workflow ID or the error message. If you self-host n8n, set `N8N_LOG_FORMAT` to `json` to include them. Refer to [Logs environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/logs) for more information.
 
 If the trigger stops receiving events and you can't find one of these log lines, unpublish the workflow and publish it again.
+
+### One subscription for each watched resource
+
+{% hint style="info" %}
+**Feature availability**
+
+Subscription cleanup in the Microsoft Teams Trigger node is available from n8n 2.47.0 and n8n 3.1.0. n8n 3.0.x doesn't include it.
+{% endhint %}
+
+From n8n 2.47.0 and n8n 3.1.0, the Microsoft Teams Trigger node keeps one Microsoft Graph subscription for each resource it watches, for example a team or a channel. It also removes the subscriptions it doesn't need:
+
+* When you publish the workflow, the trigger keeps or creates one subscription for each resource. It removes every other subscription it left behind for the workflow, for example leftovers of a failed publish or duplicates.
+* When you unpublish the workflow, the trigger removes all its subscriptions.
+* When a renewal finds a problem, the trigger cleans up its subscriptions too. A problem is a subscription that Microsoft Graph removed, a subscription that the trigger doesn't know, or a failed renewal.
+
+Before n8n 2.47.0, and in n8n 3.0.x, unpublishing the workflow can leave subscriptions behind. A leftover subscription can cause the [Microsoft Graph subscription limit error](#microsoft-graph-subscription-limit-error).
+
+With **Watch All Channels** turned on, the trigger subscribes to channels created after you publish the workflow only when it cleans up its subscriptions. A renewal that finds no problem doesn't add new channels. To make sure the trigger watches a new channel, unpublish the workflow and publish it again.
+
+### Microsoft Graph subscription limit error
+
+Microsoft Graph limits some kinds of subscription to one for each Microsoft account. For example, it allows one **New Channel** subscription for each team. With the **Service Principal (App-Only)** credential, the limit applies to each app registration instead.
+
+Microsoft's quota table gives this limit for each app and team. Microsoft Graph applies it to the signed-in account for a subscription made with an OAuth2 credential, and its error message names that account.
+
+From n8n 2.47.0 and n8n 3.1.0, a publish or a test listen that goes over this limit fails with one of these errors:
+
+* With an OAuth2 credential: `Microsoft Graph allows only one subscription of this kind per Microsoft account`
+* With the **Service Principal (App-Only)** credential: `Microsoft Graph allows only one subscription of this kind per app registration`
+
+The cause is another workflow or n8n instance that watches the same team, channel, or chat with the same Microsoft account or app registration. A subscription left behind, for example by a deleted workflow, also counts. When you listen for a test event, the published version of the same workflow counts too.
+
+To fix the error, do one of these, then try again:
+
+* Unpublish the other workflow that watches the same team, channel, or chat with the same Microsoft account or app registration. If the error appears when you listen for a test event, unpublish the same workflow.
+* If no published workflow uses the old subscription, wait up to three days for it to expire. A published workflow renews its subscription, so waiting doesn't help while one still watches the team.
+* Use a separate credential connected with a different Microsoft account. With the **Service Principal (App-Only)** credential, use a separate credential with a different app registration.
+
+Before n8n 2.47.0, and in n8n 3.0.x, the publish fails with the Microsoft Graph error text, which contains `has reached its limit of '1'`. With the **Service Principal (App-Only)** credential, it fails with a missing permission message instead.
+
+### When to unpublish and publish the workflow again
+
+From n8n 2.47.0 and n8n 3.1.0, the Microsoft Teams Trigger node cleans up its own subscriptions. You still need to [unpublish the workflow](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/save-and-publish-workflows#how-to-unpublish-a-workflow) and publish it again once in cases such as these:
+
+**The trigger receives no events after you upgrade.** A workflow that you published before n8n 2.47.0, or in n8n 3.0.x, can keep a subscription that the trigger can't use. The trigger doesn't replace that subscription by itself. When the subscription expires, the trigger still receives no events. To fix it, unpublish the workflow and publish it again. From n8n 2.50.0 and n8n 3.4.0, if you self-host n8n and set `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` to `false`, restarting n8n replaces the subscription instead. n8n 3.0.x to 3.3.x don't include this behavior. The publication service is on by default.
+
+**You reconnected the credential with a different Microsoft account.** If you reconnect the credential with a different Microsoft account and don't change the trigger node, the workflow keeps receiving events from the previous account's subscriptions until they expire, up to three days later. After you unpublish the workflow and publish it again, the trigger ignores events from those subscriptions.
 
 ## Related resources <a href="#related-resources" id="related-resources"></a>
 

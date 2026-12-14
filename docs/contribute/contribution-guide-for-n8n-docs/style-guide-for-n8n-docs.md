@@ -69,7 +69,7 @@ A few rules of thumb:
 
 Write as if you're speaking directly to the reader.
 
-* **Use active voice.** "n8n sends the request", not "the request is sent by n8n".
+* **Use active voice.** "n8n sends the request", not "the request is sent by n8n". Exception: feature availability statements keep the fixed "X is deprecated from n8n Y" and "X is removed from n8n Y" form (see [Feature availability](#feature-availability)).
 * **Address the reader as "you".** "You can add a node", not "Users can add a node".
 * **Avoid first person.** Name n8n instead of "I", "we", or "our". "n8n recommends", not "we recommend".
 * **Use contractions.** "Don't" and "you'll", not "do not" and "you will".
@@ -251,12 +251,12 @@ Rules:
 * **Hint style:** `warning` for deprecation or removal (reader must act); `info` otherwise. A combined hint uses `warning`.
 * **Name the subject in the body**, not just the title: the hint title doesn't say what's available, and don't rely on an outside heading either. Keep "available from n8n X.Y.Z" unbroken. A version-only subject can name what it replaces, for example, "The Chat Trigger node is available from n8n 1.24.0, replacing the Manual Chat Trigger node."
 * **Platform bullets:** lead with "<Feature> <is/are> available on:". Always name both platforms. Both: one bullet each. One only: that bullet plus an absence line below it ("It isn't available on n8n Cloud."/"...self-hosted."). Available elsewhere only conditionally (for example, on request): a caveat line replaces the absence line (for example, "On n8n Cloud Enterprise, contact n8n to enable it.").
-* **Tiers:** low to high, comma-separated, never "and". Cloud: Starter, Pro, Enterprise. Self-hosted: Community, Registered Community, Business, Enterprise. Use exact capitalized names; spell out "Registered Community".
+* **Tiers:** low to high. In the platform bullets, comma-separated, never "and". Cloud: Starter, Pro, Enterprise. Self-hosted: Community, Registered Community, Business, Enterprise. Use exact capitalized names; spell out "Registered Community".
 * **Write "n8n Cloud", never bare "Cloud".**
-* **Whole platform:** write `All plans`/`All editions`, not every tier. "All plans" includes the free trial (mirrors Pro); never list the trial itself, cover it only on the trial page.
+* **Whole platform:** write `All plans`/`All editions`, not every tier. "All plans" includes the free trial (mirrors Pro); never list the trial itself, cover it only on the trial page. Exception: if the feature works differently during the free trial, say so in a caveat line below the bullets (for example, "It isn't available on the free trial.").
 * **Order below the bullets:** (1) absence/caveat line, (2) version sentence, (3) other feature-specific caveats.
 * **No plan limit** (version-only, deprecation, removal): just the title and sentence, no bullets.
-* **Don't link to Compare plans and editions or release notes.** State the fact in the sentence and let readers search if needed.
+* **Don't link to Compare plans and editions or release notes.** State the fact in the sentence and let readers search if needed. Exception: a deprecation or removal (`warning`) hint can link to the matching migration guide or breaking-changes entry, so readers know what to do before they upgrade.
 
 
 #### Inline and passing mentions
@@ -264,7 +264,8 @@ Rules:
 Use inline wording for a small control, option, field, or role within a larger feature, or for a whole feature/node named in prose with no heading of its own. Not for a page- or section-wide limit (use a hint instead).
 
 * Name the specific thing, not "this feature" or "this option": it must stand alone out of context.
-* One sentence per item; two if both plan/platform and version apply (plan/platform first).
+* One sentence per item. If both plan/platform and version apply, give plan/platform first, then version, in the same sentence ("Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0."). Split it into two sentences only if one would be hard to read.
+* Group tiers by platform, joining tiers within a platform with "and": "n8n Cloud Pro and Enterprise, and self-hosted Business and Enterprise".
 * Mention both platforms if both matter; never imply absence by omission.
 * State version, deprecation, or removal plainly ("available from n8n X", "deprecated from n8n X"). Skip the hint's "Available from" lead-in.
 * More than two sentences, or both platform bullets needed: promote to a scoped hint instead.
@@ -272,7 +273,7 @@ Use inline wording for a small control, option, field, or role within a larger f
 For a control, option, field, or role:
 
 ```
-The **Scopes** option is available on n8n Cloud Pro, Enterprise, and self-hosted Enterprise.
+The **Scopes** option is available on n8n Cloud Pro and Enterprise, and self-hosted Enterprise.
 ```
 
 ```
@@ -393,7 +394,13 @@ Other Enterprise capabilities either don't apply to the Example feature or it do
 {% endhint %}
 ```
 
-* **Keep separate from Preview status and Feature availability.** If more than one applies, stack the hints rather than folding one into another.
+**Inline or passing mention:** when a page mentions the feature in passing, such as a tutorial that uses it, use one sentence that names the feature, followed by a link to the page with the full hint:
+
+```
+n8n Assistant has Limited enterprise readiness. Refer to [n8n Assistant](link) for the Enterprise capabilities it supports.
+```
+
+* **Keep separate from Preview status and Feature availability.** If more than one applies, stack the hints (or sentences) rather than folding one into another.
 * **No visual tag or frontmatter.** Limited enterprise readiness isn't one of the three allowed visual tags (see [Tags](#tags), under Frontmatter), and there's no `status:` value for it, even when the whole page covers the feature.
 
 ## Vale linting

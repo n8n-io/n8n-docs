@@ -29,6 +29,16 @@ layout:
 Ask n8n AI helps you build, debug, and optimize your workflows. From answering questions about n8n to providing help with coding and expressions[^1], Ask n8n AI supports you as you navigate n8n's capabilities.
 
 {% hint style="info" %}
+**Feature availability**
+
+Ask n8n AI is available on:
+
+- **n8n Cloud:** All plans
+
+It isn't available on self-hosted.
+{% endhint %}
+
+{% hint style="info" %}
 Ask n8n AI is n8n's built-in help assistant and is no longer actively developed. To build, edit, and run workflows from a chat, see [Use n8n Assistant](n8n-assistant.md).
 {% endhint %}
 
@@ -64,12 +74,12 @@ AI usage settings are available from n8n 2.7.0.
 
 AI usage settings control what data n8n sends to Ask n8n AI and to [n8n Assistant](n8n-assistant.md). Where you find them depends on your instance:
 
-* If your instance has the **Assistant** settings page, navigate to **Settings** > **Assistant** and go to the **Data sent to the model** section.
-* Otherwise, navigate to **Settings** > **AI usage**.
+* If your instance has the **Assistant** settings page, navigate to **Instance settings** > **Assistant** and go to the **Data sent to the model** section.
+* Otherwise, navigate to **Instance settings** > **AI usage**.
 
 These settings are only available to the instance owners and administrators, and apply to all users on the instance.
 
-![The Data sent to the model section on the Assistant settings page, with the Send field names and types and Send actual data values switches](../.gitbook/assets/ai_usage_settings.png)
+![Data sent to the model settings, with switches for sending field names and types, and actual data values](../.gitbook/assets/ai_usage_settings.png)
 
 n8n always sends field names and types (the schema) of your data. **Send actual data values** controls whether n8n also sends real values from your workflows and executions (like node parameters). While it's off, Ask n8n AI can't give context-aware help based on your workflows.
 
@@ -87,7 +97,7 @@ Ask n8n AI has access to all elements displayed on your n8n screen, excluding ac
 
 ### Who can use the Assistant? <a href="#who-can-use-the-assistant" id="who-can-use-the-assistant"></a>
 
-The assistant is available on all n8n Cloud plans. It isn't available on self-hosted.
+Ask n8n AI is available on all n8n Cloud plans. It isn't available on self-hosted.
 
 ### How does the Assistant work? <a href="#how-does-the-assistant-work" id="how-does-the-assistant-work"></a>
 

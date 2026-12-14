@@ -1,5 +1,5 @@
 ---
-description: Use the migration report in n8n to find the workflows and instance settings that need attention before you upgrade to n8n 3.0.
+description: Use the migration report in n8n to find the workflows and instance settings that need attention before you upgrade from n8n 2.x to n8n 3.0.
 contentType: reference
 layout:
   description:
@@ -9,6 +9,12 @@ layout:
 # n8n 3.0 migration tool
 
 The migration tool scans your n8n instance and lists the workflows and instance settings that n8n 3.0 changes, so you can fix them before you upgrade. You open it in the editor as the migration report, at **Settings > Migration Report**.
+
+{% hint style="info" %}
+**Feature availability**
+
+The migration report is available on n8n 2.x instances. From n8n 3.5.0, n8n 3.x instances don't show it. Run the report on your 2.x instance before you upgrade to n8n 3.0.
+{% endhint %}
 
 For the full list of changes, refer to [v3.0 breaking changes](v30-breaking-changes.md).
 

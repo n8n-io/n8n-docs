@@ -404,12 +404,12 @@ This applies to any method on this page marked **Source: Custom n8n functionalit
 
   ```javascript
   // dt = "2024-03-30T18:49".toDateTime()
-  dt.minus(7, 'days') //=> 2024-04-23T18:49
+  dt.minus(7, 'days') //=> 2024-03-23T18:49
   ```
 
   ```javascript
   // dt = "2024-03-30T18:49".toDateTime()
-  dt.minus(4, 'years') //=> 2020-04-30T18:49
+  dt.minus(4, 'years') //=> 2020-03-30T18:49
   ```
 
 {% hint style="info" %}
@@ -518,7 +518,7 @@ This applies to any method on this page marked **Source: Custom n8n functionalit
 
   ```javascript
   // dt = "2024-03-30T18:49".toDateTime()
-  dt.plus(4, 'years') //=> 2028-04-30T18:49
+  dt.plus(4, 'years') //=> 2028-03-30T18:49
   ```
 
 {% hint style="info" %}

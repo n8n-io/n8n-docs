@@ -27,7 +27,7 @@ If there are errors in the sub-workflow, the parent workflow can't trigger it.
 {% hint style="info" %}
 **Load data into sub-workflow before building**
 
-This requires the ability to [load data from previous executions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/understand-executions/debug-executions), which is available on n8n Cloud and registered Community plans.
+Loading data into a sub-workflow while you build it requires the ability to [load data from previous executions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/understand-executions/debug-executions), which is available on all n8n Cloud plans and on self-hosted Registered Community, Business, Enterprise.
 
 If you want to load data into your sub-workflow to use while building it:
 

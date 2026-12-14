@@ -56,6 +56,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `sortBy`            | `string`   | No       | `"updatedAt:desc"` | Sort order for results. One of: `"updatedAt:desc"`, `"updatedAt:asc"`, `"createdAt:desc"`, `"createdAt:asc"`, `"name:asc"`, `"name:desc"`                              |
 | `folderId`          | `string`   | No       |                    | Filter by folder. Pass `"0"` to match only workflows that sit at the project root rather than in a folder.                                                             |
 | `includeSubfolders` | `boolean`  | No       | `true`             | Whether a `folderId` search also covers that folder's subfolders. Set to `false` to match only workflows directly inside the folder. Ignored when `folderId` is `"0"`. |
+| `availableInMCP`    | `boolean`  | No       |                    | Filter by MCP access. Pass `true` to return only workflows that MCP tools can read, execute, or change. Pass `false` to return only workflows without MCP access, including workflows where you haven't enabled MCP access. Omit it to return both. `availableInMCP` is available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -69,7 +70,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `data[].createdAt`      | `string \| null`  | ISO timestamp when the workflow was created                               |
 | `data[].updatedAt`      | `string \| null`  | ISO timestamp when the workflow was last saved                            |
 | `data[].triggerCount`   | `number \| null`  | The number of triggers associated with the workflow                       |
-| `data[].availableInMCP` | `boolean`         | Whether the workflow is visible to MCP tools                              |
+| `data[].availableInMCP` | `boolean`         | Whether MCP tools can read, execute, or change the workflow. When `false`, other MCP tools refuse the workflow until you enable MCP access for it in n8n. |
 | `data[].parentFolderId` | `string \| null`  | The ID of the folder holding the workflow, or null if at the project root |
 | `data[].tags`           | `array`           | Tags assigned to the workflow, each with `id` and `name`                  |
 | `count`                 | `integer`         | Total number of workflows that match the filters                          |
@@ -82,6 +83,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 * Results no longer include `scopes` or `canExecute` from n8n 2.35.0. Use `get_workflow_details` to check permissions for a single workflow.
 * Filtering by `folderId`, and the `parentFolderId` field in results, are available from n8n 2.37.0. Use `search_folders` to resolve a folder name to an ID, or pass the `parentFolderId` of a workflow you already found to list its siblings.
 * **IMPORTANT**: This tool can list all workflows a user has access to, regardless of their `Available in MCP` setting.
+* Other MCP tools refuse a workflow with `availableInMCP: false` until you enable MCP access for it in n8n. Pass `availableInMCP: true` to list only workflows that MCP tools can use. Filtering by `availableInMCP` is available from n8n 3.7.0.
 
 ### get\_workflow\_details <a href="#getworkflowdetails" id="getworkflowdetails"></a>
 

@@ -115,6 +115,8 @@ When an n8n Cloud account closes, or its owner deletes it, n8n removes the ident
 
 If you request deletion of your data, n8n removes these identifiers as part of the request.
 
+Self-hosted instances have no account closure that n8n can see, so n8n removes the identifiers for a self-hosted instance when you ask.
+
 ### Turning telemetry off
 
 Telemetry is on by default. To switch it off on a self-hosted instance, set the following environment variables. This has to be done by whoever administers the instance. There is no switch inside the n8n interface.

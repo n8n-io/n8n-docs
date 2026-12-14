@@ -99,7 +99,7 @@ Always use the current version in new workflows to get the latest features and b
 | AI Agent | 3.1 | 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 3 |
 | AI Agent Tool | 3 | 2.2 |
 | Airtable | 2.2 | 1, 2, 2.1 |
-| Airtop | 1.1 | 1 |
+| Airtop | 1 |  |
 | Anthropic Chat Model | 1.6 | 1, 1.1, 1.2, 1.3, 1.4, 1.5 |
 | Autopilot | 1.1 | 1 |
 | AWS Bedrock Chat Model | 1.2 | 1, 1.1 |
@@ -130,6 +130,7 @@ Always use the current version in new workflows to get the latest features and b
 | Data table | 1.1 | 1 |
 | Databricks | 1.1 | 1 |
 | Date & Time | 2 | 1 |
+| DeepSeek Chat Model | 1.1 | 1 |
 | Default Data Loader | 1.1 | 1 |
 | Discord | 2 | 1 |
 | Discourse | 1.1 | 1 |
@@ -218,6 +219,7 @@ Always use the current version in new workflows to get the latest features and b
 | MySQL | 2.6 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5 |
 | n8n Form | 2.6 | 1, 2.3, 2.4, 2.5 |
 | n8n Form Trigger | 2.8 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7 |
+| Nextcloud | 1.1 | 1 |
 | NocoDB | 4 | 1, 2, 3 |
 | Notion | 3 | 1, 2, 2.1, 2.2 |
 | Notion Trigger | 1.1 | 1 |

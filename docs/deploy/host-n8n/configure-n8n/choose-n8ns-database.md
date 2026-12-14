@@ -108,22 +108,24 @@ You can choose between these configurations:
 
 Each n8n process opens its own connection pool. [`DB_POSTGRESDB_POOL_SIZE`](basic-configuration/use-environment-variables/database.md) sets the pool size per process. It defaults to `2`. Raising it lets each process run more queries in parallel, at the cost of more connections.
 
-In regular mode, n8n runs as one process. In [queue mode](scaling/enable-queue-mode.md), every main instance, worker, and webhook processor opens its own pool, so the total number of connections is the number of processes multiplied by the pool size. Executions running on a worker share that worker's pool, so worker concurrency doesn't add connections. Make sure PostgreSQL's `max_connections` covers this total, plus your own monitoring and admin connections.
+In regular mode, n8n runs as one process. In [queue mode](scaling/enable-queue-mode.md), every main instance, worker, and webhook processor opens its own pool, so the total number of connections can be up to the number of processes multiplied by the pool size. Executions running on a worker share that worker's pool, so worker concurrency doesn't add connections. Make sure PostgreSQL's `max_connections` covers this total, plus your own monitoring and admin connections.
 
 ### Use n8n with PgBouncer
 
 If you run [PgBouncer](https://www.pgbouncer.org/) in front of PostgreSQL, point `DB_POSTGRESDB_HOST` and `DB_POSTGRESDB_PORT` at PgBouncer instead of at PostgreSQL.
 
-By default, n8n sends its `search_path` and `statement_timeout` settings with every query, so it works with PgBouncer in transaction pooling mode. From n8n 3.5.0, you can set `DB_POSTGRESDB_SESSION_SETTINGS_MODE=per-connection` to send them only once for each new connection, which saves round trips. With transaction pooling, a later query can run on a server connection that never received those settings. Before you turn this on:
+By default, n8n sets `search_path` and, unless `DB_POSTGRESDB_STATEMENT_TIMEOUT` is `0`, `statement_timeout` when it takes a connection from the pool. From n8n 3.5.0, you can set `DB_POSTGRESDB_SESSION_SETTINGS_MODE=per-connection` to apply these settings only when n8n opens a new pooled connection, which saves round trips. With PgBouncer in transaction pooling mode, neither mode guarantees that the settings apply to the server connection that runs the next query. To make sure they apply:
 
-1. Set the same values as defaults on the database role n8n uses. If they don't match, n8n logs a warning at startup with the `ALTER ROLE` statements to run.
-1. Restart PgBouncer so it opens new server connections with the role defaults.
+1. Set the same values as defaults on the PostgreSQL role n8n uses. When `per-connection` is on, n8n checks the role defaults at startup, and logs a warning with the `ALTER ROLE` statements to run if they don't match.
+1. Restart PgBouncer, or run `RECONNECT` in the PgBouncer admin console, so it opens new server connections with the role defaults.
 
 ### PostgreSQL failover
 
 n8n connects to the single PostgreSQL host in `DB_POSTGRESDB_HOST` and sends all reads and writes to it. n8n doesn't send queries to read replicas. If you run PostgreSQL with automatic failover, set `DB_POSTGRESDB_HOST` to an endpoint that follows the primary after a failover.
 
-A failover isn't seamless. While n8n recovers the connection, each new query waits up to `DB_CONNECTION_ACQUISITION_TIMEOUT_MS` for it to come back, and fails with an error if it doesn't. Once the new primary accepts connections, n8n reconnects without a restart. Refer to [How database connection recovery works](basic-configuration/use-environment-variables/database.md#how-database-connection-recovery-works).
+A failover isn't seamless. While PostgreSQL is unreachable, new queries can fail immediately or hit `DB_POSTGRESDB_CONNECTION_TIMEOUT`. Once the new primary is reachable, n8n can reconnect without a restart. If n8n needs to rebuild its connection pool, `DB_CONNECTION_ACQUISITION_TIMEOUT_MS` controls how long new queries wait for that rebuild. Refer to [How database connection recovery works](basic-configuration/use-environment-variables/database.md#how-database-connection-recovery-works).
+
+If the old primary can stay reachable as a read-only standby, configure your failover setup to close n8n's connections to it. n8n checks its connection with `SELECT 1`, which doesn't detect that the server is read-only.
 
 ## SQLite <a href="#sqlite" id="sqlite"></a>
 

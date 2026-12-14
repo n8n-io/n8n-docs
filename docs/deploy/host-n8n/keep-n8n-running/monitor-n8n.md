@@ -32,15 +32,21 @@ The `/healthz/readiness` endpoint is similar to the `/healthz` endpoint, but it 
 | Main instance or webhook processor | n8n has a database connection, migrations have run, and the instance has finished starting up. |
 | Worker | n8n has a database connection, migrations have run, n8n has a Redis connection, and the worker has finished starting up. |
 
-The readiness check on a main instance doesn't check Redis. In queue mode, to detect a Redis outage, monitor Redis directly or watch the worker readiness checks. Worker health endpoints are off by default, so set `QUEUE_HEALTH_CHECK_ACTIVE=true` on your workers first.
+Neither main instances nor webhook processors check Redis in `/healthz/readiness`. In queue mode, monitor Redis directly. If a worker loses its Redis connection, its readiness endpoint returns 503 while it retries. If retries exceed `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD` (10 seconds by default), the process exits and the endpoint stops responding.
 
-Access the endpoint:
+For a main instance or webhook processor, access the endpoint at:
 
 ```
 <your-instance-url>/healthz/readiness
 ```
 
-Point your load balancer's health checks and your Kubernetes readiness probes at `/healthz/readiness`, so they only send traffic to instances that are ready.
+For a worker, set `QUEUE_HEALTH_CHECK_ACTIVE=true`, then access the endpoint at the address below. Replace `5678` if you changed `QUEUE_HEALTH_CHECK_PORT`.
+
+```
+http://<worker-host>:5678/healthz/readiness
+```
+
+Configure load balancer health checks and Kubernetes readiness probes for main instances and webhook processors to use `/healthz/readiness`. For workers, use a Kubernetes readiness probe on the worker's health check port to report pod readiness. Workers pull jobs from Redis, so the probe doesn't control which worker gets a job.
 
 {% hint style="info" %}
 **Customizing health check endpoints**

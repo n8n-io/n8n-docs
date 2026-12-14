@@ -106,6 +106,7 @@ Configure these parts of an agent in the Agent Builder:
 | **Model**          | The language model that reasons and generates responses. Choose a provider and model when you set up the agent. |
 | **Instructions**   | The system prompt that describes the agent's role, tone, and constraints.                                       |
 | **Tools**          | Actions the agent can take: workflows, custom code, built-in n8n integrations, and [MCP servers](../integrate-ai/mcp-servers.md).                 |
+| **Guardrails**     | Checks on what the agent receives, sends, and passes to tools, with spend limits. See [Guardrails and approvals](guardrails-and-approvals.md). |
 | **Web search**     | Lets the agent search the web for current information, using the model's native search tool or a fallback service. |
 | **Skills**         | Reusable instructions, with optional reference files, for a specific task.                                      |
 | **Channels**       | Places people can reach the agent, like Slack, Telegram, or Linear.                                             |
@@ -259,6 +260,8 @@ n8n stores each conversation as a session. Review sessions in the **Sessions** t
 #### Approve tool calls
 
 For sensitive tools, the agent pauses and asks for approval before running the tool. In the chat, select **Approve** to let the tool run, or **Reject** to cancel it. The agent continues from where it left off with your decision.
+
+You can also attach agent-wide rules, spend budgets, and channel or workflow approvals. See [Guardrails and approvals](guardrails-and-approvals.md).
 
 ### Reach agents from other places
 

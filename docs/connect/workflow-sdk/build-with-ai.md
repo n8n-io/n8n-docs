@@ -36,7 +36,7 @@ These tools on the n8n MCP server read and write Workflow SDK code. Parameters a
 
 | Tool | What it returns |
 | --- | --- |
-| `get_workflow_sdk_reference` | The SDK reference: import statement, patterns, expressions, functions, rules, guidelines, and design guidance. Call it first. |
+| `get_workflow_sdk_reference` | The SDK reference: how to declare and wire nodes, expressions, and the rules that workflow code must follow. Call it first. |
 | `get_workflow_best_practices` | A guide for one workflow technique, such as `chatbot` or `data_extraction`. Pass `list` to see the techniques. Available from n8n 2.26.0. |
 | `search_nodes` | Node ids and the resource or operation values a node needs, from a service name or a task. |
 | `get_node_types` | TypeScript type definitions for the nodes you plan to use, with their parameters. |
@@ -50,7 +50,7 @@ These tools on the n8n MCP server read and write Workflow SDK code. Parameters a
 
 Agents that skip the reference guess the syntax and loop on validation errors. Give your agent this sequence:
 
-1. Call `get_workflow_sdk_reference`. Read the `patterns` section for the shape that matches the task.
+1. Call `get_workflow_sdk_reference` once, without `section`.
 2. Call `get_workflow_best_practices` for the technique, when one applies and the instance runs n8n 2.26.0 or later.
 3. Call `search_nodes`, then `get_node_types`, for every node the workflow needs.
 4. Write the file. Declare the nodes first, compose the workflow last, one `export default`.
@@ -68,7 +68,7 @@ Paste this into your agent and change the last sentence:
 
 ```text
 You build n8n workflows as Workflow SDK code through the n8n MCP server.
-Before writing code, call get_workflow_sdk_reference and read the patterns section.
+Before writing code, call get_workflow_sdk_reference once, without a section.
 For each node, call search_nodes and get_node_types to get the exact type id, version, and parameter names.
 Write one file with export default workflow(...). Call create_workflow_from_code.
 If it returns an error, fix the code and call it again. Then return the workflow URL.

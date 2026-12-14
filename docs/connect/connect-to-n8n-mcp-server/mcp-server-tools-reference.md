@@ -56,6 +56,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `sortBy`            | `string`   | No       | `"updatedAt:desc"` | Sort order for results. One of: `"updatedAt:desc"`, `"updatedAt:asc"`, `"createdAt:desc"`, `"createdAt:asc"`, `"name:asc"`, `"name:desc"`                              |
 | `folderId`          | `string`   | No       |                    | Filter by folder. Pass `"0"` to match only workflows that sit at the project root rather than in a folder.                                                             |
 | `includeSubfolders` | `boolean`  | No       | `true`             | Whether a `folderId` search also covers that folder's subfolders. Set to `false` to match only workflows directly inside the folder. Ignored when `folderId` is `"0"`. |
+| `availableInMCP`    | `boolean`  | No       |                    | Filter by MCP access. Pass `true` to return only workflows that MCP tools can read, execute, or change. Pass `false` to return only workflows without MCP access, including workflows where you haven't enabled MCP access. Omit it to return both. `availableInMCP` is available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -69,7 +70,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `data[].createdAt`      | `string \| null`  | ISO timestamp when the workflow was created                               |
 | `data[].updatedAt`      | `string \| null`  | ISO timestamp when the workflow was last saved                            |
 | `data[].triggerCount`   | `number \| null`  | The number of triggers associated with the workflow                       |
-| `data[].availableInMCP` | `boolean`         | Whether the workflow is visible to MCP tools                              |
+| `data[].availableInMCP` | `boolean`         | Whether MCP tools can read, execute, or change the workflow. When `false`, other MCP tools refuse the workflow until you enable MCP access for it in n8n. |
 | `data[].parentFolderId` | `string \| null`  | The ID of the folder holding the workflow, or null if at the project root |
 | `data[].tags`           | `array`           | Tags assigned to the workflow, each with `id` and `name`                  |
 | `count`                 | `integer`         | Total number of workflows that match the filters                          |
@@ -82,6 +83,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 * Results no longer include `scopes` or `canExecute` from n8n 2.35.0. Use `get_workflow_details` to check permissions for a single workflow.
 * Filtering by `folderId`, and the `parentFolderId` field in results, are available from n8n 2.37.0. Use `search_folders` to resolve a folder name to an ID, or pass the `parentFolderId` of a workflow you already found to list its siblings.
 * **IMPORTANT**: This tool can list all workflows a user has access to, regardless of their `Available in MCP` setting.
+* Other MCP tools refuse a workflow with `availableInMCP: false` until you enable MCP access for it in n8n. Pass `availableInMCP: true` to list only workflows that MCP tools can use. Filtering by `availableInMCP` is available from n8n 3.7.0.
 
 ### get\_workflow\_details <a href="#getworkflowdetails" id="getworkflowdetails"></a>
 
@@ -978,13 +980,13 @@ The response holds per-user data and n8n serves it uncached. Two users who read 
 `get_workflow_sdk_reference` is available from n8n 2.12.0.
 {% endhint %}
 
-Get the n8n Workflow SDK reference documentation including patterns, expression syntax, functions, rules, import syntax, guidelines, and design guidance. For an introduction to the SDK and a worked example, refer to [Workflow SDK](../workflow-sdk/README.md).
+Get the n8n Workflow SDK reference documentation. It covers `workflow()`, `trigger()` and `node()`, `.add()` and `.to()`, `expr()`, credential patterns, and the rules that workflow code must follow. For an introduction to the SDK and a worked example, refer to [Workflow SDK](../workflow-sdk/README.md).
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
 | Name      | Type     | Required | Default | Description                                                                                                                                                                                                        |
 | --------- | -------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `section` | `string` | No       | `"all"` | Documentation section to retrieve. One of: `"patterns"`, `"patterns_detailed"`, `"expressions"`, `"functions"`, `"rules"`, `"import"`, `"guidelines"`, `"design"`, `"groups"` (available from n8n 2.41.0), `"all"` |
+| `section` | `string` | No       | `"all"` | Documentation section to retrieve. One of: `"nodes"`, `"wiring"`, `"parameters"`, `"expressions"`, `"ai"`, `"language"`, `"rules"`, `"groups"` (available from n8n 2.41.0), `"all"`. The earlier values `"patterns"`, `"patterns_detailed"`, `"functions"`, `"import"`, `"guidelines"`, and `"design"` still work. `"nodes"`, `"wiring"`, `"parameters"`, `"ai"`, and `"language"` are available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -994,9 +996,8 @@ Get the n8n Workflow SDK reference documentation including patterns, expression 
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* Should be called first before building any workflows.
+* Call it once, without `section`, before you write workflow code.
 * Omit `section`, or set it to `"all"`, to retrieve the full reference.
-* Use `"patterns_detailed"` for expanded workflow pattern examples.
 * Use `"groups"` for the rules that node groups must follow. The full reference also covers them.
 * Renamed from `get_sdk_reference` in n8n 2.34.0.
 
@@ -1166,7 +1167,7 @@ Resolve the real values behind a node's resource locator or load-options dropdow
 `validate_workflow` is available from n8n 2.12.0.
 {% endhint %}
 
-Validate n8n Workflow SDK code. Parses the code into a workflow and checks for errors. Always validate before creating or updating a workflow.
+Check n8n Workflow SDK code without saving it. Parses the code into a workflow and checks for errors.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
@@ -1190,7 +1191,7 @@ Validate n8n Workflow SDK code. Parses the code into a workflow and checks for e
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* Must be called before `create_workflow_from_code` or `update_workflow`.
+* This tool reports a node group that breaks the node group rules as an error. `create_workflow_from_code` drops the group instead and lists it in `skippedGroups`.
 * Warnings may be present even when the code is valid.
 * From n8n 2.41.0, if the code defines node groups, the tool checks them against the node group rules. A violation sets `valid` to `false`. The `errors` array then holds the same message that the save path returns when it rejects the group.
 * If `valid` is `false` and `hint` is present, follow the hint before retrying.
@@ -1205,7 +1206,7 @@ Validate n8n Workflow SDK code. Parses the code into a workflow and checks for e
 `validate_node_config` is available from n8n 2.25.1.
 {% endhint %}
 
-Validate one or more node configurations independently against their generated node schemas. Useful while composing nodes, before assembling workflow code or calling `update_workflow`.
+Check one or more node configurations independently against their generated node schemas. Use it as an optional check before `update_workflow`, or when you're unsure which of several parameter shapes is right.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
@@ -1250,13 +1251,13 @@ Validate one or more node configurations independently against their generated n
 `create_workflow_from_code` is available from n8n 2.12.0.
 {% endhint %}
 
-Create a workflow in n8n from validated SDK code. Parses the code into a workflow and saves it.
+Create a workflow in n8n from n8n Workflow SDK code. Validates and parses the code into a workflow, then saves it.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
 | Name          | Type       | Required | Description                                                                                                                             |
 | ------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`        | `string`   | Yes      | Full TypeScript/JavaScript workflow code using the n8n Workflow SDK. Must be validated first with `validate_workflow`.                  |
+| `code`        | `string`   | Yes      | Full workflow code using the n8n Workflow SDK.                                                                                          |
 | `skillsUsed`  | `string[]` | No       | Names of n8n skills used by the MCP client to produce this workflow. Values are normalized server-side.                                 |
 | `name`        | `string`   | No       | Optional workflow name (max 128 chars). If not provided, uses the name from the code.                                                   |
 | `description` | `string`   | No       | Workflow description. Text longer than 255 characters is shortened to 255 before saving.                                                |
@@ -1294,6 +1295,7 @@ Create a workflow in n8n from validated SDK code. Parses the code into a workflo
 
 #### Notes <a href="#notes" id="notes"></a>
 
+* If the code fails to parse, read the error, fix the code, and call the tool again. If the response has `warnings`, repair them with `update_workflow`.
 * Automatically assigns available credentials to nodes.
 * HTTP Request nodes are skipped during credential auto-assignment and must be configured manually.
 * Sets `availableInMCP` flag to true on the created workflow.
@@ -1638,7 +1640,7 @@ Discover model catalogs, chat integrations, attachable workflows, published sub-
 | `projectId`      | `string`                                                                   | Yes      | The project to discover assets in                                                                                                                                                                                                       |
 | `kind`           | `"models" \| "integrations" \| "workflows" \| "subagents" \| "mcpServers"` | Yes      | The kind of asset to discover                                                                                                                                                                                                           |
 | `query`          | `string`                                                                   | No       | Filter for model IDs, `workflows`, `subagents`, or `mcpServers`. From n8n 2.43.0, with `kind=models` and a `provider`, `query` keeps only models whose ID contains the text, ignoring case. Earlier versions ignore `query` for models. |
-| `provider`       | `string`                                                                   | No       | Model provider for `kind=models` (for example `"openai"`, `"anthropic"`). Omit to get a provider summary without model lists.                                                                                                           |
+| `provider`       | `string`                                                                   | No       | Model provider for `kind=models` (for example `"openai"`, `"anthropic"`). Omit to get a provider summary without model lists. `"ollama"` is available from n8n 3.7.0. |
 | `credentialId`   | `string`                                                                   | No       | Accessible credential used to verify live models for the selected provider                                                                                                                                                              |
 | `excludeAgentId` | `string`                                                                   | No       | Agent to omit when `kind=subagents`                                                                                                                                                                                                     |
 
@@ -1648,8 +1650,8 @@ The `data` field's shape depends on `kind`:
 
 | `kind`                     | `data` shape                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `models` (no `provider`)   | `{ providers: [{ provider, name, modelCount }], hint }`, a provider summary. Pass `provider` to list its models.                                                                                                                                                                                                                                                                                                                                                          |
-| `models` (with `provider`) | `{ provider, verified, models: [{ id, name, toolCall, releaseDate?, reasoning?, cost?, limits? }], truncated, hint? }`. `verified` is true when the list was confirmed against the provider's own API using `credentialId`. From n8n 2.43.0, `models` holds at most 50 entries. `truncated` is `true` when more models match, and `hint` then asks you to pass `query` to filter models by ID. Earlier versions return the full model list without `truncated` or `hint`. |
+| `models` (no `provider`)   | `{ providers: [{ provider, name, modelCount }], hint }`, a provider summary. Pass `provider` to list its models. From n8n 3.7.0, `providers` also holds an Ollama entry, `{ provider: "ollama", name: "Ollama", requiresCredential: true, credentialType: "ollamaApi" }`, with no `modelCount`. `credentialType` names the credential type the provider needs. From n8n 3.7.0, `hint` tells you to find a credential of that type with `list_credentials` and pass its ID as `credentialId`. |
+| `models` (with `provider`) | `{ provider, verified, unavailable?, models: [{ id, name, toolCall, releaseDate?, reasoning?, cost?, limits? }], truncated, hint? }`. `verified` is `true` when n8n confirmed the list against the provider's own API using `credentialId`. `unavailable` is `true` when n8n can't list the models for `credentialId`. From n8n 2.43.0, `models` holds at most 50 entries. `truncated` is `true` when more models match, and `hint` then asks you to pass `query` to filter models by ID. Earlier versions return the full model list without `truncated` or `hint`. |
 | `integrations`             | Array of `{ type, label, icon, credentialTypes, settingsRequired, settingsSchema?, settingsGuidance?, setupGuidance? }`. Telegram and API channel (type `"webhook"`) entries include `settingsSchema` and `settingsGuidance`. Slack entries include `setupGuidance`, which explains the managed setup flow.                                                                                                                                                               |
 | `workflows`                | Array of `{ name, active, triggerType }`, for workflows with a trigger supported for attaching as a `type: "workflow"` tool                                                                                                                                                                                                                                                                                                                                               |
 | `subagents`                | Array of `{ agentId, name }`, for published agents in the project, excluding `excludeAgentId`                                                                                                                                                                                                                                                                                                                                                                             |
@@ -1661,6 +1663,8 @@ Top-level response: `{ ok, kind, data }`.
 
 * Omitting `provider` for `kind=models` returns a summary only; the full model catalog is too large for most MCP clients' token limits.
 * For `kind=models` with a `provider`, n8n returns up to 50 models. If `truncated` is `true`, call again with `query` set to part of the model ID you want. The `truncated` and `hint` fields are available from n8n 2.43.0.
+* The Ollama provider entry, with its `requiresCredential` and `credentialType` fields, is available from n8n 3.7.0. When a provider entry has `requiresCredential: true`, call `list_credentials` with `type` set to the entry's `credentialType` to find a credential. Then pass the credential's ID as `credentialId`, together with `provider`, to list the models.
+* From n8n 3.7.0, `provider: "ollama"` lists the models installed on the Ollama server that the credential connects to. Without `credentialId`, `models` is empty and `verified` is `false`. If n8n can't reach the server, `data.unavailable` is `true` and `models` is empty. Use `unavailable` to tell an unreachable server from a server with no installed models. n8n doesn't fall back to a static model list for Ollama.
 * For `kind=mcpServers`, omit `query` to list up to 20 registry servers; pass `query` to search by name.
 * Attaching a discovered asset (a workflow, sub-agent, or MCP server) still requires adding it to the agent's config with `mutate_agent`.
 * The `setupGuidance` field for Slack entries is available from n8n 2.43.0.

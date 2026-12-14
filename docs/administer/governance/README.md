@@ -11,7 +11,7 @@ Set guardrails that apply to everything on your instance, such as which nodes us
 
 ## In this section
 
-* [Control node availability](control-node-availability.md): block or allow nodes for the instance or a project.
+* [Node and credential policies](control-node-availability/README.md): block or allow nodes and credential types for the instance or a project.
 * [Limit workflow executions](limit-workflow-executions.md): cap production workflow executions for the instance or a project.
 
 ## Related resources

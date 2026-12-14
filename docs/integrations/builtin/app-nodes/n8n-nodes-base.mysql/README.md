@@ -331,7 +331,7 @@ With **Load Rows With LOAD DATA** on, the **MySQL** node outputs one item for al
 - `affectedRows`: The number of rows that MySQL inserted.
 - `warnings`: The warnings from the server. Each warning has a `Level`, a `Code`, and a `Message`. The node asks MySQL to leave out notes, which have the `Note` level.
 
-The nodes after the **MySQL** node run once for this item, not once for each row. To get one output item for each input item, turn off **Load Rows With LOAD DATA** and set **Query Batching** to **Independent** or **Transaction**. With the default **Single Query**, the node also outputs one item for all rows. With **Output Query Execution Details** off, each output item is a `success: true` confirmation for one input item, not the row data.
+The nodes after the **MySQL** node run once for this item, not once for each row. To get one output item for each input item, turn off **Load Rows With LOAD DATA** and set **Query Batching** to **Independent** or **Transaction**. With the default **Single Query**, the node also outputs one item for all rows. With **Independent** or **Transaction**, each output item is a `success: true` confirmation for one input item by default, not the row data.
 
 When you set **On Error** to continue and the load fails, the node outputs one item with `message` and `error`. When the error is about the **Database** or **Table** value, for example `The Database or Table value is not the same for all items`, the item has `message`, `item`, and `itemIndex` instead, and the node loads no rows.
 

@@ -186,3 +186,4 @@ When you turn on the setting, n8n selects **Send a direct message** and **Send a
 
 * [Build and manage agents](../)
 * [Connect an agent to Microsoft Teams](../microsoft-teams/README.md)
+* [Connect an agent to your app with the API channel](../api/README.md)

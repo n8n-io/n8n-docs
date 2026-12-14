@@ -19,6 +19,18 @@ layout:
 
 [Git](https://git-scm.com/) is a free and open-source distributed version control system designed to handle everything from small to large projects with speed and efficiency.
 
+{% hint style="warning" %}
+**Feature availability**
+
+From n8n 3.7.0, the Git node isn't available on new instances on n8n Cloud, and it's disabled on self-hosted instances where no workflow uses it. To use the Git node, refer to [Enable the Git node](#enable-the-git-node).
+{% endhint %}
+
+{% hint style="danger" %}
+**Feature availability**
+
+The Git node is deprecated from n8n 3.7.0. n8n plans to remove it from n8n 4.0. Avoid using it in new workflows.
+{% endhint %}
+
 {% hint style="info" %}
 **Credentials**
 
@@ -155,6 +167,25 @@ Configure this operation with these parameters:
 ## User Setup <a href="#user-setup" id="user-setup"></a>
 
 This operation only prompts you to enter the local path of the git repository in the **Repository Path** parameter.
+
+## Enable the Git node
+
+The Git node can run commands on the host system. From n8n 3.7.0, n8n checks once, on the first startup after the update, whether any workflow uses the Git node:
+
+* If no workflow uses the Git node, n8n disables it. The node doesn't appear in the nodes panel, and workflows can't use it.
+* If a workflow uses the Git node, n8n keeps it, but treats it as deprecated. Existing workflows keep running, but you can't add a new Git node, change the parameters or credentials of an existing one, or copy it to another workflow.
+
+n8n stores this decision and doesn't check again.
+
+On a self-hosted instance, you can keep the Git node available as normal. Set the `OVERRIDE_SOFT_EXCLUDE` environment variable to a JSON array that contains the Git node type, then restart n8n:
+
+```shell
+OVERRIDE_SOFT_EXCLUDE='["n8n-nodes-base.git"]'
+```
+
+If you run n8n in [queue mode](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/scaling/enable-queue-mode), set the same value on every n8n process: the main instances, the workers, and the webhook processes. Refer to [Nodes environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes) for more information.
+
+You can't enable the Git node on n8n Cloud.
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 

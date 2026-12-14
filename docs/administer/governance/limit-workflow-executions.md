@@ -48,7 +48,7 @@ If another policy blocks a workflow execution before its first node runs, n8n do
 
 ## How instance and project limits combine
 
-Each execution counts once toward its project and once toward the instance. The execution runs only if both are under their limits.
+Each counted execution counts once toward its project and once toward the instance. The execution runs only if both are under their limits.
 
 You can set these limits:
 
@@ -75,7 +75,7 @@ For the endpoints, API key scopes, request examples, and how to read usage, refe
 
 When an instance or project reaches its limit, n8n refuses new counted executions before they start. Refused executions create no execution record, so they don't appear as failed executions in the **Executions** list and don't add to usage.
 
-{% hint style="info" %}
+{% hint style="warning" %}
 **Soft limits**
 
 Usage counts can be up to about 10 seconds old. After a project or the instance reaches its limit, new executions can still start for about 10 seconds, so usage can go over the maximum. If n8n can't read the limits or the usage, for example during a database outage, it lets executions run.

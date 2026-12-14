@@ -71,6 +71,94 @@ openid offline_access Team.ReadBasic.All Channel.ReadBasic.All Chat.Read Channel
 
 The **Service Principal (App-Only)** credential uses application permissions instead. Refer to [Required application permissions by node](../credentials/microsoftentraserviceprincipal.md#required-application-permissions-by-node) in the Microsoft Entra Service Principal credentials documentation for the permission each event needs. Chat events aren't available with this credential.
 
+## Filters
+
+{% hint style="info" %}
+**Feature availability**
+
+Message **Filters** in the **Microsoft Teams Trigger** node are available from n8n 3.6.0. No n8n 2.x release includes them.
+{% endhint %}
+
+With the **New Channel Message** and **New Chat Message** events, you can use **Filters** to start the workflow only for some messages. Select **Add Filter** and choose one or more filters. All filters are off by default.
+
+| Filter | Description |
+|---|---|
+| **Keyword** | Only trigger when the message text or subject contains this text. The match ignores case. |
+| **Mentions Me** | Only trigger when the message mentions you by name. Needs the **Teams OAuth2** or **Microsoft OAuth2 (Graph)** credential with the `User.Read` permission. Doesn't work with the **Service Principal (App-Only)** credential. |
+| **Skip Bot Messages** | Skip messages that a bot or app sent. Doesn't skip system messages, which have no sender. |
+| **Skip System Messages** | Skip system messages, for example the message that Teams posts when someone adds a member. |
+
+A message must pass every filter that you turn on. A message that a filter skips starts no execution. The filters don't change the fields of the output items.
+
+### Keyword filter
+
+The **Keyword** match ignores case. A run of spaces, line breaks, or no-break spaces counts as one space. The node checks the subject and the body of the message one at a time, so a keyword doesn't match text that starts in the subject and ends in the body.
+
+For a message body in HTML, the node matches the text that you see in Teams:
+
+* It matches the text of a link, but not the link target.
+* It ignores images.
+* It matches the alt text of an emoji.
+* In a reply that quotes another message, it ignores the quoted message and matches only the new text.
+
+The node doesn't check attachments, so a keyword doesn't match the text of an adaptive card.
+
+If **Keyword** has an expression that resolves to empty text, for example a variable with no value, the execution fails with this error:
+
+```text
+The Keyword filter did not resolve to text
+```
+
+Set **Keyword** to text that isn't empty, or remove the filter.
+
+### Mentions Me filter
+
+**Mentions Me** counts only mentions of the signed-in user of the credential by name. `@channel`, `@team`, and tag mentions don't count, even if they include you.
+
+To find the signed-in user, the node reads it from Microsoft Graph. This needs the `User.Read` delegated permission:
+
+* The default `User.Read.All` scope of the **Teams OAuth2** credential covers it. If the credential uses **Custom Scopes**, keep that scope in **Enabled Scopes** or add the permission there, then reconnect the credential.
+* With the **Microsoft OAuth2 (Graph)** credential, add the permission to the **Scope** field and reconnect the credential.
+
+The **Service Principal (App-Only)** credential has no signed-in user. If you turn on **Mentions Me** with this credential, publishing the workflow or listening for a test event fails with this error:
+
+```text
+Mentions Me needs a delegated credential
+```
+
+Remove the **Mentions Me** filter, or use the **Teams OAuth2** or **Microsoft OAuth2 (Graph)** credential.
+
+### Microsoft Graph reads for filters
+
+Microsoft Graph sends notifications in batches, called deliveries. One delivery can carry more than one notification. A notification contains only IDs, so with one or more filters on, the node reads each message from Microsoft Graph to apply the filters. With **Mentions Me** on, the node also reads the signed-in user once for each delivery. With all filters off, the node sends no extra requests.
+
+The message read needs the same permission as the event, as listed in [Required scopes](#required-scopes).
+
+### Filter errors and retries
+
+If Microsoft Graph refuses a read with a 403 error, the node reports one of these errors:
+
+* `Microsoft Teams Trigger could not read the message`, when the node can't read a message.
+* `Microsoft Teams Trigger could not read the signed-in user`, when **Mentions Me** can't read the signed-in user.
+
+The error description names the permission to grant to the credential: `ChannelMessage.Read.All` for a channel message, `Chat.Read` for a chat message, or `User.Read` for the signed-in user. A rejected or revoked credential also gives an error, with its own error text.
+
+The result depends on the other messages in the same delivery:
+
+* If no message in the delivery passes the filters, the execution fails with the error. This is always the case when **Mentions Me** can't read the signed-in user.
+* If one or more messages pass the filters, the workflow runs with those messages and the execution doesn't fail. The instance log shows the error as a warning.
+
+If the message no longer exists when the node reads it, the node skips it.
+
+If Microsoft Graph throttles a read, or the read fails with a server error (5xx), a timeout, or a network error, the node waits and tries the read once more. If the read still fails, the node skips the message. The instance log shows one of these warnings:
+
+* `Microsoft Teams Trigger: failed to read message, notification skipped`
+* `Microsoft Teams Trigger: Graph asked to wait, notifications skipped without a read`, when Microsoft Graph asks for a long wait. The node then also skips the next messages of the delivery without reading them.
+
+If **Mentions Me** can't read the signed-in user for a reason other than a refused permission, the node skips all messages in the delivery. The instance log shows `Microsoft Teams Trigger: could not read the signed-in user, Mentions Me notifications skipped`.
+
+Microsoft Graph doesn't send a skipped notification again, so a skipped message never starts the workflow.
+
 ## Output
 
 {% hint style="info" %}

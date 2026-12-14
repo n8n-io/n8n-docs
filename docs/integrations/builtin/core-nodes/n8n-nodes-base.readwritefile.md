@@ -57,7 +57,7 @@ Configure this operation with these parameters:
     * `?`: Matches any character except for path separators one time.
     * `[]`: Matches any characters inside the brackets. For example, `[abc]` would match the characters `a`, `b`, or `c`, and nothing else.
 
-Refer to [Picomatch's Basic globbing](https://github.com/micromatch/picomatch#basic-globbing) documentation for more information on these characters and their expected behavior.
+Refer to [Basic globbing](https://github.com/micromatch/picomatch#basic-globbing) documentation for more information on these characters and their expected behavior.
 
 ### Read File(s) From Disk options <a href="#read-files-from-disk-options" id="read-files-from-disk-options"></a>
 
@@ -111,7 +111,7 @@ For persistent file handling on Cloud, use a cloud storage node such as [AWS S3]
 
 ### Self-hosted n8n <a href="#self-hosted-n8n" id="self-hosted-n8n"></a>
 
-On self-hosted n8n, by default the node can access any path the n8n process can reach. To restrict access, set the [`N8N_RESTRICT_FILE_ACCESS_TO`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security) environment variable to one or more allowed directories (semicolon-separated).
+To allow access to other directories, set the [`N8N_RESTRICT_FILE_ACCESS_TO`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security) environment variable. Separate multiple directories with semicolons.
 
 {% hint style="info" %}
 **Feature availability**

@@ -48,14 +48,15 @@ If another policy blocks a workflow execution before its first node runs, n8n do
 
 ## How instance and project limits combine
 
-You can set one instance limit, one limit for each team project, and one shared limit for all personal projects.
+Each execution counts once toward its project and once toward the instance. The execution runs only if both are under their limits.
 
-- Each counted execution adds one to its project's usage and one to the instance's usage.
-- The personal project limit applies to each personal project on its own. For example, with a limit of 100 executions a day, every personal project can run 100 executions a day, as long as the instance is under its limit.
-- n8n checks both limits before each execution. The execution runs only if both the project and the instance are under their limits.
-- A project and the instance can use different periods. For example, a project can have a weekly limit while the instance has a monthly limit.
-- n8n rejects a project limit that's higher than the instance limit when both use the same period, or when the project uses a daily period.
-- Lowering the instance limit later doesn't change existing project limits. The instance limit still applies to every execution.
+You can set these limits:
+
+- One limit for the instance.
+- One limit for each team project.
+- One limit for personal projects. Each personal project gets this limit separately.
+
+A project can use a different period from the instance. For example, a project can have a weekly limit and the instance a monthly limit. If both use the same period, or if the project uses a daily period, the project limit can't be higher than the instance limit.
 
 ## Set limits with the API
 
@@ -70,17 +71,15 @@ You can also give every new team project a policy when someone creates it, and s
 
 For the endpoints, API key scopes, request examples, and how to read usage, refer to [Execution limits and usage API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits).
 
-## How n8n enforces limits
-
-Workflow execution limits are soft limits. n8n refreshes usage counts about every 5 seconds, not on every execution.
-
-After an instance or project reaches its limit, new executions can still start for up to about 10 seconds. Under high traffic, those extra executions finish and count toward the period total, so usage can go over the configured maximum.
-
-If n8n can't read the limit settings or usage counts, for example during a database outage, it lets executions run. n8n doesn't block production traffic because of its own errors.
-
 ## What happens when usage reaches a limit
 
 When an instance or project reaches its limit, n8n refuses new counted executions before they start. Refused executions create no execution record, so they don't appear as failed executions in the **Executions** list and don't add to usage.
+
+{% hint style="info" %}
+**Soft limits**
+
+Usage counts can be up to about 10 seconds old. After a project or the instance reaches its limit, new executions can still start for about 10 seconds, so usage can go over the maximum. If n8n can't read the limits or the usage, for example during a database outage, it lets executions run.
+{% endhint %}
 
 What the caller sees depends on how the execution started:
 
@@ -131,7 +130,6 @@ Because refused executions don't appear in the **Executions** list, use [log str
 ## Limitations
 
 - **No settings page yet:** you configure execution limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). A settings page is planned.
-- **Soft enforcement:** high-traffic bursts can go over the configured limit for up to about 10 seconds before all processes begin refusing new executions.
 - **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions).
 
 ## Related resources

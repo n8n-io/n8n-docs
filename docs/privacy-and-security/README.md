@@ -109,7 +109,7 @@ We do not sell telemetry data, and we do not share it for anyone else's commerci
 
 ### How long n8n keeps telemetry
 
-n8n keeps telemetry events for up to 25 months, then deletes them.
+n8n keeps telemetry usage events for up to 25 months, then deletes them. Session recordings on n8n Cloud are deleted after 21 days.
 
 When an n8n Cloud account closes, or its owner deletes it, n8n removes the identifiers that link its telemetry to a person, such as an email address or a user ID, within 100 days. After that, the remaining usage events are no longer linked to your account.
 

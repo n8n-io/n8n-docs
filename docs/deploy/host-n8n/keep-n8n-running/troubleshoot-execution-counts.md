@@ -9,7 +9,16 @@ layout:
 
 If your workflows ran but their counts are lower than expected, check the execution ledger for delays or rows you can replay without rerunning workflows.
 
-The execution ledger is on by default. It records when workflow executions start and end. A background task called a *fold* processes these records in batches to update counts such as workflow statistics. The ledger isn't a list of workflow runs or a backup of execution data.
+The execution ledger is on by default. It records when workflow executions start and end. A background task called a *fold* processes these records in batches. The ledger isn't a list of workflow runs or a backup of execution data.
+
+## Fold steps
+
+The fold runs each batch of records through one or more *steps*. Each step keeps its own count up to date, and a failure in one step doesn't stop the others. Metrics, logs, and the replay command use the step name:
+
+| Step | What it updates |
+| --- | --- |
+| `workflow_statistics` | Workflow statistics, which n8n uses for license usage. |
+| `execution_limit_usage` | Usage numbers that execution limits check. Runs only if you enable the execution limits module. |
 
 ## Diagnose missing execution counts
 
@@ -21,13 +30,13 @@ Check the [execution ledger metrics](#execution-ledger-metrics) to distinguish a
 | The parked rows metric shows a nonzero count for a `step`. | Check the logs for the error from that step and fix it before replaying. When a step fails again after a retry, n8n sets the batch aside (*parks* it) for that step. Other steps can still count those rows. |
 | The `step` label shows `_unreadable`. | Finish upgrading all main instances before replaying. During a rolling upgrade, an older main may not recognize values from a newer main. |
 
-If you haven't enabled metrics, look for errors in the `execution-ledger` log scope. For a failed step, the log includes its name in the `step` field.
+If you haven't enabled metrics, look for errors in the `execution-ledger` log scope. To turn it on, set `N8N_LOG_SCOPES=execution-ledger`. For a failed step, the log includes its name in the `step` field.
 
 ## Replay parked execution ledger rows
 
 Replay updates counts. It doesn't rerun workflows, and you don't need to stop n8n. Run the [Server CLI](../configure-n8n/use-the-command-line.md#running-cli-commands) with the same n8n version, database settings, and enabled modules as your main instances.
 
-1. Fix the cause of the failure, then pass the step name from the metric or log to `--step`. For example, to recover workflow statistics, run:
+1. Fix the cause of the failure, then pass the step name from the metric or log to `--step`. For example, to recover workflow statistics, use the `workflow_statistics` step from the [fold steps](#fold-steps) table:
 
 	```shell
 	n8n execution-ledger:replay --step workflow_statistics

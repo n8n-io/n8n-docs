@@ -81,6 +81,7 @@ To diagnose missing execution counts, [enable and check execution ledger metrics
 
 * [Keep n8n running](./)
 * [Set up logging](set-up-logging.md)
+* [Troubleshoot execution counts](troubleshoot-execution-counts.md)
 * [Visualize metrics with Grafana](visualize-metrics-with-grafana.md)
 * [Back up and restore](backup-and-restore.md)
 * [Update n8n](update-n8n.md)

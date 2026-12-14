@@ -549,7 +549,6 @@
       * [Embeddings Cohere](builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingscohere.md)
       * [Embeddings Databricks](builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingsdatabricks.md)
       * [Embeddings Google Gemini](builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingsgooglegemini.md)
-      * [Embeddings Google PaLM](builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingsgooglepalm.md)
       * [Embeddings Google Vertex](builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingsgooglevertex.md)
       * [Embeddings HuggingFace Inference](builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingshuggingfaceinference.md)
       * [Embeddings Lemonade](builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingslemonade.md)

@@ -6,7 +6,7 @@ layout:
     visible: false
 ---
 
-# Set a policy in the UI
+# Set an instance policy in the UI
 
 Instance owners and admins can set the instance policy for nodes and credential types in the n8n UI. You can change one type at a time, or many at once.
 
@@ -19,10 +19,10 @@ Node type policies and credential type policies are in Preview and may change in
 {% hint style="info" %}
 **Feature availability**
 
-The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x.
+The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. Selecting **Projects decide** and the **Projects** column are available from n8n 3.7.0.
 {% endhint %}
 
-This page covers the instance policy. To set a project policy, use the [public API](set-a-policy-with-the-api.md). In n8n 3.4 and 3.5, the UI also lets an instance admin add a project policy for a team project. From n8n 3.6.0, use the API for project policies. For rules that the UI doesn't support, refer to [What the UI can't do](#what-the-ui-cant-do).
+This page covers the instance policy. To give a team project its own policy, refer to [Set a project policy in the UI](set-a-project-policy-in-the-ui.md). For rules that the UI doesn't support, refer to [What the UI can't do](#what-the-ui-cant-do).
 
 ## Open the policy pages
 
@@ -41,6 +41,7 @@ The **Global instance policy** page has a **Nodes** tab and a **Credentials** ta
 | **Name** | The display name of the node or credential type. Community nodes show **Community node** below the name, from n8n 3.6.0. |
 | **Access** | **Allowed**, **Restricted**, or **Projects decide**. |
 | **Uses**, **Workflows**, **Active workflows** | How many nodes use the type, in how many workflows, and how many of those workflows are active. |
+| **Projects** | How many team projects restrict the type, for example **Restricted in 2 projects** or **Not restricted in any project**. Select the value to see the access of the type in each team project. |
 
 To find a type:
 
@@ -50,11 +51,17 @@ To find a type:
 
 ## Allow or restrict a type
 
-To change the access of one type, use the dropdown in the **Access** column and select **Allowed** or **Restricted**. n8n saves the change at once. There's no **Save** button.
+To change the access of one type, use the dropdown in the **Access** column and select one of these options. n8n saves the change at once. There's no **Save** button.
+
+| Access | Effect in team projects |
+|--------|-------------------------|
+| **Allowed** | Allowed. A project policy can restrict it. |
+| **Projects decide** | Restricted until a project policy allows it. |
+| **Restricted** | Restricted. A project policy can't allow it. |
 
 n8n first removes the rules that name the type. If the remaining rules already give the type the access you chose, n8n adds no rule. Otherwise, it adds one rule for the type name. The other types in the package don't change.
 
-**Projects decide** means the instance delegates the type. The type stays blocked until a user with the **Admin** role in a team project allows it in that project's policy. Personal projects always follow the instance policy, so the type stays blocked there. In n8n 3.5 and earlier, the page calls this access **Open to project opt-in**. In n8n 3.5 and 3.6, you can't select it in the UI. The page shows it for a type that a rule delegates, and the row is read-only. To delegate a type, use the [public API](set-a-policy-with-the-api.md).
+**Projects decide** means the instance delegates the type to team projects. An instance admin can allow it on the [project policy page](set-a-project-policy-in-the-ui.md), and a user with the **Admin** role in a team project can allow it with the [public API](set-a-policy-with-the-api.md). Personal projects always follow the instance policy, so the type stays blocked there. In n8n 3.5 and earlier, the page calls this access **Open to project opt-in**. In n8n 3.5 and 3.6, the page shows it read-only for a type that a rule delegates, and you can't select it.
 
 ### Review a change before you restrict
 
@@ -66,12 +73,14 @@ When you restrict a type that workflows use, or when n8n can't load how many wor
 
 Select **Restrict** to save the change, or **Cancel** to keep the old access. If no workflow uses the type, n8n saves the change without a dialog. Allowing a type never opens a dialog.
 
+When you change an allowed type that workflows use to **Projects decide**, n8n opens a similar review dialog first, because the type becomes restricted in every project that doesn't allow it. Select **Let projects decide** to save the change. Changing a restricted type to **Projects decide** never opens a dialog.
+
 ## Change several types at once
 
 To change many types in one step:
 
 1. Select the checkbox of each row. The checkbox in the table header selects every row on the current page. To select every row that matches the search and filter, select **Select all** with the number of rows.
-2. In the bar that appears, select **Restrict** or **Allow**.
+2. In the bar that appears, select **Restrict**, **Let projects decide**, or **Allow**.
 
 n8n saves the change in one write. It changes all the selected types or none. The selection stays when you change page, search, or filter.
 
@@ -93,7 +102,7 @@ If **Could not save the policy** says that the page can't change this policy, th
 
 Use the [public API](set-a-policy-with-the-api.md) for these tasks:
 
-- Delegate a type to projects.
+- In n8n 3.6 and earlier, delegate a type to projects.
 - Change the default action of a policy.
 - Write a rule with a `package` selector, or with an `extends` selector for credential types.
 - Change the order of rules.
@@ -104,4 +113,5 @@ Use the [public API](set-a-policy-with-the-api.md) for these tasks:
 * [Node and credential policies](./)
 * [Node type policies](node-type-policies.md)
 * [Credential type policies](credential-type-policies.md)
+* [Set a project policy in the UI](set-a-project-policy-in-the-ui.md)
 * [Set a policy with the API](set-a-policy-with-the-api.md)

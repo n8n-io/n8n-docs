@@ -133,7 +133,7 @@ For instance-level MCP access, your n8n instance is the OAuth authorization serv
 
 When the client redirects you to n8n, you sign in the same way you sign in to n8n in the browser. If your instance uses [SAML](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/verify-user-identity/use-saml) or [OIDC](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/verify-user-identity/use-oidc), for example with Okta or Microsoft Entra ID, n8n sends you to your identity provider first, so its sign-in and MFA rules apply. n8n then issues the client its own access token.
 
-The client acts as your n8n user. It can only reach workflows that your role and project membership give you access to, and only within the permissions you approved for that client. MCP clients can't use access tokens issued directly by your identity provider.
+The client acts as your n8n user. It can only reach workflows that your role and project membership give you access to, and only within the permissions you approved for that client.
 
 #### Reviewing and revoking client access <a href="#revoking-client-access" id="revoking-client-access"></a>
 

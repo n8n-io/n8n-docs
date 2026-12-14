@@ -1,7 +1,5 @@
 ---
 contentType: tutorial
-nodeTitle: Build your first agent
-url: https://docs.n8n.io/get-started/build-your-first-agent
 description: Create your first agent in n8n and learn some key concepts.
 layout:
   width: default
@@ -21,6 +19,9 @@ layout:
     visible: true
   actions:
     visible: true
+tags:
+  - tag: preview
+    primary: true
 ---
 
 # Build your first agent
@@ -52,12 +53,14 @@ When you ask your agent a question, you get a reply like this:
 
 ```
 You: Do I need my umbrella in Berlin?
-Weather Buddy: Yes, take an umbrella-there's drizzle in Berlin today. It's 1.9°C and feels like 1.8°C, so wear a warm coat too.
+Weather Buddy: Yes, take an umbrella. There's drizzle in Berlin today. It's 1.9°C and feels like 1.8°C, so wear a warm coat too.
 ```
 
 You'll build it with n8n Assistant, which turns a prompt into a working agent. Then you'll call your agent from a workflow, so it can work alongside the rest of your automations.
 
 This guide follows on from [Build your first workflow](build-your-first-workflow.md), but you don't need to have done it first. If you'd rather build the agent by hand, an optional section at the end walks you through the same agent in the Agent Builder.
+
+You can also follow along with this video:
 
 {% embed url="https://youtu.be/BX8XrZW120s" %}
 
@@ -70,10 +73,9 @@ You need an n8n instance:
 - **n8n Cloud:** [sign up for a free trial](https://go.n8n.io/7fbx9N), or
 - **Self-hosted:** follow the [host n8n](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n) guide to install n8n
 
-To build the agent with n8n Assistant, you also need n8n Assistant set up. On self-hosted, [set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) with your own AI provider account. n8n Assistant is available on n8n Cloud Starter, Pro, and Enterprise, and on self-hosted Community, Registered Community, Business, and Enterprise. You don't need n8n Assistant to build the agent yourself.
+To build the agent with n8n Assistant, you also need n8n Assistant set up. On self-hosted, [set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) with your own AI provider account. You don't need n8n Assistant to build the agent yourself.
 
-Your agent also needs an AI model to answer questions, whichever way you build it. On n8n Cloud, you can use n8n's [Gateway credits](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/use-gateway-credits). On self-hosted, bring an API key from a provider like OpenAI or Anthropic. If you haven't set up an AI credential yet, n8n Assistant asks which one to use while it builds the agent.
-
+Your agent also needs an AI model to answer questions, whichever way you build it. On n8n Cloud, you can use n8n's [Gateway credits](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/use-gateway-credits). On self-hosted, bring an API key from a provider like OpenAI or Anthropic.
 ## Build the agent with n8n Assistant
 
 {% hint style="info" %}
@@ -137,7 +139,7 @@ Open **Weather Buddy** in the Agent Builder and you'll see the three parts n8n A
 | --- | --- |
 | **Model** | The [language model](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#choose-a-model) that reads each question, decides what to do, and writes the reply. |
 | **Instructions** | The [instructions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#write-instructions) that tell the agent its job: answer weather questions in one or two sentences with practical advice, and say so when it can't answer. |
-| Weather tool | A [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#add-tools) that fetches today's weather for a city from Mockingbird. The agent picks the city from the question. |
+| Weather tool | A [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#add-tools) that fetches today's weather for a city from Mockingbird. The agent picks the city from the question. n8n Assistant might build this as a small workflow that the agent calls, instead of a single HTTP request. If it does, you'll also see that workflow next to Weather Buddy in **Personal**. |
 
 {% hint style="info" %}
 n8n Assistant chooses the model, instructions, and tool names itself, so yours may differ from the ones in this table.
@@ -204,8 +206,6 @@ You'll end up with a second agent that has the same three parts: a model, instru
 
 ### 1. Create the agent
 
-You'll use: **Agent Builder**
-
 The Agent Builder is where you set up and test an agent. n8n saves your changes to a draft as you go.
 
 1. Select **Personal** in the left menu, then select the **Agents** tab.
@@ -222,8 +222,6 @@ The Agent Builder is where you set up and test an agent. n8n saves your changes 
 
 ### 2. Choose a model
 
-You'll use: **Model**
-
 The first question to answer is: "What model does the thinking?" The model is the language model that reads each message, decides which tools to call, and writes the reply. Different providers and models vary in speed, cost, and how well they follow instructions.
 
 1. Open the **Model** field and select a provider and model. If the provider needs credentials, follow the prompt to create one.
@@ -231,8 +229,6 @@ The first question to answer is: "What model does the thinking?" The model is th
     ![The Model field with a provider and model selected](.gitbook/assets/build-your-first-agent-optional-02-01.png)
 
 ### 3. Write the instructions
-
-You'll use: **Instructions**
 
 Next, tell the agent what its job is. Instructions are the agent's system prompt: they describe its role, how it should answer, and what to do when it can't.
 
@@ -249,8 +245,6 @@ You're Weather Buddy. You answer questions about today's weather in European cit
 
 ### 4. Add the weather tool
 
-You'll use: **HTTP Request** tool
-
 The agent knows its job, but it can't see the weather yet. A tool is an action the agent can take. Here, the tool fetches the weather from Mockingbird, and the agent fills in the city.
 
 1. Select **Add tool** under Capabilities, search for **HTTP Request**, then select **Set up** next to it.
@@ -265,7 +259,7 @@ The agent knows its job, but it can't see the weather yet. A tool is an action t
 
 5. Enter `city` in the **Name** field under **Query Parameters**.
 
-6. Select **Let the agent decide** next to the **Value** field. The field shows **Defined by agent**, and a **Description** field appears below it.
+6. Select the **Let the model define this parameter** icon next to the **Value** field. The field shows **Defined by agent**, and a **Description** field appears below it.
 
 7. Enter `City name in English, lowercase, for example paris` in the **Description** field. The agent reads the description to decide what to send, so it sends `munich` rather than `München`.
 
@@ -307,7 +301,7 @@ To message Weather Buddy 2 from a workflow, follow [Use your agent from a workfl
 
 ## Next steps
 
-- Chat with Weather Buddy outside the Agent Builder: make it available in the **n8n Chat** channel and publish it, then select **New chat** and switch from n8n Assistant to Weather Buddy. See [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
+- Chat with Weather Buddy outside the Agent Builder: once it's published, select **New chat** and switch from n8n Assistant to Weather Buddy. Its chat opens, ready for your first question. See [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
 - Take the [Introduction to Agents](https://go.n8n.io/zY4dbN) course at n8n Academy.
 - Explore more examples in [workflow templates](https://n8n.io/workflows/).
 
@@ -317,7 +311,7 @@ To message Weather Buddy 2 from a workflow, follow [Use your agent from a workfl
 * [Choose how to use n8n](choose-how-to-use-n8n.md)
 * [Build your first workflow](build-your-first-workflow.md)
 * [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents)
-* [Message an Agent node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.messageanagent)
+* [**Message an Agent** node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.messageanagent)
 * [Use n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant)
 * [Learning paths](learning-paths.md)
 * [Key concept glossary](key-concept-glossary.md)

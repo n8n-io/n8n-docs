@@ -145,7 +145,7 @@ Launch n8n by pointing your web browser to `http://localhost:5678`
 
 ## Optional: Turn on n8n Assistant
 
-Everything above runs the full sandbox stack, but n8n Assistant itself stays off until you give it a model to use. You can do this from the n8n UI (in the instance's AI settings) once n8n is running, or using `.env` if you'd rather configure it before first login:
+Everything above runs the full sandbox stack. To use n8n Assistant, you still need to configure a model provider. Open **Instance settings** > **Assistant**. Add your model API key there. To configure it before first login, use `.env`:
 
 1.  Add your AI provider key to `.env`:
 
@@ -157,6 +157,8 @@ Everything above runs the full sandbox stack, but n8n Assistant itself stays off
     ```bash
     docker compose up -d n8n
     ```
+
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. If n8n Assistant is disabled, an instance owner or admin can [enable it](../configure-n8n/set-up-n8n-assistant.md#enable-n8n-assistant).
 
 Web search runs through the bundled SearXNG service by default. If you'd rather use Brave Search instead, you can set it from the UI or add your Brave API key to `.env`; it takes priority over SearXNG once set:
 

@@ -38,8 +38,10 @@ The result is a normal n8n workflow. You can open it, inspect it, edit it, test 
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro, Enterprise
+- **n8n Cloud:** Starter, Pro
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
+
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Refer to [Set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) for the setup steps.
 {% endhint %}
 
 {% hint style="info" %}
@@ -48,6 +50,7 @@ n8n Assistant is available on:
 n8n Assistant has Limited enterprise readiness. It partially supports the following Enterprise capabilities:
 
 - **RBAC and project scoping**
+- **Audit events and log streaming**
 - **Data residency**
 - **Queue mode and multi-main**
 - **Environments and source control**
@@ -281,6 +284,16 @@ n8n Assistant doesn't require you to paste secrets into chat. Enter API keys, pa
 {% hint style="warning" %}
 Don't paste sensitive data into chat unless it's necessary for the task. AI-generated outputs can be incorrect, so review workflows and configurations before using them in production.
 {% endhint %}
+
+### Telemetry for self-hosted instances
+
+<!-- vale from-write-good.Passive = NO -->
+When telemetry is enabled, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant.
+<!-- vale from-write-good.Passive = YES -->
+
+<!-- vale from-microsoft.Contractions = NO -->
+Setting [`N8N_DIAGNOSTICS_ENABLED=false`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/control-telemetry#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.
+<!-- vale from-microsoft.Contractions = YES -->
 
 ### Instance context stays inside one project
 

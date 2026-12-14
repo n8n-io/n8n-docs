@@ -47,10 +47,10 @@ NODES_EXCLUDE: "[\"n8n-nodes-base.executeCommand\", \"n8n-nodes-base.localFileTr
 {% hint style="info" %}
 **Git node**
 
-From n8n 3.7.0, the [Git](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.git) node isn't enabled by default on new instances. To enable it, set `OVERRIDE_SOFT_EXCLUDE` and restart n8n:
+From n8n 3.7.0, the [Git](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.git) node isn't enabled by default on new instances. To enable it, set `N8N_OVERRIDE_SOFT_EXCLUDE` and restart n8n:
 
 ```
-OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"
+N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"
 ```
 {% endhint %}
 

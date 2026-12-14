@@ -32,7 +32,7 @@ Type policies are available on:
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-The API for node type policies is available from n8n 2.40.0, and the API for credential type policies from n8n 2.42.0. n8n turns type policies on by default from n8n 2.45.0. The restrictions that builders see in the editor are available from n8n 2.50.0 and 3.4.0. The **Node and credential policies** settings page is available from n8n 2.50.0 and 3.4.0.
+Node type policies and credential type policies are available from n8n 2.45.0. The restrictions that builders see in the editor are available from n8n 2.50.0 and 3.4.0. The **Node and credential policies** settings page is available from n8n 2.50.0 and 3.4.0.
 {% endhint %}
 
 An instance owner or admin sets an instance policy. A user with the **Admin** role in a project can then restrict that project further. You can set an instance policy [in the UI](set-a-policy-in-the-ui.md). You can set instance and project policies with the [public API](set-a-policy-with-the-api.md).
@@ -132,7 +132,7 @@ For a workflow that has a blocked node or credential type:
 | Run, including from a trigger or as a sub-workflow | Refused. n8n records the run as a failed execution. |
 | Move to another project | Allowed. n8n warns you first. If the target project blocks the type, n8n unpublishes the workflow. |
 
-Published workflows stay marked as published, but they don't run. n8n refuses each execution and records it as failed. When n8n restarts, it also refuses to activate them, so their triggers and pollers don't start. n8n refuses every run that still reaches them. To run them again, allow the node or credential type, or remove it from the workflow.
+Published workflows stay marked as published, but they don't run. n8n refuses each execution and records it as failed. When n8n restarts, it logs that the policy blocked the publication, and the workflow stays published. Triggers and webhooks keep working, but n8n refuses each execution that they start. A webhook caller sees the usual response of the webhook's response mode: a webhook that responds immediately returns `200`, and one that waits for the last node returns `500` with the message `Error in workflow`. To run the workflows again, allow the node or credential type, or remove it from the workflow.
 
 To find workflows with a blocked node type, use the **Won't execute** filter in the workflows list. The filter doesn't show workflows that only use a blocked credential type.
 
@@ -160,7 +160,7 @@ For a credential of a blocked type:
   - On self-hosted instances, to stop n8n from loading a node at all, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes).
 - **OAuth sign-in ignores the project policy:** n8n doesn't use the credential's project when it checks OAuth sign-in. It uses only the instance policy. A project policy that blocks an OAuth credential type doesn't stop the sign-in, but the credential still can't be used. If the instance policy delegates an OAuth credential type, sign-in fails even when the project allows the type.
 - **Source control pulls:** a workflow or credential that n8n skips stays different in Git and in n8n until you allow the node or credential type, or remove it.
-- **Sub-workflows:** n8n checks a sub-workflow against its own project's policy, not the policy of the workflow that calls it. When you save or publish a workflow, n8n doesn't check the nodes of a sub-workflow that's defined inside another node's parameters.
+- **Sub-workflows:** n8n checks a sub-workflow against its own project's policy, not the policy of the workflow that calls it. When you save or publish a workflow, n8n doesn't check the nodes of a sub-workflow that's defined inside another node's parameters. When the sub-workflow runs, n8n checks its nodes against the project of the parent workflow.
 - **Checks that can't finish:** if n8n can't finish a policy check in time, it refuses the action.
 - **Queue mode:** turn type policies on or off the same way on the main instance and on every worker. If you turn them off only on workers, n8n still checks saves and publishes on the main instance, but it doesn't check executions on the workers.
 - **License:** if the license no longer includes type policies while n8n runs, n8n stops enforcing them.

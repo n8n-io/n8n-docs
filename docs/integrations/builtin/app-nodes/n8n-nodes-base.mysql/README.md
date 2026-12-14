@@ -401,7 +401,7 @@ The column to match on follows these rules:
 
 **Columns** shows every column as a text field. The node sends each value as you enter it, and MySQL converts it to the column type, the same as in node version 2.6. If you never fill in a field, or remove the column from the list, the node leaves that column out of the statement. **Update** then keeps the current value of the column. **Insert or Update** keeps it for an existing row, and a new row gets the column default.
 
-A field that you fill in and then clear keeps an empty string, and the node writes the empty string to the column. When you open the node again, n8n can remove that empty value, so don't rely on it. To write an empty string on purpose, enter the expression `{{ "" }}` in the field.
+A field that you fill in and then clear keeps an empty string. The node writes the empty string to the column. For a number column, MySQL stores `0` or stops with an error, depending on the SQL mode. To keep the current value of a column, remove the column from the list instead of clearing the field. When you open the node again, n8n can remove a cleared value, so to write an empty string on purpose, enter the expression `{{ "" }}` in the field.
 
 The node checks **Columns** for each input item and stops with one of these errors:
 

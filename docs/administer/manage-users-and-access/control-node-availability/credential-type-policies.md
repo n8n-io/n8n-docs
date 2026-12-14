@@ -45,6 +45,7 @@ To hide one of these nodes, write a credential type rule for its credential type
 When a credential type is blocked in a project, users in that project see:
 
 - **Credential lists:** credentials of a blocked type show a **Restricted** label. The **Can't be used** filter lists them.
+- **Canvas:** a node that uses a credential of a blocked type shows a warning icon. Hover over the icon to see why.
 - **Credential pickers:** in a node's credential dropdown, credentials of a blocked type show a lock and users can't select them. Users can't create a new credential of that type from the dropdown. In the credential type picker, a blocked type shows **Restricted on this instance** or **Restricted in this project**.
 - **Credential modal:** a callout at the top of the modal says that the credential type is restricted and that workflows can't use it. The callout names the reason:
   - The credential type is restricted on the instance.

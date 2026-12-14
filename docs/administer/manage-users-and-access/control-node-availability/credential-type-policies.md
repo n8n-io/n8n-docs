@@ -50,6 +50,7 @@ When a credential type is blocked in a project, users in that project see:
   - The credential type is restricted on the instance.
   - The credential type is restricted in this project.
   - The credential type needs approval in this project. A user with the **Admin** role in the project can allow it.
+- **Agent model selector:** providers whose credential type is blocked show a restricted marker.
 - **Create a credential:** n8n refuses to create a credential of a blocked type.
 - **Publish and run:** n8n refuses the action and lists each blocked credential type.
 

@@ -113,7 +113,7 @@ A credential type policy doesn't check the node that asks for the credential. A 
 
 How n8n handles an import depends on where it comes from:
 
-- **Editor:** n8n shows a warning that lists the blocked nodes and credential types. The later save is refused.
+- **Editor:** n8n shows a warning that lists the blocked nodes and credential types. After the import, n8n shows **Imported with N restricted items**. The later save is refused.
 - **CLI import (`n8n import:workflow` and `n8n import:credentials`):** n8n skips each blocked workflow or credential and imports the rest.
 - **Package import:** n8n refuses the whole package if a workflow or credential in it uses a blocked type.
 - **Source control pull:** n8n skips each blocked workflow or credential and reports it in the pull result.

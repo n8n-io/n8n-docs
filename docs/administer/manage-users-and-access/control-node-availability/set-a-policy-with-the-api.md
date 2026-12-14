@@ -34,7 +34,7 @@ Both kinds have the same endpoints. Replace the path prefix to switch between th
 
 To find a project ID, open the project in n8n. The ID is the part of the URL after `/projects/`.
 
-The endpoints return `503 Service Unavailable` if policies are turned off on the instance. A `PUT` for a personal project returns `400 Bad Request`.
+The endpoints return `403 Forbidden` if your license doesn't include type policies, and `503 Service Unavailable` if policies are turned off on the instance. A `PUT` for a personal project returns `400 Bad Request`.
 
 ## Read, change, then write the policy
 
@@ -45,6 +45,23 @@ To change a policy:
 1. Read the current policy with `GET` for the instance or a project. For credential type policies, use the [instance](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#get-credential-type-policies-instance) or [project](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#get-credential-type-policies-projects-projectid) endpoint. For node type policies, use the [instance](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#get-node-type-policies-instance) or [project](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#get-node-type-policies-projects-projectid) endpoint.
 2. Change the `rules` or the `defaultAction`.
 3. Send the whole policy back with `PUT` and the same `version`.
+
+For example, read the instance policy for nodes with `curl`. Replace `<N8N_HOST>` with the address of your instance, and set the `N8N_API_KEY` environment variable to your API key:
+
+```bash
+curl -H "X-N8N-API-KEY: $N8N_API_KEY" \
+  "https://<N8N_HOST>/api/v1/node-type-policies/instance"
+```
+
+Send the changed policy back with `PUT`:
+
+```bash
+curl -X PUT \
+  -H "X-N8N-API-KEY: $N8N_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d @policy.json \
+  "https://<N8N_HOST>/api/v1/node-type-policies/instance"
+```
 
 A policy that was never set returns `version: 0`, so the first `PUT` sends `0`. If someone changed the policy after you read it, n8n returns `409 Conflict`. Read the policy again and retry.
 

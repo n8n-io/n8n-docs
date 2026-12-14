@@ -1168,7 +1168,7 @@ Resolve the real values behind a node's resource locator or load-options dropdow
 `validate_workflow` is available from n8n 2.12.0.
 {% endhint %}
 
-Validate n8n Workflow SDK code. Parses the code into a workflow and checks for errors. Always validate before creating or updating a workflow.
+Check n8n Workflow SDK code without saving it. Parses the code into a workflow and checks for errors.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
@@ -1192,7 +1192,7 @@ Validate n8n Workflow SDK code. Parses the code into a workflow and checks for e
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* Must be called before `create_workflow_from_code` or `update_workflow`.
+* This tool reports a node group that breaks the node group rules as an error. `create_workflow_from_code` drops the group instead and lists it in `skippedGroups`.
 * Warnings may be present even when the code is valid.
 * From n8n 2.41.0, if the code defines node groups, the tool checks them against the node group rules. A violation sets `valid` to `false`. The `errors` array then holds the same message that the save path returns when it rejects the group.
 * If `valid` is `false` and `hint` is present, follow the hint before retrying.
@@ -1207,7 +1207,7 @@ Validate n8n Workflow SDK code. Parses the code into a workflow and checks for e
 `validate_node_config` is available from n8n 2.25.1.
 {% endhint %}
 
-Validate one or more node configurations independently against their generated node schemas. Useful while composing nodes, before assembling workflow code or calling `update_workflow`.
+Check one or more node configurations independently against their generated node schemas. Use it as an optional check before `update_workflow`, or when you're unsure which of several parameter shapes is right.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
@@ -1252,13 +1252,13 @@ Validate one or more node configurations independently against their generated n
 `create_workflow_from_code` is available from n8n 2.12.0.
 {% endhint %}
 
-Create a workflow in n8n from validated SDK code. Parses the code into a workflow and saves it.
+Create a workflow in n8n from n8n Workflow SDK code. Validates and parses the code into a workflow, then saves it.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
 | Name          | Type       | Required | Description                                                                                                                             |
 | ------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`        | `string`   | Yes      | Full TypeScript/JavaScript workflow code using the n8n Workflow SDK. Must be validated first with `validate_workflow`.                  |
+| `code`        | `string`   | Yes      | Full workflow code using the n8n Workflow SDK.                                                                                          |
 | `skillsUsed`  | `string[]` | No       | Names of n8n skills used by the MCP client to produce this workflow. Values are normalized server-side.                                 |
 | `name`        | `string`   | No       | Optional workflow name (max 128 chars). If not provided, uses the name from the code.                                                   |
 | `description` | `string`   | No       | Workflow description. Text longer than 255 characters is shortened to 255 before saving.                                                |
@@ -1296,6 +1296,7 @@ Create a workflow in n8n from validated SDK code. Parses the code into a workflo
 
 #### Notes <a href="#notes" id="notes"></a>
 
+* If the code fails to parse, read the error, fix the code, and call the tool again. If the response has `warnings`, repair them with `update_workflow`.
 * Automatically assigns available credentials to nodes.
 * HTTP Request nodes are skipped during credential auto-assignment and must be configured manually.
 * Sets `availableInMCP` flag to true on the created workflow.

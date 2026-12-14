@@ -27,7 +27,7 @@ Configuring OIDC using environment variables instead of the UI is available from
 ## Setting up and enabling OIDC <a href="#setting-up-and-enabling-oidc" id="setting-up-and-enabling-oidc"></a>
 
 
-1. In n8n, go to **Settings** > **Authentication** > **Single sign-on (SSO)**.
+1. In n8n, go to **Instance settings** > **Authentication** > **Single sign-on (SSO)**.
 1. Under **Select Authentication Protocol**, choose **OIDC** from the dropdown.
 1. Copy the **redirect URL** shown (for example, `https://yourworkspace.app.n8n.cloud/rest/sso/oidc/callback`).<br>
 
@@ -56,7 +56,7 @@ Role provisioning is available from n8n 1.122.2.
 
 #### Choose how roles are assigned <a href="#choose-how-roles-are-assigned" id="choose-how-roles-are-assigned"></a>
 
-In n8n, go to **Settings** > **Authentication** > **Single sign-on (SSO)**. Use the **Role assignment** dropdown to choose how n8n assigns roles to users who sign in via SSO. The default is **Assigned manually in n8n**.
+In n8n, go to **Instance settings** > **Authentication** > **Single sign-on (SSO)**. Use the **Role assignment** dropdown to choose how n8n assigns roles to users who sign in via SSO. The default is **Assigned manually in n8n**.
 
 The options are:
 
@@ -70,6 +70,8 @@ Roles are re-evaluated on every login, so changes in the IdP take effect at the 
 **Existing access will be overwritten**
 
 When you enable one of the SSO provisioning modes, any access granted inside n8n that isn't reflected in the IdP response is removed from users on their next login.
+
+One exception: with **Map rules on your IdP**, if the `n8n_instance_role` claim is missing and you never changed the **Default condition**, existing users keep their instance role. Refer to [Map rules on your IdP](#map-rules-on-your-idp).
 
 Before saving this change, n8n asks you to download two CSV files containing your current access settings. Keep these for reference.
 {% endhint %}
@@ -94,7 +96,15 @@ Both claims must always be included in the ID Token from your authorization serv
 
 **Configuring the `n8n_instance_role` claim**
 
-`n8n_instance_role` is a string configured for a group or user on your IdP. If no value is set, n8n falls back to `global:member`.
+`n8n_instance_role` is a string configured for a group or user on your IdP.
+
+If the claim is missing, empty, or doesn't match an n8n instance role, n8n uses the **Default condition** setting below **Role mapping method**. The setting is available from n8n 2.34.0:
+
+- If you never changed the setting: it shows **Member**, but n8n doesn't change the role of existing users. Removing the value on your IdP doesn't remove the role in n8n. New users get the Member role.
+- If you changed it to a role and saved: n8n assigns that role.
+- If you changed it to **Block access** and saved: n8n blocks the sign-in and doesn't create an account for new users.
+
+Saving the settings page without changing this setting doesn't count as a change. After you change and save it, you can't return to the first behavior from the settings page.
 
 Supported instance roles:
 
@@ -224,7 +234,7 @@ Visual step-by-step guide for setting up OIDC with Okta
 	- Click **Create**.
 1. **Configure the application**:
 	- Go to the **Settings** tab of your new application.
-	- **Allowed Callback URLs**: Add your n8n redirect URL from **Settings** > **Authentication** > **Single sign-on (SSO)** > **OIDC**.
+	- **Allowed Callback URLs**: Add your n8n redirect URL from **Instance settings** > **Authentication** > **Single sign-on (SSO)** > **OIDC**.
 	- **Allowed Web Origins**: Add your n8n base URL (for example, `https://yourworkspace.app.n8n.cloud`).
 	- Click **Save Changes**.
 1. **Get your credentials**:

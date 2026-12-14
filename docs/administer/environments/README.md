@@ -47,7 +47,7 @@ Separate environments let you change workflows without breaking the ones running
 
 ## How environments work
 
-![Example: changes move from the development instance, after an optional review, to the Production environment's Git branch, then to the production instance](../.gitbook/assets/environments-how-it-works.png)
+![Change flow: development instance, optional review, the Production environment's Git branch, then the production instance](../.gitbook/assets/environments-how-it-works.png)
 
 Changes move between instances through an environment:
 

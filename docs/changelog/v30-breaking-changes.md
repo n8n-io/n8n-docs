@@ -2,7 +2,7 @@
 title: n8n 3.0 breaking changes
 contentType: reference
 nodeTitle: n8n 3.0 breaking changes
-description: Breaking changes coming in n8n 3.0
+description: Breaking changes in n8n 3.0 and the actions to take when you upgrade from n8n 2.x
 layout:
   width: default
   title:
@@ -28,15 +28,15 @@ layout:
 # v3.0 Breaking changes
 
 
-n8n 3.0 comes with some important changes. This document highlights breaking changes and actions you should take to prepare for the transition. These updates improve security, simplify configuration, and remove legacy features.
+n8n 3.0 includes important changes. This page lists the breaking changes and the actions to take when you upgrade from n8n 2.x. These updates improve security, simplify configuration, and remove legacy features.
 
 {% hint style="info" %}
-**Early access release**
+**Feature availability**
 
-n8n 3.0.0 is currently available as an early access release.
+n8n 3.0 is the stable release from n8n 3.4.1, released on November 26, 2026. Earlier 3.x versions were beta releases.
 {% endhint %}
 
-Before you upgrade, use the [n8n 3.0 migration tool](v30-migration-tool.md) at **Settings > Migration Report**. It lists the workflows and instance settings on your own instance that need attention, so you don't have to check every change on this page by hand.
+Before you upgrade from n8n 2.x, use the [n8n 3.0 migration tool](v30-migration-tool.md) at **Settings > Migration Report** on your 2.x instance. From n8n 3.5.0, n8n 3.x instances don't show the migration report. The tool lists the workflows and instance settings on your own instance that need attention, so you don't have to check every change on this page by hand.
 
 ## Deployment <a href="#deployment" id="deployment"></a>
 
@@ -262,6 +262,19 @@ The default `N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES` drops from 2 GiB 
 
 **What to do:** If your workflows decompress archives larger than 256 MiB or with more than 1,000 entries, set these variables explicitly to their previous values (2147483648 and 5000) before upgrading to n8n 3.0. See the [node environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes) reference.
 
+### Content Security Policy enforced by default
+
+n8n 3.0 enforces a Content Security Policy by default. The default policy is `script-src <nonce> 'strict-dynamic' 'unsafe-eval'; object-src 'none'; base-uri 'none'`.
+
+- `N8N_CONTENT_SECURITY_POLICY` changes from unset to the default policy.
+- `N8N_CONTENT_SECURITY_POLICY_REPORT_ONLY` changes from the default policy to unset.
+
+Existing instances start enforcing the policy when they upgrade, unless you already set `N8N_CONTENT_SECURITY_POLICY`.
+
+The default policy blocks inline scripts without n8n's nonce and all inline event handlers, such as `onclick`. It also blocks scripts that a proxy or CDN injects, such as NGINX `sub_filter` or Cloudflare Rocket Loader. If your reverse proxy adds its own `Content-Security-Policy` header, browsers enforce both policies. The editor, webhooks, forms, and iframe embedding keep working.
+
+**What to do:** Before you upgrade, remove proxy-injected scripts and conflicting proxy `Content-Security-Policy` headers. To turn off enforcement, set `N8N_CONTENT_SECURITY_POLICY` to `{}`, or set it to your own policy. To test a policy first, set `N8N_CONTENT_SECURITY_POLICY` to `{}` and `N8N_CONTENT_SECURITY_POLICY_REPORT_ONLY` to your policy. Refer to [Security environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security).
+
 ## Configuration
 
 n8n 3.0 changes some defaults and removes settings that only kept older behavior alive. n8n logs a deprecation warning at startup on 2.x for each of these when your instance is affected.
@@ -310,7 +323,7 @@ n8n 3.0 retires some legacy or lower-usage product capabilities. n8n will provid
 - **Chat Hub**: n8n 3.0 turns off the [Chat Hub](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/chat-hub) module by default. The **Chat** section disappears from the navigation and the Chat Hub endpoints stop responding. Your chat sessions, agents, and messages stay in the database. n8n 4.0 removes the feature.
   - **What to do:** If you still need Chat Hub, add `chat-hub` to the `N8N_ENABLED_MODULES` environment variable. The variable holds a comma-separated list, so keep the modules that you already enable, for example `N8N_ENABLED_MODULES=agents,chat-hub`. This keeps Chat Hub available for the n8n 3.x line only, and n8n prints a deprecation warning at startup. Before you upgrade, go to **Settings > Migration Report** and see how this change affects every instance that uses Chat Hub.
 - **Workflow import from URL in the editor**: n8n 3.0 removes this. The **Import from URL** option disappears from the editor UI menu.
-  - **What to do:** Use another [import method](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/export-and-import): copy-paste, **Import from File** in the editor UI menu, the CLI, or the n8n API. If you automate imports from a URL, fetch the workflow JSON with the **HTTP Request** node and create the workflow through the n8n API.
+  - **What to do:** Use another [import method](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/export-and-import): copy-paste, **Import JSON** in the editor UI menu, the CLI, or the n8n API. If you automate imports from a URL, fetch the workflow JSON with the **HTTP Request** node and create the workflow through the n8n API.
 - **Enable external secrets for project roles setting**: n8n 3.0 removes this. Project editors and admins now get external-secrets access in their projects by default. This applies to n8n Enterprise, where external secrets are available.
   - **What to do:** If you used this setting to restrict which project roles reach external secrets, create [custom project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles) with the access you want before you upgrade. Otherwise every project editor and admin gains external-secrets access on upgrade.
 - **Ask AI tab in the Code node**: n8n 3.0 removes the **Ask AI** tab from the [Code](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.code) node. Code you already generated with it stays in the node and keeps running.

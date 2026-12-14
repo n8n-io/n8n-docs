@@ -17,13 +17,18 @@ n8n uses API keys to authenticate API calls.
 {% hint style="info" %}
 **Feature availability**
 
-The n8n API isn't available during the free trial. Please upgrade to access this feature.
+The n8n API is available on:
+
+- **n8n Cloud:** Starter, Pro, Enterprise
+- **Self-hosted:** All editions
+
+It isn't available on the free trial.
 {% endhint %}
 
 ## Create an API key <a href="#create-an-api-key" id="create-an-api-key"></a>
 
 1. Log in to n8n.
-1. Go to **Settings** > **n8n API**.
+1. Go to **Instance settings** > **n8n API**.
 1. Select **Create an API key**.
 1. Choose a **Label** and set an **Expiration** time for the key.
 1. If your instance is n8n 2.14.0 or a newer release, or you have an Enterprise plan on an earlier version, choose the **Scopes** to give the key. Refer to [API Scopes](#api-scopes) for the full list of available scopes.
@@ -55,7 +60,7 @@ To call the n8n API from within a workflow, use the [n8n node](https://app.gitbo
 
 - **API Key**: paste the key you created in [Create an API key](#create-an-api-key).
 - **Base URL**: enter your instance's API root in one of these formats:
-	- Cloud: `https://<name>.app.n8n.cloud/api/v1`, where `<name>` is your Cloud subdomain.
+	- n8n Cloud: `https://<name>.app.n8n.cloud/api/v1`, where `<name>` is your n8n Cloud subdomain.
 	- Self-hosted: `https://<your-instance-url>/api/v1`.
 
 For the available operations and parameters, refer to the [n8n node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.n8n) documentation.
@@ -63,7 +68,7 @@ For the available operations and parameters, refer to the [n8n node](https://app
 ## Delete an API key <a href="#delete-an-api-key" id="delete-an-api-key"></a>
 
 1. Log in to n8n.
-2. Go to **Settings** > **n8n API**.
+2. Go to **Instance settings** > **n8n API**.
 3. Select **Delete** next to the key you want to delete.
 4. Confirm the delete by selecting **Delete Forever**.
 

@@ -47,7 +47,7 @@ To use SCIM provisioning, you need:
 
 ## Turn on SCIM in n8n
 
-1. In n8n, go to **Settings** > **Authentication** > **Single sign-on (SSO)**.
+1. In n8n, go to **Instance settings** > **Authentication** > **Single sign-on (SSO)**.
 1. In the SCIM section, set **SCIM provisioning** to **Enabled**, then select **Save settings**. n8n creates the token.
 1. Copy the **bearer token**. n8n only shows the token once, so store it somewhere secure before you leave the page.
 1. Copy the **SCIM base URL**. It usually has this format: `https://<your-n8n-domain>/scim/v2`.
@@ -100,7 +100,7 @@ n8n protects some accounts from SCIM changes:
 
 ## Manage the SCIM token
 
-Instance owners and instance admins can rotate the SCIM token. To manage the token, go to **Settings** > **Authentication** > **Single sign-on (SSO)**. After the token exists, n8n only shows its last four characters.
+Instance owners and instance admins can rotate the SCIM token. To manage the token, go to **Instance settings** > **Authentication** > **Single sign-on (SSO)**. After the token exists, n8n only shows its last four characters.
 
 Rotating creates a new token and replaces the old one. Update the token in your IdP straight away, or provisioning requests fail.
 

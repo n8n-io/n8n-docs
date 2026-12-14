@@ -23,7 +23,7 @@ In queue mode, n8n stores binary data in the database by default unless you conf
 
 In queue mode, you run a main instance and one or more worker instances. The main instance receives workflow information, such as triggers, and the workers run the executions.
 
-Each worker is its own Node.js process and runs up to its [configured concurrency](#configure-worker-concurrency) of workflow executions at the same time.
+Each worker is its own Node.js process and runs up to its [configured concurrency](#configure-worker-concurrency) of queued execution jobs at the same time.
 
 To match your workload, add workers to scale up, or remove workers to scale down.
 
@@ -69,7 +69,7 @@ export N8N_ENCRYPTION_KEY=<main_instance_encryption_key>
 **Database considerations**
 Refer to [Supported PostgreSQL versions](../choose-n8ns-database.md#supported-postgresql-versions) for n8n's supported PostgreSQL versions.
 
-n8n doesn't support SQLite in queue mode. Use PostgreSQL.
+n8n doesn't officially support SQLite in queue mode. Use PostgreSQL.
 {% endhint %}
 
 Set the environment variable `EXECUTIONS_MODE` to `queue` on the main instance and any workers using the following command.
@@ -94,13 +94,13 @@ To run Redis in a Docker container, run:
 docker run --name some-redis -p 6379:6379  -d redis
 ```
 
-By default, Redis runs on `localhost` on port `6379` with no password. If n8n also runs in a Docker container, `localhost` refers to the n8n container itself, not to Redis. Put both containers on the same Docker network, for example with `--network <network-name>`, and set `QUEUE_BULL_REDIS_HOST` to the Redis container name, such as `some-redis`.
+By default, n8n tries to connect to Redis at `localhost:6379` with no password. Inside an n8n container, `localhost` refers to that container, not the Redis container. Put the n8n and Redis containers on the same user-defined Docker network, for example with `--network <network-name>`, and set `QUEUE_BULL_REDIS_HOST` to the Redis container name, such as `some-redis`.
 
 Set the following to match your Redis configuration, so n8n can connect to Redis:
 
 | Using configuration file | Using environment variables | Description |
 | ------ | ------ | ----- |
-| `queue.bull.redis.host:localhost` | `QUEUE_BULL_REDIS_HOST=localhost` | By default, Redis runs on `localhost`. |
+| `queue.bull.redis.host:localhost` | `QUEUE_BULL_REDIS_HOST=localhost` | By default, n8n connects to Redis on `localhost`. |
 | `queue.bull.redis.port:6379` | `QUEUE_BULL_REDIS_PORT=6379` | The default port is `6379`. If Redis is running on a different port, configure the value. |
 
 You can also set the following optional configurations:
@@ -118,10 +118,10 @@ When you start n8n, it connects to your Redis instance.
 
 #### Redis Cluster, Sentinel, and failover
 
-- **Redis Cluster:** set `QUEUE_BULL_REDIS_CLUSTER_NODES` to a comma-separated list of cluster nodes, such as `redis-node-1:6379,redis-node-2:6379,redis-node-3:6379`. n8n then creates a Redis Cluster client. It ignores `QUEUE_BULL_REDIS_HOST` and `QUEUE_BULL_REDIS_PORT`. n8n keeps all queue keys in one hash slot, so adding shards doesn't spread the queue across nodes.
+- **Redis Cluster:** set `QUEUE_BULL_REDIS_CLUSTER_NODES` to a comma-separated list of `host:port` entries with no spaces, such as `redis-node-1:6379,redis-node-2:6379,redis-node-3:6379`. n8n then creates a Redis Cluster client. It ignores `QUEUE_BULL_REDIS_HOST` and `QUEUE_BULL_REDIS_PORT`. n8n keeps all queue keys in one hash slot, so adding shards doesn't spread the queue across nodes.
 - **Redis Sentinel:** n8n doesn't support Redis Sentinel. Because `QUEUE_BULL_REDIS_CLUSTER_NODES` creates a Redis Cluster client, pointing it at Sentinel addresses doesn't work.
 - **Failover:** if a failover leaves n8n connected to a former primary that's now read-only, n8n reconnects when it gets a `READONLY` error. `QUEUE_BULL_REDIS_RECONNECT_ON_FAILOVER` controls this, and it's on by default.
-- **Redis outages:** when the n8n process exits after `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD`, your process manager or orchestrator needs to restart it. For measured values on AWS, refer to [Avoid restarts during a failover](../../install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability.md#avoid-restarts-during-a-failover).
+- **Redis outages:** when the n8n process exits after `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD`, your process manager or orchestrator needs to restart it. For AWS failover configuration guidance, refer to [Avoid restarts during a failover](../../install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability.md#avoid-restarts-during-a-failover).
 
 Refer to [Queue mode environment variables](../basic-configuration/use-environment-variables/queue-mode.md) for more Redis settings, including TLS.
 

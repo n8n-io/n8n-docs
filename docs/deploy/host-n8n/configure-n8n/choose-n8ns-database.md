@@ -106,15 +106,9 @@ You can choose between these configurations:
 
 ### Size PostgreSQL connections
 
-Each n8n process (main instance, worker, or webhook processor) opens its own connection pool. Executions running on a worker share that worker's pool, so the number of connections doesn't grow with worker concurrency. [`DB_POSTGRESDB_POOL_SIZE`](basic-configuration/use-environment-variables/database.md) sets the pool size per process. It defaults to `2`.
+Each n8n process opens its own connection pool. [`DB_POSTGRESDB_POOL_SIZE`](basic-configuration/use-environment-variables/database.md) sets the pool size per process. It defaults to `2`. Raising it lets each process run more queries in parallel, at the cost of more connections.
 
-To estimate the connections n8n needs, multiply the number of n8n processes by the pool size, then add headroom for migrations, monitoring, and admin connections:
-
-```
-max_connections = (main instances + workers + webhook processors) × DB_POSTGRESDB_POOL_SIZE + headroom
-```
-
-Raising `DB_POSTGRESDB_POOL_SIZE` lets each process run more queries in parallel, at the cost of more connections.
+In regular mode, n8n runs as one process. In [queue mode](scaling/enable-queue-mode.md), every main instance, worker, and webhook processor opens its own pool, so the total number of connections is the number of processes multiplied by the pool size. Executions running on a worker share that worker's pool, so worker concurrency doesn't add connections. Make sure PostgreSQL's `max_connections` covers this total, plus your own monitoring and admin connections.
 
 ### Use n8n with PgBouncer
 

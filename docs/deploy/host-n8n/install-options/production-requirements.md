@@ -20,7 +20,7 @@ This section applies when you run n8n in production. [One-line setup](one-line-s
 n8n needs a database to store workflows, credentials, and execution history.
 
 - **PostgreSQL:** n8n recommends PostgreSQL for production, on a [supported PostgreSQL version](../configure-n8n/choose-n8ns-database.md#supported-postgresql-versions).
-- **SQLite:** n8n doesn't support SQLite in queue mode, and doesn't recommend it for multi-user production use.
+- **SQLite:** n8n doesn't officially support SQLite in queue mode, and doesn't recommend it for multi-user production use.
 - **Database user permissions:** the n8n database user must be able to connect to the database, use and create objects in the configured schema, and alter or drop n8n's tables during migrations. The simplest setup is to let the n8n user own the tables it creates. Refer to [Required permissions](../configure-n8n/choose-n8ns-database.md#required-permissions) for an example.
 
 Refer to [Choose n8n's database](../configure-n8n/choose-n8ns-database.md) for the environment variables that configure PostgreSQL, how n8n [uses PostgreSQL connections](../configure-n8n/choose-n8ns-database.md#size-postgresql-connections), and how n8n behaves during a [PostgreSQL failover](../configure-n8n/choose-n8ns-database.md#postgresql-failover).

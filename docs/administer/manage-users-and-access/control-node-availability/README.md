@@ -114,8 +114,9 @@ A credential type policy doesn't check the node that asks for the credential. A 
 How n8n handles an import depends on where it comes from:
 
 - **Editor:** n8n shows a warning that lists the blocked nodes and credential types. The later save is refused.
-- **Package import:** n8n refuses the whole package.
-- **Source control pull:** n8n skips the workflow and reports it in the pull result.
+- **CLI import (`n8n import:workflow` and `n8n import:credentials`):** n8n skips each blocked workflow or credential and imports the rest.
+- **Package import:** n8n refuses the whole package if a workflow or credential in it uses a blocked type.
+- **Source control pull:** n8n skips each blocked workflow or credential and reports it in the pull result.
 
 ## Workflows and credentials that already use a blocked type
 
@@ -132,6 +133,8 @@ For a workflow that has a blocked node or credential type:
 | Move to another project | Allowed. n8n warns you first. If the target project blocks the type, n8n unpublishes the workflow. |
 
 Published workflows stay marked as published, but they don't run. n8n refuses each execution and records it as failed. When n8n restarts, it also refuses to activate them, so their triggers and webhooks don't start. To run them again, allow the node or credential type, or remove it from the workflow.
+
+To find these workflows, use the **Won't execute** filter in the workflows list.
 
 A disabled node still counts. Users can't add a blocked node as disabled and turn it on later.
 
@@ -156,8 +159,12 @@ For a credential of a blocked type:
   - **Credential type policy:** blocking a credential type stops workflows from using stored credentials of that type, also in the **HTTP Request** node. Users can still reach the same API with a token that they enter in the **HTTP Request** or **Code** node, or with a generic credential type such as header authentication.
   - On self-hosted instances, to stop n8n from loading a node at all, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes).
 - **OAuth sign-in ignores the project policy:** n8n doesn't use the credential's project when it checks OAuth sign-in. It uses only the instance policy. A project policy that blocks an OAuth credential type doesn't stop the sign-in, but the credential still can't be used. If the instance policy delegates an OAuth credential type, sign-in fails even when the project allows the type.
-- **Source control pulls:** n8n skips a pulled workflow that uses a blocked node or credential type and reports it in the pull result. The workflow in Git and in n8n stay different until you allow the node or credential type, or remove it.
+- **Source control pulls:** n8n skips a pulled workflow that uses a blocked node or credential type, and a pulled credential of a blocked type. It reports them in the pull result. The workflow in Git and in n8n stay different until you allow the node or credential type, or remove it.
 - **Sub-workflows inside node parameters:** n8n doesn't check nodes in a sub-workflow that's defined inside another node's parameters.
+- **Sub-workflows:** n8n checks a sub-workflow against its own project's policy, not the policy of the workflow that calls it.
+- **Checks that can't finish:** if n8n can't finish a policy check in time, it refuses the action.
+- **Queue mode:** turn type policies on or off the same way on the main instance and on every worker. If you turn them off only on workers, n8n still checks saves and publishes on the main instance, but it doesn't check executions on the workers.
+- **License:** if the license no longer includes type policies while n8n runs, n8n stops enforcing them.
 
 ## Related resources
 

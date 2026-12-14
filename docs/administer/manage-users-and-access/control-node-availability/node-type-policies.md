@@ -35,15 +35,15 @@ When a node is blocked in a project, users in that project see:
 
 - **Nodes panel:** blocked nodes don't appear when browsing. They still appear in search, at the end of the list, with a lock. Users can't add them.
 - **Canvas:** a blocked node already in a workflow shows a **Restricted** label.
-- **Node details:** the parameters are read-only. Users can contact an instance admin or replace the node.
-- **Publish and run:** n8n refuses the action and shows a message that lists each blocked node, with a link to find it in the workflow. n8n refuses a save in the same way if the save adds a blocked node.
+- **Node details:** n8n shows **This node is restricted** in place of the node's parameters. Users can select **Contact instance admin** or **Contact project admin**, depending on which policy blocks the node, or **Replace node**.
+- **Publish and run:** n8n refuses the action and lists each blocked node type, grouped under **Restricted on this instance** and **Restricted in this project**. Where n8n can find the node, **Show in workflow** selects it. n8n refuses a save in the same way if the save adds a blocked node.
 
 ## What users see when a node is blocked in agents
 
 - **Tool picker:** blocked nodes appear at the end of the list with a lock. Users can't add them. Chat Hub tools work the same way.
 - **Chat:** n8n refuses a call to a blocked tool and marks the step as restricted. The agent tells the user what it couldn't do.
 - **Save and publish:** n8n refuses to save an agent that adds a blocked tool, and refuses to publish an agent that uses one.
-- **AI builders:** the **Agent Builder** can suggest a blocked node. n8n then refuses the save. The same applies to n8n Assistant, which has Limited enterprise readiness.
+- **AI builders:** if an AI builder adds a blocked node, n8n refuses the save.
 
 ## Set a node type policy
 

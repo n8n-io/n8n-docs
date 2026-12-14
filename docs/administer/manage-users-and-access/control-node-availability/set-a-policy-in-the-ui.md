@@ -52,7 +52,7 @@ To find a type:
 
 To change the access of one type, use the dropdown in the **Access** column and select **Allowed**, **Projects decide**, or **Restricted**. n8n saves the change at once. There's no **Save** button.
 
-The UI writes a rule for that exact type name in the instance policy. If a package or `extends` rule already decides the type, the UI adds a rule for the type above it. The other types in the package don't change.
+n8n changes as few rules as possible. If the rules already give the type the access you chose, n8n adds no rule. Otherwise, it adds a rule for that type name. The other types in the package don't change.
 
 **Projects decide** means the instance delegates the type. The type stays blocked until a user with the **Admin** role in a team project allows it in that project's policy. Personal projects always follow the instance policy, so the type stays blocked there. In n8n 3.5 and earlier, the table and the dropdown call this access **Open to project opt-in**. In n8n 3.6, the dropdown still uses that name.
 

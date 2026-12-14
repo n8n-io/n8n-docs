@@ -36,7 +36,7 @@ When a node is blocked in a project, users in that project see:
 - **Nodes panel:** blocked nodes don't appear when browsing. They still appear in search, at the end of the list, with a lock. Users can't add them.
 - **Canvas:** a blocked node already in a workflow shows a **Restricted** label.
 - **Node details:** n8n shows **This node is restricted** in place of the node's parameters. Users can select **Contact instance admin** or **Contact project admin**, depending on which policy blocks the node, or **Replace node**.
-- **Publish and run:** n8n refuses the action and lists each blocked node type, grouped under **Restricted on this instance** and **Restricted in this project**. Where n8n can find the node, **Show in workflow** selects it. n8n refuses a save in the same way if the save adds a blocked node.
+- **Publish and run:** n8n refuses the action and lists each blocked node type, grouped under **Restricted on this instance** and **Restricted in this project**. Where n8n can find the node, **Show in workflow** selects it. n8n refuses a save in the same way if the save adds a blocked node type that the workflow doesn't already contain.
 
 ## What users see when a node is blocked in agents
 

@@ -28,7 +28,7 @@ A credential type policy selector matches credential types in one of three ways:
 
 Only credential type policies accept the `extends` selector. A rule with `extends` in a node type policy is rejected.
 
-An `extends` rule on `oAuth2Api` matches `googleOAuth2Api`, `googleSheetsOAuth2Api`, and every other OAuth2 credential type. A `name` rule on `oAuth2Api` matches only the generic OAuth2 credential.
+An `extends` rule on `oAuth2Api` matches `googleOAuth2Api`, `googleSheetsOAuth2Api`, and every other credential type built on `oAuth2Api`. A `name` rule on `oAuth2Api` matches only the generic OAuth2 credential.
 
 Rule order still decides. An `allow` rule for `googleSheetsOAuth2Api` placed before a `deny` rule with `extends` on `oAuth2Api` keeps Google Sheets credentials usable. Placed after it, the `allow` rule never matches, and the response to your `PUT` includes a `shadowed` warning.
 
@@ -36,9 +36,9 @@ To find a credential type's name, copy a node that uses the credential and paste
 
 ## Credential-only nodes
 
-Some nodes, such as **VirusTotal**, **Sysdig**, and **Zabbix**, are built on the **HTTP Request** node with one credential type attached. n8n shows such a node only if both the **HTTP Request** node and its credential type are available.
+Some nodes, such as **VirusTotal**, **Sysdig**, and **Zabbix**, are built on the **HTTP Request** node with one credential type attached. Users can add such a node only if both the **HTTP Request** node and its credential type are available.
 
-To hide one of these nodes, write a credential type rule for its credential type. For example, a rule on `virusTotalApi` hides the **VirusTotal** node and leaves **HTTP Request** and **Sysdig** in place. n8n rejects a node type rule on `n8n-creds-base.*` for these nodes. Write a credential type rule instead.
+To block one of these nodes, write a credential type rule for its credential type. For example, a rule on `virusTotalApi` blocks the **VirusTotal** node and leaves **HTTP Request** and **Sysdig** in place. n8n rejects a node type rule on `n8n-creds-base.*` for these nodes. Write a credential type rule instead.
 
 ## What users see when a credential type is blocked
 
@@ -51,7 +51,8 @@ When a credential type is blocked in a project, users in that project see:
   - The credential type is restricted on the instance.
   - The credential type is restricted in this project.
   - The credential type needs approval in this project. A user with the **Admin** role in the project can allow it.
-- **Agent model selector:** providers whose credential type is blocked show a restricted marker.
+- **Agent model selector:** providers whose credential types are all blocked show a restricted marker.
+- **Save:** n8n refuses a workflow save that adds a blocked credential type.
 - **Create a credential:** n8n refuses to create a credential of a blocked type.
 - **Publish and run:** n8n refuses the action and lists each blocked credential type.
 

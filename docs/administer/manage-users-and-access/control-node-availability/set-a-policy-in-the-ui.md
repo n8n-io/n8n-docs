@@ -38,7 +38,7 @@ The **Global instance policy** page has a **Nodes** tab and a **Credentials** ta
 
 | Column | Shows |
 |--------|-------|
-| **Name** | The display name of the node or credential type. Community nodes show **Community node** below the name. |
+| **Name** | The display name of the node or credential type. Community nodes show **Community node** below the name, from n8n 3.6.0. |
 | **Access** | **Allowed**, **Restricted**, or **Projects decide**. |
 | **Uses**, **Workflows**, **Active workflows** | How many nodes use the type, in how many workflows, and how many of those workflows are active. |
 
@@ -50,15 +50,15 @@ To find a type:
 
 ## Allow or restrict a type
 
-To change the access of one type, use the dropdown in the **Access** column and select **Allowed**, **Projects decide**, or **Restricted**. n8n saves the change at once. There's no **Save** button.
+To change the access of one type, use the dropdown in the **Access** column and select **Allowed** or **Restricted**. n8n saves the change at once. There's no **Save** button.
 
-n8n changes as few rules as possible. If the rules already give the type the access you chose, n8n adds no rule. Otherwise, it adds a rule for that type name. The other types in the package don't change.
+n8n first removes the rules that name the type. If the remaining rules already give the type the access you chose, n8n adds no rule. Otherwise, it adds one rule for the type name. The other types in the package don't change.
 
-**Projects decide** means the instance delegates the type. The type stays blocked until a user with the **Admin** role in a team project allows it in that project's policy. Personal projects always follow the instance policy, so the type stays blocked there. In n8n 3.5 and earlier, the table and the dropdown call this access **Open to project opt-in**. In n8n 3.6, the dropdown still uses that name.
+**Projects decide** means the instance delegates the type. The type stays blocked until a user with the **Admin** role in a team project allows it in that project's policy. Personal projects always follow the instance policy, so the type stays blocked there. In n8n 3.5 and earlier, the page calls this access **Open to project opt-in**. In n8n 3.5 and 3.6, you can't select it in the UI. The page shows it for a type that a rule delegates, and the row is read-only. To delegate a type, use the [public API](set-a-policy-with-the-api.md).
 
 ### Review a change before you restrict
 
-When you restrict a type that workflows use, n8n opens a review dialog before it saves the change. The dialog shows:
+When you restrict a type that workflows use, or when n8n can't load how many workflows use it, n8n opens a review dialog before it saves the change. The dialog shows:
 
 - How many uses of the type exist, in how many workflows.
 - How many of those workflows are active.
@@ -80,19 +80,21 @@ n8n saves the change in one write. It changes all the selected types or none. Th
 Select a row to open the access dialog of that type. It shows:
 
 - The access of the type, and how many workflows use it.
-- A list of related nodes and credential types that you may want to review, each with its own access. For example, the **HTTP Request** node can call almost any API with a credential, so it appears next to the credential types.
-- For a node, an **Actions** tab. Actions have the same access as the node. You can't change them on their own.
+- A list of related nodes and credential types that you may want to review, each with its own access. For the **HTTP Request** node, the dialog tells you to restrict credential types on the **Credentials** tab, because the node can call almost any API with a credential.
+- For a node, an **Actions** tab, from n8n 3.6.0. Actions have the same access as the node. You can't change them on their own.
 
 ## When two admins change a policy
 
 Every save carries the policy version that the page loaded. If another admin changes the policy first, n8n doesn't save your change. It shows the warning **The policy changed**, and reloads the page with the current policy. Make your change again.
 
-If n8n shows **Could not save the policy**, the UI can't change that policy. This happens when the policy uses several policy documents, or a document that other scopes share. Use the API to change it.
+If **Could not save the policy** says that the page can't change this policy, the policy uses several policy documents, or a document that other scopes share. Use the API to change it.
 
 ## What the UI can't do
 
 Use the [public API](set-a-policy-with-the-api.md) for these tasks:
 
+- Delegate a type to projects.
+- Change the default action of a policy.
 - Write a rule with a `package` selector, or with an `extends` selector for credential types.
 - Change the order of rules.
 - Change a policy that uses several policy documents.

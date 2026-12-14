@@ -34,7 +34,7 @@ Both kinds have the same endpoints. Replace the path prefix to switch between th
 
 To find a project ID, open the project in n8n. The ID is the part of the URL after `/projects/`.
 
-The endpoints return `403 Forbidden` if your license doesn't include type policies, and `503 Service Unavailable` if policies are turned off on the instance. A `PUT` for a personal project returns `400 Bad Request`.
+The endpoints return `403 Forbidden` if your license doesn't include type policies, and `503 Service Unavailable` if the type policies module is turned off, or if n8n started before you added the license. Restart n8n in the second case. From n8n 3.5.0, a `PUT` for a personal project returns `400 Bad Request`. Only team projects can have a policy.
 
 ## Read, change, then write the policy
 
@@ -46,10 +46,11 @@ To change a policy:
 2. Change the `rules` or the `defaultAction`.
 3. Send the whole policy back with `PUT` and the same `version`.
 
-For example, read the instance policy for nodes with `curl`. Replace `<N8N_HOST>` with the address of your instance, and set the `N8N_API_KEY` environment variable to your API key:
+For example, read the instance policy for nodes with `curl` and save it in `policy.json`. Replace `<N8N_HOST>` with the address of your instance, and set the `N8N_API_KEY` environment variable to your API key:
 
 ```bash
 curl -H "X-N8N-API-KEY: $N8N_API_KEY" \
+  -o policy.json \
   "https://<N8N_HOST>/api/v1/node-type-policies/instance"
 ```
 
@@ -65,17 +66,17 @@ curl -X PUT \
 
 A policy that was never set returns `version: 0`, so the first `PUT` sends `0`. If someone changed the policy after you read it, n8n returns `409 Conflict`. Read the policy again and retry.
 
-A `PUT` also returns `409 Conflict` if the scope has more than one attached policy, or if its policy is shared with another scope. In that case, update the shared policy or the scope's attachments instead. Refer to [Share one policy across scopes](#share-one-policy-across-scopes).
+A `PUT` also returns `409 Conflict` if the scope has more than one attached policy, or if its policy is shared with another scope. In that case, update the shared policy or the scope's attachments instead. Only instance owners and admins can do this. Refer to [Share one policy across scopes](#share-one-policy-across-scopes).
 
 A `PUT` replaces every rule in the policy. To add one rule, send the existing rules plus the new one.
 
 The response returns the saved policy with its new `version`. It can also include `warnings`. n8n saves the rules anyway:
 
 - `shadowed`: an earlier rule already matches everything this rule matches, so it never applies.
-- `notLoaded`: the rule names a node, package, or credential type that isn't installed on the instance.
-- `blockedByInstance`: a project `allow` rule for a type that the instance policy denies.
+- `notLoaded`: the rule names a node, package, or credential type that isn't loaded on the instance, for example a node in `NODES_EXCLUDE`. The rule still applies.
+- `blockedByInstance`: a project `allow` rule that changes nothing, because the instance policy denies every type that the rule matches. This warning is available from n8n 3.6.0.
 
-The change takes effect within about one second.
+The change takes effect at once on the instance that handles the request. Other instances in queue mode normally pick it up in under a second, and always within 30 seconds.
 
 ## Example: Block nodes for the whole instance
 

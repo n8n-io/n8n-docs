@@ -47,7 +47,7 @@ The solution depends on how you're hosting the two components.
 
 If only MySQL is running in Docker, configure MySQL to listen on all interfaces by binding to `0.0.0.0` inside of the container (the official images are already configured this way).
 
-When running the container, [publish the port](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/) with the `-p` flag. By default, MySQL runs on port 3306, so your Docker command should look like this:
+When running the container, [publish the port](https://docs.docker.com/engine/network/port-publishing/) with the `-p` flag. By default, MySQL runs on port 3306, so your Docker command should look like this:
 
 ```shell
 docker run -p 3306:3306 --name my-mysql -d mysql:latest

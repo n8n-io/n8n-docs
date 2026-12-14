@@ -32,7 +32,7 @@ Type policies are available on:
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-Node type policies are available from n8n 2.44.0. Credential type policies, with the restrictions that builders see in the editor, are available from n8n 2.50.0. The **Node and credential policies** settings page is available from n8n 2.50.0 and 3.4.0.
+Node type policies are available from n8n 2.44.0. Credential type policies are available through the API from n8n 2.42.0. The restrictions that builders see in the editor are available from n8n 2.50.0. n8n turns type policies on by default from n8n 2.45.0. The **Node and credential policies** settings page is available from n8n 2.50.0 and 3.4.0.
 {% endhint %}
 
 An instance owner or admin sets an instance policy. A user with the **Admin** role in a project can then restrict that project further. You can set an instance policy [in the UI](set-a-policy-in-the-ui.md). You can set instance and project policies with the [public API](set-a-policy-with-the-api.md).

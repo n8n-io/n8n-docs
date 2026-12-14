@@ -19,14 +19,14 @@ Node type policies and credential type policies are in Preview and may change in
 {% hint style="info" %}
 **Feature availability**
 
-The **Node and credential policies** settings page is available from n8n 2.50.0 and 3.4.0.
+The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x.
 {% endhint %}
 
-This page covers the instance policy. To set a project policy, use the [public API](set-a-policy-with-the-api.md). For rules that the UI doesn't support, refer to [What the UI can't do](#what-the-ui-cant-do).
+This page covers the instance policy. To set a project policy, use the [public API](set-a-policy-with-the-api.md). In n8n 3.4 and 3.5, the UI also lets an instance admin add a project policy for a team project. From n8n 3.6.0, use the API for project policies. For rules that the UI doesn't support, refer to [What the UI can't do](#what-the-ui-cant-do).
 
 ## Open the policy pages
 
-1. Go to **Settings** > **Policies**.
+1. Go to **Instance settings** > **Policies**.
 2. In the **Access control** section, select **Configure** on **Node and credential policies**.
 3. Select **Global instance policy**.
 
@@ -81,7 +81,7 @@ Select a row to open the access dialog of that type. It shows:
 
 - The access of the type, and how many workflows use it.
 - A list of related nodes and credential types that you may want to review, each with its own access. For the **HTTP Request** node, the dialog tells you to restrict credential types on the **Credentials** tab, because the node can call almost any API with a credential.
-- For a node, an **Actions** tab, from n8n 3.6.0. Actions have the same access as the node. You can't change them on their own.
+- From n8n 3.6.0, node dialogs include an **Actions** tab. Actions have the same access as the node. You can't change them on their own.
 
 ## When two admins change a policy
 

@@ -8,13 +8,13 @@ layout:
 
 # Credential type policies
 
+Credential type policies decide which credential types workflows can use. They work like all type policies. Refer to [Node and credential policies](./) for how rules, defaults, and instance and project policies combine.
+
 {% hint style="info" %}
 **Preview status**
 
 Credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
-
-Credential type policies decide which credential types workflows can use. They work like all type policies. Refer to [Node and credential policies](./) for how rules, defaults, and instance and project policies combine.
 
 ## Credential selectors
 
@@ -36,7 +36,7 @@ To find a credential type's name, copy a node that uses the credential and paste
 
 ## Credential-only nodes
 
-Some nodes, such as **VirusTotal**, **Sysdig**, and **Zabbix**, are built on the **HTTP Request** node with one credential type attached. Users can add such a node only if both the **HTTP Request** node and its credential type are available.
+Some nodes, such as **VirusTotal**, **Sysdig**, and **Zabbix**, are built on the **HTTP Request** node with one credential type attached. You can add such a node only if both the **HTTP Request** node and its credential type are available.
 
 To block one of these nodes, write a credential type rule for its credential type. For example, a rule on `virusTotalApi` blocks the **VirusTotal** node and leaves **HTTP Request** and **Sysdig** in place. n8n rejects a node type rule on `n8n-creds-base.*` for these nodes. Write a credential type rule instead.
 

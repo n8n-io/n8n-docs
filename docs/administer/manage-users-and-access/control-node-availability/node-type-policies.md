@@ -8,13 +8,13 @@ layout:
 
 # Node type policies
 
+Node type policies decide which nodes users can add, publish, and run. They work like all type policies. Refer to [Node and credential policies](./) for how rules, defaults, and instance and project policies combine.
+
 {% hint style="info" %}
 **Preview status**
 
 Node type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
-
-Node type policies decide which nodes users can add, publish, and run. They work like all type policies. Refer to [Node and credential policies](./) for how rules, defaults, and instance and project policies combine.
 
 ## Node selectors
 

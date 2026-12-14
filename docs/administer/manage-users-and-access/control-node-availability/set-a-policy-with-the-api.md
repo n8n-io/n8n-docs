@@ -8,13 +8,13 @@ layout:
 
 # Set a policy with the API
 
+You can set node type policies and credential type policies with the n8n public API.
+
 {% hint style="info" %}
 **Preview status**
 
 Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
-
-You can set node type policies and credential type policies with the n8n public API.
 
 ## Authentication and permissions
 
@@ -34,7 +34,11 @@ Both kinds have the same endpoints. Replace the path prefix to switch between th
 
 To find a project ID, open the project in n8n. The ID is the part of the URL after `/projects/`.
 
-The endpoints return `403 Forbidden` if your license doesn't include type policies, and `503 Service Unavailable` if the type policies module is turned off, or if n8n started before you added the license. Restart n8n in the second case. From n8n 3.5.0, a `PUT` for a personal project returns `400 Bad Request`. Only team projects can have a policy.
+The endpoints return these errors:
+
+- `403 Forbidden`: your license doesn't include type policies.
+- `503 Service Unavailable`: the type policies module is turned off, or n8n started before you added the license. In the second case, restart n8n.
+- `400 Bad Request`: from n8n 3.5.0, a `PUT` for a personal project. Only team projects can have a policy.
 
 ## Read, change, then write the policy
 
@@ -76,7 +80,7 @@ The response returns the saved policy with its new `version`. It can also includ
 - `notLoaded`: the rule names a node, package, or credential type that isn't loaded on the instance, for example a node in `NODES_EXCLUDE`. The rule still applies.
 - `blockedByInstance`: a project `allow` rule that changes nothing, because the instance policy denies every type that the rule matches. This warning is available from n8n 3.6.0.
 
-The change takes effect at once on the instance that handles the request. Other instances in queue mode normally pick it up in under a second, and always within 30 seconds.
+The change takes effect at once on the instance that handles the request. In queue mode, the other main and worker processes normally pick it up in under a second, and always within 30 seconds.
 
 ## Example: Block nodes for the whole instance
 

@@ -331,7 +331,7 @@ With **Load Rows With LOAD DATA** on, the **MySQL** node outputs one item for al
 - `affectedRows`: The number of rows that MySQL inserted.
 - `warnings`: The warnings from the server. Each warning has a `Level`, a `Code`, and a `Message`. The node asks MySQL to leave out notes, which have the `Note` level.
 
-The nodes after the **MySQL** node run once for this item, not once for each row. To get one output item for each input item, turn off **Load Rows With LOAD DATA** and set **Query Batching** to **Independent** or **Transaction**. With the default **Single Query**, the node also outputs one item for all rows.
+The nodes after the **MySQL** node run once for this item, not once for each row. To get one output item for each input item, turn off **Load Rows With LOAD DATA** and set **Query Batching** to **Independent** or **Transaction**. With the default **Single Query**, the node also outputs one item for all rows. With **Output Query Execution Details** off, each output item is a `success: true` confirmation for one input item, not the row data.
 
 When you set **On Error** to continue and the load fails, the node outputs one item with `message` and `error`. When the error is about the **Database** or **Table** value, for example `The Database or Table value is not the same for all items`, the item has `message`, `item`, and `itemIndex` instead, and the node loads no rows.
 
@@ -399,7 +399,9 @@ The column to match on follows these rules:
 - **Insert or Update** can only match on a column that has the primary key or a unique index on that column alone. MySQL finds the existing row by the whole index, so a column of a unique index on several columns isn't in the list.
 - To match on several columns, use the **Execute SQL** operation. Refer to [Update rows by composite key](common-issues.md#update-rows-by-composite-key).
 
-**Columns** shows every column as a text field. The node sends each value as you enter it, and MySQL converts it to the column type, the same as in node version 2.6. If you leave a field empty, or remove the column from the list, the node leaves that column out of the statement. **Update** then keeps the current value of the column. **Insert or Update** keeps it for an existing row, and a new row gets the column default.
+**Columns** shows every column as a text field. The node sends each value as you enter it, and MySQL converts it to the column type, the same as in node version 2.6. If you never fill in a field, or remove the column from the list, the node leaves that column out of the statement. **Update** then keeps the current value of the column. **Insert or Update** keeps it for an existing row, and a new row gets the column default.
+
+A field that you fill in and then clear keeps an empty string, and the node writes the empty string to the column. When you open the node again, n8n can remove that empty value, so don't rely on it. To write an empty string on purpose, enter the expression `{{ "" }}` in the field.
 
 The node checks **Columns** for each input item and stops with one of these errors:
 

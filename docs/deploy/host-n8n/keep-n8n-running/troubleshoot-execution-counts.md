@@ -13,12 +13,12 @@ The execution ledger is on by default. It records when workflow executions start
 
 ## Fold steps
 
-The fold runs each batch of records through one or more *steps*. Each step keeps its own count up to date, and a failure in one step doesn't stop the others. Metrics, logs, and the replay command use the step name:
+The execution ledger fold runs each batch of records through one or more *steps*. Each step keeps its own count up to date, and a failure in one step doesn't stop the others. Metrics, logs, and the replay command use the step name:
 
 | Step | What it updates |
 | --- | --- |
 | `workflow_statistics` | Workflow statistics, which n8n uses for license usage. |
-| `execution_limit_usage` | Usage numbers that execution limits check. Runs only if you enable the execution limits module. |
+| `execution_limit_usage` | Usage numbers that execution limits check. Runs only if you add `execution-limits` to `N8N_ENABLED_MODULES`. |
 
 ## Diagnose missing execution counts
 

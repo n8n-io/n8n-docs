@@ -57,7 +57,7 @@ Before you start, make sure you have:
 Open the agent, go to **Channels**, and select **Add channel**. Select **Connect** next to **API**, then follow these steps:
 
 1. [Choose the authentication](#choose-the-authentication).
-2. [Call the API](#call-the-api).
+2. [Copy the endpoint URL](#copy-the-endpoint-url).
 3. [Send a test request](#send-a-test-request).
 
 ### Choose the authentication
@@ -77,9 +77,9 @@ For **Header Auth** or **JWT Auth**, pick an existing credential, or select **Ne
 
 The credential only checks callers. n8n doesn't use it to call other services. For more about these credentials, see [HTTP Request credentials](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/httprequest) and [JWT credentials](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/jwt).
 
-### Call the API
+### Copy the endpoint URL
 
-n8n shows the agent's **Endpoint URL**. Select the copy button next to it. The URL has this format:
+In the **Call the API** step, n8n shows the agent's **Endpoint URL**. Select the copy button next to it. The URL has this format:
 
 ```
 https://<your-n8n-domain>/agent-webhook/<agent-id>/responses
@@ -90,6 +90,19 @@ Expand **API quick start** to see example request bodies for sending a message, 
 Select **Done** to connect the channel.
 
 ### Send a test request
+
+For JWT Auth, sign a token first. To create one for testing with a **Passphrase** credential, you can use any JWT library. For example, in Node.js with the `jsonwebtoken` package:
+
+```javascript
+import jwt from 'jsonwebtoken';
+
+// Use the same secret and algorithm as the JWT Auth credential.
+// An expiry is optional. If the token has one, n8n checks it.
+const token = jwt.sign({ sub: 'my-backend' }, '<passphrase-secret>', {
+	algorithm: 'HS256',
+	expiresIn: '5m',
+});
+```
 
 Send a message from your terminal. Pick the example that matches your authentication:
 
@@ -107,7 +120,7 @@ curl -X POST "https://<your-n8n-domain>/agent-webhook/<agent-id>/responses" \
 # Use the Name and Value from your Header Auth credential
 curl -X POST "https://<your-n8n-domain>/agent-webhook/<agent-id>/responses" \
 	-H "Content-Type: application/json" \
-	-H "X-API-Key: <header-value>" \
+	-H "<header-name>: <header-value>" \
 	-d '{ "input": "Hello" }'
 ```
 {% endtab %}
@@ -124,19 +137,6 @@ curl -X POST "https://<your-n8n-domain>/agent-webhook/<agent-id>/responses" \
 {% endtabs %}
 
 The response contains the agent's reply in `output[0].content[0].text` and a conversation ID in `conversation.id`. If you get an error, see [Error codes](manage-the-api-channel.md#error-codes).
-
-To create a JWT for testing with a **Passphrase** credential, you can use any JWT library. For example, in Node.js with the `jsonwebtoken` package:
-
-```javascript
-import jwt from 'jsonwebtoken';
-
-// Use the same secret and algorithm as the JWT Auth credential.
-// An expiry is optional. If the token has one, n8n checks it.
-const token = jwt.sign({ sub: 'my-backend' }, '<passphrase-secret>', {
-	algorithm: 'HS256',
-	expiresIn: '5m',
-});
-```
 
 ## Next steps
 

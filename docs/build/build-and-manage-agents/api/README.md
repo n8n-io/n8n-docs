@@ -76,7 +76,7 @@ The channel's **Authentication** setting decides who can send messages:
 | **Header Auth** | Header Auth | A header with the name and value from the credential. |
 | **JWT Auth** | JWT Auth | An `Authorization: Bearer <token>` header with a JSON Web Token signed with the credential's secret or key. |
 
-With **None**, write the agent's instructions with that in mind, and only give it tools that are safe for anyone to use.
+With **None**, anyone who has the endpoint URL can message the agent and use its tools. Use **None** only for testing, or for agents whose tools are safe for anyone to use.
 
 For **JWT Auth**, n8n verifies the token's signature with the credential's algorithm. For a **PEM Key** credential, n8n uses only the public key. If the token has an expiry (`exp`) or not-before (`nbf`) claim, n8n checks it too.
 

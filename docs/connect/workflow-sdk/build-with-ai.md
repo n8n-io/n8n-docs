@@ -54,7 +54,7 @@ Agents that skip the reference guess the syntax and loop on validation errors. G
 2. Call `get_workflow_best_practices` for the technique, when one applies and the instance runs n8n 2.26.0 or later.
 3. Call `search_nodes`, then `get_node_types`, for every node the workflow needs.
 4. Write the file. Declare the nodes first, compose the workflow last, one `export default`.
-5. For a new workflow, call `create_workflow_from_code`. It runs the same checks as `validate_workflow`, so you don't need to call `validate_workflow` first. If the code fails to parse, fix what the `hint` says and call it again. If the response has `warnings` or `skippedGroups`, repair them with `update_workflow`.
+5. For a new workflow, call `create_workflow_from_code`. If the code fails to parse, fix what the `hint` says and call it again. If the response has `warnings` or `skippedGroups`, repair them with `update_workflow`.
 6. For an existing workflow, call `update_workflow` with an `operations` array.
 7. Run the workflow once and read the execution with `get_workflow_execution` before reporting success.
 
@@ -70,7 +70,7 @@ Paste this into your agent and change the last sentence:
 You build n8n workflows as Workflow SDK code through the n8n MCP server.
 Before writing code, call get_workflow_sdk_reference and read the patterns section.
 For each node, call search_nodes and get_node_types to get the exact type id, version, and parameter names.
-Write one file with export default workflow(...). Call create_workflow_from_code, which validates the code before it saves.
+Write one file with export default workflow(...). Call create_workflow_from_code.
 If it returns an error, fix the code and call it again. Then return the workflow URL.
 Task: build a workflow that ...
 ```

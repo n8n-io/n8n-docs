@@ -1190,7 +1190,6 @@ Check n8n Workflow SDK code without saving it. Parses the code into a workflow a
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* You don't need to call this tool before `create_workflow_from_code`. `create_workflow_from_code` runs the same code checks before it saves.
 * This tool reports a node group that breaks the node group rules as an error. `create_workflow_from_code` drops the group instead and lists it in `skippedGroups`.
 * Warnings may be present even when the code is valid.
 * From n8n 2.41.0, if the code defines node groups, the tool checks them against the node group rules. A violation sets `valid` to `false`. The `errors` array then holds the same message that the save path returns when it rejects the group.
@@ -1237,7 +1236,6 @@ Check one or more node configurations independently against their generated node
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* You don't need this tool before `create_workflow_from_code`, which validates every node.
 * This validates node parameter schemas only.
 * It doesn't check workflow-level concerns such as connections, required inputs, triggers, disconnected nodes, or credential existence.
 * For LangChain or AI tool subnodes, set `isToolNode` to `true` so the schema evaluates the correct display options branch.
@@ -1258,7 +1256,7 @@ Create a workflow in n8n from n8n Workflow SDK code. Validates and parses the co
 
 | Name          | Type       | Required | Description                                                                                                                             |
 | ------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`        | `string`   | Yes      | Full workflow code using the n8n Workflow SDK. The tool validates the code itself, so you don't need to call `validate_workflow` first. |
+| `code`        | `string`   | Yes      | Full workflow code using the n8n Workflow SDK.                                                                                          |
 | `skillsUsed`  | `string[]` | No       | Names of n8n skills used by the MCP client to produce this workflow. Values are normalized server-side.                                 |
 | `name`        | `string`   | No       | Optional workflow name (max 128 chars). If not provided, uses the name from the code.                                                   |
 | `description` | `string`   | No       | Workflow description. Text longer than 255 characters is shortened to 255 before saving.                                                |
@@ -1296,7 +1294,7 @@ Create a workflow in n8n from n8n Workflow SDK code. Validates and parses the co
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* The tool runs the same code checks as `validate_workflow` before it saves, so you don't need to call `validate_workflow` or `validate_node_config` first. If the code fails to parse, read the error, fix the code, and call the tool again. If the response has `warnings`, repair them with `update_workflow`.
+* If the code fails to parse, read the error, fix the code, and call the tool again. If the response has `warnings`, repair them with `update_workflow`.
 * Automatically assigns available credentials to nodes.
 * HTTP Request nodes are skipped during credential auto-assignment and must be configured manually.
 * Sets `availableInMCP` flag to true on the created workflow.

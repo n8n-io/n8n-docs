@@ -984,20 +984,7 @@ Get the n8n Workflow SDK reference documentation. It covers `workflow()`, `trigg
 
 | Name      | Type     | Required | Default | Description                                                                                                                                                                                                        |
 | --------- | -------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `section` | `string` | No       | `"all"` | Documentation section to retrieve. Omit it, or set it to `"all"`, for the full reference, which is what a workflow build needs. One of: `"nodes"`, `"wiring"`, `"parameters"`, `"expressions"`, `"ai"`, `"language"`, `"rules"`, `"groups"` (available from n8n 2.41.0), `"all"`. From n8n 3.7.0, `"expressions"` and `"rules"` return the matching sections of the new guide. The earlier values `"patterns"`, `"patterns_detailed"`, `"functions"`, `"import"`, `"guidelines"`, and `"design"` still work. `"nodes"`, `"wiring"`, `"parameters"`, `"ai"`, and `"language"` are available from n8n 3.7.0. |
-
-**Earlier `section` values:**
-
-From n8n 3.7.0, each earlier `section` value returns the sections of the guide that now hold its content:
-
-| `section` value       | Returns                                       |
-| --------------------- | --------------------------------------------- |
-| `"patterns"`          | `"nodes"`, `"wiring"`, `"ai"`, and `"rules"`  |
-| `"patterns_detailed"` | `"nodes"`, `"wiring"`, `"ai"`, and `"rules"`  |
-| `"functions"`         | `"wiring"`, `"parameters"`, and `"ai"`        |
-| `"import"`            | `"wiring"`                                    |
-| `"guidelines"`        | `"nodes"` and `"parameters"`                  |
-| `"design"`            | `"expressions"` and `"rules"`                 |
+| `section` | `string` | No       | `"all"` | Documentation section to retrieve. One of: `"nodes"`, `"wiring"`, `"parameters"`, `"expressions"`, `"ai"`, `"language"`, `"rules"`, `"groups"` (available from n8n 2.41.0), `"all"`. The earlier values `"patterns"`, `"patterns_detailed"`, `"functions"`, `"import"`, `"guidelines"`, and `"design"` still work. `"nodes"`, `"wiring"`, `"parameters"`, `"ai"`, and `"language"` are available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -1008,9 +995,7 @@ From n8n 3.7.0, each earlier `section` value returns the sections of the guide t
 #### Notes <a href="#notes" id="notes"></a>
 
 * Call it once, without `section`, before you write workflow code.
-* From n8n 3.7.0, the tool returns one short Workflow SDK guide. The full reference holds every rule a workflow build needs, so you don't need to call the tool again for a section.
 * Omit `section`, or set it to `"all"`, to retrieve the full reference.
-* Use a `section` only to read one part of the reference again.
 * Use `"groups"` for the rules that node groups must follow. The full reference also covers them.
 * Renamed from `get_sdk_reference` in n8n 2.34.0.
 

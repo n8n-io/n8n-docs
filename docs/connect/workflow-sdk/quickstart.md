@@ -198,7 +198,7 @@ To change the workflow you created, don't create a second one. Call `update_work
 
 ## Next steps
 
-* Read the full reference your instance serves: call `get_workflow_sdk_reference` on the [n8n MCP server](../connect-to-n8n-mcp-server/mcp-server-tools-reference.md#workflow-builder). From n8n 3.7.0, the `wiring` section covers loops, parallel branches, and multiple triggers. The `ai` section covers AI agents. On earlier versions, the `patterns` section has complete examples for these.
+* Read the full reference your instance serves: call `get_workflow_sdk_reference` on the [n8n MCP server](../connect-to-n8n-mcp-server/mcp-server-tools-reference.md#workflow-builder). The `patterns` section has complete examples for loops, parallel branches, multiple triggers, and AI agents.
 * Call `get_workflow_best_practices` with `technique: "list"` to see the use cases with a guide, such as chatbots, scheduling, and data extraction.
 * To convert code to workflow JSON without the MCP server, refer to the [SDK README](https://github.com/n8n-io/n8n/blob/master/packages/@n8n/workflow-sdk/README.md#convert-code-to-workflow-json).
 * Set up your coding agent with [Build with AI](build-with-ai.md).

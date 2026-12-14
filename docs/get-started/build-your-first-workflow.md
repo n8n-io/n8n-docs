@@ -59,7 +59,7 @@ You need an n8n instance. Either:
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro, Enterprise
+- **n8n Cloud:** Starter, Pro
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
 {% endhint %}
 

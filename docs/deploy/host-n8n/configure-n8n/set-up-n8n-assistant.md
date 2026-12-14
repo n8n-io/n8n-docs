@@ -509,6 +509,7 @@ If n8n Assistant doesn't appear or doesn't work, check for these issues.
 
 **General**
 
+* n8n Assistant is on in **Instance settings** > **Assistant**, and `N8N_INSTANCE_AI_ENABLED` isn't set to `false`. On Enterprise, n8n Assistant is off by default.
 * `N8N_DISABLED_MODULES` doesn't include `instance-ai` or `agents`. n8n Assistant needs both modules. If `agents` is missing, the n8n log shows `The Assistant agent needs the agents module, so it is not registered`.
 * The model value uses `provider/model` format if you set `N8N_INSTANCE_AI_MODEL`.
 * The API key is valid for the selected provider.

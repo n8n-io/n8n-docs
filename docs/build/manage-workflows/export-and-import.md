@@ -42,11 +42,11 @@ To select all nodes or a group of nodes, click and drag: ![Select a group of nod
 
 From the Canvas header, select the Workflow menu <img src="../.gitbook/assets/three-dots-horizontal (1).png" alt="Workflow menu icon" data-size="line"> to see the following options:
 
-* **Download**: Downloads your current workflow as a JSON file to your computer.
-* **Import from File**: Imports a workflow as a JSON file from your computer.
+* **Export JSON**: Downloads your current workflow as a JSON file to your computer.
+* **Import JSON**: Imports a workflow as a JSON file from your computer.
 
 {% hint style="info" %}
-The **Import from URL** option was removed in n8n 3.0. To import a workflow that's hosted online, download the JSON file and use **Import from File**, or copy the JSON and paste it onto the canvas.
+The **Import from URL** option was removed in n8n 3.0. To import a workflow that's hosted online, download the JSON file and use **Import JSON**, or copy the JSON and paste it onto the canvas.
 {% endhint %}
 
 ## From the command line <a href="#from-the-command-line" id="from-the-command-line"></a>

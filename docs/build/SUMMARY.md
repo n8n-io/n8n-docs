@@ -149,4 +149,5 @@
 * [Agentic context management](agentic-context-management/README.md)
   * [Preferences](agentic-context-management/preferences.md)
   * [Skills](agentic-context-management/skills.md)
+  * [Collections](agentic-context-management/collections.md)
 * [Keyboard shortcuts](keyboard-shortcuts.md)

@@ -3,6 +3,9 @@ description: >-
   Connect workflows, data tables, and agents to an n8n app, set what the app can
   do with them, and meet the requirements each connected resource has.
 status: preview
+tags:
+  - tag: preview
+    primary: true
 layout:
   description:
     visible: false
@@ -18,9 +21,9 @@ An app uses your workflows, data tables, and agents through connections, and you
 Apps are available on:
 
 - **n8n Cloud:** Starter, Pro
-- **Self-hosted:** All plans
+- **Self-hosted:** All editions
 
-Apps aren't available on n8n Cloud Enterprise. On self-hosted n8n, an instance admin needs to set up apps before people can use them. Apps are available from n8n 3.7.0. On n8n Cloud, they're rolling out gradually, so you might not see them in your instance yet.
+Apps aren't available on n8n Cloud Enterprise. Apps are available from n8n 3.7.0. On self-hosted n8n, an instance admin needs to set up apps. On n8n Cloud, apps are rolling out gradually, so you might not see them in your instance yet.
 {% endhint %}
 
 {% hint style="info" %}

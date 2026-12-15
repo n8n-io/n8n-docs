@@ -3,6 +3,9 @@ description: >-
   Create an n8n app by describing it to n8n Assistant, review the plan, approve
   the resources it connects, and test the app in the preview.
 status: preview
+tags:
+  - tag: preview
+    primary: true
 layout:
   description:
     visible: false
@@ -18,9 +21,9 @@ You create and change an app by chatting with n8n Assistant, then test it in the
 Apps are available on:
 
 - **n8n Cloud:** Starter, Pro
-- **Self-hosted:** All plans
+- **Self-hosted:** All editions
 
-Apps aren't available on n8n Cloud Enterprise. On self-hosted n8n, an instance admin needs to set up apps before people can use them. Apps are available from n8n 3.7.0. On n8n Cloud, they're rolling out gradually, so you might not see them in your instance yet.
+Apps aren't available on n8n Cloud Enterprise. Apps are available from n8n 3.7.0. On self-hosted n8n, an instance admin needs to set up apps. On n8n Cloud, apps are rolling out gradually, so you might not see them in your instance yet.
 {% endhint %}
 
 {% hint style="info" %}

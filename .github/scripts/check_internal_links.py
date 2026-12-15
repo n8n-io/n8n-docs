@@ -77,6 +77,22 @@ APP_GITBOOK_RE = re.compile(
 )
 
 
+def exists_exact_case(path: Path) -> bool:
+    """Like Path.exists(), but case-sensitive under docs/ (macOS isn't, CI is)."""
+    if not path.exists():
+        return False
+    try:
+        parts = path.relative_to(DOCS_ROOT).parts
+    except ValueError:
+        return True
+    cur = DOCS_ROOT
+    for part in parts:
+        if part not in os.listdir(cur):
+            return False
+        cur = cur / part
+    return True
+
+
 def load_space_ids() -> dict[str, str]:
     """Parse SPACE_INDEX.md into {space_id: folder}. Empty on failure."""
     id_to_folder: dict[str, str] = {}
@@ -275,7 +291,7 @@ def classify_cross_space(target: str, src_rel: str):
     segments = page_path.split("/")
     if any(seg in ("", ".", "..") for seg in segments):
         return broken
-    if (base / (page_path + ".md")).is_file() or (base / page_path).is_dir():
+    if exists_exact_case(base / (page_path + ".md")) or exists_exact_case(base / page_path):
         return None
     if is_generated_page(folder, page_path):
         # No `.md` source in the repo, but GitBook generates this page (e.g. the
@@ -585,7 +601,7 @@ def classify(md_file: Path, src_rel: str, target: str):
 
     # Rule 2: target file must exist.
     resolved = (src_dir / path_part).resolve()
-    if not resolved.exists():
+    if not exists_exact_case(resolved):
         rel = os.path.relpath(resolved, REPO_ROOT)
         return ("missing-target", f"target not found: {target} -> {rel}")
 

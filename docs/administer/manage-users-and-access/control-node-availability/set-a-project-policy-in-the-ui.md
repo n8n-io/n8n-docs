@@ -1,5 +1,5 @@
 ---
-description: Use the n8n UI to give a team project its own node and credential policy, restrict types for that project, and delete the policy.
+description: Use the n8n UI to give a team project its own node and credential policy, restrict types or allow the ones the instance leaves to projects, and delete the policy.
 status: preview
 layout:
   description:
@@ -8,7 +8,7 @@ layout:
 
 # Set a project policy in the UI
 
-A project policy lets an instance owner or admin restrict nodes and credential types in one team project, on top of the instance policy. A project can't allow a node or credential type that the instance policy restricts.
+A project policy lets an instance owner or admin change node and credential type access for one team project, on top of the instance policy. A project policy can restrict any type that the instance allows, and allow a type that the instance sets to **Projects decide**. It can't allow a type that the instance restricts.
 
 {% hint style="info" %}
 **Preview status**

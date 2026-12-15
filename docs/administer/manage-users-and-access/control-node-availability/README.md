@@ -35,14 +35,14 @@ Type policies are available on:
 Node type policies and credential type policies are available from n8n 2.45.0. The restrictions that builders see in the editor are available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The project policy pages are available from n8n 3.7.0. n8n 3.4.1 to 3.5 have an earlier version of them, with fewer features. In n8n 3.6, set project policies with the API.
 {% endhint %}
 
-An instance owner or admin sets the instance policy and can restrict a team project further. They can do both in the UI or with the [public API](set-a-policy-with-the-api.md). For the UI, refer to [Set an instance policy in the UI](set-a-policy-in-the-ui.md) and [Set a project policy in the UI](set-a-project-policy-in-the-ui.md). A user with the **Admin** role in a project can set that project's policy with the public API.
+An instance owner or admin sets the instance policy, and can give a team project its own policy that restricts types further or allows types set to **Projects decide**. They can do both in the UI or with the [public API](set-a-policy-with-the-api.md). For the UI, refer to [Set an instance policy in the UI](set-a-policy-in-the-ui.md) and [Set a project policy in the UI](set-a-project-policy-in-the-ui.md). A user with the **Admin** role in a project can set that project's policy with the public API.
 
 ## In this section
 
 * [Node type policies](node-type-policies.md): the node selectors, and what users see when a node is blocked.
 * [Credential type policies](credential-type-policies.md): the credential selectors, including `extends`, and what users see when a credential type is blocked.
 * [Set an instance policy in the UI](set-a-policy-in-the-ui.md): allow or restrict nodes and credential types for the instance.
-* [Set a project policy in the UI](set-a-project-policy-in-the-ui.md): give a team project its own policy, restrict types for that project, and delete the policy.
+* [Set a project policy in the UI](set-a-project-policy-in-the-ui.md): give a team project its own policy, restrict or allow types for that project, and delete the policy.
 * [Set a policy with the API](set-a-policy-with-the-api.md): set instance and project policies, with examples.
 
 ## How type policies work

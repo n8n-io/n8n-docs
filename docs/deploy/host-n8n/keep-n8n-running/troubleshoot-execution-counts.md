@@ -36,7 +36,11 @@ Check the [execution ledger metrics](#execution-ledger-metrics) to distinguish a
 | The parked rows metric shows a nonzero count for a `step`. | Check the logs for the error from that step and fix it before replaying. When a step fails again after a retry, n8n sets the batch aside (*parks* it) for that step. Other steps can still count those rows. |
 | The `step` label shows `_unreadable`. | Finish upgrading all main instances before replaying. During a rolling upgrade, an older main may not recognize values from a newer main. |
 
-If you haven't enabled metrics, check your main instance logs. By default, n8n logs errors in the `execution-ledger` scope and includes the failed step's name in the `step` field. Setting `N8N_LOG_SCOPES=execution-ledger` hides all log entries outside this scope.
+If you haven't enabled metrics, check your main instance logs. By default, n8n logs errors in the `execution-ledger` scope and includes the failed step's name in the `step` field.
+
+{% hint style="warning" %}
+Setting `N8N_LOG_SCOPES=execution-ledger` hides all log entries outside this scope, including errors from other parts of n8n. Remove the setting after you finish diagnosing.
+{% endhint %}
 
 ## Replay parked execution ledger rows
 

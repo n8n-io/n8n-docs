@@ -63,23 +63,9 @@ A project can use a different period from the instance. For example, a project c
 
 ## Set the instance limit in Settings
 
-The instance limit caps the production executions of the whole instance. Executions from all projects count toward it together.
+Instance owners and admins set the instance limit in **Settings** > **Policies** > **Workflow limits** > **Instance policy**.
 
-You need the instance owner or admin role to open this page.
-
-To open the instance limit:
-
-1. Go to **Settings** > **Policies**.
-2. In the **Limits** section, select **Workflow limits**.
-3. Under **Global**, select the **Instance policy** card. The card shows the current limit, or **No limits yet**.
-
-To set or change the limit:
-
-1. In **Period**, select **Daily**, **Weekly**, or **Monthly**. The count starts over at the start of each period.
-2. In **Hard limit**, enter the maximum number of production executions for one period. For example, enter `10000` with **Monthly** to allow 10,000 executions each month.
-3. Select **Save limits**.
-
-To remove the limit, select **Remove instance limits** at the top of the page, then select **Remove instance limits** again to confirm. You can also clear **Hard limit** and select **Save limits**. Either way, the instance has no maximum, and the period stays as it was. Project limits don't change.
+**Remove instance limits** removes the maximum and keeps the period. Project limits don't change.
 
 To do the same with the API, refer to [Set the instance limit](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits#set-the-instance-limit).
 

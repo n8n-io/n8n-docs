@@ -83,7 +83,7 @@ The preview shows `App build failed`. n8n couldn't build the latest version of t
 
 ### Can't preview an app
 
-The **Preview** tab shows `You can't preview this app`. Only people who can edit an app can preview it. Ask a project admin to give you the project editor or admin role. You can still open the published app.
+The **Preview** tab shows **You can't preview this app**. Only people who can edit an app can preview it. Ask a project admin to give you the project editor or admin role. You can still open the published app.
 
 ### A connection needs your attention
 

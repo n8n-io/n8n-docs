@@ -508,9 +508,15 @@ n8n community-node --uninstall --credential evolutionApi --userId 1234
 
 ## Replay parked execution ledger rows
 
+{% hint style="info" %}
+**Feature availability**
+
+The `execution-ledger:replay` command is available from n8n 3.7.0.
+{% endhint %}
+
 Use `execution-ledger:replay` to update execution counts without rerunning workflows. For example, to replay rows parked for the `workflow_statistics` step:
 
-```shell
+```sh
 n8n execution-ledger:replay --step workflow_statistics
 ```
 

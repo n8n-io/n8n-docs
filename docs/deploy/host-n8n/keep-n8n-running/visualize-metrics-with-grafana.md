@@ -28,7 +28,7 @@ It isn't available on n8n Cloud.
 
 Once you enable Prometheus metrics for your n8n instance, you'll want to build dashboards to observe them.
 
-n8n publishes reusable grafana dashboards for several of the supported prometheus metrics in this GitHub project:
+n8n publishes reusable Grafana dashboards for several of the supported Prometheus metrics in this GitHub project:
 [n8n-observability](https://github.com/n8n-io/n8n-observability)
 
 ## Configure Prometheus to scrape n8n <a href="#configure-prometheus-to-scrape-n8n" id="configure-prometheus-to-scrape-n8n"></a>
@@ -199,6 +199,7 @@ sum by (workflow_name) (
 * [Keep n8n running](./)
 * [Set up logging](set-up-logging.md)
 * [Monitor n8n](monitor-n8n.md)
+* [Troubleshoot execution counts](troubleshoot-execution-counts.md)
 * [Back up and restore](backup-and-restore.md)
 * [Update n8n](update-n8n.md)
 * [Trace executions with OpenTelemetry](trace-executions-with-opentelemetry/README.md)

@@ -29,7 +29,7 @@ Apps aren't available on n8n Cloud Enterprise. On self-hosted n8n, an instance a
 {% hint style="info" %}
 **Preview status**
 
-Apps are in Preview. They may change in future releases, so avoid relying on them for critical work. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 {% hint style="info" %}

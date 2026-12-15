@@ -30,6 +30,7 @@ You can provide a [configuration file](../../basic-configuration.md) for n8n. Yo
 ## In this section
 
 * [Ask n8n AI](ai-assistant.md): variables for n8n's built-in AI help assistant.
+* [Apps](apps.md): variables for the apps domain, rate limits, builds, and storage.
 * [Binary data](binary-data.md): variables for storing and handling binary data.
 * [Credentials](credentials.md): variables for credential overwrites and encryption.
 * [Database](database.md): variables for database connection and configuration.

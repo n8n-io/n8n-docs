@@ -38,6 +38,7 @@ Configure a self-hosted n8n instance, including database, security, scaling, and
 * [Durable scheduler](durable-scheduler.md): make scheduled triggers resilient to restarts.
 * [System tasks](system-tasks.md): the Prometheus metrics n8n's system tasks expose.
 * [Set up n8n Assistant](set-up-n8n-assistant.md): configure AI-assisted building for self-hosted n8n.
+* [Set up apps](set-up-apps.md): enable apps and configure their domain, DNS, and TLS.
 * [Deploy n8n in canvas-only mode](deploy-n8n-in-canvas-only-mode.md): restrict an instance to the workflow canvas.
 * [Manage your license](manage-your-license.md): activate, renew, and manage your n8n license.
 * [Report usage from air-gapped instances](report-usage-from-air-gapped-instances.md): collect daily usage reports from instances that can't reach the internet.

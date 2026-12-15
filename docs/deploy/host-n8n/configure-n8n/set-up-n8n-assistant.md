@@ -547,3 +547,4 @@ If n8n Assistant doesn't appear or doesn't work, check for these issues.
 ## Related resources
 
 * [Configure n8n](./)
+* [Set up apps](set-up-apps.md)

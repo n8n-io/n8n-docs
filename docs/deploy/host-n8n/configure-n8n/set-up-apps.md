@@ -137,8 +137,6 @@ N8N_PROXY_HOPS=1
 | `N8N_APPS_BASE_URL` | Parent URL for app subdomains. Required when the `apps` module is on. n8n doesn't start without it. |
 | `N8N_PROXY_HOPS` | Number of reverse proxies in front of n8n. Set it only behind a reverse proxy, so n8n reads the app host and client address from your proxy. |
 
-Make sure `N8N_DISABLED_MODULES` doesn't include `apps`.
-
 Docker Compose example:
 
 ```yaml
@@ -174,7 +172,7 @@ Configure your reverse proxy to:
 
 * Send requests for `*.apps.example.net` to n8n, on the same port as the editor.
 * Pass the original `Host` header, or set `X-Forwarded-Host`.
-* Not buffer streamed responses. Agent replies in apps stream as server-sent events. n8n sends `X-Accel-Buffering: no`, which turns off buffering in nginx. In Caddy, set `flush_interval -1`. For other proxies, check how to turn off response buffering.
+* Not buffer streamed responses. Agent replies in apps stream as server-sent events. n8n sends `X-Accel-Buffering: no`, which turns off buffering in nginx. For other proxies, check how to turn off response buffering.
 
 Then set `N8N_PROXY_HOPS` to the number of proxies in front of n8n. With one reverse proxy, set it to `1`. n8n then trusts `X-Forwarded-Host` and the client address from `X-Forwarded-For`. App rate limits count requests for each client address, so without this setting, all visitors share the proxy's address and its limits.
 
@@ -218,13 +216,17 @@ n8n can serve HTTPS itself with `N8N_SSL_CERT` and `N8N_SSL_KEY`. Refer to [Set 
 
 For development and testing, you can run apps on your own computer without DNS or certificates. Browsers send every `*.localhost` address to your own computer, so n8n can run at `n8n.localhost` and apps at addresses such as `http://sales.apps.localhost:5678`.
 
-This works with the [one-line setup command](../install-options/one-line-setup.md) and the [Docker Compose guide](../install-options/install-using-docker-compose.md), which already include the sandbox that n8n Assistant needs.
+This works with the [one-line setup command](../install-options/one-line-setup.md) and the [Docker Compose guide](../install-options/install-using-docker-compose.md), which run the sandbox services that n8n Assistant needs.
 
-1. Add these variables to your `.env` file:
+1. Add these variables to your `.env` file. The one-line setup command already sets the sandbox variables, so skip them if your `.env` has them:
 
    ```bash
    # Address of your n8n instance
    N8N_WEBHOOK_URL=http://n8n.localhost:5678
+
+   # Turn on the bundled sandbox that n8n uses to build apps
+   N8N_INSTANCE_AI_SANDBOX_ENABLED=true
+   N8N_SANDBOX_SERVICE_URL=http://sandbox-api:8080
 
    # Load the apps module and set the parent URL for app subdomains
    N8N_ENABLED_MODULES=apps
@@ -258,7 +260,7 @@ n8n builds each app in the sandbox that n8n Assistant uses, with the n8n sandbox
 
 App builds also need:
 
-* `N8N_INSTANCE_AI_SANDBOX_ENABLED` set to `true`.
+* The sandbox turned on, with `N8N_INSTANCE_AI_SANDBOX_ENABLED` set to `true` or in **Instance settings** > **Assistant**.
 * Node.js 22.12 or later and npm 10 or later in the sandbox image. The standard sandbox images include them.
 * Access from the sandbox to an npm registry. Each build installs the app's dependencies with `npm ci`. For air-gapped setups, give the sandbox access to an internal npm registry mirror.
 
@@ -297,12 +299,11 @@ If apps don't appear or don't work, find what you see below and follow the fix.
 
 ### Apps don't appear in projects
 
-* The n8n log doesn't show `The apps module is experimental.` after a restart: the `apps` module didn't load. Add `apps` to `N8N_ENABLED_MODULES`, and make sure `N8N_DISABLED_MODULES` doesn't include it.
-* n8n Assistant is off: turn it on in **Instance settings** > **Assistant**.
+* The n8n log doesn't show `The apps module is experimental.` after a restart: the `apps` module didn't load. Add `apps` to `N8N_ENABLED_MODULES`.
 
 ### Builds fail
 
-* The app editor shows `Configure a sandbox provider to build apps.`: set up the sandbox and set `N8N_INSTANCE_AI_SANDBOX_ENABLED` to `true`. Refer to [Set up n8n Assistant](set-up-n8n-assistant.md#pick-your-setup).
+* The app editor shows `Configure a sandbox provider to build apps.`: set up the sandbox and turn it on, with `N8N_INSTANCE_AI_SANDBOX_ENABLED` or in **Instance settings** > **Assistant**. Refer to [Set up n8n Assistant](set-up-n8n-assistant.md#pick-your-setup).
 * The build error says `App builds need Node.js 22.12 or later and npm 10 or later.`: use a sandbox image with newer versions.
 * The build fails while installing dependencies: check that the sandbox can reach an npm registry.
 * The build times out: increase `N8N_APPS_BUILD_TIMEOUT_MS`.

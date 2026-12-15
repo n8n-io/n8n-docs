@@ -23,6 +23,7 @@ The commands in this guide use the project `n8n` and the release name `n8n`. If 
 * Permission to create a project. You don't need cluster admin rights.
 * [Helm](https://helm.sh/docs/intro/install/) 3.12 or later.
 * OpenSSL, to generate the encryption key and the task runner token.
+* For the quick start, a default storage class in the cluster, for n8n's persistent volume.
 * For queue mode, a PostgreSQL database and a Redis instance that the cluster can reach.
 
 ### Create the project and the core Secret
@@ -62,7 +63,7 @@ homeEmptyDir:
 Keep these points in mind:
 
 * Don't grant the `anyuid` SCC to make the pods start. The chart already sets `runAsNonRoot` and the `RuntimeDefault` seccomp profile, which `restricted-v2` accepts.
-* The volume at `/home/node` is empty again each time a pod restarts. n8n's data directory, `/home/node/.n8n`, is a separate volume on the main pod. With `persistence.enabled: true`, it keeps its data.
+* OpenShift removes the volume at `/home/node` when it deletes or replaces the pod. n8n's data directory, `/home/node/.n8n`, is a separate volume on the main pod. With `persistence.enabled: true`, it keeps its data.
 * `homeEmptyDir` is available from chart 2.1.0.
 
 ## Quick start with a single n8n pod
@@ -138,7 +139,19 @@ Open `http://localhost:5678` and create the owner account. To stop forwarding, p
 
 Use queue mode for production-scale deployments. Main pods serve the editor and API, and worker pods take executions from a Redis queue. Queue mode needs PostgreSQL and Redis. For how it works, see [Enable queue mode](../../configure-n8n/scaling/enable-queue-mode.md).
 
-If the quick start release is still running, remove it with `helm uninstall n8n --namespace n8n`. Its SQLite data doesn't carry over to PostgreSQL, so queue mode starts as a new instance. The project and the core Secret stay.
+If the quick start release is still running, remove it before you continue. Queue mode starts as a new instance, because the quick start keeps its data in SQLite, which doesn't carry over to PostgreSQL.
+
+{% hint style="danger" %}
+**Uninstalling the quick start deletes its data**
+
+Helm deletes the release's volume with the release. This removes the quick start's workflows, credentials, and owner account. Back up anything you want to keep first. See [Back up and restore](../../keep-n8n-running/backup-and-restore.md).
+{% endhint %}
+
+The project and the core Secret stay, so n8n keeps the same encryption key:
+
+```bash
+helm uninstall n8n --namespace n8n
+```
 
 ### Provide PostgreSQL and Redis
 
@@ -162,7 +175,7 @@ oc create secret generic n8n-db-secret --namespace n8n \
 
 ### Install the chart in queue mode
 
-Create a file named `values.yaml` with this content. Replace `<your-postgresql-host>` and `<your-redis-host>` with your hosts, and change the database name and user if yours differ:
+Replace the content of `values.yaml` with the following, or create the file if you skipped the quick start. Replace `<your-postgresql-host>` and `<your-redis-host>` with your hosts, and change the database name and user if yours differ:
 
 {% code title="values.yaml" %}
 ```yaml
@@ -246,7 +259,7 @@ export N8N_DOMAIN=n8n.apps.<cluster-domain>
 
 ### Add the Ingress to the values file
 
-Add the Ingress to `values.yaml`, then apply the change:
+Add the Ingress to `values.yaml`, then apply the change. Run the `cat` command once. If `values.yaml` already has an `ingress` block, edit that block instead:
 
 ```bash
 cat >> values.yaml <<EOF
@@ -282,8 +295,8 @@ The annotations configure the Route:
 | Annotation | What it does |
 | --- | --- |
 | `route.openshift.io/termination: edge` | The router ends TLS and sends plain HTTP to the n8n pods. n8n hasn't tested the `reencrypt` termination. |
-| `haproxy.router.openshift.io/timeout: 300s` | Gives each request up to 300 seconds. The router's default is 30 seconds, so a webhook that takes longer gets a `504` response without this annotation. |
-| `haproxy.router.openshift.io/timeout-tunnel: 1h` | Keeps long-lived connections open, such as the editor's WebSocket and the event stream of an MCP Server Trigger. |
+| `haproxy.router.openshift.io/timeout: 300s` | Lets the router wait up to 300 seconds for n8n to send data. The router's default is 30 seconds. Without this annotation, a webhook that takes longer than that to respond gets a `504` response. |
+| `haproxy.router.openshift.io/timeout-tunnel: 1h` | Keeps upgraded connections open, such as the editor's WebSocket. |
 
 The chart sets n8n's editor and webhook URLs to `https://` and the host, so webhook and OAuth callback URLs use your domain.
 
@@ -295,15 +308,17 @@ List the Routes that OpenShift created:
 oc get routes --namespace n8n
 ```
 
-The `HOST/PORT` column shows your host. Open `https://` and the host in a browser.
+The `HOST/PORT` column shows your host. Open it in a browser with `https://` in front, for example `https://n8n.apps.<cluster-domain>`.
 
-With an Ingress, the chart sets `N8N_PROXY_HOPS` to `1`, so n8n reads the client's IP address from the header that the router adds. If you rely on client IP addresses, for example in IP allowlists on Webhook nodes, make sure that only the router can reach the n8n pods. See [Client IP addresses](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/README.md#client-ip-addresses) in the chart's README.
+With an Ingress, the chart sets `N8N_PROXY_HOPS` to `1`, so n8n reads the client's IP address from the header that the router adds. If you rely on client IP addresses, for example in IP allowlists on **Webhook** nodes, make sure that only the router and the release's own pods can reach the n8n pods. See [Client IP addresses](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/README.md#client-ip-addresses) in the chart's README.
 
 ## Use network policies on OpenShift
 
 The chart doesn't need a network policy on OpenShift. With `networkPolicy.enabled: true` and no rules of your own, the chart's policy allows all outgoing traffic, so DNS works.
 
-If you set your own `networkPolicy.egress` rules, allow DNS on port 5353 as well as port 53, for both UDP and TCP. OpenShift's DNS pods listen on port 5353 behind the `dns-default` Service, and a rule for port 53 alone blocks every lookup:
+If you set your own `networkPolicy.egress` rules, allow DNS on port 5353 as well as port 53, for both UDP and TCP. OpenShift's DNS pods listen on port 5353 behind the `dns-default` Service, so a rule for port 53 alone can block DNS lookups.
+
+A list in `networkPolicy.egress` replaces the chart's rules, so n8n can only reach what your rules allow. The example shows the DNS rule only. Add rules for PostgreSQL, Redis, and every service that your workflows call, or n8n can't reach them:
 
 ```yaml
 networkPolicy:
@@ -319,10 +334,8 @@ networkPolicy:
           port: 5353
         - protocol: TCP
           port: 5353
-    # Add rules for PostgreSQL, Redis, and the services your workflows call.
+    # Add your rules for PostgreSQL, Redis, and other services here.
 ```
-
-A list in `networkPolicy.egress` replaces the chart's rules, so n8n can only reach what your rules allow.
 
 ## License, scaling, and upgrades on OpenShift
 
@@ -374,11 +387,11 @@ The user ID that OpenShift assigns has no home directory that it can write to. S
 
 ### A webhook returns a `504` response after 30 seconds
 
-The OpenShift router closes a request after 30 seconds by default. Add the `haproxy.router.openshift.io/timeout` annotation to the Ingress, as in [Add the Ingress to the values file](#add-the-ingress-to-the-values-file).
+By default, the OpenShift router closes a request when n8n sends no data for 30 seconds. Add the `haproxy.router.openshift.io/timeout` annotation to the Ingress, as in [Add the Ingress to the values file](#add-the-ingress-to-the-values-file).
 
 ### n8n logs `EAI_AGAIN` errors after you add your own network policy
 
-n8n can't resolve host names, because your egress rules block DNS. Allow port 5353 as well as port 53, as in [Use network policies on OpenShift](#use-network-policies-on-openshift).
+`EAI_AGAIN` means that n8n can't resolve a host name. If the errors started with your egress rules, the rules probably block DNS. Allow port 5353 as well as port 53, as in [Use network policies on OpenShift](#use-network-policies-on-openshift).
 
 ### Pods stay in `ImagePullBackOff` with a rate limit error
 
@@ -395,7 +408,7 @@ taskRunners:
 
 ### A Code node stops after 60 seconds
 
-This limit comes from n8n 3.x, not from OpenShift. To allow longer tasks, set `N8N_RUNNERS_TASK_TIMEOUT` in both `env.shared` and `env.taskRunner`, because n8n and the task runner each apply the limit. The value is in seconds:
+This limit isn't specific to OpenShift. The task runner stops a Code node task after 60 seconds by default. To allow longer tasks, set `N8N_RUNNERS_TASK_TIMEOUT` in both `env.shared` and `env.taskRunner`, because n8n and the task runner each apply the limit. The value is in seconds:
 
 ```yaml
 env:

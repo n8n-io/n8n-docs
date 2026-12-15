@@ -1,6 +1,6 @@
 ---
 description: >-
-  Give n8n Assistant and connected MCP clients reusable context about how you
+  Give n8n Assistant, agents, and connected MCP clients reusable context about how you
   and your team build in n8n.
 layout:
   width: default
@@ -45,7 +45,7 @@ You manage context in **Instance settings** > **Context**. n8n stores it once an
 
 * **n8n Assistant** reads context on every message you send, so an edit applies from your next message.
 * **MCP clients** connected to the [n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) read context through MCP tools, each time they call them.
-* **Agents** search the collections that you add to them.
+* **Agents** search the collections that you add to them, so a change to a collection applies from the agent's next run.
 
 Context follows n8n's permissions. Each person only receives the context they're allowed to see, and only people with the right role can change context that applies to others.
 

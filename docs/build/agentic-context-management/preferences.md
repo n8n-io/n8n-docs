@@ -23,7 +23,8 @@ layout:
   anchors:
     visible: true
 tags:
-  - preview
+  - tag: preview
+    primary: true
 ---
 
 # Preferences

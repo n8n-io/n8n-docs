@@ -2619,7 +2619,7 @@ A skill has these limits:
 
 Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
 
-From n8n 3.7.0, the three skill source tools no longer depend on the `136_skill_sync` feature flag. n8n decides whether to offer them for the whole instance, not for each user. In earlier versions, they appear only when importing skills from GitHub is on for the current user (`136_skill_sync`).
+The three skill source tools appear only when the **Skill Sync** setting is on for the instance. From n8n 3.7.0, they don't depend on the `136_skill_sync` feature flag, and every user gets them when Skill Sync is on. In earlier versions, the `136_skill_sync` flag must also be on for the current user.
 
 ### search\_n8n\_skills
 

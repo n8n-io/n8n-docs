@@ -15,6 +15,11 @@ To run n8n 2.x, use chart 1.x instead. The [`release/n8n-2.x` branch](https://gi
 
 The n8n commands in this guide use the namespace `n8n` and the release name `n8n`. If you choose other names, replace them in each command.
 
+## In this section
+
+* [Upgrade to Helm chart 2.0](install-with-helm/upgrade-to-helm-chart-20.md): see what's new in chart 2.0, and upgrade a chart 1.x release to it.
+* [Install on OpenShift](install-with-helm/install-on-openshift.md): install n8n on Red Hat OpenShift with the settings that OpenShift needs.
+
 ## Prerequisites for the Helm chart
 
 * A Kubernetes cluster running Kubernetes 1.25 or later, with a default StorageClass.
@@ -520,12 +525,13 @@ This page covers the settings most installations start with. The chart's [README
 * [Binary data](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/README.md#binary-data): choose where n8n stores files, including S3.
 * [Client IP addresses](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/README.md#client-ip-addresses): configure n8n when more than one proxy sits in front of it.
 * [Task runners](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/README.md#task-runners): size or customize the task runner sidecar.
-* [Node placement](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/README.md#node-placement) and [Security context](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/README.md#security-context): control where pods run, and as which user, including on OpenShift.
+* [Node placement](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/README.md#node-placement) and [Security context](https://github.com/n8n-io/n8n-hosting/blob/main/charts/n8n/README.md#security-context): control where pods run, and as which user. For OpenShift, see [Install on OpenShift](install-with-helm/install-on-openshift.md).
 
 ## Related resources
 
 * [Install options](./)
 * [Upgrade to Helm chart 2.0](install-with-helm/upgrade-to-helm-chart-20.md)
+* [Install on OpenShift](install-with-helm/install-on-openshift.md)
 * [One-line setup](one-line-setup.md)
 * [Install using Docker Compose](install-using-docker-compose.md)
 * [Install with npm](install-with-npm.md)

@@ -28,17 +28,15 @@ tags:
 
 # Build custom MCP servers
 
-A custom MCP server is an MCP server that you build in n8n from your workflows, agents, nodes, and skills. You share it with the members of a project. You manage custom MCP servers in the **MCP** tab of a project.
+Custom MCP servers let you bring workflows, agents, nodes, and skills together in one shareable package. You then share the package with your team through a unique MCP connection. Find custom MCP servers in the **MCP** tab of a project.
 
 {% hint style="info" %}
 **Feature availability**
 
 Custom MCP servers are available on:
 
-* **n8n Cloud:** Starter, Pro, Enterprise
-* **Self-hosted:** Community, Registered Community, Business, Enterprise
-
-On an Enterprise plan, custom MCP servers are off until an instance owner or admin turns them on. See [Turn custom MCP servers on or off](build-custom-mcp-servers.md#turn-custom-mcp-servers-on-or-off).
+* **n8n Cloud:** Starter, Pro
+* **Self-hosted:** Community, Registered Community, Business
 {% endhint %}
 
 {% hint style="info" %}
@@ -51,15 +49,15 @@ Custom MCP servers are in Preview and may change in future releases. They aren't
 
 ## What custom MCP servers are for
 
-Use a custom MCP server to give a team a set of tools for one job, such as "Marketing tools" or "Support triage". The team uses the tools in the AI clients they already have, such as Claude, ChatGPT, or Cursor. You choose each tool, its name, and its description. People connect with their own n8n account, and see only the tools you added.
+Use a custom MCP server to convert workflows, agents, skills, and nodes into a set of tools that you can give your team, such as "Marketing tools" or "Support triage". The team uses the tools in the AI clients they already have, such as Claude, ChatGPT, or Cursor. You choose each tool, its name, and its description. People connect with their own n8n account, and see only the tools you added.
 
 n8n has three ways to offer tools over MCP:
 
 | Option | Use it when |
 | ------ | ----------- |
-| Custom MCP server | You need control and visibility over what a server does. You choose each tool and who can connect, you can block a person, and the log shows each tool call with the person, the client, and the result. Each project can have many servers. |
+| Custom MCP server | You need control and visibility over what a server does. You choose each tool and who can connect, you can block a person, and the log shows each tool call with the person, the client, and the result. Each project can have multiple servers. |
 | [Instance-level n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) | You want an AI client to build, change, and run workflows on the whole instance. |
-| [MCP Server Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcptrigger) node | You already have an MCP server that one workflow builds. For a new server, use a custom MCP server. Custom MCP servers will replace the MCP Server Trigger node. |
+| [MCP Server Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcptrigger) node | You already have an MCP server that one workflow builds. For a new server, use a custom MCP server. Custom MCP servers are more powerful than the MCP Server Trigger node. |
 
 ## What a custom MCP server contains
 
@@ -87,7 +85,7 @@ The server's description goes to AI clients as the instructions of the server. E
 | Fixed input value | 16 KB |
 | Skills in one server | 100 |
 
-The tool names `list_skills` and `read_skill` are reserved. The server uses them to give its skills to AI clients.
+The tool names `list_skills` and `read_skill` are reserved for the n8n MCP server. The server uses them to give its skills to AI clients.
 
 ## Who can build and connect
 
@@ -125,7 +123,7 @@ The server URL has the form `https://<your-n8n-host>/mcp-servers/<url>`. A URL t
 
 n8n writes a draft of the tool name and description for each workflow. Check them, and change them if necessary. See [Name and describe tools](build-custom-mcp-servers.md#name-and-describe-tools).
 
-A workflow can be a tool when all of these are true:
+A workflow can be a tool when it meets all of the following criteria:
 
 * The project owns it. A workflow that another project shares with this project can't be a tool.
 * It's published. A server always runs the published version.
@@ -305,7 +303,7 @@ Instance owners and admins control custom MCP servers for the whole instance:
 1. Select **Instance settings** > **MCP servers**.
 2. Turn **Enable MCP servers** on or off.
 
-Custom MCP servers are on by default. On an Enterprise plan, they're off until an owner or admin turns them on. An Enterprise instance that already has a server keeps custom MCP servers on.
+Custom MCP servers are on by default.
 
 When custom MCP servers are off, n8n hides the **MCP** tab and blocks the server URLs. Saved servers stay, and work again when you turn custom MCP servers back on.
 

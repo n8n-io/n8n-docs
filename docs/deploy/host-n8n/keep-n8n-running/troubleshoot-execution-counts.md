@@ -7,7 +7,9 @@ layout:
 
 # Troubleshoot execution counts
 
-If your workflows ran but their counts are lower than expected, check the execution ledger for delays or rows you can replay without rerunning workflows.
+n8n doesn't update its execution counts when a workflow runs. It records each execution in the execution ledger and adds it to the counts later. These counts include the usage n8n reports for your license, the `n8n_production_executions`, `n8n_production_root_executions`, and `n8n_manual_executions` metrics on your [Prometheus `/metrics` endpoint](monitor-n8n.md#metrics), and [workflow execution limit](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions) usage.
+
+If your workflows ran but these counts are lower than expected, n8n either hasn't processed those executions yet or set them aside after an error. Use this page to find which, and to recover set-aside executions without rerunning workflows.
 
 {% hint style="info" %}
 **Feature availability**
@@ -15,7 +17,12 @@ If your workflows ran but their counts are lower than expected, check the execut
 The `execution-ledger:replay` command and the parked rows metric are available from n8n 3.7.0. This release also enables the `execution-ledger` and `execution-limits` modules by default.
 {% endhint %}
 
-The execution ledger records when workflow executions start and end. A background task called a *fold* processes these records in batches. The ledger isn't a list of workflow runs or a backup of execution data.
+The execution ledger records when workflow executions start and end. It isn't a list of workflow runs or a backup of execution data. This page uses these terms:
+
+* **Fold**: the background task that processes ledger records in batches and updates the counts.
+* **Step**: one count the fold keeps up to date, such as workflow statistics. Refer to [Fold steps](#fold-steps).
+* **Registered step**: a step n8n can run on your instance because its module is enabled.
+* **Parked**: set aside after a step fails again following a retry. Parked rows wait for you to replay them.
 
 ## Fold steps
 

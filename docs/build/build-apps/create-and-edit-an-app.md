@@ -93,7 +93,7 @@ To change an app, open it from the **Apps** tab. n8n opens the app next to an n8
 To point at a specific part of the app:
 
 1. In the **Preview** tab, select **Select**.
-2. Click the element in the preview. n8n adds it to the chat.
+2. Select the element in the preview. n8n adds it to the chat.
 3. Describe what to change about it, for example "Make this button red" or "Sort this table by date".
 
 Each change creates a new version of the app. Changes don't reach people using the published app until you publish again. See [Publish and share an app](publish-and-share-an-app.md).

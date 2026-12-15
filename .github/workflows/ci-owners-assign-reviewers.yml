@@ -28,7 +28,7 @@ jobs:
           permission-members: read
           permission-pull-requests: write
       - name: Assign reviewers
-        uses: n8n-io/github-actions/ownership-checks/actions/assign-reviewers@cd133ad4821feef6947a75dd6449940e054005e0 # ownership-checks/v1.5.0
+        uses: n8n-io/github-actions/ownership-checks/actions/assign-reviewers@18666bfb7b8294934737d8b85f8a983f89d4c1d7 # ownership-checks/v1.5.1
         with:
           token: ${{ steps.app-token.outputs.token }}
           owners: required

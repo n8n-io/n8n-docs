@@ -11,7 +11,7 @@ The official n8n Helm chart installs self-hosted n8n on Red Hat OpenShift under 
 
 This page builds on [Install with Helm](../install-with-helm.md). It covers the settings that OpenShift needs, and links to that guide for everything that works the same way on any Kubernetes cluster.
 
-n8n tested the steps on this page on Red Hat OpenShift Service on AWS (ROSA) with hosted control planes, on OpenShift 4.22 and 5.0. n8n expects the same values to work on other OpenShift clusters, such as Azure Red Hat OpenShift or a self-managed cluster, but hasn't tested them there.
+n8n tested the OpenShift settings on this page in queue mode on Red Hat OpenShift Service on AWS (ROSA) with hosted control planes, on OpenShift 4.22 and 5.0. n8n expects the same values to work on other OpenShift clusters, such as Azure Red Hat OpenShift or a self-managed cluster, but hasn't tested them there.
 
 This page needs chart 2.1.0 or later, which installs n8n 3.x. On chart 1.x, OpenShift also needs a writable home directory on every pod, and chart 1.22.1 or later if you turn on the chart's network policy. n8n recommends that you upgrade to chart 2.x instead. See [Upgrade to Helm chart 2.0](upgrade-to-helm-chart-20.md).
 

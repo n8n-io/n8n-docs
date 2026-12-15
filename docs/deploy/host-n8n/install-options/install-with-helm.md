@@ -17,7 +17,7 @@ The n8n commands in this guide use the namespace `n8n` and the release name `n8n
 
 ## In this section
 
-* [Upgrade to Helm chart 2.0](install-with-helm/upgrade-to-helm-chart-20.md): see what's new in chart 2.0, and upgrade a chart 1.x release to it.
+* [Upgrade to Helm chart 2.0](install-with-helm/upgrade-to-helm-chart-20.md): see what's new in chart 2.0 and how to upgrade from chart 1.x.
 * [Install on OpenShift](install-with-helm/install-on-openshift.md): install n8n on Red Hat OpenShift with the settings that OpenShift needs.
 
 ## Prerequisites for the Helm chart

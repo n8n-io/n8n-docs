@@ -33,7 +33,9 @@ There are two execution modes:
 
 ## How executions count towards quotas: <a href="#how-executions-count-towards-quotas" id="how-executions-count-towards-quotas"></a>
 
-[Paid plans](https://n8n.io/pricing/), whether cloud or self-hosted, have an execution limit quota. Only production executions count towards this quota. These are executions started automatically by triggers, schedules, or polling. This distinction applies regardless of the instance environment, such as development or production.
+[Paid plans](https://n8n.io/pricing/), whether cloud or self-hosted, have an execution quota. [Agents](../../build-and-manage-agents/README.md#agent-executions-and-pricing) and workflows share this quota.
+
+For workflows, only production executions count toward the quota. These are executions started automatically by triggers, schedules, or polling. This distinction applies regardless of the instance environment, such as development or production.
 
 ### Execution count by trigger type <a href="#execution-count-by-trigger-type" id="execution-count-by-trigger-type"></a>
 

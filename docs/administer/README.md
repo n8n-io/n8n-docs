@@ -65,6 +65,7 @@ Track usage and send signals to your logging tools. Use [Observe and log](observ
 
 * [Understand feature availability](understand-feature-availability.md): what Preview, GA, deprecated, and removed mean, how n8n versioning works, and how plan and platform limits apply.
 * [Manage users and access](manage-users-and-access/README.md): control who can sign in, what they can do, and how you organize work in projects.
+* [Set policies and limits](policies-and-limits/README.md): control access to node and credential types and limit workflow executions.
 * [Environments](environments/README.md): move workflows and what they use from development to production.
 * [Environments (Classic)](use-source-control-and-environments/README.md): use Git-backed source control to move work between n8n instances.
 * [Manage credentials](manage-credentials/README.md): store and share the authentication details your workflows need without spreading secrets.

@@ -28,7 +28,7 @@ It isn't available on the free trial.
 ## Create an API key <a href="#create-an-api-key" id="create-an-api-key"></a>
 
 1. Log in to n8n.
-1. Go to **Settings** > **n8n API**.
+1. Go to **Instance settings** > **n8n API**.
 1. Select **Create an API key**.
 1. Choose a **Label** and set an **Expiration** time for the key.
 1. If your instance is n8n 2.14.0 or a newer release, or you have an Enterprise plan on an earlier version, choose the **Scopes** to give the key. Refer to [API Scopes](#api-scopes) for the full list of available scopes.
@@ -68,7 +68,7 @@ For the available operations and parameters, refer to the [n8n node](https://app
 ## Delete an API key <a href="#delete-an-api-key" id="delete-an-api-key"></a>
 
 1. Log in to n8n.
-2. Go to **Settings** > **n8n API**.
+2. Go to **Instance settings** > **n8n API**.
 3. Select **Delete** next to the key you want to delete.
 4. Confirm the delete by selecting **Delete Forever**.
 

@@ -39,7 +39,7 @@ n8n logs OpenTelemetry diagnostics at `warn` level by default. Set `N8N_LOG_LEVE
 
 ## Startup connectivity error with gRPC and a private CA
 
-The startup connectivity check for the `grpc` protocol uses the default TLS trust store. It doesn't read `OTEL_EXPORTER_OTLP_CERTIFICATE`, `OTEL_EXPORTER_OTLP_CLIENT_KEY`, or `OTEL_EXPORTER_OTLP_CLIENT_CERTIFICATE`, while the exporter honors them. A collector behind a private certificate authority, or one that requires mTLS, can fail the check and log `Failed to connect to OpenTelemetry OTLP endpoint during startup` while exporting works. The check doesn't block startup. Use **Send test trace** in **Settings > OpenTelemetry** to confirm that the collector receives spans.
+The startup connectivity check for the `grpc` protocol uses the default TLS trust store. It doesn't read `OTEL_EXPORTER_OTLP_CERTIFICATE`, `OTEL_EXPORTER_OTLP_CLIENT_KEY`, or `OTEL_EXPORTER_OTLP_CLIENT_CERTIFICATE`, while the exporter honors them. A collector behind a private certificate authority, or one that requires mTLS, can fail the check and log `Failed to connect to OpenTelemetry OTLP endpoint during startup` while exporting works. The check doesn't block startup. Use **Send test trace** in **Instance settings > OpenTelemetry** to confirm that the collector receives spans.
 
 ## Custom span attributes are missing <a href="#custom-span-attributes-are-missing" id="custom-span-attributes-are-missing"></a>
 
@@ -54,7 +54,7 @@ Check that:
 
 Check that:
 
-- OpenTelemetry is enabled in **Settings > OpenTelemetry**, or `N8N_OTEL_ENABLED` is set to `true`.
+- OpenTelemetry is enabled in **Instance settings > OpenTelemetry**, or `N8N_OTEL_ENABLED` is set to `true`.
 - **Send outbound trace headers** is on, and `N8N_OTEL_TRACES_INJECT_OUTBOUND` isn't set to `false`.
 - `OTEL_PROPAGATORS` is unset or includes `baggage`.
 - You restarted n8n after changing `OTEL_PROPAGATORS`.
@@ -92,7 +92,7 @@ With `N8N_OTEL_ENABLED` set to `false`, agent runs still complete, but n8n emits
 
 Check that:
 
-- `N8N_OTEL_ENABLED` is `true`, or OpenTelemetry is on in **Settings > OpenTelemetry**.
+- `N8N_OTEL_ENABLED` is `true`, or OpenTelemetry is on in **Instance settings > OpenTelemetry**.
 - `N8N_EXPRESSION_ENGINE_TRACES_ENABLED` is `true` on every instance that runs workflows. In queue mode, set it on the main instance and on every worker.
 - `N8N_EXPRESSION_ENGINE` is `vm` or `quickjs`, not `legacy`.
 - You restarted n8n after setting the variables.
@@ -106,7 +106,7 @@ At startup, n8n logs this warning:
 Another OpenTelemetry setup is already registered, so n8n sends its spans there, ignores its own OpenTelemetry settings and sends no Microsoft Agent 365 spans to Microsoft
 ```
 
-Something set up OpenTelemetry before n8n started, usually a `--require` in `NODE_OPTIONS`. Remove it, and configure tracing with the `N8N_OTEL_*` variables or **Settings > OpenTelemetry** instead.
+Something set up OpenTelemetry before n8n started, usually a `--require` in `NODE_OPTIONS`. Remove it, and configure tracing with the `N8N_OTEL_*` variables or **Instance settings > OpenTelemetry** instead.
 
 ## n8n sends no spans and logs `OTEL_SDK_DISABLED is true`
 

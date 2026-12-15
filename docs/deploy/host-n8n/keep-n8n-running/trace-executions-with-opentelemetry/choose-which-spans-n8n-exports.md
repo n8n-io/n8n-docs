@@ -32,7 +32,7 @@ To set up tracing in the first place, refer to [Set up OpenTelemetry tracing](se
 
 ## What n8n exports by default
 
-When you turn on OpenTelemetry tracing (`N8N_OTEL_ENABLED=true`, or **Enable OpenTelemetry** in **Settings > OpenTelemetry**), n8n sends these spans to your OTLP endpoint:
+When you turn on OpenTelemetry tracing (`N8N_OTEL_ENABLED=true`, or **Enable OpenTelemetry** in **Instance settings > OpenTelemetry**), n8n sends these spans to your OTLP endpoint:
 
 | Spans | Source | Turn off with |
 | :---- | :----- | :------------ |
@@ -47,14 +47,35 @@ n8n keeps spans from every other source away from your OTLP endpoint, including 
 
 ## Sampling <a href="#sampling" id="sampling"></a>
 
-By default, n8n exports every trace. To reduce volume in busy instances, set `N8N_OTEL_TRACES_SAMPLE_RATE` to a value between `0` and `1`:
+By default, n8n exports every trace. To reduce volume in busy instances, set `N8N_OTEL_TRACES_SAMPLE_RATE` or **Trace sample rate** in **Settings > OpenTelemetry** to a value between `0` and `1`:
 
 ```bash
 # Export 10% of traces <a href="#export-10percent-of-traces" id="export-10percent-of-traces"></a>
 export N8N_OTEL_TRACES_SAMPLE_RATE=0.1
 ```
 
-n8n uses a trace ID ratio sampler, so the same trace ID is either fully sampled or fully dropped across all spans in the trace.
+With the default sampler, when a webhook call has a `traceparent` header, the caller's sampled flag decides instead of the rate. n8n drops the trace when the header ends in `-00`.
+
+### Choose the sampler
+
+{% hint style="info" %}
+**Feature availability**
+
+`OTEL_TRACES_SAMPLER` is available from n8n 2.50.9 and n8n 3.6.0.
+{% endhint %}
+
+To use another [standard sampler](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/#general-sdk-configuration), set `OTEL_TRACES_SAMPLER` on every main, worker, and webhook process, then restart n8n. n8n supports `always_on`, `always_off`, `traceidratio`, `parentbased_always_on`, `parentbased_always_off`, and `parentbased_traceidratio`, the default. Unlike the OpenTelemetry SDK:
+
+- The ratio comes from `N8N_OTEL_TRACES_SAMPLE_RATE` or **Trace sample rate** in **Settings > OpenTelemetry**. n8n ignores `OTEL_TRACES_SAMPLER_ARG` and logs a warning when you set it.
+- For any other value, including uppercase names, n8n logs a warning and uses the default.
+
+For example, to apply the sample rate even when the `traceparent` header ends in `-00`:
+
+```bash
+export OTEL_TRACES_SAMPLER=traceidratio
+```
+
+`traceidratio` and `always_on` ignore the caller's sampled flag, so your trace backend can show the n8n span without its parent. `always_on` also ignores the sample rate and exports every trace.
 
 {% hint style="info" %}
 By default, n8n only outputs traces for [production executions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/understand-executions/types-of-executions). To output traces for all workflow executions, set `N8N_OTEL_TRACES_PRODUCTION_ONLY=false`.
@@ -124,7 +145,7 @@ A long-running workflow or node is invisible in your backend until its span ends
 | `workflow.execute.started` | `workflow.execute` | **Send workflow start spans** | `N8N_OTEL_TRACES_EMIT_WORKFLOW_START_SPAN` |
 | `node.execute.started` | `node.execute` | **Send node start spans** | `N8N_OTEL_TRACES_EMIT_NODE_START_SPAN` |
 
-Both are off by default. Turn them on under **Settings > OpenTelemetry > Tracing**, or set the environment variables to `true`. Node start spans also need **Include node spans** (`N8N_OTEL_TRACES_INCLUDE_NODE_SPANS`) on. In queue mode, set the variables on the main instance and on every worker.
+Both are off by default. Turn them on under **Instance settings > OpenTelemetry > Tracing**, or set the environment variables to `true`. Node start spans also need **Include node spans** (`N8N_OTEL_TRACES_INCLUDE_NODE_SPANS`) on. In queue mode, set the variables on the main instance and on every worker.
 
 To use the public API, call `PUT /api/v1/settings/otel` with `emitWorkflowStartSpan` and `emitNodeStartSpan`, using an API key with the `otel:manage` scope. This call replaces all OpenTelemetry settings. n8n rejects a body that leaves out a required field. If you leave out an optional field, `exporterProtocol`, `emitWorkflowStartSpan`, or `emitNodeStartSpan`, n8n resets it to its default.
 
@@ -141,7 +162,7 @@ You can turn on these extra sources. Each one needs OpenTelemetry tracing turned
 To turn on a source:
 
 1. Set its environment variable to `true` on every n8n instance: main, workers, and webhook processors.
-1. Restart n8n. n8n reads these variables once at startup. A change in **Settings > OpenTelemetry** applies without a restart, but these variables don't.
+1. Restart n8n. n8n reads these variables once at startup. A change in **Instance settings > OpenTelemetry** applies without a restart, but these variables don't.
 
 Your sampling settings, such as `N8N_OTEL_TRACES_SAMPLE_RATE`, apply to these spans too.
 
@@ -199,7 +220,7 @@ This variable controls only the copy that goes to your OTLP endpoint. n8n also s
 
 ## Microsoft Agent 365 spans sent to Microsoft
 
-The **Microsoft Agent 365 Trigger** node sends its `invoke_agent <agent-name>` spans to Microsoft's Agent 365 observability service. This export is on by default, and it doesn't depend on `N8N_OTEL_ENABLED` or **Settings > OpenTelemetry**: it runs even when OpenTelemetry tracing is off. Two things stop it besides the variables below: `OTEL_SDK_DISABLED=true`, and another OpenTelemetry setup loaded before n8n. Refer to [Don't set library OpenTelemetry flags](set-up-tracing.md#dont-set-library-opentelemetry-flags).
+The **Microsoft Agent 365 Trigger** node sends its `invoke_agent <agent-name>` spans to Microsoft's Agent 365 observability service. This export is on by default, and it doesn't depend on `N8N_OTEL_ENABLED` or **Instance settings > OpenTelemetry**: it runs even when OpenTelemetry tracing is off. Two things stop it besides the variables below: `OTEL_SDK_DISABLED=true`, and another OpenTelemetry setup loaded before n8n. Refer to [Don't set library OpenTelemetry flags](set-up-tracing.md#dont-set-library-opentelemetry-flags).
 
 These spans can contain user messages and agent replies. n8n sends them to Microsoft only while both `ENABLE_OBSERVABILITY` and `ENABLE_A365_OBSERVABILITY_EXPORTER` are unset or `true`. To stop the export, set either one to `false` on every instance that runs workflows, and restart n8n:
 

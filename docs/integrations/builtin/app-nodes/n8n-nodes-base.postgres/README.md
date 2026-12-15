@@ -127,6 +127,11 @@ Enter these parameters:
 
 - **Connection Timeout**: The number of seconds to try to connect to the database.
 - **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
+- **Load Rows With COPY**: Whether to send all rows in one `COPY` statement, which is faster for large inserts. It's off by default. The **Load Rows With COPY** option is available from n8n 2.50.0 and n8n 3.4.0. When you turn it on:
+	- The node inserts all rows, or none.
+	- The output is one item with the number of inserted rows.
+	- **Query Batching**, **Output Columns**, and **Skip on Conflict** aren't available.
+	- Each item needs at least one column value. If any item has none, the node inserts no rows and fails with the error `Load Rows With COPY needs at least one column value in each item`. With **On Error** set to **Continue** or **Continue (using error output)**, the node outputs only the error items and still inserts no rows.
 - **Query Batching**: The way to send queries to the database:
 	- **Single Query**: A single query for all incoming items.
 	- **Independent**: Execute one query for each incoming item.
@@ -168,6 +173,12 @@ Enter these parameters:
 
 ### List Schemas
 
+{% hint style="info" %}
+**Feature availability**
+
+The **List Schemas** operation is available from n8n 3.5.0. No n8n 2.x release includes it.
+{% endhint %}
+
 Use this operation to list the schemas in the database. It runs a fixed, read-only query and takes no SQL, so you can give it to an **AI Agent** node as a tool without letting the agent run its own queries.
 
 Enter these parameters:
@@ -190,6 +201,12 @@ Like the other operations, **List Schemas** runs its query one time for each ite
 - **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as. This operation returns no numeric columns, so the setting makes no difference to its output.
 
 ### List Tables
+
+{% hint style="info" %}
+**Feature availability**
+
+The **List Tables** operation is available from n8n 3.5.0. No n8n 2.x release includes it.
+{% endhint %}
 
 Use this operation to list the tables, views, and foreign tables in a schema, for example to loop over every table in it. It runs a fixed, read-only query and takes no SQL, so you can give it to an **AI Agent** node as a tool without letting the agent run its own queries.
 

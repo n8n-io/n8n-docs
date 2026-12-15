@@ -27,7 +27,7 @@ Log streaming allows you to send events from n8n to your own logging tools. This
 
 To use log streaming, you have to add a streaming destination.
 
-1. Navigate to **Settings** > **Log Streaming**.
+1. Navigate to **Instance settings** > **Log streaming**.
 2. Select **Add new destination**.
 3. Choose your destination type. n8n opens the **New Event Destination** modal.
 4. In the **New Event Destination** modal, enter the configuration information for your event destination. These depend on the type of destination you're using.
@@ -64,7 +64,7 @@ Notes:
 
 ## Events <a href="#events" id="events"></a>
 
-The following events are available. You can choose which events to stream in **Settings** > **Log Streaming** > **Events**.
+The following events are available. You can choose which events to stream in **Instance settings** > **Log streaming** > **Events**.
 
 * Workflow
 	* Started
@@ -197,7 +197,7 @@ The four **Workflow** events cover a single workflow execution's lifecycle.
 | `n8n.workflow.failed` | A workflow execution finishes with an error. |
 | `n8n.workflow.cancelled` | Someone or something cancels a running execution. |
 
-To stream all four, subscribe your destination to `n8n.workflow`. In **Settings** > **Log Streaming** > **Events**, they appear in the **Workflow** group.
+To stream all four, subscribe your destination to `n8n.workflow`. In **Instance settings** > **Log streaming** > **Events**, they appear in the **Workflow** group.
 
 Every event carries `executionId`, `workflowId`, and `workflowName`.
 
@@ -235,7 +235,7 @@ These six audit events record successful changes to providers and environments i
 | `n8n.audit.promotions.environment.updated` | A user updates an environment. |
 | `n8n.audit.promotions.environment.deleted` | A user deletes an environment. |
 
-To stream all six, subscribe your destination to `n8n.audit.promotions`. In **Settings** > **Log Streaming** > **Events**, they appear in the **Audit** group.
+To stream all six, subscribe your destination to `n8n.audit.promotions`. In **Instance settings** > **Log streaming** > **Events**, they appear in the **Audit** group.
 
 ### Public API rate limit events
 
@@ -245,7 +245,7 @@ To stream all six, subscribe your destination to `n8n.audit.promotions`. In **Se
 The enabled and disabled events are available from n8n 2.47.0. The updated event is available from n8n 2.49.0.
 {% endhint %}
 
-These audit events record when an instance owner or admin turns [API rate limits](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/rate-limits) on or off, or changes a limit or a window. The changes can come from **Settings** > **Policies** or the n8n public API.
+These audit events record when an instance owner or admin turns [API rate limits](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/rate-limits) on or off, or changes a limit or a window. The changes can come from **Instance settings** > **Policies** or the n8n public API.
 
 | Event name | Sent when |
 | --- | --- |
@@ -261,7 +261,7 @@ n8n doesn't send an event when:
 * A save changes nothing.
 * n8n rejects a request with a `429` response.
 
-To stream all three, subscribe your destination to `n8n.audit.public-api-rate-limit`. In **Settings** > **Log Streaming** > **Events**, they appear in the **Audit** group.
+To stream all three, subscribe your destination to `n8n.audit.public-api-rate-limit`. In **Instance settings** > **Log streaming** > **Events**, they appear in the **Audit** group.
 
 ### MCP events
 
@@ -271,7 +271,7 @@ To stream all three, subscribe your destination to `n8n.audit.public-api-rate-li
 MCP audit events are available from n8n 2.34.0.
 {% endhint %}
 
-The three **MCP** audit events cover the instance MCP server, which you turn on in **Settings** > **Instance-level MCP**. They don't cover workflows that use the **MCP Server Trigger** node. See [Connect to n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) for the difference between the two.
+The three **MCP** audit events cover the instance MCP server, which you turn on in **Instance settings** > **Instance-level MCP**. They don't cover workflows that use the **MCP Server Trigger** node. See [Connect to n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) for the difference between the two.
 
 | Event name | Sent when |
 | --- | --- |
@@ -279,7 +279,7 @@ The three **MCP** audit events cover the instance MCP server, which you turn on 
 | `n8n.audit.mcp.tool.called` | An MCP client calls a tool. See the fields below. |
 | `n8n.audit.mcp.access.updated` | Someone turns instance MCP access on or off. Carries the acting user and the new `enabled` value. |
 
-To stream all three, subscribe your destination to `n8n.audit.mcp`. In **Settings** > **Log Streaming** > **Events**, they appear in the **Audit** group.
+To stream all three, subscribe your destination to `n8n.audit.mcp`. In **Instance settings** > **Log streaming** > **Events**, they appear in the **Audit** group.
 
 `n8n.audit.mcp.tool.called` carries these fields:
 

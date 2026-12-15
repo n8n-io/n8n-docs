@@ -24,7 +24,7 @@ Workflow reviews are available on:
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-Workflow reviews are available from n8n 2.37.0. An instance admin must enable the feature in **Settings** > **Policies**.
+Workflow reviews are available from n8n 2.37.0. An instance admin must enable the feature in **Instance settings** > **Policies**.
 {% endhint %}
 
 {% hint style="info" %}
@@ -70,14 +70,14 @@ A workflow can have only one open review at a time. While that review is open, c
 
 ## Enable workflow reviews
 
-Instance admins enable workflow reviews for the whole instance in **Settings** > **Policies**, under **Reviews**. Turn on **Enable publish reviews**.
+Instance admins enable workflow reviews for the whole instance in **Instance settings** > **Policies**, under **Reviews**. Turn on **Enable publish reviews**.
 
 ## Require reviews
 
 Workflow reviews are opt-in by default. Users choose whether to submit a workflow for review or publish it directly. Admins can make reviews mandatory on these levels:
 
-* The whole instance, in **Settings** > **Policies** > **Reviews**.
-* Selected team projects, set by an instance admin in **Settings** > **Policies** > **Reviews** > **View all**.
+* The whole instance, in **Instance settings** > **Policies** > **Reviews**.
+* Selected team projects, set by an instance admin in **Instance settings** > **Policies** > **Reviews** > **View all**.
 * A single team project, set by a project admin in the project settings, under **Reviews**.
 
 A lower level always respects a requirement from a higher level. For example, if the instance requires reviews, project admins can't change the project setting. A lower level can only add a requirement where no higher level sets one.
@@ -150,8 +150,8 @@ Closing doesn't publish the workflow or change what's published, and you can't u
 
 | Action | Who can do it |
 | --- | --- |
-| Enable or disable workflow reviews for the instance | Instance admins with access to **Settings** > **Policies** |
-| Require reviews for the instance or for single projects | Instance admins with access to **Settings** > **Policies** |
+| Enable or disable workflow reviews for the instance | Instance admins with access to **Instance settings** > **Policies** |
+| Require reviews for the instance or for single projects | Instance admins with access to **Instance settings** > **Policies** |
 | Require reviews for a project | Project admins |
 | Submit a workflow for review | Users with `workflow:publish` on that workflow |
 | Update an open review with a newer version | Users with `workflow:publish` on that workflow |

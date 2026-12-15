@@ -36,7 +36,7 @@ Refer to [Choose n8n's database](../configure-n8n/choose-n8ns-database.md) for t
 
 For those deployments, plan for the following:
 
-- **n8n data directory:** a persistent volume for the n8n data directory, which holds the encryption key and file logs, when enabled. It also holds local binary data in [filesystem mode](../configure-n8n/scaling/handle-binary-data.md#enable-filesystem-mode), the default in regular mode from n8n 2.0.
+- **n8n data directory:** a persistent volume for the n8n data directory, which holds the encryption key and file logs, when enabled. It also holds local binary data in [filesystem mode](../configure-n8n/scaling/handle-binary-data.md#binary-data-storage-mode), the default in regular mode from n8n 2.0.
 - **PostgreSQL data:** if you run PostgreSQL yourself, a persistent volume for PostgreSQL data.
 - **Binary data in queue mode:** n8n stores binary data in the database by default unless you configure another storage mode. If your license includes the relevant [external storage](../configure-n8n/scaling/use-external-storage.md) option, you can use AWS S3 or Azure Blob Storage. If you use filesystem storage, all main instances, workers, and webhook processors that handle binary data must access the same shared volume at the same configured path. Database mode increases the size of your PostgreSQL database. If your license includes external storage, prefer it for queue mode. Refer to [Handle binary data](../configure-n8n/scaling/handle-binary-data.md) for details.
 

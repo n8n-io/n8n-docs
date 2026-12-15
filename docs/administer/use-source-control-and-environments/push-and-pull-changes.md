@@ -184,7 +184,7 @@ If you need different credentials on different n8n environments, use [external s
 
 ### Cannot push onto read-only branch
 
-n8n shows this error when **Protected instance** is on for the instance. It doesn't come from a rule on the Git branch. A protected instance can pull but can't push, such as a production instance. Push from your development instance instead, or clear **Protected instance** under **Instance settings** in **Settings** > **Environments** and select **Save settings**. This also lets people edit workflows on that instance.
+n8n shows this error when **Protected instance** is on for the instance. It doesn't come from a rule on the Git branch. A protected instance can pull but can't push, such as a production instance. Push from your development instance instead, or clear **Protected instance** under **Instance settings** > **Environments** and select **Save settings**. This also lets people edit workflows on that instance.
 
 ## Related resources
 

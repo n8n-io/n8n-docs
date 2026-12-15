@@ -28,7 +28,7 @@ tags:
 
 # Skills
 
-A skill is a set of instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. You manage skills in **Settings** > **Context** > **Skills**.
+A skill is a set of instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. You manage skills in **Instance settings** > **Context** > **Skills**.
 
 {% hint style="info" %}
 **Feature availability**
@@ -88,7 +88,7 @@ To move a skill to another scope, open it and change its scope. You need permiss
 
 ## Create a skill
 
-1. Select **Settings** > **Context** > **Skills**.
+1. Select **Instance settings** > **Context** > **Skills**.
 2. Select **Create skills**, then choose how to start:
    * To write a skill from scratch, select **Create manually**.
    * To upload a skill you already have, select **Upload folder** or **Upload SKILL.md**. n8n opens the skill with the content of the upload.
@@ -109,7 +109,7 @@ n8n calls a connected repository a source.
 
 Instance owners and admins control Skill Sync for the whole instance:
 
-1. Select **Settings** > **Context** > **Skills**.
+1. Select **Instance settings** > **Context** > **Skills**.
 2. Select **Skill settings**, the settings icon next to **Create skills**.
 3. Turn **Skill Sync** on or off.
 
@@ -141,7 +141,7 @@ From n8n 2.51.0, n8n imports `SKILL.md` and the other files in the skill folder 
 
 ### Import skills from a repository
 
-1. Select **Settings** > **Context** > **Skills**.
+1. Select **Instance settings** > **Context** > **Skills**.
 2. Select **Create skills** > **Connect to GitHub**.
 3. In **Who can use these skills**, choose the scope. You only see the scopes where you can create skills. All skills from the repository get this scope.
 4. In **GitHub credential**, keep **None, the repository is public** for a public repository. For a private repository, choose a GitHub credential. See [Credentials for private repositories](skills.md#credentials-for-private-repositories).
@@ -302,7 +302,7 @@ n8n Assistant and MCP clients can also work with GitHub repositories. They can:
 
 Skill Sync must be on. The rules of the import dialog apply: the [links n8n accepts](skills.md#github-links-n8n-accepts), the scopes where you can create skills, the security check, and the rules for a [repository that's already connected](skills.md#repository-already-connected). n8n imports the skills as synced skills.
 
-n8n Assistant and MCP clients import only skills that pass the security check with no warnings. Do these tasks in **Settings** > **Context** > **Skills**:
+n8n Assistant and MCP clients import only skills that pass the security check with no warnings. Do these tasks in **Instance settings** > **Context** > **Skills**:
 
 * Import skills from a private repository. n8n Assistant and MCP clients can't use a GitHub credential.
 * [Import more skills](skills.md#add-more-skills-from-a-connected-repository) from a repository that's already connected in the scope.
@@ -407,7 +407,7 @@ You can ask n8n Assistant to list, read, create, update, or delete skills, for e
 
 Before n8n Assistant creates, updates, or deletes a skill, it asks you to approve the action. Select **Allow once** to approve one action. For creating and updating, you can also select **Always allow** to approve them for the rest of the session. n8n Assistant asks before each deletion.
 
-Instance owners and admins control these actions in **Settings** > **Assistant** > **Permissions**, in the **Skills** group:
+Instance owners and admins control these actions in **Instance settings** > **Assistant** > **Permissions**, in the **Skills** group:
 
 | Permission | Default |
 | ---------- | ------- |
@@ -478,7 +478,7 @@ n8n turns on three parts of skills step by step, with feature flags:
 
 | Flag | Turns on |
 | ---- | -------- |
-| `136_skill_sync` | [Import skills from GitHub](skills.md#import-skills-from-github), in **Settings**, in n8n Assistant, and in MCP clients. The **Skill Sync** setting must also be on. |
+| `136_skill_sync` | [Import skills from GitHub](skills.md#import-skills-from-github), in **Instance settings** > **Context** > **Skills**, in n8n Assistant, and in MCP clients. The **Skill Sync** setting must also be on. |
 | `130_attach_skills_to_assistant` | **Enable for n8n Assistant**, and skills in n8n Assistant |
 | `128_mcp_skills_extension` | **Enable for MCP clients**, and loading skills automatically in MCP clients |
 

@@ -108,6 +108,11 @@ There are no public apps. To open an app, people must sign in with an account on
 | Project viewer | Yes | No |
 | Chat user | No | No |
 
+On self-hosted Enterprise, you can also control access to apps with custom roles:
+
+* **Custom project roles:** in the **Apps** section of the **Project roles** editor, **View** lets people open the published app and see its versions. **Edit** lets them edit, preview, and publish apps. **Create** and **Delete** control creating and deleting apps. Selecting **View** also selects **List**, which shows the **Apps** tab. Refer to [Custom project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles).
+* **Custom instance roles:** in the **Instance roles** editor, **Apps** > **View** lets people open apps in every project. **Manage** lets them create, edit, and delete apps in every project. Refer to [Custom instance roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-instance-roles).
+
 Only the project's owner and instance owners and admins can open an app in a personal project. To share an app with others, build it in a team project and add people to that project. You can't make an app available to everyone on the instance. See [Understand project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles) and [Organize work in projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects).
 
 When you add someone to a project, remove them, or change their role, the change applies to apps within about 30 seconds.

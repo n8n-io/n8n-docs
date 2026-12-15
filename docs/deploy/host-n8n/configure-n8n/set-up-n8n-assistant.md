@@ -51,7 +51,7 @@ Other Enterprise capabilities either don't apply to n8n Assistant or it doesn't 
 
 Every self-hosted n8n Assistant setup needs three things:
 
-* **A model provider:** An API key for Anthropic, OpenAI, or OpenRouter.
+* **A model provider:** An API key for Anthropic, OpenAI, or OpenRouter, or an account with Google Vertex AI, Amazon Bedrock, or Microsoft Foundry.
 * **A sandbox (required):** An isolated environment where n8n Assistant runs code.
 * **A search provider (optional):** Lets n8n Assistant look things up on the web.
 
@@ -67,7 +67,7 @@ Make sure you have:
 
 * Access to configure environment variables for the n8n instance.
 * A recent version of n8n. Run the latest stable release or later. Older versions may work, but newer is better. On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Before upgrading from n8n 2.x, review the [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes).
-* An API key for a supported LLM provider: Anthropic, OpenAI, or OpenRouter.
+* Access to a supported LLM provider: an API key for Anthropic, OpenAI, or OpenRouter, or an account with Google Vertex AI, Amazon Bedrock, or Microsoft Foundry.
 * The `instance-ai` and `agents` modules loaded. Both load by default. n8n Assistant runs on the agents runtime, so it needs the `agents` module too. Make sure `N8N_DISABLED_MODULES` doesn't include either of them.
 
 ## Pick your setup
@@ -137,7 +137,7 @@ Daytona is a third-party service. You need your own Daytona account, and workflo
    ```bash
    # Enable the module and choose a model
    N8N_ENABLED_MODULES=instance-ai
-   N8N_INSTANCE_AI_MODEL=anthropic/claude-opus-5-5
+   N8N_INSTANCE_AI_MODEL=anthropic/claude-sonnet-5-5
    N8N_INSTANCE_AI_MODEL_API_KEY=sk-ant-xxx
 
    # Sandbox, required
@@ -156,7 +156,7 @@ Daytona is a third-party service. You need your own Daytona account, and workflo
    | Variable | Description |
    | --- | --- |
    | `N8N_ENABLED_MODULES` | Must include `instance-ai` to enable the module. |
-   | `N8N_INSTANCE_AI_MODEL` | Selects the LLM in `provider/model` format. Has a default (`anthropic/claude-opus-5-5`). Set it explicitly only if you want a different model. |
+   | `N8N_INSTANCE_AI_MODEL` | Selects the LLM in `provider/model` format. Has a default (`anthropic/claude-sonnet-5-5`). Set it explicitly only if you want a different model. |
    | `N8N_INSTANCE_AI_MODEL_API_KEY` | API key for the selected provider. |
    | `N8N_INSTANCE_AI_SANDBOX_ENABLED` | Set to `true`. n8n Assistant requires a sandbox. |
    | `N8N_INSTANCE_AI_SANDBOX_PROVIDER` | Set to `daytona`. |
@@ -173,7 +173,7 @@ Daytona is a third-party service. You need your own Daytona account, and workflo
        image: n8nio/n8n
        environment:
          N8N_ENABLED_MODULES: instance-ai
-         N8N_INSTANCE_AI_MODEL: anthropic/claude-opus-5-5
+         N8N_INSTANCE_AI_MODEL: anthropic/claude-sonnet-5-5
          N8N_INSTANCE_AI_MODEL_API_KEY: sk-ant-xxx
          N8N_INSTANCE_AI_SANDBOX_ENABLED: 'true'
          N8N_INSTANCE_AI_SANDBOX_PROVIDER: daytona
@@ -222,9 +222,9 @@ The quickest way: open **Instance settings** > **Assistant** and add your model 
 2. Restart n8n.
 3. [Finish setup and check the connection](#enable-n8n-assistant).
 
-`N8N_INSTANCE_AI_MODEL` defaults to `anthropic/claude-opus-5-5` from n8n 2.48.0. Earlier versions default to `anthropic/claude-opus-4-8`. Set it explicitly only if you want a different model (see [Choose a model provider](#choose-a-model-provider)).
+`N8N_INSTANCE_AI_MODEL` defaults to `anthropic/claude-sonnet-5-5` from n8n 3.8.0. From n8n 2.48.0 to 3.7, it defaults to `anthropic/claude-opus-5-5`. Earlier versions default to `anthropic/claude-opus-4-8`. Set it explicitly only if you want a different model (see [Choose a model provider](#choose-a-model-provider)). To keep Claude Opus 5.5, set `N8N_INSTANCE_AI_MODEL=anthropic/claude-opus-5-5`.
 
-If you connect through a gateway with `N8N_INSTANCE_AI_MODEL_URL` and don't set a model, make sure the gateway offers Claude Opus 5.5. If it doesn't, set `N8N_INSTANCE_AI_MODEL` to a model it offers, such as `anthropic/claude-opus-4-8`.
+If you connect through a gateway with `N8N_INSTANCE_AI_MODEL_URL` and don't set a model, make sure the gateway offers Claude Sonnet 5.5. If it doesn't, set `N8N_INSTANCE_AI_MODEL` to a model it offers, such as `anthropic/claude-opus-4-8`.
 
 Prefer to watch? This [video guide](https://go.n8n.io/RZZWq1) covers the setup end to end, from the one-line install to selecting a provider and model in the editor.
 
@@ -289,14 +289,17 @@ Supported providers are:
 * `anthropic`
 * `openai`
 * `openrouter`
+* `google-vertex` and `google-vertex-anthropic` (see [Use Google Vertex AI](#use-google-vertex-ai))
+* `aws-bedrock` (see [Use Amazon Bedrock](#use-amazon-bedrock))
+* `azure-openai` (see [Use Microsoft Foundry](#use-microsoft-foundry))
 
-For a hosted provider, start with `anthropic/claude-opus-5-5` or `openai/gpt-5.5`.
+For a hosted provider, start with `anthropic/claude-sonnet-5-5` or `openai/gpt-5.5`.
 
 Examples:
 
 ```bash
 # Anthropic
-N8N_INSTANCE_AI_MODEL=anthropic/claude-opus-5-5
+N8N_INSTANCE_AI_MODEL=anthropic/claude-sonnet-5-5
 
 # OpenAI
 N8N_INSTANCE_AI_MODEL=openai/gpt-5.5
@@ -323,6 +326,126 @@ N8N_INSTANCE_AI_MODEL_API_KEY=optional-key
 ```
 
 Some local servers don't require an API key.
+
+### Connect through a model gateway
+
+If a gateway sits between n8n and the model, set the gateway URL in `N8N_INSTANCE_AI_MODEL_URL`. Two more variables cover what gateways often need. Both are available from n8n 3.6.0.
+
+```bash
+N8N_INSTANCE_AI_MODEL=openai/<model-name-on-your-gateway>
+N8N_INSTANCE_AI_MODEL_URL=https://<your-gateway-host>/v1
+N8N_INSTANCE_AI_MODEL_API_KEY=<your-gateway-key>
+
+# Headers the gateway needs to accept or route a request
+N8N_INSTANCE_AI_MODEL_HEADERS='{"x-team":"platform","x-env":"prod"}'
+
+# Use Chat Completions when the gateway doesn't offer the Responses API
+N8N_INSTANCE_AI_MODEL_API_FORMAT=chat
+```
+
+| Variable | Description |
+| --- | --- |
+| `N8N_INSTANCE_AI_MODEL_HEADERS` | Extra HTTP headers for every model request, as a JSON object of header names and values. n8n doesn't send them for Google Vertex AI, Amazon Bedrock, Microsoft Foundry, or OpenRouter models, or for a model connection saved in **Instance settings > Assistant**. n8n ignores a value that isn't a JSON object. |
+| `N8N_INSTANCE_AI_MODEL_API_FORMAT` | API format for an `openai/` model on a custom endpoint. `auto` (default) tries the Responses API first and then Chat Completions. `responses` uses the Responses API only. `chat` uses Chat Completions. |
+
+For request labels and stream timeouts, see [Custom endpoints and model gateways](basic-configuration/use-environment-variables/n8n-assistant.md#custom-endpoints-and-model-gateways). For output token limits, see [Model](basic-configuration/use-environment-variables/n8n-assistant.md#model).
+
+### Use Google Vertex AI
+
+To run n8n Assistant on a model from Google Vertex AI, use one of these providers in `N8N_INSTANCE_AI_MODEL`:
+
+* `google-vertex`: Gemini and Claude models. It needs a service account key.
+* `google-vertex-anthropic`: Claude models. It works with a service account key, or with the Application Default Credentials of the host.
+
+```bash
+# Gemini on Vertex AI with a service account key
+N8N_INSTANCE_AI_MODEL=google-vertex/gemini-4-neon
+N8N_INSTANCE_AI_VERTEX_PROJECT_ID=<your-project-id>
+N8N_INSTANCE_AI_VERTEX_LOCATION=global
+N8N_INSTANCE_AI_VERTEX_SERVICE_ACCOUNT_JSON='<service-account-key-json>'
+```
+
+```bash
+# Claude on Vertex AI with Application Default Credentials
+N8N_INSTANCE_AI_MODEL=google-vertex-anthropic/claude-opus-5-5
+N8N_INSTANCE_AI_VERTEX_PROJECT_ID=<your-project-id>
+N8N_INSTANCE_AI_VERTEX_LOCATION=us-east5
+```
+
+| Variable | Description |
+| --- | --- |
+| `N8N_INSTANCE_AI_VERTEX_PROJECT_ID` | Google Cloud project ID. |
+| `N8N_INSTANCE_AI_VERTEX_LOCATION` | Google Cloud location, for example `global` or `us-east5`. Defaults to `global`. |
+| `N8N_INSTANCE_AI_VERTEX_SERVICE_ACCOUNT_JSON` | Service account key, as a JSON object. Required for `google-vertex/` models. |
+
+You don't need `N8N_INSTANCE_AI_MODEL_API_KEY` for Vertex AI. For the fallback that n8n uses when one of these variables is unset, see [Google Vertex AI](basic-configuration/use-environment-variables/n8n-assistant.md#google-vertex-ai).
+
+### Use Amazon Bedrock
+
+{% hint style="info" %}
+**Feature availability**
+
+Amazon Bedrock as a model provider for n8n Assistant is available from n8n 3.7.0.
+{% endhint %}
+
+To run n8n Assistant on a model from Amazon Bedrock, use the `aws-bedrock` provider. After the provider, put a model ID, an inference profile ID, or an ARN.
+
+```bash
+# Sign in with access keys
+N8N_INSTANCE_AI_MODEL=aws-bedrock/<inference-profile-id>
+N8N_INSTANCE_AI_BEDROCK_REGION=us-east-1
+N8N_INSTANCE_AI_BEDROCK_ACCESS_KEY_ID=<your-access-key-id>
+N8N_INSTANCE_AI_BEDROCK_SECRET_ACCESS_KEY=<your-secret-access-key>
+```
+
+```bash
+# Assume an IAM role with the AWS identity of the host
+N8N_AWS_SYSTEM_CREDENTIALS_ACCESS_ENABLED=true
+N8N_INSTANCE_AI_MODEL=aws-bedrock/<inference-profile-id>
+N8N_INSTANCE_AI_BEDROCK_REGION=us-east-1
+N8N_INSTANCE_AI_BEDROCK_ROLE_ARN=arn:aws:iam::123456789012:role/n8n-bedrock
+N8N_INSTANCE_AI_BEDROCK_EXTERNAL_ID=<your-external-id>
+```
+
+Set the access key ID and the secret access key together, or set neither. With neither, n8n uses the AWS identity of the host, such as an IAM role for a service account, an ECS task role, or an EC2 instance role. That needs `N8N_AWS_SYSTEM_CREDENTIALS_ACCESS_ENABLED` set to `true`.
+
+For temporary keys, a custom endpoint such as a VPC endpoint, and the other options, see [Amazon Bedrock](basic-configuration/use-environment-variables/n8n-assistant.md#amazon-bedrock).
+
+### Use Microsoft Foundry
+
+{% hint style="info" %}
+**Feature availability**
+
+Microsoft Foundry as a model provider for n8n Assistant is available from n8n 3.7.0.
+{% endhint %}
+
+To run n8n Assistant on a model from Microsoft Foundry, use the `azure-openai` provider with the name of your deployment, and set `N8N_INSTANCE_AI_MODEL_URL` to your Foundry endpoint.
+
+```bash
+# Sign in with an API key
+N8N_INSTANCE_AI_MODEL=azure-openai/<deployment-name>
+N8N_INSTANCE_AI_MODEL_URL=https://<your-resource>.services.ai.azure.com/openai/v1
+N8N_INSTANCE_AI_MODEL_API_KEY=<your-api-key>
+```
+
+```bash
+# Sign in with a Microsoft Entra ID app registration
+N8N_INSTANCE_AI_MODEL=azure-openai/<deployment-name>
+N8N_INSTANCE_AI_MODEL_URL=https://<your-resource>.services.ai.azure.com/openai/v1
+N8N_INSTANCE_AI_FOUNDRY_TENANT_ID=<directory-tenant-id>
+N8N_INSTANCE_AI_FOUNDRY_CLIENT_ID=<application-client-id>
+N8N_INSTANCE_AI_FOUNDRY_CLIENT_SECRET=<client-secret>
+```
+
+Use the API key or the app registration, not both.
+
+n8n doesn't look up which model a deployment runs. It reads the deployment name:
+
+* A name that starts with `claude-`, for example `claude-opus-5-5`, runs as that Claude model.
+* A Claude deployment with any other name needs the `anthropic/` prefix, for example `azure-openai/anthropic/opus-prod`. It runs without extended thinking.
+* For a deployment that isn't Claude, a name that starts like an OpenAI model name, such as `gpt-` or `o4`, uses the Responses API. Any other name uses Chat Completions. To change this, set `N8N_INSTANCE_AI_MODEL_API_FORMAT`.
+
+For details on each variable, see [Microsoft Foundry](basic-configuration/use-environment-variables/n8n-assistant.md#microsoft-foundry).
 
 ## Enable n8n Assistant
 
@@ -354,9 +477,15 @@ N8N_INSTANCE_AI_SEARXNG_URL=http://searxng:8080
 
 If you configure both, Brave Search takes priority over SearXNG. Free or unauthenticated providers, including SearXNG, can hit rate limits, so use Brave Search for a more reliable setup.
 
-If an instance admin selects a Brave Search or SearXNG credential in the AI settings UI, n8n uses that credential instead of these environment variables.
+When you set either variable, n8n uses it instead of a search credential that an instance admin selected in **Instance settings > Assistant**.
 
 ## Enable instance context
+
+{% hint style="info" %}
+**Feature availability**
+
+From n8n 3.5.0, instance context is on by default and n8n no longer uses the `114_instance_activity_context` flag. To turn instance context off, set `N8N_ACTIVITY_LOG_ENABLED` to `false`. The flag instructions in this section apply to earlier versions.
+{% endhint %}
 
 {% hint style="info" %}
 **Feature availability**
@@ -534,7 +663,8 @@ If n8n Assistant doesn't appear or doesn't work, check for these issues.
 
 **Instance context**
 
-* The `114_instance_activity_context` flag is on for your instance. Set `N8N_FEATURE_FLAG_OVERRIDES` to `{"114_instance_activity_context":true}` to force it on.
+* From n8n 3.5.0, `N8N_ACTIVITY_LOG_ENABLED` isn't set to `false`.
+* On earlier versions, the `114_instance_activity_context` flag is on for your instance. Set `N8N_FEATURE_FLAG_OVERRIDES` to `{"114_instance_activity_context":true}` to force it on.
 * Nothing changed in the project yet. The activity log only records changes made after the flag went on.
 * The project is empty, and nothing has run in it. n8n Assistant reports nothing rather than an empty summary.
 
@@ -547,4 +677,5 @@ If n8n Assistant doesn't appear or doesn't work, check for these issues.
 ## Related resources
 
 * [Configure n8n](./)
+* [n8n Assistant environment variables](basic-configuration/use-environment-variables/n8n-assistant.md)
 * [Set up apps](set-up-apps.md)

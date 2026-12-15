@@ -143,6 +143,12 @@ Web search is optional. See [Enable web search](../../set-up-n8n-assistant.md#en
 
 ## Approvals and MCP access
 
+{% hint style="info" %}
+**Feature availability**
+
+`N8N_INSTANCE_AI_PERMISSIONS` and `N8N_INSTANCE_AI_MCP_ACCESS_ENABLED` are available from n8n 3.7.0.
+{% endhint %}
+
 These variables set the approval mode of n8n Assistant actions and whether users can connect n8n Assistant to servers from the [MCP registry](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/mcp-servers). For how approvals look to users, see [Review AI-generated changes](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#review-ai-generated-changes).
 
 | Variable | Type | Default | Description |

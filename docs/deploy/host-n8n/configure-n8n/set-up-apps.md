@@ -260,7 +260,7 @@ n8n builds each app in the sandbox that n8n Assistant uses, with the n8n sandbox
 
 App builds also need:
 
-* The sandbox turned on, with `N8N_INSTANCE_AI_SANDBOX_ENABLED` set to `true` or in **Instance settings** > **Assistant**.
+* The sandbox turned on, with `N8N_INSTANCE_AI_SANDBOX_ENABLED` set to `true`. If the variable isn't set, you can turn the sandbox on in **Instance settings** > **Assistant** instead. When the variable is set, it overrides that setting.
 * Node.js 22.12 or later and npm 10 or later in the sandbox image. The standard sandbox images include them.
 * Access from the sandbox to an npm registry. Each build installs the app's dependencies with `npm ci`. For air-gapped setups, give the sandbox access to an internal npm registry mirror.
 
@@ -303,7 +303,7 @@ If apps don't appear or don't work, find what you see below and follow the fix.
 
 ### Builds fail
 
-* The app editor shows `Configure a sandbox provider to build apps.`: set up the sandbox and turn it on, with `N8N_INSTANCE_AI_SANDBOX_ENABLED` or in **Instance settings** > **Assistant**. Refer to [Set up n8n Assistant](set-up-n8n-assistant.md#pick-your-setup).
+* The app editor shows `Configure a sandbox provider to build apps.`: set up the sandbox and turn it on. Set `N8N_INSTANCE_AI_SANDBOX_ENABLED` to `true`, or, if the variable isn't set, turn the sandbox on in **Instance settings** > **Assistant**. Refer to [Set up n8n Assistant](set-up-n8n-assistant.md#pick-your-setup).
 * The build error says `App builds need Node.js 22.12 or later and npm 10 or later.`: use a sandbox image with newer versions.
 * The build fails while installing dependencies: check that the sandbox can reach an npm registry.
 * The build times out: increase `N8N_APPS_BUILD_TIMEOUT_MS`.

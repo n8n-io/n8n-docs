@@ -291,7 +291,11 @@ def classify_cross_space(target: str, src_rel: str):
     segments = page_path.split("/")
     if any(seg in ("", ".", "..") for seg in segments):
         return broken
-    if exists_exact_case(base / (page_path + ".md")) or exists_exact_case(base / page_path):
+    page_file = base / (page_path + ".md")
+    page_dir = base / page_path
+    if (exists_exact_case(page_file) and page_file.is_file()) or (
+        exists_exact_case(page_dir) and page_dir.is_dir()
+    ):
         return None
     if is_generated_page(folder, page_path):
         # No `.md` source in the repo, but GitBook generates this page (e.g. the

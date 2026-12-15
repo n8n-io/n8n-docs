@@ -44,6 +44,40 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/iFLUKG9zJaouigaM7IOo/" %}
 
+## Chat with your n8n Agents in Microsoft Teams
+
+**Released:** 2026-12-08 in n8n 3.6
+
+Add Microsoft Teams as a channel for your n8n agents, so people can chat with an agent and ask it to take actions in Teams direct messages, channels and group chats. The agent shows up in Teams as an app, so people only need Teams to use it. You can connect the same agent to other channels too, such as Slack, Telegram or Linear, so people can reach it wherever they work.
+
+New in n8n 3.6, you can set up the channel by signing in with Microsoft, and n8n registers an app in Microsoft Entra, then creates the necessary Azure Bot and Teams app for you. The channel has been available since n8n 2.46 with a manual setup.
+
+<figure><img src=".gitbook/assets/microsoft teams narrow.png" alt=""><figcaption></figcaption></figure>
+
+To connect an agent to Teams:
+
+1. Open your agent from the Agents tab, go to **Triggers**, and select **Microsoft Teams**.
+2. Select **Sign in with Microsoft** with your work or school account and follow the steps. The Azure Bot is created in an Azure subscription you choose, so there's nothing to configure in Azure by hand. A Microsoft administrator needs to approve n8n once.
+
+{% hint style="info" %}
+If you don't see the sign-in option, for example on a self-hosted instance where it hasn't been configured, or if your organization blocks it, select **Use your own Microsoft app** and [enter your app details](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel#manual-setup).
+{% endhint %}
+
+3. Select where the agent works. Direct messages are on by default. Channels and group chats are opt-in, and for each you choose whether the agent answers only when mentioned or listens in and replies when it's relevant.
+4. Publish the app to your organization with admin approval, or install it for yourself with the app package n8n creates.
+
+When a tool needs approval, the agent posts an approval card. In channels and group chats, only the person who has to answer sees it.
+
+For deeper Microsoft 365 integration, the [Microsoft Agent 365 Trigger node](./#microsoft-agent-365-trigger-node) gives an agent its own Microsoft identity, but also requires Agent 365 and Microsoft 365 Copilot licenses and a Global Admin to set up.
+
+{% hint style="warning" %}
+**Preview status**
+
+n8n Agents, and the Microsoft Teams channel, are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). Test before you publish, and require approval on tools that write to your systems.
+{% endhint %}
+
+Learn more in [Connect an agent to Microsoft Teams](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/microsoft-teams).
+
 ## Build workflows conversationally with n8n Assistant
 
 **Released:** 2026-12-08 in [n8n 3.6](release-notes.md#n8n36)
@@ -150,10 +184,12 @@ A few limits to know:
 
 When you need streaming, structured output, or extra steps around the agent call, a workflow with the [Message an Agent node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.messageanagent) is still the better fit.
 
+Learn more in [Connect an agent to your app with the API channel](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/api).
+
 {% hint style="warning" %}
 **Preview status**
 
-n8n Agents and the API channel are in [Preview](https://docs.n8n.io/administer/understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
+n8n Agents and the API channel are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 {% endhint %}
 
 ## Archive and restore agents
@@ -666,11 +702,11 @@ New [Oracle DB Vector Store](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/buil
 
 **Released:** 2026-05-19 in [n8n 2.22](release-notes.md#n8n222)
 
-Connect your agent to select MCP servers without setting up an [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpClient) and credential by hand. Pick a server from the nodes panel, sign in, and it's available to your agent.
+Connect your agent to select MCP servers without setting up an [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpclient) and credential by hand. Pick a server from the nodes panel, sign in, and it's available to your agent.
 
 Initial coverage includes some of the most-used services in the official MCP registry (Apify, Linear, monday.com, Notion, and PostHog), and we'll expand the list to cover more services soon.
 
-If you need to connect to an MCP server that isn't in the list, you can still use the [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpClient) with manual configuration.
+If you need to connect to an MCP server that isn't in the list, you can still use the [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpclient) with manual configuration.
 
 {% embed url="https://youtu.be/RGhHFbLMXhQ" %}
 Connect to MCP servers with less setup

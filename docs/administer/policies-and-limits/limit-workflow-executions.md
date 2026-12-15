@@ -1,5 +1,5 @@
 ---
-description: Set workflow execution limits for an instance or a project in Settings or with the n8n public API, and understand how n8n counts executions and handles refusals.
+description: Set the instance workflow execution limit in Settings, or set instance and project limits with the n8n public API, and understand how n8n counts executions and handles refusals.
 status: preview
 tags:
   - tag: preview

@@ -137,7 +137,7 @@ Daytona is a third-party service. You need your own Daytona account, and workflo
    ```bash
    # Enable the module and choose a model
    N8N_ENABLED_MODULES=instance-ai
-   N8N_INSTANCE_AI_MODEL=anthropic/claude-opus-5-5
+   N8N_INSTANCE_AI_MODEL=anthropic/claude-sonnet-5-5
    N8N_INSTANCE_AI_MODEL_API_KEY=sk-ant-xxx
 
    # Sandbox, required
@@ -156,7 +156,7 @@ Daytona is a third-party service. You need your own Daytona account, and workflo
    | Variable | Description |
    | --- | --- |
    | `N8N_ENABLED_MODULES` | Must include `instance-ai` to enable the module. |
-   | `N8N_INSTANCE_AI_MODEL` | Selects the LLM in `provider/model` format. Has a default (`anthropic/claude-opus-5-5`). Set it explicitly only if you want a different model. |
+   | `N8N_INSTANCE_AI_MODEL` | Selects the LLM in `provider/model` format. Has a default (`anthropic/claude-sonnet-5-5`). Set it explicitly only if you want a different model. |
    | `N8N_INSTANCE_AI_MODEL_API_KEY` | API key for the selected provider. |
    | `N8N_INSTANCE_AI_SANDBOX_ENABLED` | Set to `true`. n8n Assistant requires a sandbox. |
    | `N8N_INSTANCE_AI_SANDBOX_PROVIDER` | Set to `daytona`. |
@@ -173,7 +173,7 @@ Daytona is a third-party service. You need your own Daytona account, and workflo
        image: n8nio/n8n
        environment:
          N8N_ENABLED_MODULES: instance-ai
-         N8N_INSTANCE_AI_MODEL: anthropic/claude-opus-5-5
+         N8N_INSTANCE_AI_MODEL: anthropic/claude-sonnet-5-5
          N8N_INSTANCE_AI_MODEL_API_KEY: sk-ant-xxx
          N8N_INSTANCE_AI_SANDBOX_ENABLED: 'true'
          N8N_INSTANCE_AI_SANDBOX_PROVIDER: daytona
@@ -222,9 +222,9 @@ The quickest way: open **Instance settings** > **Assistant** and add your model 
 2. Restart n8n.
 3. [Finish setup and check the connection](#enable-n8n-assistant).
 
-`N8N_INSTANCE_AI_MODEL` defaults to `anthropic/claude-opus-5-5` from n8n 2.48.0. Earlier versions default to `anthropic/claude-opus-4-8`. Set it explicitly only if you want a different model (see [Choose a model provider](#choose-a-model-provider)).
+`N8N_INSTANCE_AI_MODEL` defaults to `anthropic/claude-sonnet-5-5` from n8n 3.7.0. From n8n 2.48.0 to 3.6, it defaults to `anthropic/claude-opus-5-5`. Earlier versions default to `anthropic/claude-opus-4-8`. Set it explicitly only if you want a different model (see [Choose a model provider](#choose-a-model-provider)). To keep Claude Opus 5.5, set `N8N_INSTANCE_AI_MODEL=anthropic/claude-opus-5-5`.
 
-If you connect through a gateway with `N8N_INSTANCE_AI_MODEL_URL` and don't set a model, make sure the gateway offers Claude Opus 5.5. If it doesn't, set `N8N_INSTANCE_AI_MODEL` to a model it offers, such as `anthropic/claude-opus-4-8`.
+If you connect through a gateway with `N8N_INSTANCE_AI_MODEL_URL` and don't set a model, make sure the gateway offers Claude Sonnet 5.5. If it doesn't, set `N8N_INSTANCE_AI_MODEL` to a model it offers, such as `anthropic/claude-opus-4-8`.
 
 Prefer to watch? This [video guide](https://go.n8n.io/RZZWq1) covers the setup end to end, from the one-line install to selecting a provider and model in the editor.
 
@@ -290,13 +290,13 @@ Supported providers are:
 * `openai`
 * `openrouter`
 
-For a hosted provider, start with `anthropic/claude-opus-5-5` or `openai/gpt-5.5`.
+For a hosted provider, start with `anthropic/claude-sonnet-5-5` or `openai/gpt-5.5`.
 
 Examples:
 
 ```bash
 # Anthropic
-N8N_INSTANCE_AI_MODEL=anthropic/claude-opus-5-5
+N8N_INSTANCE_AI_MODEL=anthropic/claude-sonnet-5-5
 
 # OpenAI
 N8N_INSTANCE_AI_MODEL=openai/gpt-5.5

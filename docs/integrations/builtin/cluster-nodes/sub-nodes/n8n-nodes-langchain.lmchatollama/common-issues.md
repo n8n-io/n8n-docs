@@ -52,7 +52,7 @@ The solution depends on how you're hosting the two components.
 
 If only Ollama is running in Docker, configure Ollama to listen on all interfaces by binding to `0.0.0.0` inside of the container (the official images are already configured this way).
 
-When running the container, [publish the ports](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/) with the `-p` flag. By default, Ollama runs on port 11434, so your Docker command should look like this:
+When running the container, [publish the ports](https://docs.docker.com/engine/network/port-publishing/) with the `-p` flag. By default, Ollama runs on port 11434, so your Docker command should look like this:
 
 ```shell
 docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama

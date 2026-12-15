@@ -222,7 +222,7 @@ The quickest way: open **Instance settings** > **Assistant** and add your model 
 2. Restart n8n.
 3. [Finish setup and check the connection](#enable-n8n-assistant).
 
-`N8N_INSTANCE_AI_MODEL` defaults to `anthropic/claude-sonnet-5-5` from n8n 3.7.0. From n8n 2.48.0 to 3.6, it defaults to `anthropic/claude-opus-5-5`. Earlier versions default to `anthropic/claude-opus-4-8`. Set it explicitly only if you want a different model (see [Choose a model provider](#choose-a-model-provider)). To keep Claude Opus 5.5, set `N8N_INSTANCE_AI_MODEL=anthropic/claude-opus-5-5`.
+`N8N_INSTANCE_AI_MODEL` defaults to `anthropic/claude-sonnet-5-5` from n8n 3.8.0. From n8n 2.48.0 to 3.7, it defaults to `anthropic/claude-opus-5-5`. Earlier versions default to `anthropic/claude-opus-4-8`. Set it explicitly only if you want a different model (see [Choose a model provider](#choose-a-model-provider)). To keep Claude Opus 5.5, set `N8N_INSTANCE_AI_MODEL=anthropic/claude-opus-5-5`.
 
 If you connect through a gateway with `N8N_INSTANCE_AI_MODEL_URL` and don't set a model, make sure the gateway offers Claude Sonnet 5.5. If it doesn't, set `N8N_INSTANCE_AI_MODEL` to a model it offers, such as `anthropic/claude-opus-4-8`.
 

@@ -59,7 +59,7 @@ Decide which project the app belongs to before you start. An app can only use wo
 5. Review the plan in the **Review the app plan** card:
 	* **App title**: the name of the app. You can change it here.
 	* **Connections**: the workflows, data tables, and agents the app will use. Each one is marked **Existing** if it's already in your project, or **To be created** if the Assistant will build it for you.
-	* To change the plan, describe what you want in the text box, for example "Remove the agent" or "Show the total at the top".
+	* To change the plan, describe what you want in the text box, for example "Remove the agent" or "Show the total at the top."
 6. Select **Start building**. n8n creates the app, and the Assistant starts building it.
 
 The Assistant builds the app in stages. It creates the layout first, then creates any new workflows, data tables, or agents, connects them to the app, and fills the app with real data. The preview updates after each stage.
@@ -78,7 +78,7 @@ that shows how many requests are open for each priority.
 
 ## Approve the resources an app uses
 
-Before the Assistant connects a workflow, data table, or agent to your app, it asks for your approval. The request names the resource and the permissions, for example "Give the app access to data table "Leads" (read, insert)".
+Before the Assistant connects a workflow, data table, or agent to your app, it asks for your approval. The request names the resource and the permissions, for example "Give the app access to data table 'Leads' (read, insert)."
 
 * **Allow once**: connect this resource now.
 * **Always allow**: connect this resource now, and don't ask again during this session for the same app, resource, and permissions. If the Assistant later asks for more permissions on the same resource, such as delete as well as read, it asks you again.
@@ -94,7 +94,7 @@ To point at a specific part of the app:
 
 1. In the **Preview** tab, select **Select**.
 2. Select the element in the preview. n8n adds it to the chat.
-3. Describe what to change about it, for example "Make this button red" or "Sort this table by date".
+3. Describe what to change about it, for example "Make this button red" or "Sort this table by date."
 
 Each change creates a new version of the app. Changes don't reach people using the published app until you publish again. See [Publish and share an app](publish-and-share-an-app.md).
 
@@ -123,7 +123,7 @@ Only people who can edit the app can preview it. Project viewers can open the pu
 
 ## When a build fails
 
-If n8n can't build a version of your app, the preview shows **App build failed**. Ask n8n Assistant to fix it, for example "The build failed, please fix it". If the build fails three times in a row, the Assistant stops and tells you what went wrong, so you can change your request.
+If n8n can't build a version of your app, the preview shows **App build failed**. Ask n8n Assistant to fix it, for example "The build failed, please fix it." If the build fails three times in a row, the Assistant stops and tells you what went wrong, so you can change your request.
 
 A failed build doesn't affect the published app. People keep using the last published version.
 

@@ -3,6 +3,9 @@ description: >-
   Limits that apply to n8n apps, such as connections, versions, agent messages,
   and request rates, and how to fix common app errors.
 status: preview
+tags:
+  - tag: preview
+    primary: true
 layout:
   description:
     visible: false
@@ -18,9 +21,9 @@ This page lists the limits that apply to n8n apps and explains how to fix common
 Apps are available on:
 
 - **n8n Cloud:** Starter, Pro
-- **Self-hosted:** All plans
+- **Self-hosted:** All editions
 
-Apps aren't available on n8n Cloud Enterprise. On self-hosted n8n, an instance admin needs to set up apps before people can use them. Apps are available from n8n 3.7.0. On n8n Cloud, they're rolling out gradually, so you might not see them in your instance yet.
+Apps aren't available on n8n Cloud Enterprise. Apps are available from n8n 3.7.0. On self-hosted n8n, an instance admin needs to set up apps. On n8n Cloud, apps are rolling out gradually, so you might not see them in your instance yet.
 {% endhint %}
 
 {% hint style="info" %}
@@ -79,7 +82,7 @@ When an app runs a workflow, n8n waits up to 60 seconds for the result. If the w
 
 ### App build failed
 
-The preview shows `App build failed`. n8n couldn't build the latest version of the app. Ask n8n Assistant to fix it, for example "The build failed, please fix it". The published app isn't affected. If the Assistant can't fix the build after three tries, it stops and explains the problem. Describe the change you want in a different way, or restore an earlier version from **View versions**.
+The preview shows **App build failed**. n8n couldn't build the latest version of the app. Ask n8n Assistant to fix it, for example "The build failed, please fix it". The published app isn't affected. If the Assistant can't fix the build after three tries, it stops and explains the problem. Describe the change you want in a different way, or restore an earlier version from **View versions**.
 
 ### Can't preview an app
 

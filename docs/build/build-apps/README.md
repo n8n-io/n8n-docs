@@ -65,7 +65,7 @@ An app has no logic or storage of its own. It uses n8n as its backend through **
 | **Data table** | Read, insert, update, or delete rows, depending on the permissions the app has. |
 | **Agent** | Chat with the agent, and optionally show each visitor their own past conversations. |
 
-When someone uses the app, workflows and data tables act on behalf of the app's project, using the project's credentials. Each app belongs to one project, and it can only connect to workflows, data tables, and agents in that project.
+When someone uses the app, n8n first checks that they can open it. Connected workflows and data tables then run with the project's credentials, not the person's own. Each person gets their own conversations with a connected agent. Each app belongs to one project, and it can only connect to workflows, data tables, and agents in that project.
 
 ## Drafts, previews, and published apps
 

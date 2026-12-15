@@ -60,7 +60,7 @@ Everyone who can open an app can use all its connections. Workflows and data tab
 
 1. Open the app, then select the **Configure** tab.
 2. Under **Connections**, find the **Workflows**, **Data tables**, and **Agents** the app uses.
-3. Select a connection to see what the app can do with it, for example "The Assistant set up the app to read, insert rows in this table". From here, you can open the resource or select **Remove**.
+3. Select a connection to see what the app can do with it, for example "The Assistant set up the app to read, insert rows in this table". From here, you can open the resource or select **Remove.**
 
 To add a connection, select **Add workflow**, **Add data table**, or **Add agent**, then search for the resource. Then ask n8n Assistant to use it in the app.
 

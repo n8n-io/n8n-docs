@@ -193,7 +193,7 @@ Document at one of three scopes:
 
 * **Page or section:** an `info` hint titled **Feature availability**, under the page title or the relevant heading. See [Feature availability hints](#feature-availability-hints).
 * **Inline or passing mention:** a short note next to a small option, field, role, or behavior, or a whole feature or node named in prose with no heading of its own - fold the limit into the sentence. See [Inline and passing mentions](#inline-and-passing-mentions).
-* **Table row:** one row among many; put the limit in the description cell, or a dedicated column if several rows differ. See [Table rows](#table-rows).
+* **Table row:** one row among many; put the limit in the description cell, or a dedicated column if several rows differ. A bold-labeled list item, such as an option in a node's options list, follows the same rule. See [Table rows](#table-rows).
 
 #### Feature availability hints
 
@@ -264,10 +264,11 @@ Rules:
 Use inline wording for a small control, option, field, or role within a larger feature, or for a whole feature/node named in prose with no heading of its own. Not for a page- or section-wide limit (use a hint instead).
 
 * Name the specific thing, not "this feature" or "this option": it must stand alone out of context.
+* **Exception for labeled list items and table rows:** when the limit goes in the description of an item that already names the thing in its bold label or its first column, don't name it again. Write "Available from n8n 2.50.0." The label and its description are one unit, so neither a reader nor a search tool sees one without the other. Name the subject only when the sentence is about something other than the item's label. See [Table rows](#table-rows).
 * One sentence per item. If both plan/platform and version apply, give plan/platform first, then version, in the same sentence ("Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0."). Split it into two sentences only if one would be hard to read.
 * Group tiers by platform, joining tiers within a platform with "and": "n8n Cloud Pro and Enterprise, and self-hosted Business and Enterprise".
 * Mention both platforms if both matter; never imply absence by omission.
-* State version, deprecation, or removal plainly ("available from n8n X", "deprecated from n8n X"). Skip the hint's "Available from" lead-in.
+* State version, deprecation, or removal plainly ("available from n8n X", "deprecated from n8n X"). In prose, write a full sentence such as "<subject> is available from n8n X", not a bare "Available from n8n X" fragment.
 * More than two sentences, or both platform bullets needed: promote to a scoped hint instead.
 
 For a control, option, field, or role:
@@ -298,12 +299,42 @@ For one row among many, using the same vocabulary and ordering as inline text. P
 | :--- | :--- | :--- | :--- |
 | `N8N_RUNNERS_ENABLED` (deprecated) | Boolean | `false` | Whether task runners are enabled. Deprecated from n8n 2.0; you no longer need to set it. |
 
+The first column names the variable, so the description cell doesn't repeat it. The same goes for a bold-labeled list item, such as an option in a node's options list. The label names the option, so the description says "Available from n8n X" without repeating the name:
+
+```
+- **Load Rows With COPY**: Whether to send all rows in one `COPY` statement. It's off by default. Available from n8n 2.50.0.
+```
+
 Or add a dedicated column if several rows differ:
 
 | Variable | Available on | Description |
 | :--- | :--- | :--- |
 | `N8N_LDAP_ENABLED` | Self-hosted Business, Enterprise | Whether LDAP sign-in is enabled. |
 | `N8N_SMTP_HOST` | All editions | SMTP server hostname for outgoing email. |
+
+### Deprecated and removed nodes
+
+n8n deprecates a node when a newer node replaces it or its external service shuts down, and usually removes it in a later major release. The node's status decides what happens to its reference page:
+
+| Node status | Reference page | Sidebar |
+| :--- | :--- | :--- |
+| Deprecated | Keep it. Add a deprecation hint and a primary `deprecated` tag. Refer to [Feature availability hints](#feature-availability-hints). | Keep it. |
+| Removed | Keep it until the next major release. Change the hint to give the removal version. | Hide it with `hidden: true` in the [frontmatter](#frontmatter). |
+| Removed in an earlier major release, or its service shut down (and the node is removed) | Delete it, and ask for a redirect. | Remove it. |
+
+Add the hint under the page title. Give the version, and name the node to use instead:
+
+```
+{% hint style="warning" %}
+**Feature availability**
+
+The Function node is deprecated from n8n 0.198.0. Use the Code node instead.
+{% endhint %}
+```
+
+When n8n removes the node, change the hint to "The Function node is removed from n8n 3.0."
+
+Don’t edit the [Deprecated nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes) and Versioned nodes tables by hand because an automation updates them. Add removed nodes to the Removed nodes table by hand.
 
 ### Versioning wording
 

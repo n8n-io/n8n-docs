@@ -52,6 +52,11 @@ To configure this credential, you'll need a [Salesforce](https://www.salesforce.
 - A **Client ID**: Generated when you create an external client app or connected app.
 - Your Salesforce **Username**
 - A **Private Key** for a self-signed digital certificate
+- Your **My Domain URL** (optional): Required if your org is on Salesforce's Spring '26 release or later.
+
+If you set **My Domain URL**, n8n uses it as the JWT audience and requests the access token from the token endpoint at that URL, for example `https://mycompany.my.salesforce.com/services/oauth2/token`. If you leave it blank, n8n uses the default for your **Environment Type**: `https://login.salesforce.com` for Production or `https://test.salesforce.com` for Sandbox. Salesforce's Spring '26 release stopped redirecting these default hostnames, so if your org is on that release or later, JWT authentication fails without **My Domain URL**.
+
+Enter the full URL, for example `https://mycompany.my.salesforce.com`, or `https://mycompany--uat.sandbox.my.salesforce.com` for a sandbox. To find it in Salesforce, go to **Setup** and search for `My Domain` in the **Quick Find** box.
 
 ### Create an External Client App (recommended) <a href="#create-an-external-client-app-recommended" id="create-an-external-client-app-recommended"></a>
 
@@ -235,6 +240,12 @@ If you encounter connection issues when authenticating with Salesforce from n8n 
 7. Click **Save**.
 
 This permission isn't enabled by default, even for administrator profiles, and must be manually activated. Without this permission, you might experience authentication failures when trying to connect n8n to Salesforce.
+
+### JWT credential fails with `app_not_found`
+
+If the **Salesforce JWT API** credential fails with an `app_not_found` error and your org is on Salesforce's Spring '26 release or later, one cause is the JWT audience. Salesforce stopped redirecting `login.salesforce.com` and `test.salesforce.com` in that release, and External Client Apps in an affected org reject them as the audience.
+
+To fix it, open the credential, fill in **My Domain URL**, for example `https://mycompany.my.salesforce.com`, and test the credential again. Refer to [Using JWT](#using-jwt) for how to find the URL.
 
 ### Credential needs to be reconnected after a period of inactivity
 

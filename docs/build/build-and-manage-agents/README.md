@@ -31,6 +31,8 @@ tags:
 
 An agent is an autonomous assistant you build in n8n. Each agent has a language model, instructions, and capabilities you configure, like tools, skills, and access to your knowledge base. Agents live alongside your workflows as first-class artifacts in your project. Use an agent when work is too open-ended for a fixed workflow, and you need an assistant that can reason about requests, pick the right tools, and adapt to responses.
 
+If it's your first time building an agent, try the [Build your first agent](https://app.gitbook.com/s/CxSeOtVxqqhfxMSac0AV/build-your-first-agent) quickstart.
+
 {% hint style="info" %}
 **Feature availability**
 
@@ -271,6 +273,7 @@ Available channels:
 * **Linear**
 * **Microsoft Teams**: see [Connect an agent to Microsoft Teams](microsoft-teams/README.md)
 * **WhatsApp**: see [Connect an agent to WhatsApp](whatsapp/README.md)
+* **API**: see [Connect an agent to your app with the API channel](api/README.md)
 
 Open the **Channels** section on the agent and follow the setup for the channel you want. Each channel has its own connection and permission model.
 

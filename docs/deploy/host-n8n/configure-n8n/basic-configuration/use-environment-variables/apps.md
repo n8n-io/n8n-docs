@@ -3,7 +3,10 @@ title: Apps environment variables
 description: >-
   Environment variables to configure n8n apps on your self-hosted n8n instance,
   including the apps domain, rate limits, builds, and storage.
+status: preview
 tags:
+  - tag: preview
+    primary: true
   - environment variables
 layout:
   description:

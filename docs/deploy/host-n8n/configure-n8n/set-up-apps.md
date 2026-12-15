@@ -281,11 +281,7 @@ In [queue mode](scaling/enable-queue-mode.md), n8n serves and builds apps only o
 
 ## Disable apps
 
-To turn apps off, remove `apps` from `N8N_ENABLED_MODULES`, or add it to `N8N_DISABLED_MODULES`. Remove `N8N_APPS_BASE_URL` too, then restart n8n:
-
-```bash
-N8N_DISABLED_MODULES=apps
-```
+To turn apps off, remove `apps` from `N8N_ENABLED_MODULES` and remove `N8N_APPS_BASE_URL`, then restart n8n. If `N8N_ENABLED_MODULES` lists other modules, keep them.
 
 n8n stops serving apps, and the **Apps** tab disappears from projects. n8n doesn't delete apps when you disable the module.
 

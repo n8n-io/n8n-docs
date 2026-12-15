@@ -12,7 +12,7 @@ These environment variables configure n8n Assistant on a self-hosted instance: t
 {% hint style="info" %}
 **Environment variables and instance settings**
 
-Instance owners and admins can also set the model and web search connections in **Instance settings > Assistant**, and the sandbox connection in **Instance settings > Agents > Shared sandbox**. When you set one of these connections with environment variables, the environment variables take priority, and admins can't change that connection in the settings.
+Instance owners and admins can also set the model, sandbox, and web search connections in **Instance settings > Assistant**. The sandbox connection is also under **Shared sandbox** in **Instance settings > Agents**, and both pages change the same connection. When you set one of these connections with environment variables, the environment variables take priority, and admins can't change that connection in the settings.
 
 n8n treats a connection as set by the environment when one of these variables has a value:
 
@@ -110,7 +110,7 @@ For what these features do and how to turn them on, see [Enable instance context
 | `N8N_ACTIVITY_LOG_RETENTION_DAYS` | Number | `0` | Days to keep activity entries. Set to `0` to turn off age-based pruning. |
 | `N8N_ACTIVITY_LOG_MAX_ENTRIES` | Number | `1000` | Maximum number of activity entries across all projects. Set to `0` to turn off count-based pruning. |
 | `N8N_INSTANCE_AI_NODE_USAGE_ENABLED` | Boolean | `false` | Set to `true` to turn node type counting on, whatever the feature flag returns. `false` doesn't turn it off. It hands the decision back to the feature flag. |
-| `N8N_INSTANCE_AI_WORKFLOW_SUGGESTIONS_ENABLED` | Boolean | `true` | Whether workflow suggestions, self-healing investigations, and result review are on. Set to `false` to turn them off. See [Self-healing workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/self-healing-workflows). |
+| `N8N_INSTANCE_AI_WORKFLOW_SUGGESTIONS_ENABLED` | Boolean | `true` | Whether workflow suggestions, self-healing investigations, and result review are on. Defaults to `true` from n8n 3.5.0 (`false` in earlier versions). Set to `false` to turn them off. See [Self-healing workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/self-healing-workflows). |
 
 ## Related resources
 

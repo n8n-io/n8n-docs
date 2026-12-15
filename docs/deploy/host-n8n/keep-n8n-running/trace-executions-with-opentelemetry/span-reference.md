@@ -50,7 +50,7 @@ graph TD
 
 When [outbound trace headers](propagate-trace-context.md#outbound-trace-headers) are on, a tool passes its own span to the service it calls. If that service, such as an MCP server, sends its own traces to the same backend, its spans show up under the tool's span.
 
-You can't turn the nesting off. If a query or dashboard looks for node spans directly under `workflow.execute`, it won't find sub-node spans anymore. Span names, attributes, and trace IDs stay the same.
+You can't turn the nesting off. If a query or dashboard looks for node spans directly under `workflow.execute`, it won't find the sub-node spans that sit under the span of the node that uses them. Span names, attributes, and trace IDs stay the same.
 
 ### When spans don't nest as expected
 

@@ -63,8 +63,8 @@ Make sure you have:
 
 * n8n 3.7.0 or later.
 * Access to configure environment variables for the n8n instance.
-* n8n Assistant set up with a working sandbox. Follow [Set up n8n Assistant](set-up-n8n-assistant.md) and check that n8n Assistant replies before you continue.
-* For production: a domain you control, a way to get a wildcard TLS certificate for it, and, recommended, a reverse proxy in front of n8n.
+* n8n Assistant set up with a working sandbox. Follow [Set up n8n Assistant](set-up-n8n-assistant.md) and check that n8n Assistant replies before you continue. On Enterprise, n8n Assistant is off by default. An instance owner or admin can turn it on in **Instance settings** > **Assistant**.
+* For production: a domain you control and a way to get a wildcard TLS certificate for it. n8n also recommends a reverse proxy in front of n8n.
 
 ## How app addresses work
 
@@ -94,7 +94,7 @@ These steps use `n8n.example.com` for n8n and `apps.example.net` as the parent d
 
 Point `*.apps.example.net` at the same server as `n8n.example.com`. For example, a DNS record such as:
 
-```
+```text
 *.apps.example.net.	300	IN	CNAME	n8n.example.com.
 ```
 
@@ -127,7 +127,7 @@ N8N_ENABLED_MODULES=apps
 # Parent URL for app subdomains
 N8N_APPS_BASE_URL=https://apps.example.net
 
-# Number of reverse proxies in front of n8n. Only behind a reverse proxy
+# Number of reverse proxies in front of n8n. Set only if you use a reverse proxy
 N8N_PROXY_HOPS=1
 ```
 
@@ -166,7 +166,7 @@ Refer to [Create and edit an app](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA
 
 A reverse proxy isn't required for apps, but n8n recommends one for production. A reverse proxy:
 
-* Handles TLS and certificate renewals for `*.apps.example.net` separately from n8n.
+* Handles TLS and certificate renewals for `*.apps.example.net`, so n8n doesn't have to.
 * Lets n8n and apps both use port 443 while n8n listens on its own port.
 * Passes each visitor's address to n8n, so rate limits count each visitor separately.
 
@@ -176,7 +176,7 @@ Configure your reverse proxy to:
 * Pass the original `Host` header, or set `X-Forwarded-Host`.
 * Not buffer streamed responses. Agent replies in apps stream as server-sent events. n8n sends `X-Accel-Buffering: no`, which turns off buffering in nginx. In Caddy, set `flush_interval -1`. For other proxies, check how to turn off response buffering.
 
-Then set `N8N_PROXY_HOPS` to the number of proxies in front of n8n, usually `1`. n8n then trusts `X-Forwarded-Host` and the client address from `X-Forwarded-For`. App rate limits count requests for each client address, so without this setting, all visitors share the proxy's address and its limits.
+Then set `N8N_PROXY_HOPS` to the number of proxies in front of n8n. With one reverse proxy, set it to `1`. n8n then trusts `X-Forwarded-Host` and the client address from `X-Forwarded-For`. App rate limits count requests for each client address, so without this setting, all visitors share the proxy's address and its limits.
 
 Example nginx server block:
 
@@ -313,7 +313,7 @@ If apps don't appear or don't work, find what you see below and follow the fix.
 
 ### The app address doesn't load
 
-* `dig +short <namespace>.apps.example.net` returns nothing: create the wildcard DNS record from [Step 1](#step-1-create-a-wildcard-dns-record).
+* `dig +short <namespace>.apps.example.net` returns nothing: create the wildcard DNS record from [Create a wildcard DNS record](#step-1-create-a-wildcard-dns-record).
 * The browser shows a certificate error: get a certificate for `*.apps.example.net`. A certificate for `apps.example.net` alone doesn't cover app addresses.
 * You use a reverse proxy, and the app address still doesn't load: make sure the proxy forwards `*.apps.example.net` to n8n and keeps the original `Host` header.
 * Your reverse proxy sets `X-Forwarded-Host` instead of keeping `Host`, and the app address doesn't load: set `N8N_PROXY_HOPS` to the number of proxies in front of n8n.

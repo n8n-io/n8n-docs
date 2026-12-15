@@ -39,40 +39,40 @@ Limits that apply "in each main instance" count separately on each main instance
 
 | Variable | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `N8N_APPS_SERVE_RATE_LIMIT` | Number | 1200 | Maximum requests for app pages and assets from one client address each minute, across all apps, in each main instance. Set to `0` to turn off the limit. |
-| `N8N_APPS_API_RATE_LIMIT` | Number | 120 | Maximum app requests from one client address each minute, for each route, in each main instance. App requests read and write data tables, run workflows, and send messages to agents. Set to `0` to turn off the limit. |
-| `N8N_APPS_AUTH_RATE_LIMIT` | Number | 60 | Maximum app sign-in requests from one client address each minute, for each sign-in route, in each main instance. App previews in the editor also sign in through these routes. Set to `0` to turn off the limit. |
+| `N8N_APPS_SERVE_RATE_LIMIT` | Number | `1200` | Maximum requests for app pages and assets from one client address each minute, across all apps, in each main instance. Set to `0` to turn off the limit. |
+| `N8N_APPS_API_RATE_LIMIT` | Number | `120` | Maximum app requests from one client address each minute, for each route, in each main instance. App requests read and write data tables, run workflows, and send messages to agents. Set to `0` to turn off the limit. |
+| `N8N_APPS_AUTH_RATE_LIMIT` | Number | `60` | Maximum app sign-in requests from one client address each minute, for each sign-in route, in each main instance. App previews in the editor also sign in through these routes. Set to `0` to turn off the limit. |
 
 ## Workflow runs and agents
 
 | Variable | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `N8N_APPS_API_MAX_CONCURRENT_RUNS` | Number | 20 | Maximum workflow runs that apps start and that run at the same time, in each main instance. A run counts until it finishes, even after the app stops waiting for it. Requests above this limit get a "too many requests" error. Set to `0` to turn off the limit. |
-| `N8N_APPS_API_RUN_WAIT_MS` | Number | 60000 | Maximum time in milliseconds an app waits for a workflow run to finish. After this time, the app gets the execution ID and checks the run later. |
-| `N8N_APPS_AGENT_MAX_CONCURRENT_TURNS` | Number | 20 | Maximum agent replies in progress at the same time, across all apps and visitors, in each main instance. Requests above this limit get a "too many requests" error. Set to `0` to turn off the limit. |
-| `N8N_APPS_AGENT_MAX_CONCURRENT_TURNS_PER_VISITOR` | Number | 2 | Maximum agent replies in progress at the same time for one person in one app, in each main instance. Set to `0` to turn off the limit. |
-| `N8N_APPS_AGENT_TURNS_PER_VISITOR_PER_HOUR` | Number | 100 | Maximum agent messages one person can send in one app each hour, in each main instance. A new message and an answer to a question from the agent each count as one message. Set to `0` to turn off the limit. |
+| `N8N_APPS_API_MAX_CONCURRENT_RUNS` | Number | `20` | Maximum workflow runs that apps start and that run at the same time, in each main instance. A run counts until it finishes, even after the app stops waiting for it. Requests above this limit get a "too many requests" error. Set to `0` to turn off the limit. |
+| `N8N_APPS_API_RUN_WAIT_MS` | Number | `60000` | Maximum time in milliseconds an app waits for a workflow run to finish. After this time, the app gets the execution ID and checks the run later. |
+| `N8N_APPS_AGENT_MAX_CONCURRENT_TURNS` | Number | `20` | Maximum agent replies in progress at the same time, across all apps and visitors, in each main instance. Requests above this limit get a "too many requests" error. Set to `0` to turn off the limit. |
+| `N8N_APPS_AGENT_MAX_CONCURRENT_TURNS_PER_VISITOR` | Number | `2` | Maximum agent replies in progress at the same time for one person in one app, in each main instance. Set to `0` to turn off the limit. |
+| `N8N_APPS_AGENT_TURNS_PER_VISITOR_PER_HOUR` | Number | `100` | Maximum agent messages one person can send in one app each hour, in each main instance. A new message and an answer to a question from the agent each count as one message. Set to `0` to turn off the limit. |
 
 ## Builds
 
 | Variable | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `N8N_APPS_BUILD_TIMEOUT_MS` | Number | 600000 | Maximum time in milliseconds for one app build attempt. Increase it for apps that need more time to install dependencies or compile. |
-| `N8N_APPS_BUILD_START_TIMEOUT_MS` | Number | 60000 | Maximum time in milliseconds an app version can wait to start building before n8n marks the build as failed. |
-| `N8N_APPS_MAX_BUILD_ATTEMPTS` | Number | 3 | Maximum attempts for each build, including the first. n8n retries temporary sandbox and storage failures within this limit. |
-| `N8N_APPS_MAX_BUILD_LOG_BYTES` | Number | 32768 | Maximum build output in bytes that n8n returns with a build error. |
+| `N8N_APPS_BUILD_TIMEOUT_MS` | Number | `600000` | Maximum time in milliseconds for one app build attempt. Increase it for apps that need more time to install dependencies or compile. |
+| `N8N_APPS_BUILD_START_TIMEOUT_MS` | Number | `60000` | Maximum time in milliseconds an app version can wait to start building before n8n marks the build as failed. |
+| `N8N_APPS_MAX_BUILD_ATTEMPTS` | Number | `3` | Maximum attempts for each build, including the first. n8n retries temporary sandbox and storage failures within this limit. |
+| `N8N_APPS_MAX_BUILD_LOG_BYTES` | Number | `32768` | Maximum build output in bytes that n8n returns with a build error. |
 
 ## Storage and versions
 
 | Variable | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `N8N_APPS_MAX_STORAGE_BYTES` | Number | 1073741824 | Maximum storage in bytes for app files across the instance (1 GB). Uploads in progress and files waiting for deletion count toward this limit. |
-| `N8N_APPS_MAX_VERSIONS_PER_APP` | Number | 20 | Maximum versions n8n keeps for each app. n8n also keeps versions still in use, such as the published version. |
-| `N8N_APPS_MAX_BUNDLES_PER_APP` | Number | 5 | Maximum built bundles n8n keeps for each app. n8n also keeps bundles still in use. |
-| `N8N_APPS_MAX_ARTIFACT_SIZE_BYTES` | Number | 20971520 | Maximum compressed size in bytes of one app source snapshot or built bundle (20 MB). |
-| `N8N_APPS_MAX_ARTIFACT_UNPACKED_SIZE_BYTES` | Number | 209715200 | Maximum uncompressed size in bytes of one app source snapshot or built bundle (200 MB). |
-| `N8N_APPS_MAX_ARTIFACT_ENTRIES` | Number | 20000 | Maximum files and folders in one app source snapshot or built bundle. |
-| `N8N_APPS_BUNDLE_CACHE_MAX_BYTES` | Number | 67108864 | Maximum memory in bytes for caching built apps, in each main instance (64 MB). n8n serves larger apps without caching them. |
+| `N8N_APPS_MAX_STORAGE_BYTES` | Number | `1073741824` | Maximum storage in bytes for app files across the instance (1 GB). Uploads in progress and files waiting for deletion count toward this limit. |
+| `N8N_APPS_MAX_VERSIONS_PER_APP` | Number | `20` | Maximum versions n8n keeps for each app. n8n also keeps versions still in use, such as the published version. |
+| `N8N_APPS_MAX_BUNDLES_PER_APP` | Number | `5` | Maximum built bundles n8n keeps for each app. n8n also keeps bundles still in use. |
+| `N8N_APPS_MAX_ARTIFACT_SIZE_BYTES` | Number | `20971520` | Maximum compressed size in bytes of one app source snapshot or built bundle (20 MB). |
+| `N8N_APPS_MAX_ARTIFACT_UNPACKED_SIZE_BYTES` | Number | `209715200` | Maximum uncompressed size in bytes of one app source snapshot or built bundle (200 MB). |
+| `N8N_APPS_MAX_ARTIFACT_ENTRIES` | Number | `20000` | Maximum files and folders in one app source snapshot or built bundle. |
+| `N8N_APPS_BUNDLE_CACHE_MAX_BYTES` | Number | `67108864` | Maximum memory in bytes for caching built apps, in each main instance (64 MB). n8n serves larger apps without caching them. |
 
 n8n stores app files in the same place as execution data, set by `N8N_EXECUTION_DATA_STORAGE_MODE`. Refer to [External data storage](external-data-storage.md).
 

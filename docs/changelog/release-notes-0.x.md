@@ -26,6 +26,8 @@ layout:
     visible: true
   actions:
     visible: true
+  anchors:
+    visible: true
 tags:
   - release
   - release notes
@@ -3669,7 +3671,7 @@ This release changes n8n's license, from [Apache 2.0 with Commons Clause](https:
 
 This change aims to clarify n8n's license terms, and n8n's position as a fair-code project.
 
-Read more about the new license in [Community license](https://app.gitbook.com/s/WcrJOYW6B9JlV5aiivMA).
+Read more about the new license in [Community license](https://app.gitbook.com/o/gkeAaBEvbwHB2NmepVHG/s/WcrJOYW6B9JlV5aiivMA/).
 
 ### New nodes <a href="#new-nodes" id="new-nodes"></a>
 

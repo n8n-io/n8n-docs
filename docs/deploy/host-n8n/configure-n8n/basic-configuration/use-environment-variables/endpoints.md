@@ -74,7 +74,9 @@ This page lists environment variables for customizing endpoints in n8n.
 | `N8N_ENDPOINT_FORM_TEST` | String | `form-test` | The path used for the test-form endpoint. |
 | `N8N_ENDPOINT_FORM_WAIT` | String | `form-waiting` | The path used for the waiting-form endpoint. |
 | `N8N_ENDPOINT_HEALTH` | String | `healthz` | The path used for health check endpoint. |
+| `N8N_ENDPOINT_AGENT_WEBHOOK` | String | `agent-webhook` | The path used for the endpoint of the agent API channel. Available from n8n 2.49.0. See [Manage the API channel](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/api/manage-the-api-channel#self-hosted-configuration). |
 | `N8N_WEBHOOK_URL` | String | - | Sets the base URL for both test and production webhooks when running n8n behind a reverse proxy. Use this instead of the `N8N_ENDPOINT_*` variables above, which set only the endpoint _path_, not a URL. See [Configure webhook URLs with reverse proxy](../configuration-examples/configure-webhook-urls-with-reverse-proxy.md). |
+| `N8N_AGENT_WEBHOOK_URL` | String | - | Sets the base URL for the endpoint of the agent API channel. When unset, n8n uses the editor base URL, then `N8N_WEBHOOK_URL`. Only main instances serve this endpoint, so set it when `N8N_WEBHOOK_URL` points at webhook processes. Available from n8n 2.49.0. |
 | `WEBHOOK_URL` (deprecated) | String | - | Deprecated from n8n 2.35.0; alias of `N8N_WEBHOOK_URL`. Still works, but n8n logs a deprecation warning on startup. |
 | `N8N_DISABLE_PRODUCTION_MAIN_PROCESS` | Boolean | `false` | Disable production webhooks from main process. This helps ensure no HTTP traffic load to main process when using webhook-specific processes. |
 

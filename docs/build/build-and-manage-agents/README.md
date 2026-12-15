@@ -271,6 +271,7 @@ Available channels:
 * **Linear**
 * **Microsoft Teams**: see [Connect an agent to Microsoft Teams](microsoft-teams/README.md)
 * **WhatsApp**: see [Connect an agent to WhatsApp](whatsapp/README.md)
+* **API**: see [Connect an agent to your app with the API channel](api/README.md)
 
 Open the **Channels** section on the agent and follow the setup for the channel you want. Each channel has its own connection and permission model.
 

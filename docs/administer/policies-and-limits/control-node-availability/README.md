@@ -167,7 +167,7 @@ For a credential of a blocked type:
 
 ## Related resources
 
-* [Governance](../README.md)
+* [Set policies and limits](../README.md)
 * [Limit workflow executions](../limit-workflow-executions.md)
 * [Manage users and access](../../manage-users-and-access/README.md)
 * [Understand instance roles](../../manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles.md)

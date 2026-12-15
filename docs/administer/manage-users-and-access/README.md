@@ -39,7 +39,7 @@ The user management feature doesn't send personal information, such as email or 
 ## Related resources
 
 * [Administer](../)
-* [Governance](../governance/README.md)
+* [Set policies and limits](../policies-and-limits/README.md)
 * [Use source control and environments](../use-source-control-and-environments/README.md)
 * [Manage credentials](../manage-credentials/README.md)
 * [Observe and log](../observe-and-log/README.md)

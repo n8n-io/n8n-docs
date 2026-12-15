@@ -34,7 +34,9 @@ Instance owners and admins set limits and read usage through the [n8n public API
 
 ## What counts toward a limit
 
-n8n counts each production workflow execution once when it starts. Periods use UTC boundaries: a day runs from 00:00 UTC to 00:00 UTC, a week starts on Monday at 00:00 UTC, and a month is the UTC calendar month.
+n8n counts each production workflow execution once when it starts. Workflow execution limits are separate from your plan's [execution quota](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/understand-executions#how-executions-count-towards-quotas). For example, each turn with an agent counts toward your plan's quota but not toward workflow execution limits.
+
+Periods use UTC boundaries: a day starts at 00:00 UTC, a week starts on Monday at 00:00 UTC, and a month is the UTC calendar month.
 
 | Counts toward a limit (n8n can refuse it) | Doesn't count (n8n never refuses it) |
 | --- | --- |
@@ -42,7 +44,8 @@ n8n counts each production workflow execution once when it starts. Periods use U
 | Webhook, form, and hosted chat trigger executions | Error workflows |
 | Retries from the **Executions** list or the public API | Sub-workflows called by another workflow |
 | CLI executions (`n8n execute`) | Executions already in progress, such as workflows resuming from a **Wait** node |
-| Evaluation executions | |
+| Evaluation executions | Agent messages and agent executions |
+| MCP `execute_workflow` in `production` mode with a trigger other than **Chat Trigger** | MCP `execute_workflow` in `manual` mode or with **Chat Trigger** |
 
 If another policy blocks a workflow execution before its first node runs, n8n doesn't count that execution toward your limit.
 
@@ -134,7 +137,7 @@ Because refused executions don't appear in the **Executions** list, use [log str
 
 ## Related resources
 
-* [Governance](./)
+* [Set policies and limits](./)
 * [Node and credential policies](control-node-availability/README.md)
 * [Manage users and access](../manage-users-and-access/README.md)
 * [Organize work in projects](../manage-users-and-access/organize-work-in-projects/README.md)

@@ -1,13 +1,13 @@
 ---
-description: Set guardrails for what workflows and users can do on your n8n instance.
+description: Set node and credential policies and workflow execution limits for your n8n instance or individual projects.
 layout:
   description:
     visible: false
 ---
 
-# Governance
+# Set policies and limits
 
-Set guardrails that apply to everything on your instance, such as which nodes users can use and how many workflow executions it can run.
+You can restrict node and credential types and limit workflow executions across your instance or within individual projects.
 
 ## In this section
 

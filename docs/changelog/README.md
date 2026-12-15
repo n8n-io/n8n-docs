@@ -44,6 +44,22 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/iFLUKG9zJaouigaM7IOo/" %}
 
+## Build workflows conversationally with n8n Assistant
+
+**Released:** 2026-12-08 in [n8n 3.6](release-notes.md#n8n36)
+
+n8n Assistant is now available on self-hosted Business and Enterprise plans. Describe what you want to automate, and n8n Assistant helps you build, test and fix workflows through conversation. Review and edit the result on the canvas, just like any other n8n workflow.
+
+To get started, upgrade to n8n 3.6.0 (instances on n8n v2 need to complete the v3 migration first), then follow the [setup guide](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) to configure your model provider and sandbox. Data is sent to your chosen model provider and any external sandbox, search or MCP services you use. For self-hosted production, n8n recommends running the n8n sandbox service with Sysbox runners on Kubernetes. If sending workflow data to a third party is acceptable, Daytona is a managed alternative that requires no sandbox infrastructure. A bundled sandbox is also available for development and testing only. On Enterprise, n8n Assistant is off by default. An instance owner or admin enables it in **Instance settings > Assistant**. The environment variable `N8N_INSTANCE_AI_ENABLED` overrides the UI toggle when set; remove it and restart n8n to return control to the UI.
+
+**Limited enterprise readiness.** n8n Assistant partially supports RBAC and project scoping, audit events and log streaming, data residency, queue mode and multi-main, and environments and source control.
+
+Learn more in the [n8n Assistant for Enterprise documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant).
+
+{% hint style="info" %}
+**Availability:** Self-hosted only.
+{% endhint %}
+
 ## Control which nodes and credentials teams can use
 
 **Released:** 2026-11-26 in [n8n 3.4.1](release-notes.md#n8n34)

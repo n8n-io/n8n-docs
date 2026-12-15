@@ -345,7 +345,7 @@ N8N_INSTANCE_AI_MODEL_API_FORMAT=chat
 
 | Variable | Description |
 | --- | --- |
-| `N8N_INSTANCE_AI_MODEL_HEADERS` | Extra HTTP headers for every model request, as a JSON object of header names and values. n8n doesn't send them for Google Vertex AI or OpenRouter models, or for a model connection saved in **Instance settings > Assistant**. n8n ignores a value that isn't a JSON object. |
+| `N8N_INSTANCE_AI_MODEL_HEADERS` | Extra HTTP headers for every model request, as a JSON object of header names and values. n8n doesn't send them for Google Vertex AI, Amazon Bedrock, Microsoft Foundry, or OpenRouter models, or for a model connection saved in **Instance settings > Assistant**. n8n ignores a value that isn't a JSON object. |
 | `N8N_INSTANCE_AI_MODEL_API_FORMAT` | API format for an `openai/` model on a custom endpoint. `auto` (default) tries the Responses API first and then Chat Completions. `responses` uses the Responses API only. `chat` uses Chat Completions. |
 
 For request labels and stream timeouts, see [Custom endpoints and model gateways](basic-configuration/use-environment-variables/n8n-assistant.md#custom-endpoints-and-model-gateways). For output token limits, see [Model](basic-configuration/use-environment-variables/n8n-assistant.md#model).
@@ -382,6 +382,12 @@ You don't need `N8N_INSTANCE_AI_MODEL_API_KEY` for Vertex AI. For the fallback t
 
 ### Use Amazon Bedrock
 
+{% hint style="info" %}
+**Feature availability**
+
+Amazon Bedrock as a model provider for n8n Assistant is available from n8n 3.7.0.
+{% endhint %}
+
 To run n8n Assistant on a model from Amazon Bedrock, use the `aws-bedrock` provider. After the provider, put a model ID, an inference profile ID, or an ARN.
 
 ```bash
@@ -406,6 +412,12 @@ Set the access key ID and the secret access key together, or set neither. With n
 For temporary keys, a custom endpoint such as a VPC endpoint, and the other options, see [Amazon Bedrock](basic-configuration/use-environment-variables/n8n-assistant.md#amazon-bedrock).
 
 ### Use Microsoft Foundry
+
+{% hint style="info" %}
+**Feature availability**
+
+Microsoft Foundry as a model provider for n8n Assistant is available from n8n 3.7.0.
+{% endhint %}
 
 To run n8n Assistant on a model from Microsoft Foundry, use the `azure-openai` provider with the name of your deployment, and set `N8N_INSTANCE_AI_MODEL_URL` to your Foundry endpoint.
 

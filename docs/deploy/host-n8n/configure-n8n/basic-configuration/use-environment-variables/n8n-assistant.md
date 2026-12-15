@@ -73,6 +73,12 @@ Use these variables with a `google-vertex/` or `google-vertex-anthropic/` model.
 
 ## Amazon Bedrock
 
+{% hint style="info" %}
+**Feature availability**
+
+Amazon Bedrock as a model provider for n8n Assistant is available from n8n 3.7.0.
+{% endhint %}
+
 Use these variables with an `aws-bedrock/` model. See [Use Amazon Bedrock](../../set-up-n8n-assistant.md#use-amazon-bedrock).
 
 n8n connects to Amazon Bedrock from the environment when you set `N8N_INSTANCE_AI_BEDROCK_REGION` and the other variables are complete. When they're incomplete, n8n logs a warning and uses the model connection in **Instance settings > Assistant**.
@@ -89,6 +95,12 @@ n8n connects to Amazon Bedrock from the environment when you set `N8N_INSTANCE_A
 | `N8N_INSTANCE_AI_BEDROCK_ENDPOINT` | String | - | Bedrock runtime endpoint that n8n uses instead of the default one, for example a VPC endpoint (PrivateLink). n8n replaces `{region}` with the region. The URL must use `http` or `https` and can't contain a user name or password. |
 
 ## Microsoft Foundry
+
+{% hint style="info" %}
+**Feature availability**
+
+Microsoft Foundry as a model provider for n8n Assistant is available from n8n 3.7.0.
+{% endhint %}
 
 Use these variables with an `azure-openai/` model. See [Use Microsoft Foundry](../../set-up-n8n-assistant.md#use-microsoft-foundry).
 

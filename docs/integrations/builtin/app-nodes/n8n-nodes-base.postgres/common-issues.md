@@ -61,7 +61,7 @@ To avoid complications with how n8n and Postgres interpret timestamp and time zo
 
 n8n uses the [`pg` package](https://www.npmjs.com/package/pg) to integrate with Postgres, which affects how n8n processes date, timestamp, and related types. What you get back depends on the node version:
 
-| Column type | Node version 2.9 and later | Node version 2.7–2.8 | Node version 2.1–2.6 |
+| Column type | Node version 2.9 and higher | Node version 2.7–2.8 | Node version 2.1–2.6 |
 | --- | --- | --- | --- |
 | `DATE` | `2025-12-25` | `2025-12-25` | a datetime string, shifted by the host time zone |
 | `timestamp without time zone` | `2025-12-25T14:30:00.123456` | a UTC instant, shifted by the host time zone | a UTC instant, shifted by the host time zone |
@@ -74,6 +74,12 @@ A `timestamp with time zone` keeps milliseconds only on every version, including
 To get the current node version, open the node and select the **Settings** tab. The version appears at the bottom of the panel, for example `Postgres node version 2.9 (Latest)`.
 
 ### A timestamp without time zone before node 2.9
+
+{% hint style="info" %}
+**Feature availability**
+
+**Postgres** node version 2.9 and **TimescaleDB** node version 1.3 are available from n8n 2.50.0 and n8n 3.4.0.
+{% endhint %}
 
 A `timestamp without time zone` column stores no offset. Before node version 2.9, n8n read it as an instant anyway, which has three effects:
 

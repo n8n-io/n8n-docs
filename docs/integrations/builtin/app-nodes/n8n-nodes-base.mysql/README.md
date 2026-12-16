@@ -295,6 +295,12 @@ The node stops with one of these errors when it can't build the table name:
 
 ## How long the node waits to connect <a href="#how-long-the-node-waits-to-connect" id="how-long-the-node-waits-to-connect"></a>
 
+{% hint style="info" %}
+**Feature availability**
+
+The **MySQL** node applies the **Connection Timeout** option and the credential's **Connect Timeout** on node version 2 from n8n 2.50.0 and n8n 3.4.0. Before n8n 2.50.0, and in n8n 3.0.x to 3.3.x, node version 2 ignores both settings and the MySQL driver waits 10 seconds.
+{% endhint %}
+
 Two settings control this and the node takes the first one it finds:
 
 1. The **Connection Timeout** option on the node, in seconds.

@@ -2427,13 +2427,11 @@ Preferences are part of agentic context management, which is in Preview and may 
 {% hint style="info" %}
 **Configuration**
 
-From n8n 2.48.0, the preferences tools no longer depend on the `111_context_preferences` feature flag. n8n registers them on every instance, including self-hosted instances with telemetry turned off, and offers their OAuth scopes on the consent screen. A client still needs the matching scope to use each tool.
+From n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line, turn on **Preferences** in both **Instance settings** > **Context** > **Preferences** and **Instance settings** > **Instance-level MCP**. If either switch is off, n8n doesn't offer the preferences tools or their OAuth scopes. Each client also needs the matching scope to use a tool.
 
-In earlier versions, the tools are on by default but stay off on a self-hosted instance with telemetry turned off (`N8N_DIAGNOSTICS_ENABLED=false`), or one that can't reach n8n's feature flag service. To turn them on in those versions, set `N8N_FEATURE_FLAG_OVERRIDES` to `{"111_context_preferences":"variant"}`, preserving any other entries in the JSON object, then restart n8n. The value must be the string `"variant"`, not `true`. With preferences off, n8n doesn't register these tools and doesn't offer their OAuth scopes on the consent screen.
+On Enterprise, the MCP switch defaults to off even when an upgrade keeps preferences on for the instance. See [Turn preferences on or off for MCP clients](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/preferences#turn-preferences-on-or-off-for-mcp-clients).
 
-From n8n 2.50.0, instance owners and admins turn preferences on and off for the whole instance with the switch next to the **Preferences** title in **Instance settings** > **Context** > **Preferences**. When preferences are off, n8n doesn't register `get_user_preferences`, `save_user_preference`, `update_user_preference`, or `undo_user_preference`, and the server instructions don't tell clients to call `get_user_preferences`. n8n keeps the saved preferences. Preferences are also off when both n8n Assistant and instance-level MCP access are off. A new instance on an Enterprise plan starts with preferences off. An Enterprise instance that already has saved preferences keeps preferences on when it upgrades.
-
-To control the switch from environment variables on a self-hosted instance, set `N8N_PREFERENCES_MANAGED_BY_ENV` to `true` and `N8N_PREFERENCES_ENABLED` to `true` or `false`. n8n applies the value on every startup and locks the switch in the UI. `N8N_PREFERENCES_ENABLED` defaults to `false`.
+Self-hosted instances don't need a feature flag for preferences from n8n 2.48.0 on the 2.x release line and n8n 3.2.0 on the 3.x release line. If you run an earlier release with diagnostics off or can't reach the feature flag service on that release, add `"111_context_preferences":"variant"` to the JSON object in `N8N_FEATURE_FLAG_OVERRIDES` and restart n8n.
 {% endhint %}
 
 [Preferences](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/preferences) are short instructions, such as "Name nodes in English", that the user wants every AI tool to apply when it works in n8n. These tools let an MCP client read the preferences that apply to the current user, and save, change, or remove them.
@@ -2617,7 +2615,7 @@ A skill has these limits:
 * Instructions: up to 65,536 characters.
 * Files: from n8n 2.51.0, up to 500 files at relative paths in the skill folder, such as `references/api.md` or `scripts/check.py`. A text file holds up to 1,048,576 characters. A binary file, with `isBinary` set to `true`, holds up to 1 MiB of data as Base64. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total.
 
-Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
+From n8n 3.5.0, `availableToAssistant` no longer requires the `130_attach_skills_to_assistant` flag. `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 3.4.1, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
 
 The three skill source tools appear only when the **Skill Sync** setting is on for the instance. From n8n 3.7.0, they don't depend on the `136_skill_sync` feature flag. In earlier versions, the `136_skill_sync` flag must also be on for the current user.
 
@@ -2648,7 +2646,7 @@ Search the skills the current user can see.
 | `skills[].scope`              | `string`  | One of: `"instance"`, `"project"`                                                    |
 | `skills[].projectId`          | `string`  | The project of a project skill                                                       |
 | `skills[].projectName`        | `string`  | Name of that project                                                                 |
-| `skills[].availableToAssistant` | `boolean` | Whether n8n Assistant can use the skill. Only with `130_attach_skills_to_assistant`. |
+| `skills[].availableToAssistant` | `boolean` | Whether n8n Assistant can use the skill. |
 | `skills[].availableToMCP`     | `boolean` | Whether MCP clients load the skill automatically. Only with `128_mcp_skills_extension`. |
 | `skills[].latestVersion`      | `number`  | Number of the latest version                                                         |
 | `skills[].usedByAgents`       | `number`  | Number of agents that use the skill                                                  |
@@ -2710,7 +2708,7 @@ Create a skill.
 | `scope`                | `string`  | Yes      | `"project"`: one project can use the skill. `"instance"`: every project can use it.               |
 | `projectId`            | `string`  | No       | Required when `scope` is `"project"`. Get it from `search_projects`.                              |
 | `skill`                | `object`  | Yes      | The content: `name`, `description`, `instructions`, and optional `references` (array of `path` and `content`). See the limits at the start of this section. |
-| `availableToAssistant` | `boolean` | No       | Allow n8n Assistant to use the skill. Default: `false`. Only with `130_attach_skills_to_assistant`. |
+| `availableToAssistant` | `boolean` | No       | Allow n8n Assistant to use the skill. Default: `false`. |
 | `availableToMCP`       | `boolean` | No       | Serve the skill to MCP clients that support skills. Default: `false`. Only with `128_mcp_skills_extension`. |
 
 #### Output
@@ -2737,7 +2735,7 @@ Change a skill. Pass only the fields to change. A change to the content creates 
 | `references`           | `array`   | No       | New references. From n8n 2.51.0, replaces the text files of the skill, and a binary file that you don't name stays in the skill. Read all parts of the files you want to keep before you replace them. |
 | `scope`                | `string`  | No       | Moves the skill. One of: `"project"`, `"instance"`. Refused if an agent that uses the skill can't use it in the new scope. |
 | `projectId`            | `string`  | No       | Required when `scope` is `"project"`                                                          |
-| `availableToAssistant` | `boolean` | No       | Only with `130_attach_skills_to_assistant`                                                    |
+| `availableToAssistant` | `boolean` | No       | Whether n8n Assistant can use the skill. |
 | `availableToMCP`       | `boolean` | No       | Only with `128_mcp_skills_extension`                                                          |
 
 #### Output

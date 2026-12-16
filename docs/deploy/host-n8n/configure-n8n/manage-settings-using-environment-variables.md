@@ -2,7 +2,7 @@
 title: Manage instance settings using environment variables
 description: >-
   Configure a self-hosted n8n instance owner, SSO, security policy, log
-  streaming, MCP, and community packages from environment variables.
+  streaming, MCP, preferences, Skill Sync, and community packages from environment variables.
 contentType: overview
 nodeTitle: Manage settings using environment variables
 originalFilePath: hosting/configuration/settings-env-vars.md
@@ -32,7 +32,7 @@ When `<AREA>_MANAGED_BY_ENV` is `false` (the default), n8n ignores the related e
 {% hint style="info" %}
 **Values persist when you turn off `*_MANAGED_BY_ENV`**
 
-Setting `*_MANAGED_BY_ENV` back to `false` restores UI write access but keeps the values that were last applied. Edit them through the UI afterward if you want to change them.
+Setting `*_MANAGED_BY_ENV` back to `false` restores UI write access and normally keeps the values that n8n last applied. [Skill Sync](#skill-sync) uses the saved UI setting instead.
 {% endhint %}
 
 {% hint style="info" %}
@@ -48,6 +48,8 @@ The supported areas and their activating variables:
 * Security policy: `N8N_SECURITY_POLICY_MANAGED_BY_ENV`
 * Log streaming: `N8N_LOG_STREAMING_MANAGED_BY_ENV`
 * MCP: `N8N_MCP_MANAGED_BY_ENV`
+* [Preferences](#preferences): `N8N_PREFERENCES_MANAGED_BY_ENV`
+* [Skill Sync](#skill-sync): `N8N_SKILL_SYNC_MANAGED_BY_ENV`
 * Community packages: `N8N_COMMUNITY_PACKAGES_MANAGED_BY_ENV`
 
 {% hint style="info" %}
@@ -137,12 +139,50 @@ Manage [log streaming](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/observe-an
 {% hint style="info" %}
 **Feature availability**
 
-Managing instance-level MCP access from environment variables is available from n8n 2.20.0.
+Managing instance-level MCP access from environment variables is available from n8n 2.20.0. Managing preferences for MCP clients is available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line.
 {% endhint %}
 
 Manage [instance-level MCP access](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) from environment variables.
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/Gf4nC8Xoy8uJDma1fIYg/" %}
+
+To let MCP clients use [preferences](#preferences), turn on preferences for the instance and set all three MCP variables. If you set `N8N_MCP_MANAGED_BY_ENV=true` without setting `N8N_MCP_ACCESS_ENABLED`, n8n turns off instance-level MCP access.
+
+```bash
+N8N_MCP_MANAGED_BY_ENV=true
+N8N_MCP_ACCESS_ENABLED=true
+N8N_MCP_PREFERENCES_ENABLED=true
+```
+
+## Preferences
+
+{% hint style="info" %}
+**Feature availability**
+
+Managing preferences from environment variables is available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line.
+{% endhint %}
+
+[Preferences](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/preferences) require n8n Assistant or instance-level MCP access. To let MCP clients read and save preferences, also turn on preferences for [MCP](#mcp).
+
+| Variable | Type | Default | Description |
+| :------- | :--- | :------ | :---------- |
+| `N8N_PREFERENCES_MANAGED_BY_ENV` | Boolean | `false` | Set to `true` to apply `N8N_PREFERENCES_ENABLED` on every startup and lock the instance switch in the UI. |
+| `N8N_PREFERENCES_ENABLED` | Boolean | `false` | Whether to turn on preferences for the instance. Turning preferences off keeps saved preferences. |
+
+## Skill Sync
+
+{% hint style="info" %}
+**Feature availability**
+
+Managing Skill Sync from environment variables is available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line.
+{% endhint %}
+
+[Skill Sync](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#turn-on-skills-on-a-self-hosted-instance) controls GitHub imports and update checks, not access to skills. Before n8n 3.7.0, imports also require the `136_skill_sync` feature flag.
+
+| Variable | Type | Default | Description |
+| :------- | :--- | :------ | :---------- |
+| `N8N_SKILL_SYNC_MANAGED_BY_ENV` | Boolean | `false` | Set to `true` to apply `N8N_SKILL_SYNC_ENABLED` on every startup and lock the switch in the UI. Set it back to `false` to use the saved setting or, if none exists, the plan and upgrade defaults. |
+| `N8N_SKILL_SYNC_ENABLED` | Boolean | `false` | Whether to sync skills from GitHub. Turning sync off keeps the sources and synced skills. |
 
 ## Community packages <a href="#community-packages" id="community-packages"></a>
 

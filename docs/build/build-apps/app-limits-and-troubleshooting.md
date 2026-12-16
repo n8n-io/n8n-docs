@@ -67,10 +67,12 @@ These are the default limits. On self-hosted n8n, an instance admin can change m
 | Length of one message to an agent | 8,000 characters |
 | Messages to an agent, for each person in each app | 100 an hour |
 | Agent replies in progress at once, for each person in each app | 2 |
-| Agent replies in progress at once, across all apps on the instance | 20 |
-| Workflow runs in progress at once, across all apps on the instance | 20 |
+| Agent replies in progress at once, across all apps | 20 |
+| Workflow runs in progress at once, across all apps | 20 |
 
 A new message to an agent and an answer to a question the agent asked both count as messages.
+
+On self-hosted n8n with multiple main instances, n8n counts these limits separately on each main instance. For example, with two main instances, apps can run up to 40 workflows at once.
 
 n8n also limits how many requests and sign-ins can come from one network address each minute. These limits are high enough for normal use. People who use an app from the same office network share the same network address and the same limits.
 
@@ -145,7 +147,7 @@ The app shows `The workflow failed.` The workflow ran but stopped with an error.
 
 | Message | Cause and fix |
 |---------|---------------|
-| `The agent is busy. Try again in a moment.` | The instance has reached its limit of 20 agent replies in progress from apps. Wait and try again. |
+| `The agent is busy. Try again in a moment.` | n8n has reached its limit of 20 agent replies in progress from apps. Wait and try again. |
 | `Too many agent chats are in progress. Wait for one to finish, then try again.` | The person already has two replies in progress with agents in this app. Wait for a reply to finish. |
 | `You sent too many messages to the agent. Try again later.` | The person reached the limit of 100 messages an hour in this app. Wait and try again. |
 | `The agent is waiting for an answer in this session. Resume it before you send a new message.` | The agent asked a question. Answer it before you send a new message. |

@@ -23,7 +23,8 @@ layout:
   anchors:
     visible: true
 tags:
-  - preview
+  - tag: preview
+    primary: true
 ---
 
 # Skills
@@ -502,6 +503,7 @@ Restart n8n to apply the change. Set each value to the boolean `true`, not a str
 
 * [Agentic context management](./)
 * [Preferences](preferences.md)
+* [Collections](collections.md)
 * [Build and manage agents](../build-and-manage-agents/)
 * [Use n8n Assistant](../ways-of-building-workflows/n8n-assistant.md)
 * [Use n8n MCP server](../ways-of-building-workflows/connect-to-n8n-mcp-server.md)

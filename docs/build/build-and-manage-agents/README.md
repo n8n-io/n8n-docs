@@ -114,6 +114,7 @@ Configure these parts of an agent in the Agent Builder:
 | **Schedules**      | Tasks the agent runs on a recurring basis once published.                                                       |
 | **Sub-agents**     | Other published agents this agent can delegate work to.                                                         |
 | **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted in Preview with a configured sandbox). |
+| **Collections**    | Sets of files that several agents in the same project can search and read. |
 | **Memory**         | Session memory keeps the current conversation. Episodic memory recalls context from earlier sessions.           |
 
 Model, Instructions, Tools, Skills, Knowledge, Memory, and Sub-agents are configured while building the agent. Channels and Schedules take effect once you publish.
@@ -191,6 +192,8 @@ On self-hosted, knowledge bases are in Preview and may change in future releases
 {% endhint %}
 
 Once you upload a file, the agent can search your knowledge base to answer questions and pull in context.
+
+To use the same files in more than one agent, put them in a collection and add the collection to each agent. See [Collections](../agentic-context-management/collections.md).
 
 #### Configure memory
 

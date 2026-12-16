@@ -355,5 +355,6 @@ For the full list of error codes and fixes, see [Error codes](manage-the-api-cha
 ## Related resources
 
 * [Build and manage agents](../)
+* [Guardrails and approvals](../guardrails-and-approvals.md)
 * [Connect an agent to Microsoft Teams](../microsoft-teams/README.md)
 * [Connect an agent to WhatsApp](../whatsapp/README.md)

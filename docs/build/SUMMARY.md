@@ -21,6 +21,7 @@
   * [Create and edit credentials](understand-workflows/create-and-edit-credentials.md)
   * [Use Gateway credits](understand-workflows/use-gateway-credits.md)
 * [Build and manage agents](build-and-manage-agents/README.md)
+  * [Guardrails and approvals](build-and-manage-agents/guardrails-and-approvals.md)
   * [Connect an agent to Microsoft Teams](build-and-manage-agents/microsoft-teams/README.md)
     * [Set up the Teams channel](build-and-manage-agents/microsoft-teams/set-up-the-teams-channel.md)
     * [Manage the Teams channel](build-and-manage-agents/microsoft-teams/manage-the-teams-channel.md)

@@ -171,7 +171,7 @@ For issues that **Migrate** doesn't support, the client follows the issue's reco
 {% hint style="warning" %}
 **Turn on MCP access for each workflow you want to fix**
 
-An MCP client can read the report for every workflow you can edit, but it can only see the issues in a workflow, and change it, when the workflow has MCP access turned on. The client tells you when a workflow needs MCP access, but you need to turn it on yourself.
+An MCP client can see which of the workflows you can edit have issues, but it can only see a workflow's issues, and change the workflow, when MCP access is on for that workflow. The client tells you when a workflow needs MCP access, but you need to turn it on yourself.
 
 To turn on MCP access for many workflows at once, use **Manage MCP access** on a project or folder. Refer to [Exposing workflows to MCP clients](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server#exposing-workflows-to-mcp-clients).
 {% endhint %}

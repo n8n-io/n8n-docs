@@ -506,6 +506,22 @@ For example, to uninstall the [Evolution API community node credential](https://
 n8n community-node --uninstall --credential evolutionApi --userId 1234
 ```
 
+## Replay parked execution ledger rows
+
+{% hint style="info" %}
+**Feature availability**
+
+The `execution-ledger:replay` command is available from n8n 3.7.0.
+{% endhint %}
+
+Use `execution-ledger:replay` to update execution counts without rerunning workflows. For example, to replay rows parked for the `workflow_statistics` step:
+
+```sh
+n8n execution-ledger:replay --step workflow_statistics
+```
+
+You must specify a step with `--step`. For prerequisites and how to choose the step to replay, refer to [Replay parked execution ledger rows](../keep-n8n-running/troubleshoot-execution-counts.md#replay-parked-execution-ledger-rows).
+
 ## Security audit <a href="#security-audit" id="security-audit"></a>
 
 You can run a [security audit](security/run-security-audits.md) on your n8n instance, to detect common security issues.

@@ -107,6 +107,7 @@ With the default SQLite database, the `.n8n` folder holds everything needed to r
 * [Keep n8n running](./)
 * [Set up logging](set-up-logging.md)
 * [Monitor n8n](monitor-n8n.md)
+* [Troubleshoot execution counts](troubleshoot-execution-counts.md)
 * [Visualize metrics with Grafana](visualize-metrics-with-grafana.md)
 * [Update n8n](update-n8n.md)
 * [Trace executions with OpenTelemetry](trace-executions-with-opentelemetry/README.md)

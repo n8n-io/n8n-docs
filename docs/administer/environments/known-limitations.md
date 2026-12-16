@@ -103,7 +103,7 @@ Promote doesn't include whether a credential is shared with all users and projec
 
 n8n can't push changes to an open promotion review. For example, if a reviewer requests changes on GitLab, a new promote can't add them to the review. Pushing changes to an open promotion review from n8n is planned.
 
-**Workaround:** close the merge request on GitLab, open **Reviews** so n8n picks up the closed status, then promote again to open a new review. n8n can't close a review itself yet.
+**Workaround:** close the review with **Close review** in **Inbox**, close the merge request on GitLab, then promote again to open a new review. n8n doesn't close the merge request on GitLab yet.
 
 ## Feature branch names
 
@@ -111,7 +111,7 @@ n8n names feature branches `n8n-promotion/<timestamp>`. You can't choose the nam
 
 ## Promotion review status
 
-n8n updates the status of promotion reviews from the Git host when you open **Reviews**. Changes on the Git host don't appear in n8n until then.
+n8n updates the status of promotion reviews from the Git host when you open **Inbox**. Changes on the Git host don't appear in n8n until then.
 
 ## GitLab approval rules
 

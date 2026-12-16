@@ -37,7 +37,7 @@ Workflow reviews let your team approve a specific [workflow version](view-change
 
 Reviews are optional after you enable the feature, unless an admin requires them for the instance or the project (see [Require reviews](#require-reviews)). Where reviews are optional, you can still publish directly unless that workflow already has an open review.
 
-n8n doesn't send email or other external notifications when you assign a reviewer or when a reviewer requests changes. Check **Reviews** in the left menu for requests that need your attention.
+n8n doesn't send email or other external notifications when you assign a reviewer or when a reviewer requests changes. Check **Inbox** in the left menu for requests that need your attention.
 
 ## How reviews work
 
@@ -60,7 +60,7 @@ A review doesn't cover the resources the workflow depends on. These aren't part 
 * **Waiting for review**: the pinned version is waiting for a decision. n8n blocks publishing.
 * **Changes requested**: the reviewer asked for updates. n8n keeps publishing blocked until someone submits a newer version (the review returns to **Waiting for review**) and someone approves that version.
 * **Approved**: the reviewer or an admin approved. The review closes, publishing is unblocked. n8n publishes the pinned version as the **requester** (the user who submitted the workflow for review), so publish history and audit trails attribute the publish to them, not to the approving reviewer. In rare cases, n8n can't publish the version automatically: the review stays approved and closed. In these cases, publish the version yourself using the **Publish** button in the editor.
-* **Closed** (no approval): the requester, or anyone who can approve the review, can close it without approving (see [Close a review](#close-a-review)). n8n also closes a review without approving it when there's nothing left to review, for example if the workflow is deleted, archived, or moved out of the project. Those reviews appear under **Reviews** > **Closed**, and **Activity** shows why the review closed.
+* **Closed** (no approval): the requester, or anyone who can approve the review, can close it without approving (see [Close a review](#close-a-review)). n8n also closes a review without approving it when there's nothing left to review, for example if the workflow is deleted, archived, or moved out of the project. Those reviews appear under **Inbox** > **Closed**, and **Activity** shows why the review closed.
 
 ### Publishing while a review is open
 
@@ -109,7 +109,7 @@ A *version* is the snapshot of the workflow being reviewed and published. The *r
 
 The reviewer needs `workflow:read` on that workflow. They don't need `workflow:publish`.
 
-n8n creates a review for the current saved version. Open it from **Reviews** in the left menu.
+n8n creates a review for the current saved version. Open it from **Inbox** in the left menu.
 
 ### Submit later changes to an open review
 
@@ -156,7 +156,7 @@ Closing doesn't publish the workflow or change what's published, and you can't u
 | Submit a workflow for review | Users with `workflow:publish` on that workflow |
 | Update an open review with a newer version | Users with `workflow:publish` on that workflow |
 | See that a review is in progress | Users who can open the workflow, including viewers and editors. They can't open review details unless they're listed below. |
-| Open review details and appear in **Reviews** | The requester, authors on the review, the assigned reviewer, and project or instance admins. Admins see all reviews. |
+| Open review details and appear in **Inbox** | The requester, authors on the review, the assigned reviewer, and project or instance admins. Admins see all reviews. |
 | Appear as a reviewer | Users with at least `workflow:read` on that workflow |
 | Approve or request changes | The assigned reviewer, or a project admin or instance admin. Authors can't decide unless they also have one of those roles. |
 | Close a review without approving | The requester, the assigned reviewer, or a project admin or instance admin |

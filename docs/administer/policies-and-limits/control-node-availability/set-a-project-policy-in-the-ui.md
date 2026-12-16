@@ -117,4 +117,4 @@ Builders can contact an admin to ask for access. For a type that the project pol
 * [Credential type policies](credential-type-policies.md)
 * [Set an instance policy in the UI](set-a-policy-in-the-ui.md)
 * [Set a policy with the API](set-a-policy-with-the-api.md)
-* [Organize work in projects](../organize-work-in-projects/README.md)
+* [Organize work in projects](../../manage-users-and-access/organize-work-in-projects/README.md)

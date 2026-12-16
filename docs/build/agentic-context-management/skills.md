@@ -478,7 +478,7 @@ n8n turns on three parts of skills step by step, with feature flags:
 
 | Flag | Turns on |
 | ---- | -------- |
-| `136_skill_sync` | [Import skills from GitHub](skills.md#import-skills-from-github), in **Instance settings** > **Context** > **Skills**, in n8n Assistant, and in MCP clients. The **Skill Sync** setting must also be on. |
+| `136_skill_sync` | [Import skills from GitHub](skills.md#import-skills-from-github), in **Instance settings** > **Context** > **Skills**, in n8n Assistant, and in MCP clients. The **Skill Sync** setting must also be on. From n8n 3.7.0, n8n doesn't use this flag, and the **Skill Sync** setting alone controls the feature. |
 | `130_attach_skills_to_assistant` | **Enable for n8n Assistant**, and skills in n8n Assistant |
 | `128_mcp_skills_extension` | **Enable for MCP clients**, and loading skills automatically in MCP clients |
 

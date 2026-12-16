@@ -44,6 +44,56 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/iFLUKG9zJaouigaM7IOo/" %}
 
+## Chat with your n8n Agents in Microsoft Teams
+
+**Released:** 2026-12-08 in n8n 3.6
+
+Add Microsoft Teams as a channel for your n8n agents, so people can chat with an agent and ask it to take actions in Teams direct messages, channels and group chats. The agent shows up in Teams as an app, so people only need Teams to use it. You can connect the same agent to other channels too, such as Slack, Telegram or Linear, so people can reach it wherever they work.
+
+New in n8n 3.6, you can set up the channel by signing in with Microsoft, and n8n registers an app in Microsoft Entra, then creates the necessary Azure Bot and Teams app for you. The channel has been available since n8n 2.46 with a manual setup.
+
+<figure><img src=".gitbook/assets/microsoft teams narrow.png" alt=""><figcaption></figcaption></figure>
+
+To connect an agent to Teams:
+
+1. Open your agent from the Agents tab, go to **Triggers**, and select **Microsoft Teams**.
+2. Select **Sign in with Microsoft** with your work or school account and follow the steps. The Azure Bot is created in an Azure subscription you choose, so there's nothing to configure in Azure by hand. A Microsoft administrator needs to approve n8n once.
+
+{% hint style="info" %}
+If you don't see the sign-in option, for example on a self-hosted instance where it hasn't been configured, or if your organization blocks it, select **Use your own Microsoft app** and [enter your app details](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel#manual-setup).
+{% endhint %}
+
+3. Select where the agent works. Direct messages are on by default. Channels and group chats are opt-in, and for each you choose whether the agent answers only when mentioned or listens in and replies when it's relevant.
+4. Publish the app to your organization with admin approval, or install it for yourself with the app package n8n creates.
+
+When a tool needs approval, the agent posts an approval card. In channels and group chats, only the person who has to answer sees it.
+
+For deeper Microsoft 365 integration, the [Microsoft Agent 365 Trigger node](./#microsoft-agent-365-trigger-node) gives an agent its own Microsoft identity, but also requires Agent 365 and Microsoft 365 Copilot licenses and a Global Admin to set up.
+
+{% hint style="warning" %}
+**Preview status**
+
+n8n Agents, and the Microsoft Teams channel, are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). Test before you publish, and require approval on tools that write to your systems.
+{% endhint %}
+
+Learn more in [Connect an agent to Microsoft Teams](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/microsoft-teams).
+
+## Build workflows conversationally with n8n Assistant
+
+**Released:** 2026-12-08 in [n8n 3.6](release-notes.md#n8n36)
+
+n8n Assistant is now available on self-hosted Business and Enterprise plans. Describe what you want to automate, and n8n Assistant helps you build, test and fix workflows through conversation. Review and edit the result on the canvas, just like any other n8n workflow.
+
+To get started, upgrade to n8n 3.6.0 (instances on n8n v2 need to complete the v3 migration first), then follow the [setup guide](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) to configure your model provider and sandbox. Data is sent to your chosen model provider and any external sandbox, search or MCP services you use. For self-hosted production, n8n recommends running the n8n sandbox service with Sysbox runners on Kubernetes. If sending workflow data to a third party is acceptable, Daytona is a managed alternative that requires no sandbox infrastructure. A bundled sandbox is also available for development and testing only. On Enterprise, n8n Assistant is off by default. An instance owner or admin enables it in **Instance settings > Assistant**. The environment variable `N8N_INSTANCE_AI_ENABLED` overrides the UI toggle when set; remove it and restart n8n to return control to the UI.
+
+**Limited enterprise readiness.** n8n Assistant partially supports RBAC and project scoping, audit events and log streaming, data residency, queue mode and multi-main, and environments and source control.
+
+Learn more in the [n8n Assistant for Enterprise documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant).
+
+{% hint style="info" %}
+**Availability:** Self-hosted only.
+{% endhint %}
+
 ## Control which nodes and credentials teams can use
 
 **Released:** 2026-11-26 in [n8n 3.4.1](release-notes.md#n8n34)
@@ -54,7 +104,7 @@ To restrict a type, find it on the **Nodes** or **Credential types** tab and set
 
 Usage counts load once per tab visit. If you've had the tab open for a while, reload the page to see current numbers.
 
-Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/control-node-availability).
 
 {% hint style="info" %}
 **Preview status**
@@ -134,10 +184,12 @@ A few limits to know:
 
 When you need streaming, structured output, or extra steps around the agent call, a workflow with the [Message an Agent node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.messageanagent) is still the better fit.
 
+Learn more in [Connect an agent to your app with the API channel](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/api).
+
 {% hint style="warning" %}
 **Preview status**
 
-n8n Agents and the API channel are in [Preview](https://docs.n8n.io/administer/understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
+n8n Agents and the API channel are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 {% endhint %}
 
 ## Archive and restore agents
@@ -250,7 +302,7 @@ n8n checks policies when workflows are saved, published, and run, and when agent
 
 To get started, create an API key with the `nodeTypePolicy:manage` scope and read the current policy with `GET /api/v1/node-type-policies/instance`. Add your rules, then send the whole policy back with `PUT`, including the `version` you read. Changes take effect within about one second.
 
-Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/control-node-availability).
 
 {% hint style="info" %}
 **Availability:** Enterprise.

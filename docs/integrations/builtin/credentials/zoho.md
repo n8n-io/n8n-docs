@@ -39,7 +39,8 @@ To configure this credential, you'll need:
 
 - An **Access Token URL**: Zoho provides region-specific access token URLs. Select the region that best fits your Zoho data center:
     - **AU**: Select this option for Australia data center.
-    - **CN**: Select this option for Canada data center.
+    - **CA**: Select this option for the Canada data center.
+    - **CN**: Select this option for the China data center.
     - **EU**: Select this option for the European Union data center.
     - **IN**: Select this option for the India data center.
     - **US**: Select this option for the United States data center.

@@ -177,12 +177,14 @@ The dialog shows each admin's name and email address. Select an email address to
 
 ## Related resources
 
-* [Manage users and access](../)
-* [Understand instance roles](../set-permissions-and-roles-rbac/understand-instance-roles.md)
-* [Set permissions and roles (RBAC)](../set-permissions-and-roles-rbac/README.md)
-* [Verify user identity](../verify-user-identity/README.md)
-* [Follow best practices](../follow-best-practices.md)
-* [Organize work in projects](../organize-work-in-projects/README.md)
+* [Set policies and limits](../README.md)
+* [Limit workflow executions](../limit-workflow-executions.md)
+* [Manage users and access](../../manage-users-and-access/README.md)
+* [Understand instance roles](../../manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles.md)
+* [Set permissions and roles (RBAC)](../../manage-users-and-access/set-permissions-and-roles-rbac/README.md)
+* [Verify user identity](../../manage-users-and-access/verify-user-identity/README.md)
+* [Follow best practices](../../manage-users-and-access/follow-best-practices.md)
+* [Organize work in projects](../../manage-users-and-access/organize-work-in-projects/README.md)
 * [Block specific nodes](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes)
 * [Node type policy endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy)
 * [Credential type policy endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy)

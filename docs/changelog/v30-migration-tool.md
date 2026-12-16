@@ -132,7 +132,7 @@ Besides fixing workflows by hand or with **Migrate**, you can use AI to work thr
 * **n8n Assistant**, from the migration report in the editor.
 * **An MCP client**, such as Claude or ChatGPT, connected to your instance through [instance-level MCP access](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server).
 
-Both options are available from n8n 2.48.0. They're part of the migration report, so use them on your n8n 2.x instance before you upgrade. n8n 3.0 doesn't include the migration report, so these options aren't available after the upgrade.
+Both options are available from n8n 2.48.0. They're part of the migration report, so use them on your n8n 2.x instance before you upgrade. From n8n 3.5.0, n8n 3.x instances don't show the migration report.
 
 Both options only change workflows you can edit. Neither publishes a workflow without asking you first, so review and test the changes before you publish them. If your instance requires workflow reviews, a fixed workflow may need an approved review before you can publish it.
 

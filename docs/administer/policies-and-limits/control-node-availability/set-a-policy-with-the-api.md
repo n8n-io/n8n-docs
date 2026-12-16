@@ -189,4 +189,5 @@ The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/nod
 * [Node and credential policies](./)
 * [Node type policies](node-type-policies.md)
 * [Credential type policies](credential-type-policies.md)
-* [Set a policy in the UI](set-a-policy-in-the-ui.md)
+* [Set an instance policy in the UI](set-a-policy-in-the-ui.md)
+* [Set a project policy in the UI](set-a-project-policy-in-the-ui.md)

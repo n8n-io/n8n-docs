@@ -60,11 +60,12 @@ A credential also shows as restricted when a node type policy blocks every node 
 
 ## Set a credential type policy
 
-To set a credential type policy, use the [UI](set-a-policy-in-the-ui.md) or the [public API](set-a-policy-with-the-api.md).
+To set a credential type policy, use the UI for the [instance](set-a-policy-in-the-ui.md) or a [project](set-a-project-policy-in-the-ui.md), or use the [public API](set-a-policy-with-the-api.md).
 
 ## Related resources
 
 * [Node and credential policies](./)
 * [Node type policies](node-type-policies.md)
-* [Set a policy in the UI](set-a-policy-in-the-ui.md)
+* [Set an instance policy in the UI](set-a-policy-in-the-ui.md)
+* [Set a project policy in the UI](set-a-project-policy-in-the-ui.md)
 * [Set a policy with the API](set-a-policy-with-the-api.md)

@@ -95,36 +95,32 @@ Use one of two methods to run multiple commands in one Execute Command node:
 
 You can also use the [HTTP Request](../n8n-nodes-base.httprequest/README.md) node to make a cURL request.
 
-If you want to run the curl command in the Execute Command node, you will have to build a Docker image based on the existing n8n image. The default n8n Docker image uses Alpine Linux.
+To run `curl` in the Execute Command node with Docker, build an n8n image that includes `curl`. The official n8n image doesn't include the Alpine package manager (`apk`), so mount it only during the build.
 
-{% hint style="info" %}
-**`apk` isn't included in the n8n image**
+Check the Alpine version in your n8n image. Replace `3.6.5` with your n8n version:
 
-The `apk` package manager was removed from the official n8n Docker image. To install a package like `curl`, you need to restore `apk` from a fresh Alpine base image first, as shown below.
-{% endhint %}
-
-1. Create a file named `Dockerfile`.
-2. Add the below code snippet to the Dockerfile.
-
-```shell
-   FROM n8nio/n8n
-   USER root
-
-   # Restore the apk package manager (removed from the base image)
-   COPY --from=alpine:3.22 /sbin/apk /sbin/apk
-   COPY --from=alpine:3.22 /lib/apk /lib/apk
-   COPY --from=alpine:3.22 /usr/lib/libapk* /usr/lib/
-
-   RUN apk add --no-cache curl
-   USER node
+```bash
+docker run --rm --entrypoint cat n8nio/n8n:3.6.5 /etc/os-release
 ```
-3. In the same folder, execute the command below to build the Docker image.
 
-```shell
-   docker build -t n8n-curl .
+Create a `Dockerfile` with the same n8n image tag. Match the `alpine` tag to the major and minor numbers in `VERSION_ID`. For example, use `alpine:3.24` for `VERSION_ID="3.24"`.
+
+```dockerfile
+FROM alpine:3.24 AS tools
+FROM n8nio/n8n:3.6.5
+USER root
+RUN --mount=type=bind,from=tools,target=/tools \
+	LD_LIBRARY_PATH=/tools/usr/lib /tools/sbin/apk add --no-cache curl
+USER node
 ```
-4. Replace the Docker image you used before. For example, replace `n8nio/n8n` with `n8n-curl`.
-5. Run the newly created Docker image. You'll now be able to execute curl using the Execute Command Node.
+
+Build the image from the folder that contains the `Dockerfile`:
+
+```bash
+docker build -t n8n-curl .
+```
+
+Run n8n with `n8n-curl` instead of `n8nio/n8n`. To check the installation, run `curl --version` in the Execute Command node.
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 

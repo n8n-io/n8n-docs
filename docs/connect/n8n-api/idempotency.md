@@ -102,5 +102,6 @@ The idempotency header applies only to public API endpoints at `/api/v1`.
 * [Authentication](authentication.md)
 * [Pagination](pagination.md)
 * [Rate limits](rate-limits.md)
+* [Execution limits and usage](execution-limits.md)
 * [Use an API playground](use-an-api-playground.md)
 * [Endpoint reference](api-reference.md)

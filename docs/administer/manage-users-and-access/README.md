@@ -34,12 +34,12 @@ The user management feature doesn't send personal information, such as email or 
 * [Organize work in projects](organize-work-in-projects/README.md): group workflows and credentials, add project members, and move work between projects.
 * [Set permissions and roles (RBAC)](set-permissions-and-roles-rbac/README.md): control access with instance roles, project roles, and custom roles.
 * [Verify user identity](verify-user-identity/README.md): require two-factor auth, or connect LDAP, SAML, or OIDC.
-* [Control node availability](control-node-availability.md): block or allow nodes for the instance or a project.
 * [Follow best practices](follow-best-practices.md): user management best practices.
 
 ## Related resources
 
 * [Administer](../)
+* [Set policies and limits](../policies-and-limits/README.md)
 * [Use source control and environments](../use-source-control-and-environments/README.md)
 * [Manage credentials](../manage-credentials/README.md)
 * [Observe and log](../observe-and-log/README.md)

@@ -103,6 +103,10 @@ In an AI context, a tool is an add-on resource that the AI can refer to for spec
 
 In n8n, cluster nodes are groups of nodes that work together to provide AI features in a workflow, such as agents, chains, and vector stores. They consist of a root node and one or more sub-nodes that extend the node's features. For example, the AI Agent root node uses sub-nodes for a chat model, memory, and tools. n8n represents most LangChain concepts as cluster nodes. Learn more: [Cluster nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/cluster-nodes).
 
+### collection (n8n)
+
+A collection is a set of files that the [agents](#agent-n8n) in a project can search and read. You upload the files once and add the collection to each agent that needs them. Collections are in Preview. Learn more: [Collections](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/collections).
+
 ### knowledge base (n8n)
 
 A knowledge base is a set of files that an [agent](#agent-n8n) can search and read for context when it answers. You upload files to the agent, such as CSV, PDF, Markdown, and text files. Knowledge bases are available on n8n Cloud, and in Preview on self-hosted instances. Learn more: [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#upload-knowledge).
@@ -195,4 +199,5 @@ Queue mode is a self-hosted scaling setup. A main instance receives triggers and
 * [n8n Docs](./)
 * [Choose how to use n8n](choose-how-to-use-n8n.md)
 * [Build your first workflow](build-your-first-workflow.md)
+* [Build your first agent](build-your-first-agent.md)
 * [Learning paths](learning-paths.md)

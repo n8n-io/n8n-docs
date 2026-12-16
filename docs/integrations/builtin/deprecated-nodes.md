@@ -35,12 +35,12 @@ Replace deprecated nodes in your workflows before n8n removes them in a future r
 
 ## Removed nodes <a href="#removed-nodes" id="removed-nodes"></a>
 
-n8n removes nodes in a major release after deprecating them, usually because a newer node or pattern replaces them, or when the external service they connect to is no longer available. Workflows that use a removed node fail. For the replacement of each node removed in n8n 3.0, see [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes#removed-nodes).
+When n8n removes a node, it is usually in a major release. Before that, n8n deprecates the node, either because a newer node replaces it or because the external service it connects to shut down. From the version in the table, any workflow that still contains the node fails to run. A published workflow that contains the node doesn't run after you upgrade. Earlier versions of n8n still run the node, unless its external service shut down.
 
 {% hint style="warning" %}
-**Update or remove affected workflows**
+**Replace removed nodes before you upgrade**
 
-If your workflows use any of these nodes, update them to use an alternative or remove them to avoid errors.
+Before you upgrade to a version that removes a node, add a new replacement node to your workflows and remove the old one. You can't edit an existing deprecated node in the editor. For the steps for each node, see [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes#removed-nodes) and [n8n 2.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v20-breaking-changes).
 {% endhint %}
 
 | Node | n8n version | Final node version |
@@ -130,6 +130,7 @@ Always use the current version in new workflows to get the latest features and b
 | Data table | 1.1 | 1 |
 | Databricks | 1.1 | 1 |
 | Date & Time | 2 | 1 |
+| DeepSeek Chat Model | 1.1 | 1 |
 | Default Data Loader | 1.1 | 1 |
 | Discord | 2 | 1 |
 | Discourse | 1.1 | 1 |
@@ -218,6 +219,7 @@ Always use the current version in new workflows to get the latest features and b
 | MySQL | 2.6 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5 |
 | n8n Form | 2.6 | 1, 2.3, 2.4, 2.5 |
 | n8n Form Trigger | 2.8 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7 |
+| Nextcloud | 1.1 | 1 |
 | NocoDB | 4 | 1, 2, 3 |
 | Notion | 3 | 1, 2, 2.1, 2.2 |
 | Notion Trigger | 1.1 | 1 |

@@ -17,6 +17,8 @@ on:
       # otherwise the break lands on main unseen (DOC-2459).
       - SPACE_INDEX.md
       - REUSABLE_CONTENT_INDEX.md
+      # The deprecated-nodes verdict tests also parse the live page (DOC-2759).
+      - docs/integrations/builtin/deprecated-nodes.md
       # test_link_second_pass parses this to prove the second pass excludes exactly what
       # lychee excludes, so an edit here can break the tests on its own.
       - lychee.toml
@@ -55,7 +57,7 @@ jobs:
 
   check-docops-automations:
     # Covers every auto-merge automation: the orchestrator plus one verdict module
-    # per flow (version snippet, reusable content index, space index).
+    # per flow (version snippet, reusable content index, space index, deprecated nodes).
     name: runner / check-docops-automations
     runs-on: ubuntu-latest
     steps:
@@ -67,6 +69,8 @@ jobs:
         run: python3 .github/scripts/tests/test_check_reusable_index_pr.py
       - name: Run check_space_index_pr tests
         run: python3 .github/scripts/tests/test_check_space_index_pr.py
+      - name: Run check_deprecated_nodes_pr tests
+        run: python3 .github/scripts/tests/test_check_deprecated_nodes_pr.py
       - name: Run docops_auto_merge tests
         run: python3 .github/scripts/tests/test_docops_auto_merge.py
 

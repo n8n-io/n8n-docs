@@ -118,6 +118,8 @@ def main():
           category(A, "https://app.gitbook.com/s/SB/other") is None)
     check("broken cross-space link is flagged",
           category(A, "https://app.gitbook.com/s/SB/nope") == "cross-space-broken")
+    check("cross-space link with wrong letter case is flagged",
+          category(A, "https://app.gitbook.com/s/SB/OTHER") == "cross-space-broken")
     check("cross-space link to a space root passes",
           category(A, "https://app.gitbook.com/s/SB") is None)
     check("cross-space traversal out of the space is flagged",

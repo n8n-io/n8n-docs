@@ -44,6 +44,58 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/iFLUKG9zJaouigaM7IOo/" %}
 
+## Chat with your n8n Agents in Microsoft Teams
+
+**Released:** 2026-12-08 in n8n 3.6
+
+Add Microsoft Teams as a channel for your n8n agents, so people can chat with an agent and ask it to take actions in Teams direct messages, channels and group chats. The agent shows up in Teams as an app, so people only need Teams to use it. You can connect the same agent to other channels too, such as Slack, Telegram or Linear, so people can reach it wherever they work.
+
+New in n8n 3.6, you can set up the channel by signing in with Microsoft, and n8n registers an app in Microsoft Entra, then creates the necessary Azure Bot and Teams app for you. The channel has been available since n8n 2.46 with a manual setup.
+
+<figure><img src=".gitbook/assets/microsoft teams narrow.png" alt=""><figcaption></figcaption></figure>
+
+To connect an agent to Teams:
+
+1. Open your agent from the Agents tab, go to **Triggers**, and select **Microsoft Teams**.
+2. Select **Sign in with Microsoft** with your work or school account and follow the steps. The Azure Bot is created in an Azure subscription you choose, so there's nothing to configure in Azure by hand. A Microsoft administrator needs to approve n8n once.
+
+{% hint style="info" %}
+If you don't see the sign-in option, for example on a self-hosted instance where it hasn't been configured, or if your organization blocks it, select **Use your own Microsoft app** and [enter your app details](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel#manual-setup).
+{% endhint %}
+
+3. Select where the agent works. Direct messages are on by default. Channels and group chats are opt-in, and for each you choose whether the agent answers only when mentioned or listens in and replies when it's relevant.
+4. Publish the app to your organization with admin approval, or install it for yourself with the app package n8n creates.
+
+When a tool needs approval, the agent posts an approval card. In channels and group chats, only the person who has to answer sees it.
+
+For deeper Microsoft 365 integration, the [Microsoft Agent 365 Trigger node](./#microsoft-agent-365-trigger-node) gives an agent its own Microsoft identity, but also requires Agent 365 and Microsoft 365 Copilot licenses and a Global Admin to set up.
+
+{% hint style="warning" %}
+**Preview status**
+
+n8n Agents, and the Microsoft Teams channel, are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). Test before you publish, and require approval on tools that write to your systems.
+{% endhint %}
+
+Learn more in [Connect an agent to Microsoft Teams](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/microsoft-teams).
+
+## Build workflows conversationally with n8n Assistant
+
+**Released:** 2026-12-08 in [n8n 3.6](release-notes.md#n8n36)
+
+n8n Assistant is now available on self-hosted Business and Enterprise plans. Describe what you want to automate, and n8n Assistant helps you build, test and fix workflows through conversation. Review and edit the result on the canvas, just like any other n8n workflow.
+
+To get started, upgrade to n8n 3.6.0 (instances on n8n v2 need to complete the v3 migration first), then follow the [setup guide](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) to configure your model provider and sandbox. Data is sent to your chosen model provider and any external sandbox, search or MCP services you use. For self-hosted production, n8n recommends running the n8n sandbox service with Sysbox runners on Kubernetes. If sending workflow data to a third party is acceptable, Daytona is a managed alternative that requires no sandbox infrastructure. A bundled sandbox is also available for development and testing only. On Enterprise, n8n Assistant is off by default. An instance owner or admin enables it in **Instance settings > Assistant**. The environment variable `N8N_INSTANCE_AI_ENABLED` overrides the UI toggle when set; remove it and restart n8n to return control to the UI.
+
+**Limited enterprise readiness.** n8n Assistant partially supports RBAC and project scoping, audit events and log streaming, data residency, queue mode and multi-main, and environments and source control.
+
+Learn more in the [n8n Assistant for Enterprise documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant).
+
+{% hint style="info" %}
+**Availability:** Self-hosted only.
+{% endhint %}
+
+## Control which nodes and credentials teams can use
+
 **Released:** 2026-11-26 in [n8n 3.4.1](release-notes.md#n8n34)
 
 You can now manage node and credential access across your entire instance from a single settings page. Open **Settings > Policies > Node and credential policies**, then click **Instance** to see every installed node type and credential type, how many workflows use each one, and whether it's currently allowed or restricted.
@@ -52,7 +104,7 @@ To restrict a type, find it on the **Nodes** or **Credential types** tab and set
 
 Usage counts load once per tab visit. If you've had the tab open for a while, reload the page to see current numbers.
 
-Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/control-node-availability).
 
 {% hint style="info" %}
 **Preview status**
@@ -65,8 +117,79 @@ Node and credential policies are in Preview and may change in future releases. A
 
 Node and credential policies are available on:
 
-- **n8n Cloud:** Enterprise
-- **Self-hosted:** Enterprise
+* **n8n Cloud:** Enterprise
+* **Self-hosted:** Enterprise
+{% endhint %}
+
+## Let customers message your n8n Agents on WhatsApp
+
+**Released:** 2026-11-24 in n8n 3.4
+
+Connect an n8n agent to a WhatsApp number for your business with the new WhatsApp channel. People message that number from their own WhatsApp, and the agent replies in the chat with the tools, knowledge, and approvals you set up in n8n. For example, it can answer an order question, confirm a booking, or send a reminder from a scheduled task.
+
+Each person who writes in gets their own conversation with the agent. Replies can include up to three buttons or a list of options to choose from, and the agent can receive images, documents, and voice messages up to 10 MB each. When the agent reaches out on its own, you can require approval before it sends a message, adds a reaction, or sends a template.
+
+To set it up, you need a business portfolio in Meta and a phone number for the agent that isn't in use in the WhatsApp or WhatsApp Business app. Personal WhatsApp accounts can't connect. On self-hosted n8n, Meta also needs to reach your instance at a public HTTPS URL.
+
+1. In Meta, create an app with the WhatsApp product, add the agent's phone number, and generate a permanent access token.
+2. In n8n, open your agent, go to **Triggers**, add **WhatsApp**, and create a credential with your Meta details.
+3. Copy the **Callback URL** and **Verify token** into the app's webhook settings, and subscribe to messages.
+4. Select **Connect**, publish the agent, and send it a message.
+
+<figure><img src=".gitbook/assets/whatsapp-channel-settings Better resolution 1.png" alt=""><figcaption></figcaption></figure>
+
+The channel runs on Meta's WhatsApp Business Platform, so their rules decide when a business can message people, how many it can message, and what each message costs. Check [their platform docs](https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform) before you start.
+
+A few things to know about the channel:
+
+* Anyone with the number can message the agent, so only give it tools that are safe for anyone to use.
+* It works in one-to-one chats, not WhatsApp groups.
+* To send marketing messages or one-time sign-in codes, use the WhatsApp Business Cloud node in a workflow.
+
+{% hint style="warning" %}
+**Preview status**
+
+n8n Agents and the WhatsApp channel are in [Preview](https://docs.n8n.io/administer/understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
+{% endhint %}
+
+Learn more in [Connect an Agent to WhatsApp](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/whatsapp).
+
+## Call your n8n Agents from your own apps and tools with the API channel
+
+**Released:** 2026-11-17 in n8n 3.3
+
+Connect your own app, website, or internal tool to an n8n agent through the new API channel. Your team builds the front end, and the agent behind it does the work with the tools, knowledge, and approvals you set up in n8n.
+
+How it works:
+
+* The endpoint follows a subset of the OpenAI Responses API, and errors use the OpenAI error format. If your code already uses the OpenAI SDK, set its base URL to the endpoint URL without `/responses`. Tools and SDKs that let you set an OpenAI base URL and use the Responses API can call the agent the same way.
+* The first reply includes a conversation ID. Send it back with your next message to continue the conversation, and the agent keeps the history in its memory. You can review API conversations in the agent's **Sessions** tab.
+* When a tool needs approval, the run pauses and the reply includes an approval request with a URL. Send your decision to that URL and the agent continues.
+* You can require header auth or JWT from callers, and the channel has rate limiting.
+
+To set it up:
+
+1. In n8n, open your agent, go to **Triggers**, add **API**, and choose how callers authenticate.
+2. Publish the agent and copy the endpoint URL.
+3. Send a POST request to the **Endpoint URL** with your message in `input`. The **API quick start** in the channel settings has example requests.
+
+<figure><img src=".gitbook/assets/api-channel-header-auth-blurred 1.png" alt="API channel settings for an n8n agent"><figcaption><p>API channel settings for an n8n agent</p></figcaption></figure>
+
+A few limits to know:
+
+* Replies don't stream, so the full answer arrives when the run finishes.
+* Each request carries one text message.
+* Authentication checks your app, not individual end users, so your app decides which of its users can talk to the agent.
+* Call the endpoint from your server, not directly from the browser.
+
+When you need streaming, structured output, or extra steps around the agent call, a workflow with the [Message an Agent node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.messageanagent) is still the better fit.
+
+Learn more in [Connect an agent to your app with the API channel](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/api).
+
+{% hint style="warning" %}
+**Preview status**
+
+n8n Agents and the API channel are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 {% endhint %}
 
 ## Archive and restore agents
@@ -118,7 +241,6 @@ Git-Based Promotion is in Preview on Enterprise. Behavior and APIs may change be
 **Released:** 2026-10-27 in [n8n 3.0](release-notes.md#n8n30)
 
 You can now use **Chat** nodes to send replies in embedded chat, not just in hosted chat. In the **Chat Trigger**, set **Mode** to **Embedded Chat**, then add the **Response Mode** option and set it to **Using Response Nodes**. **Chat** nodes then push replies to the @n8n/chat widget over a live connection instead of answering a single HTTP request. This matters when a workflow pauses and resumes before it answers, for example when an **AI Agent** calls a sub-workflow that waits on a webhook. Until now, the widget's request had already closed by then, so the reply never reached the user. Existing workflows don't change, because the new response mode is opt-in. Learn more in the [**Chat Trigger** embedded chat options](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.chattrigger#embedded-chat-options).
-## Control which nodes and credentials teams can use
 
 ## Use your personal credentials in team projects
 
@@ -186,7 +308,7 @@ n8n checks policies when workflows are saved, published, and run, and when agent
 
 To get started, create an API key with the `nodeTypePolicy:manage` scope and read the current policy with `GET /api/v1/node-type-policies/instance`. Add your rules, then send the whole policy back with `PUT`, including the `version` you read. Changes take effect within about one second.
 
-Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/control-node-availability).
 
 {% hint style="info" %}
 **Availability:** Enterprise.
@@ -194,7 +316,7 @@ Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/w
 
 ## TypeSafe AI node for smarter workflow routing with Jev
 
-**Released:** 2026-09-30&#x20;
+**Released:** 2026-09-30
 
 You can now use TypeSafe AI's Jev model in n8n to make decisions from unstructured data, without using a general-purpose LLM to generate and parse text.
 
@@ -586,11 +708,11 @@ New [Oracle DB Vector Store](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/buil
 
 **Released:** 2026-05-19 in [n8n 2.22](release-notes.md#n8n222)
 
-Connect your agent to select MCP servers without setting up an [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpClient) and credential by hand. Pick a server from the nodes panel, sign in, and it's available to your agent.
+Connect your agent to select MCP servers without setting up an [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpclient) and credential by hand. Pick a server from the nodes panel, sign in, and it's available to your agent.
 
 Initial coverage includes some of the most-used services in the official MCP registry (Apify, Linear, monday.com, Notion, and PostHog), and we'll expand the list to cover more services soon.
 
-If you need to connect to an MCP server that isn't in the list, you can still use the [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpClient) with manual configuration.
+If you need to connect to an MCP server that isn't in the list, you can still use the [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpclient) with manual configuration.
 
 {% embed url="https://youtu.be/RGhHFbLMXhQ" %}
 Connect to MCP servers with less setup

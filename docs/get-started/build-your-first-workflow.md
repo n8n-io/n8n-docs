@@ -59,7 +59,7 @@ You need an n8n instance. Either:
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro, Enterprise
+- **n8n Cloud:** Starter, Pro
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
 {% endhint %}
 
@@ -286,6 +286,7 @@ Your workflow is complete. Test it, then publish it so it runs every day at 8 AM
 
 * [n8n Docs](./)
 * [Choose how to use n8n](choose-how-to-use-n8n.md)
+* [Build your first agent](build-your-first-agent.md)
 * [Use n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant)
 * [Learning paths](learning-paths.md)
 * [Key concept glossary](key-concept-glossary.md)

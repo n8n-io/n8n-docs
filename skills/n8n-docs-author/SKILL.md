@@ -217,7 +217,9 @@ See [reference.md](reference.md) for full examples and rules.
   `**Feature availability**`; it never says what's available, so the sentence
   underneath must ("Canvas Groups are available from n8n 2.28.0.", not
   "Available from n8n 2.28.0."). Same for inline mentions: never "this feature"
-  or "this option".
+  or "this option". Exception: in a labeled list item or a table row, the bold
+  label or first column is the subject, so write "Available from n8n 2.30.0." in
+  its description instead of repeating the name.
 - **Plan/platform bullets:** `<subject> is/are available on:` then
   `- **n8n Cloud:** ...` / `- **Self-hosted:** ...`, tiers low to high,
   comma-separated, never "and". Name both platforms. Add an absence line ("It

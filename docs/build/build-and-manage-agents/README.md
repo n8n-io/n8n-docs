@@ -31,6 +31,8 @@ tags:
 
 An agent is an autonomous assistant you build in n8n. Each agent has a language model, instructions, and capabilities you configure, like tools, skills, and access to your knowledge base. Agents live alongside your workflows as first-class artifacts in your project. Use an agent when work is too open-ended for a fixed workflow, and you need an assistant that can reason about requests, pick the right tools, and adapt to responses.
 
+If it's your first time building an agent, try the [Build your first agent](https://app.gitbook.com/s/CxSeOtVxqqhfxMSac0AV/build-your-first-agent) quickstart.
+
 {% hint style="info" %}
 **Feature availability**
 
@@ -112,6 +114,7 @@ Configure these parts of an agent in the Agent Builder:
 | **Schedules**      | Tasks the agent runs on a recurring basis once published.                                                       |
 | **Sub-agents**     | Other published agents this agent can delegate work to.                                                         |
 | **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted in Preview with a configured sandbox). |
+| **Collections**    | Sets of files that several agents in the same project can search and read. |
 | **Memory**         | Session memory keeps the current conversation. Episodic memory recalls context from earlier sessions.           |
 
 Model, Instructions, Tools, Skills, Knowledge, Memory, and Sub-agents are configured while building the agent. Channels and Schedules take effect once you publish.
@@ -189,6 +192,8 @@ On self-hosted, knowledge bases are in Preview and may change in future releases
 {% endhint %}
 
 Once you upload a file, the agent can search your knowledge base to answer questions and pull in context.
+
+To use the same files in more than one agent, put them in a collection and add the collection to each agent. See [Collections](../agentic-context-management/collections.md).
 
 #### Configure memory
 
@@ -271,6 +276,7 @@ Available channels:
 * **Linear**
 * **Microsoft Teams**: see [Connect an agent to Microsoft Teams](microsoft-teams/README.md)
 * **WhatsApp**: see [Connect an agent to WhatsApp](whatsapp/README.md)
+* **API**: see [Connect an agent to your app with the API channel](api/README.md)
 
 Open the **Channels** section on the agent and follow the setup for the channel you want. Each channel has its own connection and permission model.
 

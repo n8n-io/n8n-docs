@@ -148,7 +148,9 @@ n8n shows this error when the server supports neither CIMD nor DCR, or supports 
 The OAuth2 server does not support automatic client registration. Enter the client ID of your own OAuth app instead.
 ```
 
-On a self-hosted instance, if the server supports CIMD, turn CIMD on. Otherwise, use your own OAuth app.
+On a self-hosted instance, if the server supports CIMD, turn CIMD on. If it doesn't, use your own OAuth app.
+
+On n8n Cloud, use your own OAuth app.
 
 ### The OAuth2 server doesn't support PKCE
 

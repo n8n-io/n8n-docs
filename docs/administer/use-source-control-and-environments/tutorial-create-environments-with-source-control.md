@@ -34,7 +34,7 @@ Environments (Classic) are available from n8n 1.1.0.
 {% hint style="info" %}
 **New version available**
 
-These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
 {% endhint %}
 
 
@@ -98,14 +98,14 @@ Set up SSH access by creating a deploy key for the repository using the SSH key 
 
 {% tabs %}
 {% tab title="Multi-branch" %}
-1. In **Settings** > **Environments** in n8n, select **Connect**. n8n connects to your Git repository.
+1. In **Instance settings** > **Environments** in n8n, select **Connect**. n8n connects to your Git repository.
 1. Under **Instance settings**, choose which branch you want to use for the current n8n instance. Connect the production branch to the production instance, and the development branch to the development instance.
 1. Production instance only: select **Protected instance** to prevent users editing workflows in this instance.
 1. Select **Save settings**.
 {% endtab %}
 
 {% tab title="Single-branch" %}
-1. In **Settings** > **Environments** in n8n, select **Connect**. 
+1. In **Instance settings** > **Environments** in n8n, select **Connect**. 
   1. Under **Instance settings**, select the main branch.
 1. Production instance only: select **Protected instance** to prevent users editing workflows in this instance.
 1. Select **Save settings**.

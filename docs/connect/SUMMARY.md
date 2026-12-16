@@ -6,6 +6,7 @@
   * [Pagination](n8n-api/pagination.md)
   * [Idempotency](n8n-api/idempotency.md)
   * [Rate limits](n8n-api/rate-limits.md)
+  * [Execution limits and usage](n8n-api/execution-limits.md)
   * [Use an API playground](n8n-api/use-an-api-playground.md)
   * [Endpoint reference](n8n-api/api-reference.md)
   * ```yaml

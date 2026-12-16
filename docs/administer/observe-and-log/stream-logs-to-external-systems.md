@@ -27,7 +27,7 @@ Log streaming allows you to send events from n8n to your own logging tools. This
 
 To use log streaming, you have to add a streaming destination.
 
-1. Navigate to **Settings** > **Log Streaming**.
+1. Navigate to **Instance settings** > **Log streaming**.
 2. Select **Add new destination**.
 3. Choose your destination type. n8n opens the **New Event Destination** modal.
 4. In the **New Event Destination** modal, enter the configuration information for your event destination. These depend on the type of destination you're using.
@@ -64,7 +64,7 @@ Notes:
 
 ## Events <a href="#events" id="events"></a>
 
-The following events are available. You can choose which events to stream in **Settings** > **Log Streaming** > **Events**.
+The following events are available. You can choose which events to stream in **Instance settings** > **Log streaming** > **Events**.
 
 * Workflow
 	* Started
@@ -141,6 +141,7 @@ The following events are available. You can choose which events to stream in **S
 	* **Public API rate limit enabled**
 	* **Public API rate limit disabled**
 	* **Public API rate limit updated**
+	* **Policy decision blocked**
 	* Token exchange succeeded
 	* Token exchange failed
 	* Token exchange embed login
@@ -197,7 +198,7 @@ The four **Workflow** events cover a single workflow execution's lifecycle.
 | `n8n.workflow.failed` | A workflow execution finishes with an error. |
 | `n8n.workflow.cancelled` | Someone or something cancels a running execution. |
 
-To stream all four, subscribe your destination to `n8n.workflow`. In **Settings** > **Log Streaming** > **Events**, they appear in the **Workflow** group.
+To stream all four, subscribe your destination to `n8n.workflow`. In **Instance settings** > **Log streaming** > **Events**, they appear in the **Workflow** group.
 
 Every event carries `executionId`, `workflowId`, and `workflowName`.
 
@@ -235,7 +236,7 @@ These six audit events record successful changes to providers and environments i
 | `n8n.audit.promotions.environment.updated` | A user updates an environment. |
 | `n8n.audit.promotions.environment.deleted` | A user deletes an environment. |
 
-To stream all six, subscribe your destination to `n8n.audit.promotions`. In **Settings** > **Log Streaming** > **Events**, they appear in the **Audit** group.
+To stream all six, subscribe your destination to `n8n.audit.promotions`. In **Instance settings** > **Log streaming** > **Events**, they appear in the **Audit** group.
 
 ### Public API rate limit events
 
@@ -245,7 +246,7 @@ To stream all six, subscribe your destination to `n8n.audit.promotions`. In **Se
 The enabled and disabled events are available from n8n 2.47.0. The updated event is available from n8n 2.49.0.
 {% endhint %}
 
-These audit events record when an instance owner or admin turns [API rate limits](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/rate-limits) on or off, or changes a limit or a window. The changes can come from **Settings** > **Policies** or the n8n public API.
+These audit events record when an instance owner or admin turns [API rate limits](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/rate-limits) on or off, or changes a limit or a window. The changes can come from **Instance settings** > **Policies** or the n8n public API.
 
 | Event name | Sent when |
 | --- | --- |
@@ -261,7 +262,36 @@ n8n doesn't send an event when:
 * A save changes nothing.
 * n8n rejects a request with a `429` response.
 
-To stream all three, subscribe your destination to `n8n.audit.public-api-rate-limit`. In **Settings** > **Log Streaming** > **Events**, they appear in the **Audit** group.
+To stream all three, subscribe your destination to `n8n.audit.public-api-rate-limit`. In **Instance settings** > **Log streaming** > **Events**, they appear in the **Audit** group.
+
+### Policy events
+
+The `n8n.audit.policy.decision.blocked` event records when a policy blocks an action or when a policy check fails to answer. It covers policy-enforced features such as [node type policies](../policies-and-limits/control-node-availability/README.md) and [workflow execution limits](../policies-and-limits/limit-workflow-executions.md).
+
+To stream this event, subscribe your destination to `n8n.audit.policy.decision.blocked` (or `n8n.audit`). In **Instance settings** > **Log streaming** > **Events**, it appears in the **Audit** group as **Policy decision blocked**.
+
+`n8n.audit.policy.decision.blocked` carries these fields:
+
+| Field | Description |
+| --- | --- |
+| `point` | The enforcement point where n8n evaluated the policy, for example `executionAdmission`, `workflowSave`, `workflowPublish`, `workflowStart`, `workflowTransfer`, `credentialSave`, `credentialTransfer`, `credentialDecrypt`, or `contentImport`. |
+| `outcome` | `violation` when a policy refused the action, or `checkFailure` when a check failed to answer. |
+| `actorType` | `user` when an authenticated user triggered the action, or `system` for automated or background actions. |
+| `userId` | The acting user's ID when `actorType` is `user`, or `null` when `actorType` is `system`. |
+| `systemReason` | Present when `actorType` is `system`. Names the trigger, such as `execution`, `activation`, `publication`, `cli-import`, or `integration`. |
+| `workflowId`, `workflowName` | The workflow affected by the decision, when applicable. `workflowId` is `null` if n8n blocked creating a new workflow. |
+| `credentialId`, `credentialType` | The credential affected by the decision, when applicable. `credentialId` is `null` if n8n blocked creating a new credential. |
+| `projectId`, `projectType` | The project associated with the blocked action, when applicable. |
+| `executionId` | Present when n8n blocks an execution that already has an execution ID. Absent on `executionAdmission` refusals, which happen before n8n creates an execution record. |
+| `violations` | Array of policy violations. Each entry carries `checkId`, `kind`, `subject`, `subjectType`, `scope`, and `matchedRuleId`, with unused fields set to `null`. For example, an execution limit refusal has `kind: "executionLimit"` and `scope: "project"` or `"instance"`. |
+| `checkIds` | List of policy checks consulted at this enforcement point. |
+| `durationMs` | Total policy evaluation time in milliseconds. |
+| `policyVersions` | Versions of the policies evaluated, when applicable. |
+| `correlationIds` | Present when `outcome` is `checkFailure` to link the event to server error logs. |
+
+n8n doesn't send this event when a policy blocks decrypting a log streaming destination's own credential, to avoid recursive delivery failures. n8n still records those blocks in the server logs.
+
+Setting `anonymizeAuditMessages` on a destination masks the acting user's email and name. It keeps `userId` and the policy fields intact so you can still filter and alert on blocked decisions.
 
 ### MCP events
 
@@ -271,7 +301,7 @@ To stream all three, subscribe your destination to `n8n.audit.public-api-rate-li
 MCP audit events are available from n8n 2.34.0.
 {% endhint %}
 
-The three **MCP** audit events cover the instance MCP server, which you turn on in **Settings** > **Instance-level MCP**. They don't cover workflows that use the **MCP Server Trigger** node. See [Connect to n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) for the difference between the two.
+The three **MCP** audit events cover the instance MCP server, which you turn on in **Instance settings** > **Instance-level MCP**. They don't cover workflows that use the **MCP Server Trigger** node. See [Connect to n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) for the difference between the two.
 
 | Event name | Sent when |
 | --- | --- |
@@ -279,7 +309,7 @@ The three **MCP** audit events cover the instance MCP server, which you turn on 
 | `n8n.audit.mcp.tool.called` | An MCP client calls a tool. See the fields below. |
 | `n8n.audit.mcp.access.updated` | Someone turns instance MCP access on or off. Carries the acting user and the new `enabled` value. |
 
-To stream all three, subscribe your destination to `n8n.audit.mcp`. In **Settings** > **Log Streaming** > **Events**, they appear in the **Audit** group.
+To stream all three, subscribe your destination to `n8n.audit.mcp`. In **Instance settings** > **Log streaming** > **Events**, they appear in the **Audit** group.
 
 `n8n.audit.mcp.tool.called` carries these fields:
 

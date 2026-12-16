@@ -20,6 +20,8 @@ The default multi-main topology this module deploys is available on:
 
 - **Self-hosted:** Enterprise
 
+It isn't available on n8n Cloud.
+
 A Business license also works if you set `n8n_main_hpa_min_replicas = 1` to run a single main pod. See [Scale and run at high availability on AWS](scale-and-run-at-high-availability.md) for what that mode changes.
 {% endhint %}
 

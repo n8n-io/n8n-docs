@@ -44,6 +44,62 @@ For what Preview, GA, deprecated, and removed mean, what Enterprise readiness me
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/iFLUKG9zJaouigaM7IOo/" %}
 
+## Chat with your n8n Agents in Microsoft Teams
+
+**Released:** 2026-12-08 in n8n 3.6
+
+Add Microsoft Teams as a channel for your n8n agents, so people can chat with an agent and ask it to take actions in Teams direct messages, channels and group chats. The agent shows up in Teams as an app, so people only need Teams to use it. You can connect the same agent to other channels too, such as Slack, Telegram or Linear, so people can reach it wherever they work.
+
+New in n8n 3.6, you can set up the channel by signing in with Microsoft, and n8n registers an app in Microsoft Entra, then creates the necessary Azure Bot and Teams app for you. The channel has been available since n8n 2.46 with a manual setup.
+
+<figure><img src=".gitbook/assets/microsoft teams narrow.png" alt=""><figcaption></figcaption></figure>
+
+To connect an agent to Teams:
+
+1. Open your agent from the Agents tab, go to **Triggers**, and select **Microsoft Teams**.
+2. Select **Sign in with Microsoft** with your work or school account and follow the steps. The Azure Bot is created in an Azure subscription you choose, so there's nothing to configure in Azure by hand. A Microsoft administrator needs to approve n8n once.
+
+{% hint style="info" %}
+If you don't see the sign-in option, for example on a self-hosted instance where it hasn't been configured, or if your organization blocks it, select **Use your own Microsoft app** and [enter your app details](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel#manual-setup).
+{% endhint %}
+
+3. Select where the agent works. Direct messages are on by default. Channels and group chats are opt-in, and for each you choose whether the agent answers only when mentioned or listens in and replies when it's relevant.
+4. Publish the app to your organization with admin approval, or install it for yourself with the app package n8n creates.
+
+When a tool needs approval, the agent posts an approval card. In channels and group chats, only the person who has to answer sees it.
+
+For deeper Microsoft 365 integration, the [Microsoft Agent 365 Trigger node](./#microsoft-agent-365-trigger-node) gives an agent its own Microsoft identity, but also requires Agent 365 and Microsoft 365 Copilot licenses and a Global Admin to set up.
+
+{% hint style="warning" %}
+**Preview status**
+
+n8n Agents, and the Microsoft Teams channel, are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). Test before you publish, and require approval on tools that write to your systems.
+{% endhint %}
+
+Learn more in [Connect an agent to Microsoft Teams](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/microsoft-teams).
+
+## Build workflows conversationally with n8n Assistant
+
+**Released:** 2026-12-08 in [n8n 3.6](release-notes.md#n8n36)
+
+n8n Assistant is now available on self-hosted Business and Enterprise plans. Describe what you want to automate, and n8n Assistant helps you build, test and fix workflows through conversation. Review and edit the result on the canvas, just like any other n8n workflow.
+
+To get started, upgrade to n8n 3.6.0 (instances on n8n v2 need to complete the v3 migration first), then follow the [setup guide](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) to configure your model provider and sandbox. Data is sent to your chosen model provider and any external sandbox, search or MCP services you use. For self-hosted production, n8n recommends running the n8n sandbox service with Sysbox runners on Kubernetes. If sending workflow data to a third party is acceptable, Daytona is a managed alternative that requires no sandbox infrastructure. A bundled sandbox is also available for development and testing only. On Enterprise, n8n Assistant is off by default. An instance owner or admin enables it in **Instance settings > Assistant**. The environment variable `N8N_INSTANCE_AI_ENABLED` overrides the UI toggle when set; remove it and restart n8n to return control to the UI.
+
+**Limited enterprise readiness.** n8n Assistant partially supports RBAC and project scoping, audit events and log streaming, data residency, queue mode and multi-main, and environments and source control.
+
+Learn more in the [n8n Assistant for Enterprise documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant).
+
+{% hint style="info" %}
+**Availability:** Self-hosted only.
+{% endhint %}
+
+## Mention workflows, nodes, and agents in n8n Assistant
+
+**Released:** 2026-12-08 in [n8n 3.6](release-notes.md#n8n36)
+
+You can now point n8n Assistant at exactly what you mean. Type @ in the chat box to mention a workflow, a node, or an agent, and the Assistant gets it as context for your request. It works when you start a conversation and inside an existing thread. Mentioning a node sends that node's details too, so you can ask about one step without describing the whole workflow. Until now, @-mentions were only on for some users as an experiment. From this release, everyone has them. Learn more in [Use n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant).
+
 ## Control which nodes and credentials teams can use
 
 **Released:** 2026-11-26 in [n8n 3.4.1](release-notes.md#n8n34)
@@ -54,7 +110,7 @@ To restrict a type, find it on the **Nodes** or **Credential types** tab and set
 
 Usage counts load once per tab visit. If you've had the tab open for a while, reload the page to see current numbers.
 
-Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/control-node-availability).
 
 {% hint style="info" %}
 **Preview status**
@@ -67,8 +123,93 @@ Node and credential policies are in Preview and may change in future releases. A
 
 Node and credential policies are available on:
 
-- **n8n Cloud:** Enterprise
-- **Self-hosted:** Enterprise
+* **n8n Cloud:** Enterprise
+* **Self-hosted:** Enterprise
+{% endhint %}
+
+## Let customers message your n8n Agents on WhatsApp
+
+**Released:** 2026-11-24 in n8n 3.4
+
+Connect an n8n agent to a WhatsApp number for your business with the new WhatsApp channel. People message that number from their own WhatsApp, and the agent replies in the chat with the tools, knowledge, and approvals you set up in n8n. For example, it can answer an order question, confirm a booking, or send a reminder from a scheduled task.
+
+Each person who writes in gets their own conversation with the agent. Replies can include up to three buttons or a list of options to choose from, and the agent can receive images, documents, and voice messages up to 10 MB each. When the agent reaches out on its own, you can require approval before it sends a message, adds a reaction, or sends a template.
+
+To set it up, you need a business portfolio in Meta and a phone number for the agent that isn't in use in the WhatsApp or WhatsApp Business app. Personal WhatsApp accounts can't connect. On self-hosted n8n, Meta also needs to reach your instance at a public HTTPS URL.
+
+1. In Meta, create an app with the WhatsApp product, add the agent's phone number, and generate a permanent access token.
+2. In n8n, open your agent, go to **Triggers**, add **WhatsApp**, and create a credential with your Meta details.
+3. Copy the **Callback URL** and **Verify token** into the app's webhook settings, and subscribe to messages.
+4. Select **Connect**, publish the agent, and send it a message.
+
+<figure><img src=".gitbook/assets/whatsapp-channel-settings Better resolution 1.png" alt=""><figcaption></figcaption></figure>
+
+The channel runs on Meta's WhatsApp Business Platform, so their rules decide when a business can message people, how many it can message, and what each message costs. Check [their platform docs](https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform) before you start.
+
+A few things to know about the channel:
+
+* Anyone with the number can message the agent, so only give it tools that are safe for anyone to use.
+* It works in one-to-one chats, not WhatsApp groups.
+* To send marketing messages or one-time sign-in codes, use the WhatsApp Business Cloud node in a workflow.
+
+{% hint style="warning" %}
+**Preview status**
+
+n8n Agents and the WhatsApp channel are in [Preview](https://docs.n8n.io/administer/understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
+{% endhint %}
+
+Learn more in [Connect an Agent to WhatsApp](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/whatsapp).
+
+## See token usage and cost for each agent turn
+
+**Released:** 2026-11-24 in [n8n 3.4](release-notes.md#n8n34)
+
+You can now see how many tokens each turn of an agent session used, and what it cost. In an agent's session trace, every turn shows its token count. Open it to see input and output tokens, how much of the input came from the prompt cache, and the turn's cost where the model's pricing is known. The session header adds the same breakdown for the whole session. That makes it easier to spot an expensive turn, check whether prompt caching is working, and estimate what an agent costs to run.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
+
+## Call your n8n Agents from your own apps and tools with the API channel
+
+**Released:** 2026-11-17 in n8n 3.3
+
+Connect your own app, website, or internal tool to an n8n agent through the new API channel. Your team builds the front end, and the agent behind it does the work with the tools, knowledge, and approvals you set up in n8n.
+
+How it works:
+
+* The endpoint follows a subset of the OpenAI Responses API, and errors use the OpenAI error format. If your code already uses the OpenAI SDK, set its base URL to the endpoint URL without `/responses`. Tools and SDKs that let you set an OpenAI base URL and use the Responses API can call the agent the same way.
+* The first reply includes a conversation ID. Send it back with your next message to continue the conversation, and the agent keeps the history in its memory. You can review API conversations in the agent's **Sessions** tab.
+* When a tool needs approval, the run pauses and the reply includes an approval request with a URL. Send your decision to that URL and the agent continues.
+* You can require header auth or JWT from callers, and the channel has rate limiting.
+
+To set it up:
+
+1. In n8n, open your agent, go to **Triggers**, add **API**, and choose how callers authenticate.
+2. Publish the agent and copy the endpoint URL.
+3. Send a POST request to the **Endpoint URL** with your message in `input`. The **API quick start** in the channel settings has example requests.
+
+<figure><img src=".gitbook/assets/api-channel-header-auth-blurred 1.png" alt="API channel settings for an n8n agent"><figcaption><p>API channel settings for an n8n agent</p></figcaption></figure>
+
+A few limits to know:
+
+* Replies don't stream, so the full answer arrives when the run finishes.
+* Each request carries one text message.
+* Authentication checks your app, not individual end users, so your app decides which of its users can talk to the agent.
+* Call the endpoint from your server, not directly from the browser.
+
+When you need streaming, structured output, or extra steps around the agent call, a workflow with the [Message an Agent node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.messageanagent) is still the better fit.
+
+Learn more in [Connect an agent to your app with the API channel](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/api).
+
+{% hint style="warning" %}
+**Preview status**
+
+n8n Agents and the API channel are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 {% endhint %}
 
 ## Archive and restore agents
@@ -115,6 +256,26 @@ Git-Based Promotion is in Preview on Enterprise. Behavior and APIs may change be
 **Availability:** Enterprise.
 {% endhint %}
 
+## Make Slack agents reply only when mentioned
+
+**Released:** 2026-10-27 in [n8n 3.0](release-notes.md#n8n30)
+
+You can now set a Slack agent to reply only when someone @mentions it. Until now, an agent could reply to any message in the channels it was in, which got noisy in busy ones. Open the Slack channel settings on the agent and turn on **Reply only when @mentioned**. Channel messages, thread replies, and group DMs then need a mention before the agent responds, while one-to-one DMs work as before. The option is off by default, so existing connections don't change. The same update groups Slack settings into **Conversations** and **Agent permissions** sections, and renames the approval control to **Ask before certain actions**.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+Learn more in [Reach agents from other places](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#reach-agents-from-other-places).
+
+## Reply with Chat nodes in embedded chat
+
+**Released:** 2026-10-27 in [n8n 3.0](release-notes.md#n8n30)
+
+You can now use **Chat** nodes to send replies in embedded chat, not just in hosted chat. In the **Chat Trigger**, set **Mode** to **Embedded Chat**, then add the **Response Mode** option and set it to **Using Response Nodes**. **Chat** nodes then push replies to the @n8n/chat widget over a live connection instead of answering a single HTTP request. This matters when a workflow pauses and resumes before it answers, for example when an **AI Agent** calls a sub-workflow that waits on a webhook. Until now, the widget's request had already closed by then, so the reply never reached the user. Existing workflows don't change, because the new response mode is opt-in. Learn more in the [**Chat Trigger** embedded chat options](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.chattrigger#embedded-chat-options).
+
 ## Use your personal credentials in team projects
 
 **Released:** 2026-10-27 in n8n 2.46.0
@@ -147,6 +308,60 @@ Both variables are now deprecated, and n8n logs a warning at startup if you set 
 
 Poll triggers and system tasks stay on their current schedulers. Learn more in the [durable scheduler documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/durable-scheduler).
 
+## Review and approve promotions through GitLab merge requests
+
+**Released:** 2026-11-03 in [n8n 3.1](release-notes.md#n8n31)
+
+You can now connect an environment to GitLab and have every promotion open a merge request, turning it into a promotion review that lives alongside workflow reviews in the Reviews section of your n8n instance. Both gitlab.com and self-managed GitLab work: you enter a base URL and an access token, then pick the repository and branch from a list rather than pasting raw URLs.
+
+When a promotion opens a merge request, reviewers open the review in n8n and see a canvas diff of every changed workflow and dependency, with the before and after states side by side. Selecting Approve and merge in n8n approves the merge request on GitLab, merges it, deletes the branch, and records the approving user's name in a note on the merge request. The target instance sees the changes only after that approval. While a review is open for a project, you can't promote that project again, keeping the branch clean until the current review is resolved. Approve and merge is disabled automatically when a reviewer has requested changes on GitLab, when there are conflicts, or when new commits have been pushed since you loaded the review.
+
+The merge request gate is optional per environment. Turn on Open a merge request in GitLab when you want a review step before changes reach the branch, or leave it off to commit directly. Nothing about your repository setup changes either way.
+
+Learn more in the [GitLab setup](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/git-based-promotion/gitlab) and [Promotion reviews with GitLab](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/promotion-reviews#promotion-reviews-with-gitlab).
+
+{% hint style="warning" %}
+**Preview feature**
+
+This feature is in Preview as part of the Environments release. Test it in a non-production environment before relying on it for production promotions.
+{% endhint %}
+
+{% hint style="info" %}
+**Availability:** Enterprise.
+{% endhint %}
+
+## Use Google Vertex AI models in agents
+
+**Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)
+
+You can now run agents on Gemini models through Google Vertex AI, which helps teams whose Google Cloud setup rules out the consumer Gemini API. Choose **Google Vertex AI** as the agent's model provider and connect it with the new [Google Vertex AI credential](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/googlevertexai). The credential holds a service account, a target Google Cloud project, and a region. You can pick the project from a list your service account can see, or enter a project ID by hand. The project doesn't have to be the one that owns the service account. The Vertex AI Chat Model and Embeddings nodes accept the same credential, and workflows that use a **Google Service Account** credential keep working as before.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+## Control how agents fill workflow tool inputs
+
+**Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)
+
+You can now decide, input by input, how an agent fills a workflow tool. Until now, the agent supplied every input itself, and the only way to steer it was to describe each parameter in the tool's overall description. When you add or edit a workflow tool on an agent, open the **Advanced** section to see the workflow's inputs. For each one, choose where its value comes from:
+
+* **Let the agent fill it:** the default, as before. Add an optional description to tell the agent what belongs there.
+* **Set a fixed value:** the input always gets the value you enter, such as a sheet ID or a team name.
+* **Use an expression:** the value is worked out on each call, with the same expression editor you use in nodes.
+
+Existing tools keep working, because inputs default to the agent filling them. The **Return all node outputs** option has moved into the same section. Your settings are checked when you save, and they're kept across reopens, version restores, and runs that resume after a **Wait**.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+Learn more in [Add tools](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#add-tools).
+
 ## Control which nodes users can add and run, per instance or per project
 
 **Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)
@@ -159,7 +374,7 @@ n8n checks policies when workflows are saved, published, and run, and when agent
 
 To get started, create an API key with the `nodeTypePolicy:manage` scope and read the current policy with `GET /api/v1/node-type-policies/instance`. Add your rules, then send the whole policy back with `PUT`, including the `version` you read. Changes take effect within about one second.
 
-Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/control-node-availability).
 
 {% hint style="info" %}
 **Availability:** Enterprise.
@@ -167,7 +382,7 @@ Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/w
 
 ## TypeSafe AI node for smarter workflow routing with Jev
 
-**Released:** 2026-09-30&#x20;
+**Released:** 2026-09-30
 
 You can now use TypeSafe AI's Jev model in n8n to make decisions from unstructured data, without using a general-purpose LLM to generate and parse text.
 

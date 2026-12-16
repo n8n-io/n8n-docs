@@ -120,7 +120,7 @@ When you turn rate limiting on or off, or change a limit or a window, in the set
 
 ### In the n8n settings
 
-1. Go to **Settings** > **Policies**.
+1. Go to **Instance settings** > **Policies**.
 2. Under **Public API Limits**, turn on **Enable API key rate limits**.
 3. Set the limits and windows for **All endpoints** and **Individual endpoints**. Each field starts with the default value.
 4. Select **Enable limits**.
@@ -208,5 +208,6 @@ In a multi-main setup, all main instances share one count for each API key throu
 * [Authentication](authentication.md)
 * [Pagination](pagination.md)
 * [Idempotency](idempotency.md)
+* [Execution limits and usage](execution-limits.md)
 * [Use an API playground](use-an-api-playground.md)
 * [Endpoint reference](api-reference.md)

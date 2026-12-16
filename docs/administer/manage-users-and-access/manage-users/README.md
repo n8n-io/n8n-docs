@@ -7,7 +7,7 @@ layout:
 
 # Manage users
 
-You manage who can access your n8n instance from the **Settings** > **Users** page, which lists all users, including ones with pending invitations.
+You manage who can access your n8n instance from the **Instance settings** > **Users** page, which lists all users, including ones with pending invitations.
 
 {% hint style="info" %}
 **Feature availability**
@@ -41,5 +41,5 @@ If SSO is your authentication method, your identity provider manages your users 
 * [Organize work in projects](../organize-work-in-projects/README.md)
 * [Set permissions and roles (RBAC)](../set-permissions-and-roles-rbac/README.md)
 * [Verify user identity](../verify-user-identity/README.md)
-* [Control node availability](../control-node-availability.md)
+* [Node and credential policies](../../policies-and-limits/control-node-availability/README.md)
 * [Follow best practices](../follow-best-practices.md)

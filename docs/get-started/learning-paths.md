@@ -30,6 +30,7 @@ For a complete list of courses, see [n8n Academy courses](https://learn.n8n.io/c
 * [n8n Docs](./)
 * [Choose how to use n8n](choose-how-to-use-n8n.md)
 * [Build your first workflow](build-your-first-workflow.md)
+* [Build your first agent](build-your-first-agent.md)
 * [Key concept glossary](key-concept-glossary.md)
 
 

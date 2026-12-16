@@ -28,7 +28,7 @@ User management, including adding and removing users, is available on:
 {% hint style="warning" %}
 **Irreversible upgrade**
 
-Once you upgrade your Cloud instance to an n8n version with user management, you can't downgrade your version.
+Once you upgrade your n8n Cloud instance to an n8n version with user management, you can't downgrade your version.
 {% endhint %}
 
 ### Step one: In-app setup <a href="#step-one-in-app-setup" id="step-one-in-app-setup"></a>

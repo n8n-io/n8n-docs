@@ -12,7 +12,7 @@ You can manage n8n environments from scripts and pipelines using the public API,
 {% hint style="info" %}
 **New version available**
 
-These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
 {% endhint %}
 
 
@@ -21,7 +21,7 @@ This page explains how the source control API endpoints work together. It assume
 {% hint style="info" %}
 **Feature availability**
 
-The Source Control `status` and `push` endpoints are available from n8n version `2.39.0`.
+The Source Control `status` and `push` endpoints are available from n8n 2.39.0:
 * `GET /api/v1/source-control/status`
 * `POST /api/v1/source-control/push`
 

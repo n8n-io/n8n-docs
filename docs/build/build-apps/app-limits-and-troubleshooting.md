@@ -55,7 +55,7 @@ These are the default limits. On self-hosted n8n, an instance admin can change m
 | Connections | 50 |
 | Versions n8n keeps | 20 most recent, plus the published version and the latest version that built without errors |
 | **App title** length | 128 characters |
-| **App URL** length | 54 characters, minus the length of your instance name on n8n Cloud |
+| **App URL** length | 54 characters. On n8n Cloud, 52 characters minus the length of your instance name |
 | Build time | 10 minutes. A build that takes longer fails. |
 
 ### Limits for people using an app

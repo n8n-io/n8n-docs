@@ -116,6 +116,14 @@ Requests for `*.apps.example.net` must reach n8n on the same port as the editor,
 
 n8n recommends a reverse proxy for this. Refer to [Use a reverse proxy for apps](#use-a-reverse-proxy-for-apps-recommended) to set it up. You can also [serve apps without a reverse proxy](#serve-apps-without-a-reverse-proxy).
 
+When you've set it up, check that a test subdomain reaches n8n over HTTPS:
+
+```bash
+curl -I https://test.apps.example.net
+```
+
+Any HTTP response means that DNS, the certificate, and the routing to n8n work. If `curl` reports a certificate error, check that the certificate from [Step 2](#step-2-get-a-wildcard-tls-certificate) covers `*.apps.example.net` and that your reverse proxy or n8n uses it.
+
 ### Step 4: Enable the apps module
 
 Set these environment variables on your n8n instance:

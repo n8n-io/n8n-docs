@@ -239,7 +239,7 @@ The MCP switch defaults to off on Enterprise, even if you already have preferenc
 
 ## Turn on preferences on a self-hosted instance
 
-You can use the same switches on self-hosted instances, even with diagnostics off. To manage [preferences for the instance](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/manage-settings-using-environment-variables#preferences) from your `.env` file instead, set:
+From n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line, you can use the instance and MCP switches even with diagnostics off. To manage [preferences for the instance](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/manage-settings-using-environment-variables#preferences) from your `.env` file instead, set:
 
 ```bash
 N8N_PREFERENCES_MANAGED_BY_ENV=true
@@ -247,6 +247,8 @@ N8N_PREFERENCES_ENABLED=true
 ```
 
 Restart n8n to apply the settings. The switch now shows **Managed via environment variables**. To give MCP clients access, configure [MCP settings](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/manage-settings-using-environment-variables#mcp) separately.
+
+On releases before n8n 2.48.0 (2.x) or 3.2.0 (3.x), preferences require a feature flag. If diagnostics are off or your instance can't reach the feature flag service, add `"111_context_preferences":"variant"` to the JSON object in `N8N_FEATURE_FLAG_OVERRIDES` and restart n8n.
 
 ## Troubleshoot preferences
 

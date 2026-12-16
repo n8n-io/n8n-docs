@@ -177,7 +177,7 @@ Managing preferences from environment variables is available from n8n 2.50.0 on 
 Managing Skill Sync from environment variables is available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line.
 {% endhint %}
 
-[Skill Sync](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#turn-on-skills-on-a-self-hosted-instance) controls GitHub imports and update checks, not access to skills. Before n8n 3.7.0, imports also require the `136_skill_sync` feature flag.
+[Skill Sync](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#turn-skill-sync-on-or-off) controls GitHub imports and update checks, not access to skills. Before n8n 3.7.0, imports also require the `136_skill_sync` feature flag.
 
 | Variable | Type | Default | Description |
 | :------- | :--- | :------ | :---------- |
@@ -200,7 +200,7 @@ Manage the set of installed [community packages](https://app.gitbook.com/s/BKcbO
 
 ## Combined example <a href="#combined-example" id="combined-example"></a>
 
-The following example configures an instance with all six areas managed by environment variables. It creates the instance owner, configures OIDC SSO, enforces MFA, registers a webhook log streaming destination, enables MCP access, and manages a community package.
+This example manages six settings areas with environment variables. It creates the instance owner, configures OIDC SSO, enforces MFA, registers a webhook log streaming destination, enables MCP access, and manages a community package.
 
 ```bash
 # Instance owner <a href="#instance-owner" id="instance-owner"></a>

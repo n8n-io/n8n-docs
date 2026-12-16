@@ -78,7 +78,7 @@ To get the current node version, open the node and select the **Settings** tab. 
 {% hint style="info" %}
 **Feature availability**
 
-**Postgres** node version 2.9 and **TimescaleDB** node version 1.3 are available from n8n 2.50.0 and n8n 3.4.0.
+**Postgres** node version 2.9 is available from n8n 2.50.0 and n8n 3.4.0.
 {% endhint %}
 
 A `timestamp without time zone` column stores no offset. Before node version 2.9, n8n read it as an instant anyway, which has three effects:
@@ -110,7 +110,7 @@ SELECT TO_CHAR(ts_col, 'YYYY-MM-DD"T"HH24:MI:SS.US') AS ts_col_as_text FROM tabl
 
 These three nodes share the Postgres date handling. From node version 1.1 they return a `DATE` as `YYYY-MM-DD`.
 
-TimescaleDB returns a `timestamp without time zone` as the stored value from node version 1.3. On 1.1 and 1.2 it returns a UTC instant, as Postgres node versions 2.7 and 2.8 do.
+**TimescaleDB** returns a `timestamp without time zone` as the stored value from node version 1.3 (available from n8n 2.50.0 and n8n 3.4.0). On 1.1 and 1.2 it returns a UTC instant, as Postgres node versions 2.7 and 2.8 do.
 
 CrateDB and QuestDB keep the older reading on every version. Both engines send the value in UTC, but the node reads it in the time zone of the n8n host and then labels the result `Z`, so the instant is only correct when that host runs in UTC. QuestDB also sends microseconds, which the reading cuts to milliseconds.
 

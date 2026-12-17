@@ -70,4 +70,10 @@ Linear creates the signing secret when n8n registers the webhook, so you add it 
 4. Copy the signing secret of the webhook.
 5. In n8n, paste the value into the credential's **Signing Secret** field, then save the credential.
 
+Each webhook in Linear has its own signing secret, and the credential holds only one. So:
+
+- **Republishing creates a new secret:** if you unpublish the workflow and publish it again, n8n deletes the webhook and registers a new one. Repeat these steps to update the credential.
+- **One credential for each workflow:** each published workflow with a Linear Trigger node registers its own webhook. Use a separate credential for each workflow that verifies requests.
+- **Test events:** when you listen for a test event, n8n registers a separate test webhook with its own secret. Test events fail while the **Signing Secret** field has a value. Leave the field empty while you build the workflow, and add the secret after you publish it.
+
 Refer to the [Linear webhooks documentation](https://linear.app/developers/webhooks) for more information.

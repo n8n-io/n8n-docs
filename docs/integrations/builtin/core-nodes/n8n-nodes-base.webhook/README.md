@@ -143,7 +143,7 @@ From node version 2.3, the node output shows the value of the header used for au
 
 Earlier node versions output the real value. If a later node needs a value from the caller, send it in a separate header.
 
-#### Using n8n User Auth (OAuth2) <a href="#using-n8n-user-auth-oauth2" id="using-n8n-user-auth-oauth2"></a>
+#### Using n8n User Auth (OAuth2)
 
 Only users logged in to this n8n instance can call the webhook. The caller must send an OAuth2 bearer token issued by this instance. n8n resolves the token to the calling user and runs the execution as that user. [End-user credentials](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/end-user-credentials) resolve to the calling user's connected accounts under this mode.
 
@@ -156,9 +156,7 @@ The **OAuth2 Client** option in [Node options](#node-options) controls this beha
 
 When you select **n8n User Auth (OAuth2)**, a **Require Workflow Execute Permission** toggle appears. It is on by default. When it is on, the calling user must also have permission to execute the workflow in the project it belongs to. Users who are logged in but lack execute permission on the workflow can't trigger it. A request with a bearer token from such a user receives a 403 response.
 
-A **Trusted Source Name or ID** setting also appears. It sets the identity provider whose access tokens can trigger the workflow.
-
-#### Calling a webhook that uses n8n User Auth (OAuth2) <a href="#calling-a-webhook-that-uses-n8n-user-auth-oauth2" id="calling-a-webhook-that-uses-n8n-user-auth-oauth2"></a>
+#### Calling a webhook that uses n8n User Auth (OAuth2)
 
 n8n is the OAuth2 authorization server for the webhook. How the caller gets a bearer token depends on the caller:
 

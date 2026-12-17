@@ -53,7 +53,7 @@ You must use the authentication method required by the app or service you want t
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/fjWxEWe1g0CDvsx1igf6/" %}
 
-## Using n8n User Auth (OAuth2) <a href="#using-n8n-user-auth-oauth2" id="using-n8n-user-auth-oauth2"></a>
+## Using n8n User Auth (OAuth2)
 
 This method doesn't use a credential. Only users of this n8n instance can call the webhook. Each call needs an OAuth2 bearer token that the instance issues, and the workflow runs as the calling user. Refer to [Using n8n User Auth (OAuth2)](../core-nodes/n8n-nodes-base.webhook/README.md#using-n8n-user-auth-oauth2) to set it up, and to [Calling a webhook that uses n8n User Auth (OAuth2)](../core-nodes/n8n-nodes-base.webhook/README.md#calling-a-webhook-that-uses-n8n-user-auth-oauth2) to call the webhook from your own application.
 

@@ -46,7 +46,7 @@ Custom MCP servers are available from n8n 3.5.0.
 {% hint style="info" %}
 **Preview status**
 
-Custom MCP servers are in Preview and may change in future releases. They aren't on every instance yet. Avoid relying on them in production.
+Custom MCP servers are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change in future releases. They aren't on every instance yet. Avoid relying on them in production.
 {% endhint %}
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/KbKP88R2IFii1k97togq/" %}
@@ -61,7 +61,7 @@ n8n has three ways to offer tools over MCP:
 | ------ | ----------- |
 | Custom MCP server | You need control and visibility over what a server does. You choose each tool and who can connect, you can block a person, and the log shows each tool call with the person, the client, and the result. Each project can have multiple servers. |
 | [Instance-level n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) | You want an AI client to build, change, and run workflows on the whole instance. |
-| [MCP Server Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcptrigger) node | You already have an MCP server that one workflow builds. For a new server, use a custom MCP server. Custom MCP servers are more powerful than the MCP Server Trigger node. |
+| [MCP Server Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcptrigger) node | You already have an MCP server that one workflow builds. For a new server, use a custom MCP server. Unlike the node, a custom MCP server combines workflows, agents, nodes, and skills from the whole project, has people sign in with their n8n account, and logs each tool call. |
 
 ## What a custom MCP server contains
 
@@ -355,9 +355,13 @@ Each person must add the new URL to their client and sign in again. The old URL 
 ## Related resources
 
 * [Integrate AI](./)
+* [MCP servers](mcp-servers.md)
+* [Understand AI components](understand-ai-components/README.md)
+* [LangChain in n8n](langchain-in-n8n.md)
+* [Test and improve AI workflows](test-and-improve-ai-workflows/README.md)
+* [AI examples](ai-examples.md)
 * [Skills](../agentic-context-management/skills.md)
 * [Build and manage agents](../build-and-manage-agents/)
 * [Use n8n Assistant](../ways-of-building-workflows/n8n-assistant.md)
-* [MCP servers](mcp-servers.md)
 * [Connect to n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server)
 * [MCP server tools reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server/mcp-server-tools-reference)

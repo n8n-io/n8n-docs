@@ -21,6 +21,7 @@ Learn the core building blocks of AI workflows in n8n: chains, agents, memory, t
 
 * [Integrate AI](../)
 * [MCP servers](../mcp-servers.md)
+* [Build custom MCP servers](../build-custom-mcp-servers.md)
 * [LangChain in n8n](../langchain-in-n8n.md)
 * [Test and improve AI workflows](../test-and-improve-ai-workflows/README.md)
 * [AI examples](../ai-examples.md)

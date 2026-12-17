@@ -42,6 +42,7 @@ Both give an agent access to a service. A built-in tool gives you tighter contro
 ## Related resources
 
 * [Integrate AI](./)
+* [Build custom MCP servers](build-custom-mcp-servers.md)
 * [Understand AI components](understand-ai-components/README.md)
 * [LangChain in n8n](langchain-in-n8n.md)
 * [Test and improve AI workflows](test-and-improve-ai-workflows/README.md)

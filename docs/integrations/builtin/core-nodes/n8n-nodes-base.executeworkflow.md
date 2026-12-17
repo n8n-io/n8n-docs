@@ -31,12 +31,8 @@ Select where the node should get the sub-workflow's information from:
 - **Database**: Select this option to load the workflow from the database by ID. You must also enter either:
 	- **From list**: Select the workflow from a list of workflows available to your account.
 	- **Workflow ID**: Enter the ID for the workflow. The URL of the workflow contains the ID after `/workflow/`. For example, if the URL of a workflow is `https://my-n8n-acct.app.n8n.cloud/workflow/abCDE1f6gHiJKL7`, the **Workflow ID** is `abCDE1f6gHiJKL7`.
-- **Local File**: Select this option to load the workflow from a locally saved JSON file. You must also enter:
-	- **Workflow Path**: Enter the path to the local JSON workflow file you want the node to execute.
-- **Parameter**: Select this option to load the workflow from a parameter. You must also enter:
+- **Define Below**: Select this option to pass the JSON code of a workflow. Node versions 1 and 1.1 call this option **Parameter**. You must also enter:
 	- **Workflow JSON**: Enter the JSON code you want the node to execute.
-- **URL**: Select this option to load the workflow from a URL. You must also enter:
-	- **Workflow URL**: Enter the URL you want to load the workflow from.
 
 ### Workflow Inputs <a href="#workflow-inputs" id="workflow-inputs"></a>
 

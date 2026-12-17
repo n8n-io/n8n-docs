@@ -22,8 +22,10 @@ layout:
     visible: true
   anchors:
     visible: true
+status: preview
 tags:
-  - preview
+  - tag: preview
+    primary: true
 ---
 
 # Build custom MCP servers
@@ -37,6 +39,8 @@ Custom MCP servers are available on:
 
 * **n8n Cloud:** Starter, Pro
 * **Self-hosted:** Community, Registered Community, Business
+
+Custom MCP servers are available from n8n 3.5.0.
 {% endhint %}
 
 {% hint style="info" %}
@@ -303,7 +307,7 @@ Instance owners and admins control custom MCP servers for the whole instance:
 1. Select **Instance settings** > **MCP servers**.
 2. Turn **Enable MCP servers** on or off.
 
-Custom MCP servers are on by default.
+The **Enable MCP servers** switch is on by default once the feature is available on the instance.
 
 When custom MCP servers are off, n8n hides the **MCP** tab and blocks the server URLs. Saved servers stay, and work again when you turn custom MCP servers back on.
 

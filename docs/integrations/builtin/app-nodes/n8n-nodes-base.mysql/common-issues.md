@@ -25,7 +25,9 @@ Here are some common errors and issues with the [MySQL node](README.md) and step
 
 ## Update rows by composite key <a href="#update-rows-by-composite-key" id="update-rows-by-composite-key"></a>
 
-The MySQL node's **Update** operation lets you to update rows in a table by providing a **Column to Match On** and a value. This works for tables where single column values can uniquely identify individual rows.
+On node version 2.6 and earlier, the **MySQL** node's **Update** operation lets you update rows in a table by providing a **Column to Match On** and a value. This works for tables where single column values can uniquely identify individual rows.
+
+From n8n 3.6.0, on node version 2.7 and higher, you choose the column in **Column to match on**, inside the **Columns** parameter. The node matches on one column only, in both **Update** and **Insert or Update**. If **Columns** has more than one column to match on, the node stops with `Select only one column to match on`. **Update** can match on any column. **Insert or Update** only offers a column that has the primary key or a unique index on that column alone.
 
 You can't use this pattern for tables that use [composite keys](https://en.wikipedia.org/wiki/Composite_key), where you need multiple columns to uniquely identify a row. A example of this is MySQL's [`user` table](https://mariadb.com/kb/en/mysql-user-table/) in the `mysql` database, where you need both the `user` and `host` columns to uniquely identify rows.
 
@@ -45,7 +47,7 @@ The solution depends on how you're hosting the two components.
 
 If only MySQL is running in Docker, configure MySQL to listen on all interfaces by binding to `0.0.0.0` inside of the container (the official images are already configured this way).
 
-When running the container, [publish the port](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/) with the `-p` flag. By default, MySQL runs on port 3306, so your Docker command should look like this:
+When running the container, [publish the port](https://docs.docker.com/engine/network/port-publishing/) with the `-p` flag. By default, MySQL runs on port 3306, so your Docker command should look like this:
 
 ```shell
 docker run -p 3306:3306 --name my-mysql -d mysql:latest

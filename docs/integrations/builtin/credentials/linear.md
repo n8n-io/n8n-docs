@@ -41,6 +41,7 @@ To configure this credential, you'll need:
 
 
 - A personal **API Key**: Create a dedicated personal API key in your [**Settings** > **Security & access**](https://linear.app/n8n/settings/account/security). Refer to the [Linear Personal API keys documentation](https://linear.app/developers/graphql#personal-api-keys) for more information.
+- Optional: a **Signing Secret** to verify requests to the Linear Trigger node. Refer to [Verify Linear Trigger requests](#verify-linear-trigger-requests).
 
 
 ## Using OAuth2 <a href="#using-oauth2" id="using-oauth2"></a>
@@ -53,5 +54,20 @@ To configure this credential, you'll need:
     - **User** (Linear's default): The application creates resources as the authorizing user. Use this option if you want each user to do their own authentication.
     - **Application**: The application creates resources as itself. Use this option if you have only one user (like an admin) authorizing the application.
 - To use this credential with the [Linear Trigger](../trigger-nodes/n8n-nodes-base.lineartrigger.md) node, you must enable the **Include Admin Scope** toggle.
+- Optional: a **Signing Secret** to verify requests to the Linear Trigger node. Refer to [Verify Linear Trigger requests](#verify-linear-trigger-requests).
 
 Refer to the [Linear OAuth2 Authentication documentation](https://developers.linear.app/docs/oauth/authentication) for more detailed instructions and explanations. Use the n8n **OAuth Redirect URL** as the **Redirect callback URL** in your Linear OAuth2 application.
+
+## Verify Linear Trigger requests <a href="#verify-linear-trigger-requests" id="verify-linear-trigger-requests"></a>
+
+Both Linear credential types have an optional **Signing Secret** field. The [Linear Trigger](../trigger-nodes/n8n-nodes-base.lineartrigger.md) node uses it to check that incoming webhook requests come from Linear. If you leave the field empty, n8n doesn't check the requests. The field is available from n8n 2.18.0.
+
+Linear creates the signing secret when n8n registers the webhook, so you add it after you publish the workflow:
+
+1. Publish a workflow that uses the Linear Trigger node with this credential. n8n registers a webhook in Linear.
+2. In Linear, open [**Settings** > **API**](https://linear.app/settings/api). You need to be a workspace admin to see webhooks.
+3. Find the webhook that n8n created and open its details.
+4. Copy the signing secret of the webhook.
+5. In n8n, paste the value into the credential's **Signing Secret** field, then save the credential.
+
+Refer to the [Linear webhooks documentation](https://linear.app/developers/webhooks) for more information.

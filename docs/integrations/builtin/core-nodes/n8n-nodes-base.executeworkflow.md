@@ -51,7 +51,7 @@ Input items won't appear if the sub-workflow's Workflow Input Trigger node uses 
 Use this parameter to control how the node runs the sub-workflow. Choose from these options:
 
 - **Run once with all items**: Pass all input items into a single execution of the sub-workflow. This is the default.
-- **Run once for each item**: Call the sub-workflow once for each input item in turn.
+- **Run once for each item**: Call the sub-workflow once for each input item.
 
 ## Node options <a href="#node-options" id="node-options"></a>
 

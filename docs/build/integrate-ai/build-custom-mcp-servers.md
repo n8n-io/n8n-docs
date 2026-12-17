@@ -37,10 +37,10 @@ Custom MCP servers let you bring workflows, agents, nodes, and skills together i
 
 Custom MCP servers are available on:
 
-* **n8n Cloud:** Starter, Pro
-* **Self-hosted:** Community, Registered Community, Business
+* **n8n Cloud:** Starter, Pro, Enterprise
+* **Self-hosted:** Community, Registered Community, Business, Enterprise
 
-Custom MCP servers are available from n8n 3.5.0.
+Custom MCP servers are available from n8n 3.6.0.
 {% endhint %}
 
 {% hint style="info" %}
@@ -117,7 +117,7 @@ People outside the project can't connect, even with the server URL. Instance own
 
 n8n opens the server on the **Build** tab. Add the items in **Capabilities**.
 
-The server URL has the form `https://<your-n8n-host>/mcp-servers/<url>`. A URL that a deleted or renamed server used stays reserved, so no other server can take it.
+The server URL has the form `https://<your-n8n-host>/mcp-servers/<url>`. A URL that a deleted or renamed server used stays reserved while the project exists, so no other server can take it.
 
 ## Add workflows as tools
 
@@ -307,7 +307,7 @@ Instance owners and admins control custom MCP servers for the whole instance:
 1. Select **Instance settings** > **MCP servers**.
 2. Turn **Enable MCP servers** on or off.
 
-The **Enable MCP servers** switch is on by default once the feature is available on the instance.
+Once the feature is available on the instance, the **Enable MCP servers** switch is on by default, except on the Enterprise plan. On Enterprise, the switch is off until an instance owner or admin turns it on. An Enterprise instance that already has an active server keeps the switch on.
 
 When custom MCP servers are off, n8n hides the **MCP** tab and blocks the server URLs. Saved servers stay, and work again when you turn custom MCP servers back on.
 
@@ -334,11 +334,13 @@ Custom MCP servers are part of the `mcp-servers` module. If you turned off this 
 
 ### The MCP tab doesn't appear
 
-Check that custom MCP servers are on in **Instance settings** > **MCP servers**. On a self-hosted instance, also check the feature flag. See [Turn on custom MCP servers on a self-hosted instance](build-custom-mcp-servers.md#turn-on-custom-mcp-servers-on-a-self-hosted-instance).
+On a self-hosted instance, first check the feature flag. When the flag is off, n8n also hides **Instance settings** > **MCP servers**. See [Turn on custom MCP servers on a self-hosted instance](build-custom-mcp-servers.md#turn-on-custom-mcp-servers-on-a-self-hosted-instance).
+
+Then check that custom MCP servers are on in **Instance settings** > **MCP servers**. On the Enterprise plan, this switch is off by default.
 
 ### A workflow doesn't appear in Add workflow, or you can't select it
 
-The workflow must belong to the server's project, be published, start with a supported trigger, and allow calls from other workflows. See [Add workflows as tools](build-custom-mcp-servers.md#add-workflows-as-tools).
+The workflow must belong to the server's project, be published, start with a supported trigger, allow calls from other workflows, and have no node that can't run as a tool. See [Add workflows as tools](build-custom-mcp-servers.md#add-workflows-as-tools).
 
 ### A tool call returns "The workflow is still running"
 

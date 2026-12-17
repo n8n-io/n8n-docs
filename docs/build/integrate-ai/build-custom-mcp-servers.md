@@ -61,7 +61,7 @@ n8n has three ways to offer tools over MCP:
 | ------ | ----------- |
 | Custom MCP server | You need control and visibility over what a server does. You choose each tool and who can connect, you can block a person, and the log shows each tool call with the person, the client, and the result. Each project can have multiple servers. |
 | [Instance-level n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) | You want an AI client to build, change, and run workflows on the whole instance. |
-| [MCP Server Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcptrigger) node | You already have an MCP server that one workflow builds. For a new server, use a custom MCP server. Unlike the node, a custom MCP server combines workflows, agents, nodes, and skills from the whole project, has people sign in with their n8n account, and logs each tool call. |
+| [MCP Server Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcptrigger) node | You already have an MCP server that one workflow builds. For a new server, use a custom MCP server. Unlike the node, a custom MCP server combines workflows, agents, nodes, and skills from the whole project, always has people sign in with their n8n account, and logs each tool call. |
 
 ## What a custom MCP server contains
 
@@ -107,7 +107,7 @@ People outside the project can't connect, even with the server URL. Instance own
 
 ## Create a custom MCP server
 
-1. Open a project, then select the **MCP** tab. You can also select **+** > **New MCP server** in the main menu.
+1. Open a project, then select the **MCP** tab. You can also select **+** > **New MCP server** in the left menu.
 2. Select **Create MCP server**.
 3. In **Project**, choose the project. Only members of this project can connect.
 4. In **Name**, enter a name, for example `Marketing tools`.
@@ -117,7 +117,7 @@ People outside the project can't connect, even with the server URL. Instance own
 
 n8n opens the server on the **Build** tab. Add the items in **Capabilities**.
 
-The server URL has the form `https://<your-n8n-host>/mcp-servers/<url>`. A URL that a deleted or renamed server used stays reserved while the project exists, so no other server can take it.
+The server URL has the form `https://<your-n8n-host>/mcp-servers/<url-field-value>`, where `<url-field-value>` is the value in **URL**. A URL that a deleted or renamed server used stays reserved while the project exists, so no other server can take it.
 
 ## Add workflows as tools
 
@@ -131,7 +131,7 @@ A workflow can be a tool when it meets all of the following criteria:
 
 * The project owns it. A workflow that another project shares with this project can't be a tool.
 * It's published. A server always runs the published version.
-* It starts with one of these triggers: **When Executed by Another Workflow**, **Webhook**, **Form Trigger**, **Chat Trigger**, or **Schedule Trigger**.
+* It starts with one of these triggers: **Execute Sub-workflow Trigger**, **Webhook**, **Form Trigger**, **Chat Trigger**, or **Schedule Trigger**.
 * Its settings allow calls from other workflows.
 * It has no node that can't run as a tool.
 
@@ -229,7 +229,7 @@ The steps are the same as on the share page. See [Connect an AI client to a cust
 
 ## Share a server
 
-Open the server's options menu, then select **Copy share link**. Send the link to the members of the project. You can share a server after you add one or more tools.
+Open the server's **Options menu** <img src="../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line">, then select **Copy share link**. Send the link to the members of the project. You can share a server after you add one or more tools.
 
 The share page shows the server's name, its tools, its URL, and the setup steps for each AI client. People who aren't signed in to n8n see a message that they must sign in. Only members of the project can connect. For a personal project, only the owner can connect.
 
@@ -254,16 +254,16 @@ n8n refuses the connection in these cases:
 
 * You aren't a member of the server's project.
 * Your role in the project can't connect.
-* A builder of the project blocked you. See [Manage who can connect](build-custom-mcp-servers.md#manage-who-can-connect).
+* A project admin or editor blocked you. See [Manage who can connect](build-custom-mcp-servers.md#manage-who-can-connect).
 
 ## Manage who can connect
 
-The **Access** tab of a server lists each person who connected, with their client, **First use**, and **Last use**. Open the options menu of a person for these actions:
+The **Access** tab of a server lists each person who connected, with their client, **First use**, and **Last use**. Open the person's **Options menu** <img src="../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line"> for these actions:
 
 | Action | What it does |
 | ------ | ------------ |
 | **Block** | All the clients of the person lose access now. The person can't connect again until you restore access. |
-| **Restore access** | Ends the block. The client of the person signs in again. |
+| **Restore access** | Ends the block. The person must sign in again from their AI client. |
 | **Remove** | Deletes the connections of the person from the list and ends a block. A member of the project can connect again. |
 
 To stop a person from connecting for good, remove them from the project.
@@ -280,7 +280,7 @@ Filter the log by tool, person, status, or start time. Select **View execution**
 
 ## Rename, change the URL, or delete a server
 
-Open the server's options menu:
+Open the server's **Options menu** <img src="../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line">:
 
 * **Rename**: change the name. To change the URL too, select **Change the URL too**. The old URL stays reserved and stops working. Each person who connected must add the new URL and sign in again. n8n shows how many people this affects.
 * **Delete**: AI clients lose access to the tools now. The URL stays reserved while the project exists. You can't undo this.
@@ -313,7 +313,7 @@ When custom MCP servers are off, n8n hides the **MCP** tab and blocks the server
 
 ## Turn on custom MCP servers on a self-hosted instance
 
-n8n turns on custom MCP servers step by step, with the `155_custom_mcp_servers` feature flag. To turn them on yourself, set `N8N_FEATURE_FLAG_OVERRIDES`. For example, add this value to your `.env` file. If `N8N_FEATURE_FLAG_OVERRIDES` already has other entries, keep them in the same JSON object.
+n8n is turning on custom MCP servers gradually, with the `155_custom_mcp_servers` feature flag. To turn them on yourself, set `N8N_FEATURE_FLAG_OVERRIDES`. For example, add this value to your `.env` file. If `N8N_FEATURE_FLAG_OVERRIDES` already has other entries, keep them in the same JSON object.
 
 ```bash
 N8N_FEATURE_FLAG_OVERRIDES='{"155_custom_mcp_servers":"test"}'
@@ -344,7 +344,7 @@ The workflow must belong to the server's project, be published, start with a sup
 
 ### A tool call returns "The workflow is still running"
 
-A tool call waits 50 seconds for its run, because most AI clients stop waiting after 60 seconds. If the run takes longer, the call returns this message and the run continues. The tool call log shows the call as **Unfinished**. Make the workflow faster, or start the long part in a separate workflow.
+A tool call waits 50 seconds for its execution, because most AI clients stop waiting after 60 seconds. If the execution takes longer, the call returns this message and the execution continues. The tool call log shows the call as **Unfinished**. Make the workflow faster, or start the long part in a separate workflow.
 
 ### An AI client says that the server is busy
 

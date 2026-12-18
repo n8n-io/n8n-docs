@@ -73,7 +73,7 @@ This setting doesn't affect the **AI Agent** workflow node.
 
 ### Enterprise readiness gaps
 
-Agents have Limited enterprise readiness because some Enterprise capabilities don't fully cover them yet. These are the open gaps, grouped by Enterprise capability. The **Plan to close** column says whether n8n plans to close each gap.
+Some Enterprise capabilities don't fully cover agents yet. This table lists what doesn't work, grouped by Enterprise capability, and whether n8n plans to close each gap.
 
 | Enterprise capability | Open gap | Plan to close |
 | --- | --- | --- |
@@ -83,10 +83,8 @@ Agents have Limited enterprise readiness because some Enterprise capabilities do
 | **OpenTelemetry tracing** | The traces of workflows an agent calls as tools aren't linked to the agent's trace. | Not yet confirmed |
 | **OpenTelemetry tracing** | Agents don't send a `traceparent` header on calls to MCP servers and node tools, and don't apply custom span attributes. | Not yet confirmed |
 | **Queue mode and multi-main** | Agents don't support queue mode. Run agents in regular mode. | Planned |
-| **Data residency** | Agent knowledge needs the n8n sandbox service. n8n doesn't allow that service on n8n Cloud Enterprise yet, so Enterprise cloud accounts can't add documents to agents. This is waiting on legal sign-off. | Planned |
-| **Data residency** | n8n hasn't yet documented where agents process data, including the services they send it to. | Planned |
-| **Enterprise-scale volumes** | n8n hasn't yet verified how agents perform at Enterprise-scale volumes. | Planned |
-| Other | Agents run on every plan. You can't control access to agents through your license or plan. | Planned |
+| **Data residency** | On n8n Cloud Enterprise, you can't add documents to an agent's knowledge base. | Planned |
+| Other | You can't limit agents to specific plans or users through your license. To turn agents off for the whole instance, use **Instance settings > Agents**. | Planned |
 | Other | There are no n8n CLI commands for agents. Use the Public API instead. | Planned |
 
 ### Configure the shared sandbox

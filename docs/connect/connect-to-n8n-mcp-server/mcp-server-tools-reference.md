@@ -975,7 +975,7 @@ Find out which workflows or agents use a workflow, credential, or data table bef
 | ----- | ---- | ----------- |
 | `success` | `boolean` | Whether the lookup succeeded |
 | `resourceType`, `resourceId` | `string` | The resource type and ID you requested |
-| `dependencies` | `array` | Links you can see on this page. Each item includes `id`, `name`, and `projectId` when n8n knows the project. |
+| `dependencies` | `array` | Linked items in this page of results that you have permission to see. Each item includes `id`, `name`, and `projectId` when n8n knows the project. |
 | `dependencies[].type` | `string` | `parentWorkflow` or `agent` uses the resource. `errorWorkflowParent` uses it as an error workflow. The requested workflow uses each `credential`, `dataTable`, `subWorkflow`, or `errorWorkflow`. |
 | `dependencies[].versions` | `string` | Which version of the workflow contains the link, when known: `draft`, `published`, or `both` |
 | `dependencies[].archived` | `boolean` | `true` for an archived workflow. Otherwise, n8n omits this field. |

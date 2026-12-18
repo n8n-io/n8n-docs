@@ -40,7 +40,7 @@ Skills are available on:
 * **n8n Cloud:** Starter, Pro, Enterprise
 * **Self-hosted:** Community, Registered Community, Business, Enterprise
 
-On Enterprise, skills follow the settings for agents, n8n Assistant, and instance-level MCP access from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line. Turning on any one of them makes skills available, including instance-level MCP access alone. There's no separate switch for skills. If you [self-host n8n](skills.md#turn-on-skills-on-a-self-hosted-instance), keep the agents module loaded. [Skill Sync](skills.md#turn-skill-sync-on-or-off) defaults to off on Enterprise.
+On Enterprise, skills are available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line. Skills don't have their own switch. They're on when agents, n8n Assistant, or instance-level MCP access is on. [Skill Sync](skills.md#turn-skill-sync-on-or-off) is off by default on Enterprise.
 
 On other plans, skills are available from n8n 2.45.0. Managing skills from n8n Assistant, and the MCP skills extension on the n8n MCP server, are available from n8n 2.46.0. The **Enable for n8n Assistant** and **Enable for MCP clients** settings, and importing skills from GitHub, are available from n8n 2.47.0. Reviewing updates, changing the scope or the credential of a source, deleting a source, and the GitHub sign-in are available from n8n 2.49.0. The **Skill Sync** setting, and importing skills from GitHub with n8n Assistant and with MCP clients, are available from n8n 2.50.0.
 {% endhint %}
@@ -507,7 +507,13 @@ To turn on the [MCP skills extension](skills.md#use-skills-in-clients-with-the-s
 N8N_FEATURE_FLAG_OVERRIDES='{"128_mcp_skills_extension":true}'
 ```
 
-If your release requires one of the other flags, add it to the same JSON object with the value `true`. Restart n8n to apply the changes.
+Before n8n 3.7.0, also add `"136_skill_sync":true` to import skills from GitHub. Before n8n 3.5.0, also add `"130_attach_skills_to_assistant":true` to use **Enable for n8n Assistant**. For example:
+
+```bash
+N8N_FEATURE_FLAG_OVERRIDES='{"128_mcp_skills_extension":true,"136_skill_sync":true,"130_attach_skills_to_assistant":true}'
+```
+
+Restart n8n to apply the changes.
 
 ### Skill Sync environment variables
 

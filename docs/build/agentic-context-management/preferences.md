@@ -208,7 +208,7 @@ AI tools apply a preference to every task in its scope, so write it to hold up i
 {% hint style="info" %}
 **Feature availability**
 
-The instance and MCP switches for preferences are available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line.
+The instance switch for preferences is available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line.
 {% endhint %}
 
 Instance owners and admins turn preferences on and off for everyone on the instance:
@@ -233,7 +233,16 @@ Preferences also need n8n Assistant or instance-level MCP access. If both are of
 
 ## Turn preferences on or off for MCP clients
 
-To let MCP clients read and save preferences, turn on [preferences for the instance](preferences.md#turn-preferences-on-or-off-for-your-instance) and instance-level MCP access. Then, as an instance owner or admin, go to **Instance settings** > **Instance-level MCP** and turn on **Preferences**.
+{% hint style="info" %}
+**Feature availability**
+
+The MCP switch for preferences is available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line.
+{% endhint %}
+
+Before you start, turn on [preferences for the instance](preferences.md#turn-preferences-on-or-off-for-your-instance) and [instance-level MCP access](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server#enabling-mcp-access). Then, as an instance owner or admin:
+
+1. Select **Instance settings** > **Instance-level MCP**.
+2. Turn on **Preferences**.
 
 The MCP switch defaults to off on Enterprise, even if you already have preferences when you upgrade. It defaults to on for other plans. When it's off, the server doesn't offer preferences tools or their OAuth permissions. It doesn't delete preferences or turn them off for n8n Assistant.
 

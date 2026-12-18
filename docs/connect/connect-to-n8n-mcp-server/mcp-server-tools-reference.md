@@ -2415,7 +2415,7 @@ Permanently delete a skill from the skills hub.
 {% hint style="info" %}
 **Feature availability**
 
-`get_user_preferences` is available from n8n 2.41.0. `save_user_preference`, `update_user_preference`, and `undo_user_preference` are available from n8n 2.42.0.
+`get_user_preferences` is available from n8n 2.41.0. `save_user_preference`, `update_user_preference`, and `undo_user_preference` are available from n8n 2.42.0. On Enterprise, the preferences tools are available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line.
 {% endhint %}
 
 {% hint style="info" %}
@@ -2582,7 +2582,7 @@ Remove a preference that an MCP client saved for the current user. Use it when t
 {% hint style="info" %}
 **Feature availability**
 
-The skill tools are available from n8n 2.45.0. In n8n 2.45, the search tool has the name `search_skills`. The `availableToAssistant` and `availableToMCP` fields, and the MCP skills extension, are available from n8n 2.46.0. The skill source tools (`list_skill_sources`, `discover_skill_source`, and `import_skills_from_source`), and the `sourceId`, `syncState`, and `syncedFrom` fields, are available from n8n 2.50.0.
+The skill tools are available from n8n 2.45.0. In n8n 2.45, the search tool has the name `search_skills`. The `availableToAssistant` and `availableToMCP` fields, and the MCP skills extension, are available from n8n 2.46.0. The skill source tools (`list_skill_sources`, `discover_skill_source`, and `import_skills_from_source`), and the `sourceId`, `syncState`, and `syncedFrom` fields, are available from n8n 2.50.0. On Enterprise, the skill tools are available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line.
 {% endhint %}
 
 {% hint style="info" %}

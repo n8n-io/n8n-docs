@@ -45,6 +45,14 @@ n8n dynamically loads models from OpenRouter and you'll only see the models avai
 
 Use these options to further refine the node's behavior.
 
+### Reasoning Effort <a href="#reasoning-effort" id="reasoning-effort"></a>
+
+Use this option to control how much reasoning the model does before it responds. Choose **Minimal**, **Low**, **Medium**, **High**, or **Extra High**. The default is **Medium**. Higher values can give more accurate and detailed responses, but the model takes longer to respond.
+
+n8n sends this value to OpenRouter as the `reasoning.effort` request parameter.
+
+The **Reasoning Effort** option is available from n8n 2.45.4.
+
 ### Frequency Penalty <a href="#frequency-penalty" id="frequency-penalty"></a>
 
 Use this option to control the chances of the model repeating itself. Higher values reduce the chance of the model repeating itself.

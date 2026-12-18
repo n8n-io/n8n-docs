@@ -48,11 +48,10 @@ Input items won't appear if the sub-workflow's Workflow Input Trigger node uses 
 
 ### Mode <a href="#mode" id="mode"></a>
 
-The node passes all input items into a single execution of the sub-workflow. To run the sub-workflow once per item, add a [Loop Over Items](n8n-nodes-base.splitinbatches.md) node before this node.
+Use this parameter to control how the node runs the sub-workflow. Choose from these options:
 
-{% hint style="info" %}
-The **Run once for each item** mode was removed in n8n 3.0. A node still set to that mode fails, so replace it with a new Execute Sub-workflow node.
-{% endhint %}
+- **Run once with all items**: Pass all input items into a single execution of the sub-workflow. This is the default.
+- **Run once for each item**: Call the sub-workflow once for each input item.
 
 ## Node options <a href="#node-options" id="node-options"></a>
 

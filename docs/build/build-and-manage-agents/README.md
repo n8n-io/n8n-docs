@@ -77,14 +77,11 @@ Some Enterprise capabilities don't fully cover agents yet. This table lists what
 
 | Enterprise capability | Open gap | Plan to close |
 | --- | --- | --- |
-| **Audit events and log streaming** | Log streaming doesn't include events for creating, updating, deleting, publishing, or unpublishing an agent. | Planned |
-| **Audit events and log streaming** | Test runs don't produce audit events, and no event records whether a run finished or failed. | Planned |
+| **Audit events and log streaming** | Log streaming has no events for creating, updating, deleting, publishing, or unpublishing an agent, for test runs, or for whether a run finished or failed. | Planned |
 | **External secrets** | Agents resolve external secrets for model, MCP server, and tool credentials. After a secret rotates, a running agent can keep using the old value for up to 30 minutes. | Planned |
-| **OpenTelemetry tracing** | The traces of workflows an agent calls as tools aren't linked to the agent's trace. | Not yet confirmed |
-| **OpenTelemetry tracing** | Agents don't send a `traceparent` header on calls to MCP servers and node tools, and don't apply custom span attributes. | Not yet confirmed |
+| **OpenTelemetry tracing** | The traces of workflows an agent calls as tools aren't linked to the agent's trace. Agents don't send a `traceparent` header on calls to MCP servers and node tools, and don't apply custom span attributes. | Planned |
 | **Queue mode and multi-main** | Agents don't support queue mode. Run agents in regular mode. | Planned |
 | **Data residency** | On n8n Cloud Enterprise, you can't add documents to an agent's knowledge base. | Planned |
-| Other | You can't limit agents to specific plans or users through your license. To turn agents off for the whole instance, use **Instance settings > Agents**. | Planned |
 | Other | There are no n8n CLI commands for agents. Use the Public API instead. | Planned |
 
 ### Configure the shared sandbox

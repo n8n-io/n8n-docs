@@ -80,7 +80,7 @@ Some Enterprise capabilities don't fully cover agents yet. This table lists what
 | **Audit events and log streaming** | Log streaming has no events for creating, updating, deleting, publishing, or unpublishing an agent, for test runs, or for whether a run finished or failed. | Planned |
 | **External secrets** | Agents resolve external secrets for model, MCP server, and tool credentials. After a secret rotates, a running agent can keep using the old value for up to 30 minutes. | Planned |
 | **OpenTelemetry tracing** | The traces of workflows an agent calls as tools aren't linked to the agent's trace. Agents don't send a `traceparent` header on calls to MCP servers and node tools, and don't apply custom span attributes. | Planned |
-| **Queue mode and multi-main** | Agents don't support queue mode. Run agents in regular mode. | Planned |
+| **Queue mode and multi-main** | In queue mode, agent turns run on main instances, not on workers, so adding workers doesn't add capacity for agents. With multiple main instances, stopping a turn or changing an agent can take up to 30 seconds to reach the instance that runs it. | Planned |
 | **Data residency** | On n8n Cloud Enterprise, you can't add documents to an agent's knowledge base. | Planned |
 | Other | There are no n8n CLI commands for agents. Use the Public API instead. | Planned |
 

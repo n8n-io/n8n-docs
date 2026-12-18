@@ -988,7 +988,7 @@ Find out which workflows or agents use a workflow, credential, or data table bef
 
 * You need read access to the resource. For a workflow, turn on **Available in MCP**. You can look up an archived workflow. Linked workflows can appear even without MCP access.
 * Your session needs `credential:read` to look up a credential or `dataTable:read` to look up a data table. Without the corresponding scope, n8n also omits those items from results. The same applies to linked agents without `agent:read`.
-* An empty list doesn't prove that nothing uses the resource. Check both counts before you delete it. The index can miss recent changes and references that nodes resolve at runtime, such as a data table selected by name or expression.
+* An empty list doesn't prove that nothing uses the resource. Check both counts (`inaccessibleCount` and `withheldCount`) before you delete it. The index can miss recent changes and references that nodes resolve at runtime, such as a data table selected by name or expression.
 
 ***
 

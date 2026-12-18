@@ -56,7 +56,7 @@ When you connect an AI tool to n8n's MCP server, your n8n instance becomes a pla
 * **Build and manage data tables** to store and reuse data across your workflows.
 * **Iterate as you go:** run and test what you've built, review the results, and refine it — all from the same conversation, without switching back to the editor.
 * **Search for and run workflows** you already have access to.
-* **Follow your preferences:** the client reads your saved [preferences](../agentic-context-management/preferences.md) before it builds, and can save new ones when you state a lasting rule (n8n 2.42.0 onward, in Preview). On Enterprise, this needs n8n 2.50.0 on the 2.x release line or n8n 3.4.0 on the 3.x release line, and the [MCP switch for preferences](../agentic-context-management/preferences.md#turn-preferences-on-or-off-for-mcp-clients), which is off by default.
+* **Follow your preferences:** the client reads your saved [preferences](../agentic-context-management/preferences.md) before it builds, and can save new ones when you state a lasting rule (n8n 2.42.0 onward, in Preview). On Enterprise, this needs n8n 2.50.0 on the 2.x release line or n8n 3.4.0 on the 3.x release line, and both the [instance switch](../agentic-context-management/preferences.md#turn-preferences-on-or-off-for-your-instance) and the [MCP switch](../agentic-context-management/preferences.md#turn-preferences-on-or-off-for-mcp-clients) for preferences. Both start off on new Enterprise instances.
 
 [Enable Instance-level MCP](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server#enabling-mcp-access) to start building, testing, and running your n8n workflows from an AI application.
 

@@ -379,7 +379,7 @@ Agents are available on all self-hosted plans from n8n 2.32.3.
 {% endhint %}
 
 {% hint style="warning" %}
-Queue mode isn't supported for agents yet, and connecting channels (such as Telegram) can fail. Run agents in regular mode for now.
+In queue mode, agent turns run on main instances and don't scale with workers. Refer to [Enterprise readiness gaps](#enterprise-readiness-gaps).
 {% endhint %}
 
 For the environment variables and setup steps, see [Enable agents](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-agents).

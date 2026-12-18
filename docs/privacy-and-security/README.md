@@ -107,6 +107,16 @@ Most data is sent to n8n as the events that generate it occur. Workflow executio
 
 We do not sell telemetry data, and we do not share it for anyone else's commercial purposes.
 
+### How long n8n keeps telemetry
+
+n8n keeps telemetry usage events for up to 25 months, then deletes them. Session recordings on n8n Cloud are deleted after 21 days.
+
+When an n8n Cloud account closes, or its owner deletes it, n8n removes the identifiers that link its telemetry to a person, such as an email address or a user ID, within 100 days. After that, the remaining usage events are no longer linked to your account.
+
+If you request deletion of your data, n8n removes these identifiers as part of the request.
+
+Self-hosted instances have no account closure that n8n can see, so n8n removes the identifiers for a self-hosted instance when you ask.
+
 ### Turning telemetry off
 
 Telemetry is on by default. To switch it off on a self-hosted instance, set the following environment variables. This has to be done by whoever administers the instance. There is no switch inside the n8n interface.
@@ -190,6 +200,8 @@ n8n deletes most internal application logs and logs tied to sub-processors withi
 If you delete your n8n account in the Cloud console, n8n deletes the workflow, credential, user, and execution data associated with your account on the same day, and removes it from backups within 90 days.
 
 If your account is closed without a deletion request, n8n deletes your customer data within 100 days of closure, with backups deleted within 90 days.
+
+For telemetry linked to your account, n8n removes the identifiers within 100 days and keeps the events for up to 25 months, as described in [How long n8n keeps telemetry](#how-long-n8n-keeps-telemetry).
 
 ### Self-hosted <a href="#self-hosted" id="self-hosted"></a>
 

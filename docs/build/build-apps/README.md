@@ -94,3 +94,4 @@ To let more people use an app, add them to the app's project. Only you and insta
 * [Use n8n Assistant](../ways-of-building-workflows/n8n-assistant.md)
 * [Data tables](../work-with-data/data-tables.md)
 * [Save and publish workflows](../understand-workflows/save-and-publish-workflows.md)
+

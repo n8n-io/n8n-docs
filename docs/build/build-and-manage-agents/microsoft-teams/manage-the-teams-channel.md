@@ -1,6 +1,5 @@
 ---
 title: Manage the Teams channel
-status: preview
 description: >-
   Manage the Microsoft Teams channel for an n8n agent: publish or upload the app, update it, renew the client secret, disconnect Teams, and troubleshoot common problems.
 layout:
@@ -21,9 +20,6 @@ layout:
     visible: true
   actions:
     visible: true
-tags:
-  - tag: preview
-    primary: true
 ---
 
 # Manage the Teams channel
@@ -35,12 +31,6 @@ The Microsoft Teams channel is available on:
 
 * **n8n Cloud:** All plans
 * **Self-hosted:** All plans from n8n 2.32.3
-{% endhint %}
-
-{% hint style="info" %}
-**Preview status**
-
-The Microsoft Teams channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
 {% endhint %}
 
 After you connect Teams, you change it in the channel settings. Open the agent, go to **Channels**, and select **Microsoft Teams**.

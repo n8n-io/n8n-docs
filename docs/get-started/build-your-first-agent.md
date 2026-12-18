@@ -40,9 +40,9 @@ On self-hosted, agents are available from n8n 2.32.3.
 {% endhint %}
 
 {% hint style="info" %}
-**Preview status**
+**Limited enterprise readiness**
 
-Agents are in Preview and may change in future releases. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+Agents have Limited enterprise readiness. Refer to [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents) for the Enterprise capabilities they support.
 {% endhint %}
 
 A workflow follows the same fixed steps every time it runs. An agent reads each request and decides what to do, such as which city to look up and what advice to give. That makes an agent more flexible than a workflow, but less predictable.

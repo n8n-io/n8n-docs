@@ -1,6 +1,5 @@
 ---
 title: Set up the Teams channel
-status: preview
 description: >-
   Set up the Microsoft Teams channel for an n8n agent with the recommended or manual setup, including prerequisites, self-hosted requirements, and Microsoft Graph permissions.
 layout:
@@ -21,9 +20,6 @@ layout:
     visible: true
   actions:
     visible: true
-tags:
-  - tag: preview
-    primary: true
 ---
 
 # Set up the Teams channel
@@ -35,12 +31,6 @@ The Microsoft Teams channel is available on:
 
 * **n8n Cloud:** All plans
 * **Self-hosted:** All plans from n8n 2.32.3
-{% endhint %}
-
-{% hint style="info" %}
-**Preview status**
-
-The Microsoft Teams channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
 {% endhint %}
 
 Connect an n8n agent to Microsoft Teams with the recommended setup or the manual setup. For how the channel works and where people can use the agent, see [Connect an agent to Microsoft Teams](./).

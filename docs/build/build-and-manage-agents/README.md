@@ -1,6 +1,5 @@
 ---
 title: Build and manage agents
-status: preview
 description: >-
   Build agents in n8n alongside your workflows, publish them,  and let people
   reach them through chat, channels, and schedules.
@@ -22,9 +21,6 @@ layout:
     visible: true
   actions:
     visible: true
-tags:
-  - tag: preview
-    primary: true
 ---
 
 # Build and manage agents
@@ -43,9 +39,16 @@ Agents are available on:
 {% endhint %}
 
 {% hint style="info" %}
-**Preview status**
+**Limited enterprise readiness**
 
-Agents are in Preview. They can make mistakes, and their behavior may change while the feature is in development. On self-hosted, knowledge bases are also in Preview.
+Agents have Limited enterprise readiness. They support the following Enterprise capabilities:
+
+- **Public API:** Full
+- **Audit events and log streaming:** Partial
+- **External secrets:** Partial
+- **OpenTelemetry tracing:** Partial
+
+Other Enterprise capabilities either don't apply to agents or agents don't support them yet. Refer to [Enterprise readiness gaps](#enterprise-readiness-gaps) for the open gaps, and to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 
 ### Enable or disable agents
@@ -67,6 +70,19 @@ When you turn agents off:
 Schedules stay saved. They can trigger new runs again after you enable agents. n8n doesn't replay schedule triggers that occurred while agents was off.
 
 This setting doesn't affect the **AI Agent** workflow node.
+
+### Enterprise readiness gaps
+
+Some Enterprise capabilities don't fully cover agents yet. This table lists what doesn't work, grouped by Enterprise capability, and whether n8n plans to close each gap.
+
+| Enterprise capability | Open gap | Plan to close |
+| --- | --- | --- |
+| **Audit events and log streaming** | Log streaming has no events for creating, updating, deleting, publishing, or unpublishing an agent, for test runs, or for whether a run finished or failed. | Planned |
+| **External secrets** | Agents resolve external secrets for model, MCP server, and tool credentials. After a secret rotates, a running agent can keep using the old value for up to 30 minutes. | Planned |
+| **OpenTelemetry tracing** | The traces of workflows an agent calls as tools aren't linked to the agent's trace. Agents don't send a `traceparent` header on calls to MCP servers and node tools, and don't apply custom span attributes. | Planned |
+| **Queue mode and multi-main** | In queue mode, agent turns run on main instances, not on workers, so adding workers doesn't add capacity for agents. With multiple main instances, stopping a turn or changing an agent can take up to 30 seconds to reach the instance that runs it. | Planned |
+| **Data residency** | On n8n Cloud Enterprise, you can't add documents to an agent's knowledge base. | Planned |
+| Other | There are no n8n CLI commands for agents. Use the Public API instead. | Planned |
 
 ### Configure the shared sandbox
 
@@ -114,7 +130,7 @@ Configure these parts of an agent in the Agent Builder:
 | **Channels**       | Places people can reach the agent, like Slack, Telegram, or Linear.                                             |
 | **Schedules**      | Tasks the agent runs on a recurring basis once published.                                                       |
 | **Sub-agents**     | Other published agents this agent can delegate work to.                                                         |
-| **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted in Preview with a configured sandbox). |
+| **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted with a configured sandbox). Enterprise cloud accounts can't add documents yet, see [Enterprise readiness gaps](#enterprise-readiness-gaps). |
 | **Collections**    | Sets of files that several agents in the same project can search and read. |
 | **Memory**         | Session memory keeps the current conversation. Episodic memory recalls context from earlier sessions.           |
 
@@ -184,6 +200,8 @@ Add files the agent can search and read from the **Knowledge** tab. Supported fi
 **Feature availability**
 
 Knowledge bases are available on n8n Cloud. On self-hosted, they need a configured sandbox. See [Self-hosted](#self-hosted).
+
+Enterprise cloud accounts can't add documents to agents yet. See [Enterprise readiness gaps](#enterprise-readiness-gaps).
 {% endhint %}
 
 {% hint style="info" %}
@@ -361,7 +379,7 @@ Agents are available on all self-hosted plans from n8n 2.32.3.
 {% endhint %}
 
 {% hint style="warning" %}
-Queue mode isn't supported for agents yet, and connecting channels (such as Telegram) can fail. Run agents in regular mode for now.
+In queue mode, agent turns run on main instances and don't scale with workers. Refer to [Enterprise readiness gaps](#enterprise-readiness-gaps).
 {% endhint %}
 
 For the environment variables and setup steps, see [Enable agents](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-agents).

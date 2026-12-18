@@ -184,7 +184,7 @@ The `allow` rule is necessary. The project's `defaultAction: allow` doesn't turn
 
 The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/node-type-policies` and `/credential-type-policies`, let instance admins reuse one set of rules in more than one project. Most setups don't need them. Only instance owners and admins can call them, also for a project scope.
 
-A `GET` on the attachments endpoint returns the attached policies and the `version` that the `PUT` needs. The `GET` and the `PUT` both return the attachments in the order n8n evaluates them: floor attachments first, then by ascending `priority`. Refer to the endpoint reference for [node type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) and [credential type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy) for details.
+A `GET` on the attachments endpoint returns the attached policies and the `version` that the `PUT` needs. The `GET` and the `PUT` both return the attachments in the order n8n evaluates them: floor attachments (`isFloor: true`) first, then by ascending `priority`. Refer to the endpoint reference for [node type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) and [credential type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy) for details.
 
 ## Related resources
 

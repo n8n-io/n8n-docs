@@ -44,6 +44,16 @@ NODES_EXCLUDE: "[\"n8n-nodes-base.executeCommand\", \"n8n-nodes-base.localFileTr
 ```
 {% endhint %}
 
+{% hint style="info" %}
+**Git node**
+
+From n8n 3.8.0, n8n disables the [Git](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.git) node by default on new instances. To enable it, set `N8N_OVERRIDE_SOFT_EXCLUDE` and restart n8n:
+
+```
+N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"
+```
+{% endhint %}
+
 ## Suggested nodes to block <a href="#suggested-nodes-to-block" id="suggested-nodes-to-block"></a>
 
 The nodes that can pose security risks vary based on your use case and user profile. Here are some nodes you might want to start with:

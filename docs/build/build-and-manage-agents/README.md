@@ -135,7 +135,7 @@ Configure these parts of an agent in the Agent Builder:
 | **Channels**       | Places people can reach the agent, like Slack, Telegram, or Linear.                                             |
 | **Schedules**      | Tasks the agent runs on a recurring basis once published.                                                       |
 | **Sub-agents**     | Other published agents this agent can delegate work to.                                                         |
-| **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted with a configured sandbox). |
+| **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted with a configured sandbox). Enterprise cloud accounts can't add documents yet, see [Enterprise readiness gaps](#enterprise-readiness-gaps). |
 | **Collections**    | Sets of files that several agents in the same project can search and read. |
 | **Memory**         | Session memory keeps the current conversation. Episodic memory recalls context from earlier sessions.           |
 
@@ -205,6 +205,8 @@ Add files the agent can search and read from the **Knowledge** tab. Supported fi
 **Feature availability**
 
 Knowledge bases are available on n8n Cloud. On self-hosted, they need a configured sandbox. See [Self-hosted](#self-hosted).
+
+Enterprise cloud accounts can't add documents to agents yet. See [Enterprise readiness gaps](#enterprise-readiness-gaps).
 {% endhint %}
 
 {% hint style="info" %}

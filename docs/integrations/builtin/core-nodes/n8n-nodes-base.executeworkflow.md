@@ -58,6 +58,11 @@ The **Run once for each item** mode was removed in n8n 3.0. A node still set to 
 
 This node includes one option: **Wait for Sub-Workflow Completion**. This lets you control whether the main workflow should wait for the sub-workflow's completion before moving on to the next step (turned on) or whether the main workflow should continue without waiting (turned off).
 
+If the sub-workflow pauses at a [Wait](n8n-nodes-base.wait.md) node:
+
+- **Turned on**: The main workflow waits too. If the Wait node offloads the sub-workflow to the database, the main workflow's execution also shows as waiting. When the sub-workflow finishes, the main workflow continues with the output of the sub-workflow's last node, which is the data from after the Wait node.
+- **Turned off**: The main workflow continues straight away. The node's output contains no data from the sub-workflow. The sub-workflow keeps running on its own and resumes after the Wait node.
+
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 
 

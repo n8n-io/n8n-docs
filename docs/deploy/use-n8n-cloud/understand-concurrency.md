@@ -50,6 +50,8 @@ Concurrency in queue mode is a separate mechanism from concurrency in regular mo
 
 On a Cloud instance that runs in queue mode, go to **Instance settings** > **Workers** to see the workers that run your executions. Each worker shows the worker pool it belongs to and the queue it takes executions from.
 
+If **Workers** isn't in **Instance settings**, [contact n8n](https://n8n-community.typeform.com/to/y9X2YuGa) to turn it on for your instance.
+
 n8n sets the number of workers for your instance. To change it, [contact n8n](https://n8n-community.typeform.com/to/y9X2YuGa).
 
 For how queue mode works, refer to [Enable queue mode](../host-n8n/configure-n8n/scaling/enable-queue-mode.md). That page is about self-hosted n8n.

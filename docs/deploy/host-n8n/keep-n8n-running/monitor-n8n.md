@@ -29,10 +29,12 @@ The `/healthz/readiness` endpoint is similar to the `/healthz` endpoint, but it 
 
 | Instance type | Returns 200 when |
 | --- | --- |
-| Main instance or webhook processor | n8n has a database connection, migrations have run, and the instance has finished starting up. |
-| Worker | n8n has a database connection, migrations have run, n8n has a Redis connection, and the worker has finished starting up. |
+| Main instance or webhook processor | The latest database health check ping succeeded, migrations have run, and the instance has finished starting up. |
+| Worker | The latest database health check ping succeeded, migrations have run, n8n has a Redis connection, and the worker has finished starting up. |
 
-Neither main instances nor webhook processors check Redis in `/healthz/readiness`. In queue mode, monitor Redis directly. If a worker loses its Redis connection, its readiness endpoint returns 503 while it retries. If retries exceed `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD` (10 seconds by default), the process exits and the endpoint stops responding.
+The database health check ping waits up to `DB_PING_TIMEOUT_MS` for a free connection from the pool. If every pooled connection stays busy for longer than that, the ping fails and `/healthz/readiness` returns 503 until the next successful ping, even when the database is healthy. Refer to [Size PostgreSQL connections](../configure-n8n/choose-n8ns-database.md#size-postgresql-connections).
+
+Neither main instances nor webhook processors check Redis in `/healthz/readiness`. During a Redis outage, their readiness endpoint keeps returning 200, so a load balancer health check doesn't show the outage. In queue mode, monitor Redis directly. If a worker loses its Redis connection, its readiness endpoint returns 503 while it retries. Every n8n process retries its Redis connection. If the total retry time exceeds `QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD` (10 seconds by default), the process exits and its endpoints stop responding.
 
 For a main instance or webhook processor, access the endpoint at:
 
@@ -40,13 +42,15 @@ For a main instance or webhook processor, access the endpoint at:
 <your-instance-url>/healthz/readiness
 ```
 
-For a worker, set `QUEUE_HEALTH_CHECK_ACTIVE=true`, then access the endpoint at the address below. Replace `5678` if you changed `QUEUE_HEALTH_CHECK_PORT`.
+For a worker, set `QUEUE_HEALTH_CHECK_ACTIVE=true`, then access the endpoint at the address below. The worker listens on `QUEUE_HEALTH_CHECK_PORT` (`5678` by default). Use the port your container runtime or process manager exposes, which can differ.
 
 ```
-http://<worker-host>:5678/healthz/readiness
+http://<worker-host>:<exposed-health-check-port>/healthz/readiness
 ```
 
-Configure load balancer health checks and Kubernetes readiness probes for main instances and webhook processors to use `/healthz/readiness`. For workers, use a Kubernetes readiness probe on the worker's health check port to report pod readiness. Workers pull jobs from Redis, so the probe doesn't control which worker gets a job.
+Configure load balancer health checks and Kubernetes readiness probes for main instances and webhook processors to use `/healthz/readiness`. For workers, use a Kubernetes readiness probe with the `/healthz/readiness` path on the worker's health check port to report pod readiness. Workers pull jobs from Redis, so the probe doesn't control which worker gets a job.
+
+A worker's `/healthz` endpoint returns `{ "status": "ok" }` without checking anything else. It only shows that the worker's HTTP server is up.
 
 {% hint style="info" %}
 **Customizing health check endpoints**

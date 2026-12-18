@@ -91,7 +91,8 @@ You can run Redis on a separate machine, as long as every n8n instance can reach
 To run Redis in a Docker container, run:
 
 ```
-docker run --name some-redis -p 6379:6379  -d redis
+docker network create <network-name>
+docker run --name some-redis --network <network-name> -p 6379:6379 -d redis
 ```
 
 By default, n8n tries to connect to Redis at `localhost:6379` with no password. Inside an n8n container, `localhost` refers to that container, not the Redis container. Put the n8n and Redis containers on the same user-defined Docker network, for example with `--network <network-name>`, and set `QUEUE_BULL_REDIS_HOST` to the Redis container name, such as `some-redis`.
@@ -220,7 +221,7 @@ You can also set this value in the configuration file.
 
 ### Configure load balancer <a href="#configure-load-balancer" id="configure-load-balancer"></a>
 
-If you use the same domain name for your n8n instance and the webhooks, set up your load balancer to route requests as follows:
+If you run more than one webhook process, use a load balancer to route requests. If you use the same domain name for your n8n instance and the webhooks, set up your load balancer to route requests as follows:
 
 - Redirect webhook triggers to the webhook servers pool. Paths to consider:
   - `/webhook/*`: Webhook trigger node endpoints
@@ -329,7 +330,7 @@ To deploy n8n in multi-main setup, ensure:
 - All `main` and `worker` processes are running the same version of n8n.
 - All `main` processes have set the environment variable `N8N_MULTI_MAIN_SETUP_ENABLED` to `true`.
 - All `main` processes are running behind a load balancer with session persistence (sticky sessions) enabled.
-- The load balancer uses [`/healthz/readiness`](../../keep-n8n-running/monitor-n8n.md) to check each `main` process, treats HTTP `200` as a passing check, and routes traffic to processes it considers healthy.
+- The load balancer uses [`/healthz/readiness`](../../keep-n8n-running/monitor-n8n.md#healthz-and-healthzreadiness) to check each `main` process, treats HTTP `200` as a passing check, and routes traffic to processes it considers healthy.
 
 If two or more n8n deployments share one Redis, set a different [`N8N_REDIS_KEY_PREFIX`](../basic-configuration/use-environment-variables/queue-mode.md) value for each deployment. Use the same value on every `main` and `worker` process of a deployment. This keeps leader election and messages between instances inside one deployment. Before n8n 2.3.0, the prefix doesn't apply to pub/sub channels, so use a separate Redis for each deployment.
 

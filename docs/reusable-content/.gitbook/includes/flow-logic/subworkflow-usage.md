@@ -46,7 +46,7 @@ You can now pin example data in the trigger node, enabling you to work with real
 
 1. Open the workflow where you want to call the sub-workflow.
 1. Add the **Execute Sub-workflow** node.
-1. In the **Execute Sub-workflow** node, set the sub-workflow you want to call. You can choose to call the workflow by ID, load a workflow from a local file, add workflow JSON as a parameter in the node, or target a workflow by URL.<br>
+1. In the **Execute Sub-workflow** node, set the sub-workflow you want to call. You can choose a workflow from the database, by list or by ID, or paste workflow JSON with **Define Below**.<br>
 
     <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Find your workflow ID</strong></p><p>Your sub-workflow's ID is the alphanumeric string at the end of its URL.</p></div>
 

@@ -51,7 +51,11 @@ Use this option to control how much reasoning the model does before it responds.
 
 n8n sends this value to OpenRouter as the `reasoning.effort` request parameter.
 
+{% hint style="info" %}
+**Feature availability**
+
 The **Reasoning Effort** option is available from n8n 2.45.0.
+{% endhint %}
 
 ### Frequency Penalty <a href="#frequency-penalty" id="frequency-penalty"></a>
 

@@ -22,7 +22,7 @@ layout:
 {% hint style="warning" %}
 **Security considerations**
 
-The Git node can run commands on the host machine, which can introduce significant security risks in environments that operate with untrusted users. Because of this, the node is [disabled](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes#exclude-nodes) by default from n8n 3.7.0.
+The Git node can run commands on the host machine, which can introduce significant security risks in environments that operate with untrusted users. The node is [disabled](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes#exclude-nodes) by default from n8n 3.8.0.
 {% endhint %}
 
 {% hint style="info" %}
@@ -35,13 +35,6 @@ The Git node is available on:
 It isn't available on new n8n Cloud instances.
 {% endhint %}
 
-{% hint style="danger" %}
-**Feature availability**
-
-The Git node is deprecated from n8n 3.7.0. n8n plans to remove it from n8n 4.0. Avoid using it in new workflows.
-{% endhint %}
-
-{% hint style="info" %}
 **Credentials**
 
 Refer to the [Git credentials documentation](../credentials/git.md) for authentication information for this node.

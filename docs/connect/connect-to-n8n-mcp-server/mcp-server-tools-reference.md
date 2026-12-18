@@ -1100,6 +1100,7 @@ Get best-practices guidance for a workflow technique. Useful this before searchi
 | `availableTechniques[].technique`        | `string`  | Technique key                                                                  |
 | `availableTechniques[].description`      | `string`  | Description of the technique                                                   |
 | `availableTechniques[].hasDocumentation` | `boolean` | Whether detailed best-practices documentation is available for this technique  |
+| `groupingGuidance`                       | `string`  | Guidance on when and how to group nodes, returned when `technique` is `"list"`. `groupingGuidance` is available from n8n 3.7.0. |
 
 #### Notes <a href="#notes" id="notes"></a>
 

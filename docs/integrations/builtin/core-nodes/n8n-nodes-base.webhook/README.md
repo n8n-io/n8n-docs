@@ -164,12 +164,14 @@ n8n is the OAuth2 authorization server for the webhook. How the caller gets a be
 * **A client that supports OAuth 2.1 discovery:** Set **OAuth2 Client** to **Bearer Token Only**, or use **Auto-Detect** for non-browser requests, then send the request without a token. The 401 response carries a `WWW-Authenticate` header with a `resource_metadata` URL. Clients that support protected resource metadata, dynamic client registration, and PKCE use that URL to complete sign-in and consent without manual setup.
 * **Your own script or service:** Complete the OAuth2 authorization code flow against the n8n instance:
   1. Read the authorization server metadata at `https://<your-n8n-url>/.well-known/oauth-authorization-server`. It lists the registration, authorization, and token endpoints.
-  2. Register a client at the registration endpoint, or reuse a client you registered before.
+  2. Register a client at the registration endpoint, `https://<your-n8n-url>/mcp-oauth/register`, or reuse a client you registered before. A client secret from the registration expires after 30 days. After that, register the client again.
   3. Send the user to the authorization endpoint with PKCE (`S256`) and the `resource` parameter set to the webhook URL plus `?method=<HTTP method>`, for example `https://<your-n8n-url>/webhook/my-path?method=POST`. The user signs in and gives consent.
   4. Exchange the authorization code at the token endpoint for an access token and a refresh token.
   5. Call the webhook with the `Authorization: Bearer <access token>` header.
 
 A token is bound to the webhook trigger it was issued for. A token issued for another trigger, or for the instance's MCP server, receives a 401 response.
+
+If the workflow uses an [end-user credential](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/end-user-credentials) that the calling user hasn't connected yet, the webhook returns a 428 response with a link to connect the account. After the user connects it, call the webhook again.
 
 ### Respond <a href="#respond" id="respond"></a>
 

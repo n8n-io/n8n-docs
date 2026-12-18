@@ -45,7 +45,7 @@ n8n dynamically loads models from OpenRouter and you'll only see the models avai
 
 Use these options to further refine the node's behavior.
 
-### Reasoning Effort <a href="#reasoning-effort" id="reasoning-effort"></a>
+### Reasoning effort
 
 Use this option to control how much reasoning the model does before it responds. Choose **Minimal**, **Low**, **Medium**, **High**, or **Extra High**. The default is **Medium**. Higher values can give more accurate and detailed responses, but the model takes longer to respond.
 

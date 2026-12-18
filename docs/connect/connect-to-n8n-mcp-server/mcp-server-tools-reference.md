@@ -235,7 +235,13 @@ Test a workflow using pin data to bypass external services. Trigger nodes, nodes
 | ------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `executionId` | `string \| null` | The test execution ID                                                                                                                       |
 | `status`      | `string`         | The status of the test execution. One of: `"success"`, `"error"`, `"running"`, `"waiting"`, `"canceled"`, `"crashed"`, `"new"`, `"unknown"` |
-| `error`       | `string`         | Error message if the execution failed                                                                                                       |
+| `error`       | `string`         | Error message if the execution failed. From n8n 3.7.0, n8n replaces secrets in the message with `[REDACTED]`, then cuts the message after `500` characters and adds `...`. |
+| `nodeResults` | `array`          | The nodes that ran, in execution order. Absent when you can't read executions of this workflow, or when n8n doesn't save manual executions. `nodeResults` is available from n8n 3.7.0. |
+| `nodeResults[].nodeName` | `string` | The name of the node. `nodeResults[].nodeName` is available from n8n 3.7.0. |
+| `nodeResults[].status` | `string` | The execution status of the node's last run. One of: `"success"`, `"error"`, `"running"`, `"waiting"`, `"canceled"`, `"crashed"`, `"new"`, `"unknown"`. `nodeResults[].status` is available from n8n 3.7.0. |
+| `nodeResults[].itemCounts` | `integer[]` | The number of output items on each main output of the node, in output order. If the node runs more than once, for example in a loop, n8n adds the counts of all runs together. `nodeResults[].itemCounts` is available from n8n 3.7.0. |
+| `nodeResults[].error` | `string` | Error message if the node's last run failed. n8n replaces secrets with `[REDACTED]`, then cuts the message after `500` characters and adds `...`. `nodeResults[].error` is available from n8n 3.7.0. |
+| `truncated`   | `boolean`        | `true` when more than `50` nodes ran. `nodeResults` then leaves out the earliest nodes. `truncated` is available from n8n 3.7.0. |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -243,6 +249,8 @@ Test a workflow using pin data to bypass external services. Trigger nodes, nodes
 * This tool executes workflows synchronously (waits for execution to finish).
 * Has an enforced MCP execution timeout, five minutes by default. Use `timeout` to raise it, up to 60 minutes.
 * From n8n 2.47.0, if execution data redaction applies to you, `error` holds the redacted error instead of the original message. If n8n can't load or redact the execution, `error` holds `Error details hidden because the execution data redaction check failed`.
+* From n8n 3.7.0, the result lists each node that ran, with its status, the item count of each output, and its error message. `nodeResults` holds up to `50` nodes and contains no item data.
+* `nodeResults` appears only when you can read executions of the workflow. You need the `execution:read` permission on the workflow. If you connect with OAuth, your grant must also include the `execution:read` scope, which `get_workflow_execution` uses too.
 
 ***
 

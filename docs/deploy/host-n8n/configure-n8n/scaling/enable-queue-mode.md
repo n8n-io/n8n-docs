@@ -292,7 +292,9 @@ The `concurrency` flag sets how many jobs a worker runs in parallel. It defaults
 n8n worker --concurrency=5
 ```
 
-<a href="#concurrency-and-scaling-recommendations" id="concurrency-and-scaling-recommendations"></a>n8n recommends setting concurrency to 5 or higher. Each worker opens its own database connection pool, so many workers with low concurrency can exhaust your database's connections, leading to processing delays and failures. Refer to [Size PostgreSQL connections](../choose-n8ns-database.md#size-postgresql-connections).
+### Concurrency and scaling recommendations <a href="#concurrency-and-scaling-recommendations" id="concurrency-and-scaling-recommendations"></a>
+
+n8n recommends setting concurrency to 5 or higher. Each worker opens its own database connection pool, so many workers with low concurrency can exhaust your database's connections, leading to processing delays and failures. Refer to [Size PostgreSQL connections](../choose-n8ns-database.md#size-postgresql-connections).
 
 ## Multi-main setup <a href="#multi-main-setup" id="multi-main-setup"></a>
 

@@ -1,6 +1,5 @@
 ---
 title: Build and manage agents
-status: preview
 description: >-
   Build agents in n8n alongside your workflows, publish them,  and let people
   reach them through chat, channels, and schedules.
@@ -22,9 +21,6 @@ layout:
     visible: true
   actions:
     visible: true
-tags:
-  - tag: preview
-    primary: true
 ---
 
 # Build and manage agents
@@ -43,9 +39,16 @@ Agents are available on:
 {% endhint %}
 
 {% hint style="info" %}
-**Preview status**
+**Limited enterprise readiness**
 
-Agents are in Preview. They can make mistakes, and their behavior may change while the feature is in development. On self-hosted, knowledge bases are also in Preview.
+Agents have Limited enterprise readiness. They support the following Enterprise capabilities:
+
+- **Public API:** Full
+- **Audit events and log streaming:** Partial
+- **External secrets:** Partial
+- **OpenTelemetry tracing:** Partial
+
+Other Enterprise capabilities either don't apply to agents or agents don't support them yet. Refer to [Enterprise readiness gaps](#enterprise-readiness-gaps) for the open gaps, and to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 
 ### Enable or disable agents
@@ -67,6 +70,24 @@ When you turn agents off:
 Schedules stay saved. They can trigger new runs again after you enable agents. n8n doesn't replay schedule triggers that occurred while agents was off.
 
 This setting doesn't affect the **AI Agent** workflow node.
+
+### Enterprise readiness gaps
+
+Agents have Limited enterprise readiness because some Enterprise capabilities don't fully cover them yet. These are the open gaps, grouped by Enterprise capability. The **Plan to close** column says whether n8n plans to close each gap.
+
+| Enterprise capability | Open gap | Plan to close |
+| --- | --- | --- |
+| **Audit events and log streaming** | Log streaming doesn't include events for creating, updating, deleting, publishing, or unpublishing an agent. | Planned |
+| **Audit events and log streaming** | Test runs don't produce audit events, and no event records whether a run finished or failed. | Planned |
+| **External secrets** | Agents resolve external secrets for model, MCP server, and tool credentials. After a secret rotates, a running agent can keep using the old value for up to 30 minutes. | Planned |
+| **OpenTelemetry tracing** | The traces of workflows an agent calls as tools aren't linked to the agent's trace. | Not yet confirmed |
+| **OpenTelemetry tracing** | Agents don't send a `traceparent` header on calls to MCP servers and node tools, and don't apply custom span attributes. | Not yet confirmed |
+| **Queue mode and multi-main** | Agents don't support queue mode. Run agents in regular mode. | Planned |
+| **Data residency** | Agent knowledge needs the n8n sandbox service. n8n doesn't allow that service on n8n Cloud Enterprise yet, so Enterprise cloud accounts can't add documents to agents. This is waiting on legal sign-off. | Planned |
+| **Data residency** | n8n hasn't yet documented where agents process data, including the services they send it to. | Planned |
+| **Enterprise-scale volumes** | n8n hasn't yet verified how agents perform at Enterprise-scale volumes. | Planned |
+| Other | Agents run on every plan. You can't control access to agents through your license or plan. | Planned |
+| Other | There are no n8n CLI commands for agents. Use the Public API instead. | Planned |
 
 ### Configure the shared sandbox
 
@@ -114,7 +135,7 @@ Configure these parts of an agent in the Agent Builder:
 | **Channels**       | Places people can reach the agent, like Slack, Telegram, or Linear.                                             |
 | **Schedules**      | Tasks the agent runs on a recurring basis once published.                                                       |
 | **Sub-agents**     | Other published agents this agent can delegate work to.                                                         |
-| **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted in Preview with a configured sandbox). |
+| **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted with a configured sandbox). |
 | **Collections**    | Sets of files that several agents in the same project can search and read. |
 | **Memory**         | Session memory keeps the current conversation. Episodic memory recalls context from earlier sessions.           |
 

@@ -279,7 +279,7 @@ Not yet. Version 0.2.0 supports net-new deployments, including onto an AKS clust
 
 ### I'm on AWS or Google Cloud. Can I use this Terraform-based approach?
 
-Yes. Sibling modules exist for [AWS](./deploy-to-aws-with-terraform/deploy-your-first-instance.md) (EKS, [`n8n-io/n8n/aws`](https://registry.terraform.io/modules/n8n-io/n8n/aws/0.5.0)) and Google Cloud (GKE, [`n8n-io/n8n/google`](https://registry.terraform.io/modules/n8n-io/n8n/google/0.2.0)). Generic self-hosted Kubernetes and OpenShift aren't covered yet.
+Yes. Sibling modules exist for [AWS](./deploy-to-aws-with-terraform/deploy-your-first-instance.md) (EKS, [`n8n-io/n8n/aws`](https://registry.terraform.io/modules/n8n-io/n8n/aws/latest)) and Google Cloud (GKE, [`n8n-io/n8n/google`](https://registry.terraform.io/modules/n8n-io/n8n/google/0.2.0)). Generic self-hosted Kubernetes and OpenShift aren't covered yet.
 
 ### Which size should I pick?
 

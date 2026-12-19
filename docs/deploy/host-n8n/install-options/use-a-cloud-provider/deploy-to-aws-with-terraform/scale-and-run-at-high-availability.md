@@ -16,7 +16,7 @@ By default, the module runs more than one main pod and requires an Enterprise li
 {% hint style="warning" %}
 **Single-main mode has upgrade downtime**
 
-With `n8n_main_hpa_min_replicas = 1`, the main pod's autoscaling maximum is forced to one, upgrades use a `Recreate` strategy, and the pod disruption budget permits evicting the only main. Expect editor, REST API, and scheduled-trigger downtime during upgrades and maintenance. Plan a maintenance window.
+With `n8n_main_hpa_min_replicas = 1`, the main pod's autoscaling maximum is forced to one, upgrades use a `Recreate` strategy, and no pod disruption budget protects the only main pod from eviction. Expect editor, REST API, and scheduled-trigger downtime during upgrades and maintenance. Plan a maintenance window.
 {% endhint %}
 
 Any load balancer or Ingress in front of the main pods needs session persistence (sticky sessions) enabled so a browser stays connected to one main pod. The module's own Ingress sets this by default. If you bring your own Ingress, see [Customize the AWS infrastructure](customize-the-infrastructure.md#customer-managed-ingress).

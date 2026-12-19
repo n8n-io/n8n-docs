@@ -9,7 +9,7 @@ layout:
 
 This walkthrough takes you from an empty folder to a running n8n instance on AWS in six steps, using the [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module's `small` example. You write one file, `main.tf`, then run `terraform init`, `terraform plan`, and `terraform apply`.
 
-You don't clone a repository. The example lives in the Terraform Registry as [`n8n-io/n8n/aws`](https://registry.terraform.io/modules/n8n-io/n8n/aws/0.5.0), and `terraform init` downloads it for you. The example bundles the VPC and the provider setup, so the configuration on this page is all the Terraform you write.
+You don't clone a repository. The example lives in the Terraform Registry as [`n8n-io/n8n/aws`](https://registry.terraform.io/modules/n8n-io/n8n/aws/latest), and `terraform init` downloads it for you. The example bundles the VPC and the provider setup, so the configuration on this page is all the Terraform you write.
 
 Expect about 30 minutes from `terraform apply` to a reachable editor.
 
@@ -29,7 +29,7 @@ A Business license also works if you set `n8n_main_hpa_min_replicas = 1` to run 
 
 Before you start, make sure you have:
 
-- [Terraform CLI 1.11 or later](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli) installed.
+- [Terraform CLI 1.13 or later](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli) installed.
 - The [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) installed and configured with credentials that can create EKS, RDS, ElastiCache, IAM, VPC, KMS, S3, ACM, and Route 53 resources.
 - A domain whose parent zone is hosted in AWS Route 53. You need the hosted zone ID. For example, to run n8n at `n8n.example.com`, you need the hosted zone for `example.com`.
 - An n8n Enterprise license key, or a Business license key if you set `n8n_main_hpa_min_replicas = 1`.
@@ -55,11 +55,11 @@ The terraform-aws-n8n module ships three sizing examples. This walkthrough deplo
 
 For the full comparison, including pod counts, database sizing, and reserved-instance pricing, see the sizing table on [Deploy to AWS with Terraform](./). If you're unsure, start with `small`: moving from `small` to `medium` is straightforward, while moving to `large` involves infrastructure changes.
 
-To deploy a larger tier instead, point the module `source` in your `main.tf` at that example's subpath. [`examples/medium`](https://registry.terraform.io/modules/n8n-io/n8n/aws/0.5.0/examples/medium) takes the same inputs as `small`, and [`examples/large`](https://registry.terraform.io/modules/n8n-io/n8n/aws/0.5.0/examples/large) adds `certificate_arn` and `aurora_instance_class`.
+To deploy a larger tier instead, point the module `source` in your `main.tf` at that example's subpath. [`examples/medium`](https://registry.terraform.io/modules/n8n-io/n8n/aws/latest/examples/medium) takes the same inputs as `small`, and [`examples/large`](https://registry.terraform.io/modules/n8n-io/n8n/aws/latest/examples/large) adds `certificate_arn` and `aurora_instance_class`.
 
 ## Step 3: Create `main.tf`
 
-Create one file, `main.tf`, in your project folder. It references the registry's [small example](https://registry.terraform.io/modules/n8n-io/n8n/aws/0.5.0/examples/small) as a module, pinned to 0.5.0:
+Create one file, `main.tf`, in your project folder. It references the registry's [small example](https://registry.terraform.io/modules/n8n-io/n8n/aws/latest/examples/small) as a module, pinned to version 1.x:
 
 {% code title="main.tf" %}
 ```hcl
@@ -70,7 +70,7 @@ variable "n8n_license_key" {
 
 module "n8n" {
   source  = "n8n-io/n8n/aws//examples/small"
-  version = "0.5.0"
+  version = "~> 1.0"
 
   n8n_domain      = "n8n.example.com"
   route53_zone_id = "<hosted-zone-id>"

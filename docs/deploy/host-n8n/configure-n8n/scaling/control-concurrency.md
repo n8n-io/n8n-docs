@@ -44,6 +44,8 @@ In queue mode, you can control how many jobs a worker may run concurrently using
 
 Concurrency control in queue mode is a separate mechanism from concurrency control in regular mode, but the environment variable `N8N_CONCURRENCY_PRODUCTION_LIMIT` controls both of them. In queue mode, n8n takes the limit from this variable if set to a value other than `-1`, falling back to the `--concurrency` flag or its default.
 
+To reserve workers for specific projects instead of limiting how many executions run, use [worker pools](use-worker-pools.md).
+
 ## Evaluation concurrency <a href="#evaluation-concurrency" id="evaluation-concurrency"></a>
 
 Evaluation test runs use a separate concurrency limit from production executions. By default, the limit follows the instance's license tier (Community/Pro 1, Business 3, Enterprise 5). Override it with [`N8N_CONCURRENCY_EVALUATION_LIMIT`](../basic-configuration/use-environment-variables/executions.md). Refer to [Metric-based evaluations](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality#run-test-cases-in-parallel) for how the slider behaves in the UI.
@@ -55,6 +57,7 @@ Evaluation test runs use a separate concurrency limit from production executions
 * [Scaling](../scaling.md)
 * [Measure performance](measure-performance.md)
 * [Enable queue mode](enable-queue-mode.md)
+* [Use worker pools](use-worker-pools.md)
 * [Manage execution data](manage-execution-data.md)
 * [Handle binary data](handle-binary-data.md)
 * [Use external storage](use-external-storage.md)

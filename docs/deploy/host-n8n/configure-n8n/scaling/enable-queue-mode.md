@@ -29,6 +29,8 @@ Each worker is its own Node.js instance, running in `main` mode, but able to han
 
 By using worker instances and running in queue mode, you can scale n8n up (by adding workers) and down (by removing workers) as needed to handle the workload.
 
+By default, any available worker picks up any execution. To route a project's executions to a dedicated group of workers, use [worker pools](use-worker-pools.md).
+
 This is the process flow:
 
 1. The main n8n instance handles timers and webhook calls, generating (but not running) a workflow execution. 
@@ -347,6 +349,7 @@ For a reference multi-main deployment on AWS, including worker autoscaling and R
 * [Scaling](../scaling.md)
 * [Measure performance](measure-performance.md)
 * [Control concurrency](control-concurrency.md)
+* [Use worker pools](use-worker-pools.md)
 * [Manage execution data](manage-execution-data.md)
 * [Handle binary data](handle-binary-data.md)
 * [Use external storage](use-external-storage.md)

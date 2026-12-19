@@ -1,6 +1,6 @@
 ---
 title: Task runner environment variables
-description: Environment variables to confgure task runners your self-hosted n8n instance.
+description: Environment variables to configure task runners for your self-hosted n8n instance.
 contentType: reference
 tags:
   - environment variables

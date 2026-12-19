@@ -15,6 +15,8 @@ layout:
 
 # Human-in-the-loop for AI tool calls <a href="#human-in-the-loop-for-ai-tool-calls" id="human-in-the-loop-for-ai-tool-calls"></a>
 
+By default, an AI Agent runs every connected tool immediately, including MCP Client tools and sub-workflows called as tools. Approval applies only to tools routed through a human review step.
+
 You can make an AI agent wait for human approval, in Slack, n8n Chat, or another channel, before it runs a specific tool.
 
 You can require human approval before an AI Agent executes a specific tool. When a tool requires human review, the workflow pauses and waits for a person to take one of the following actions:

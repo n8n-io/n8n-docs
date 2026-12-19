@@ -29,6 +29,8 @@ layout:
 
 Credentials are securely stored authentication information used to connect n8n workflows to external services such as APIs, or databases.
 
+n8n does not send credential values to the model. Credentials are decrypted server side when the tool node runs, and the model receives only the tool output. If a tool output itself contains a credential value, the model can see it in that output. HTTP Request error bodies are redacted, but a successful response is not.
+
 {% hint style="info" %}
 On n8n Cloud, supported AI models and services don't need a credential at all: select **Use Gateway credits** on the node to run it with [Gateway credits](use-gateway-credits.md) instead of your own API key.
 {% endhint %}

@@ -50,6 +50,25 @@ If you're using a government cloud tenant (US Government, US Government DOD, or 
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/sYWM3IB0LEL4RkPx8ndF/" %}
 
+## Node versions
+
+This page describes **node version 2.1**, the default for new **Microsoft Teams** nodes.
+
+| Node version | Status | Available from | Change type | Summary |
+| --- | --- | --- | --- | --- |
+| [2.1](n8n-nodes-base.microsoftteams/version-history.md#node-version-2.1) | Default | n8n 3.7.0 | Output changed, Added, Renamed, Removed, Behavior changed | Custom forms get a **Custom Field Name** that sets the output key. |
+| 2 | Supported | n8n 1.26.0 | Not documented yet | Not documented yet |
+| 1.1 | Supported | n8n 1.10.0 | Not documented yet | Not documented yet |
+| 1 | Supported | n8n 0.82.0 | Not documented yet | Not documented yet |
+
+For what each status means and how to move to a newer node version, refer to [Node versions](../node-versions.md).
+
+### Choose a node version
+
+* **New workflows**: use node version 2.1.
+* **Existing workflows on node version 2**: to use node version 2.1, add a new **Microsoft Teams** node and set it up again. If the old node uses **Send and Wait for Response** with **Response Type** set to **Custom Form**, replace each **Dropdown** element that has **Multiple Choice** turned on with a **Checkboxes** element. If you set a **Custom Field Name**, check the expressions in later nodes that read the form answers.
+* **Existing workflows on node version 1 or 1.1**: to use node version 2.1, add a new **Microsoft Teams** node and set it up again. Check the same **Custom Form** elements. Changes in earlier node versions aren't documented on this page.
+
 ## Operations <a href="#operations" id="operations"></a>
 
 {% hint style="info" %}

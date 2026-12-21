@@ -167,9 +167,9 @@ n8n integrates AI-powered features that use large language models. To answer you
 
 n8n Assistant is on by default for n8n Cloud Starter and Pro plans and for self-hosted Community, Registered Community, and Business plans.
 
-On self-hosted Enterprise, n8n Assistant is off by default. An instance owner or admin can enable it. If your Enterprise instance already uses n8n Assistant, it stays on when you upgrade.
+On self-hosted Enterprise, n8n Assistant is off by default. An instance owner or admin can enable it.
 
-n8n Assistant sends node-specific data to AI services only when you interact with it. AI services don't use this data to train their models. See [what n8n Assistant can share when troubleshooting workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#data-and-privacy).
+n8n Assistant sends node-specific data to AI services only when you interact with it. On n8n Cloud, AI services don't use this data to train their models. On self-hosted instances, your model provider's data usage policies apply. See [what n8n Assistant can share when troubleshooting workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#data-and-privacy).
 
 ## Documentation telemetry
 

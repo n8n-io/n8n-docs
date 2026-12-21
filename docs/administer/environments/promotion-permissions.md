@@ -101,6 +101,7 @@ Who sees and approves a promotion review depends on the review's project:
 - A review appears in the **Inbox** only for people with `promotions:readReviews` in its project. Instance owners and admins see every review.
 - Approving needs `promotions:approveReviews` in the review's project. A review from an instance-level promotion needs an instance owner or admin.
 - You can't approve a review that includes a promotion you ran, unless you're an instance owner or admin. In a project with a single admin or editor, an instance owner or admin approves that member's reviews.
+- Anyone with `promotions:approveReviews` in the review's project can close any review there, including another member's. The requester can also close their own review.
 
 For how reviews work end to end, see [Promotion reviews](promotion-reviews.md).
 

@@ -1,0 +1,57 @@
+docs/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-instance-roles.md
+  s_4cee99f70deb62::t_b3827a684aedb7 134-139
+docs/administer/manage-users-and-access/service-accounts/secure-and-audit-service-accounts.md
+  s_4cee99f70deb62::t_49d3f5ce7759a8 23
+  s_4cee99f70deb62::t_1cb93de73469d4 1-22,24-79
+docs/connect/.gitbook/tags.yaml
+  s_4cee99f70deb62::t_a95e7cc76b36e6 1-3
+docs/administer/SUMMARY.md
+  s_4cee99f70deb62::t_b3827a684aedb7 17-20
+docs/administer/manage-users-and-access/follow-best-practices.md
+  s_4cee99f70deb62::t_b3827a684aedb7 26-29
+docs/administer/manage-users-and-access/service-accounts/create-and-manage-service-accounts.md
+  s_4cee99f70deb62::t_49d3f5ce7759a8 42,87
+  s_4cee99f70deb62::t_b689c8b6b5db8d 1-41,43-86,88-93
+docs/administer/observe-and-log/stream-logs-to-external-systems.md
+  s_4cee99f70deb62::t_b3827a684aedb7 241-244
+docs/connect/n8n-api/authenticate-with-a-service-account.md
+  s_4cee99f70deb62::t_a95e7cc76b36e6 1-13,15-105,107-131
+  s_4cee99f70deb62::t_4de8a8ba482277 14,106
+docs/administer/manage-users-and-access/service-accounts/README.md
+  s_4cee99f70deb62::t_49d3f5ce7759a8 39,60
+  s_4cee99f70deb62::t_a21f7d7d8e2299 1-38,40-59,61-81
+docs/connect/n8n-api/authentication.md
+  s_4cee99f70deb62::t_b3827a684aedb7 18-22
+  s_4cee99f70deb62::t_763a345117746c 17
+docs/connect/SUMMARY.md
+  s_4cee99f70deb62::t_b3827a684aedb7 6
+docs/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles.md
+  s_4cee99f70deb62::t_b3827a684aedb7 57-60
+docs/administer/manage-users-and-access/README.md
+  s_4cee99f70deb62::t_b3827a684aedb7 20
+docs/administer/manage-users-and-access/service-accounts/manage-client-secrets.md
+  s_4cee99f70deb62::t_1cb93de73469d4 1-80
+docs/connect/connect-to-n8n-mcp-server.md
+  s_4cee99f70deb62::t_b3827a684aedb7 159-160,162
+  s_4cee99f70deb62::t_49d3f5ce7759a8 161
+docs/connect/n8n-api/README.md
+  s_4cee99f70deb62::t_b3827a684aedb7 41
+docs/administer/manage-users-and-access/organize-work-in-projects/create-and-manage-projects.md
+  s_4cee99f70deb62::t_b3827a684aedb7 47-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1a82a5c7e4a554d217ed64dbc592d0358f4d6c20",
+  "prompts": {},
+  "sessions": {
+    "s_4cee99f70deb62": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f9a6c1d-5b2e-4d7a-9c8f-1e0b2a3d4c5f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Andreas Fitzek <andreas.fitzek@n8n.io>"
+    }
+  }
+}

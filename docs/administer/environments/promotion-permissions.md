@@ -83,16 +83,16 @@ Promotion scopes depend on other project permissions, which the role editor list
 
 ## Promotion reviews settings
 
-The promotion reviews card in **Instance settings** > **Environments** controls reviews across the instance. Changing these settings needs the `securitySettings:manage` scope.
+The promotion reviews card in **Instance settings** > **Environments** controls reviews across the instance. Changing these settings needs `promotions:manageEnvironments`.
 
 **Enable promotion reviews** turns reviews on or off for the whole instance. When it's off, every promote pushes directly to the environment's branch, with no review.
 
 When it's on, **Require approval** decides how reviews apply:
 
 - **Set per environment** (default): each environment uses its own review setting.
-- **Always required:** every environment opens a promotion review, and n8n locks each environment's setting on. This applies to every way to promote, including API keys and the CLI.
+- **Always required:** n8n turns on and locks the review setting of every GitLab environment, so every promote to one opens a review. This applies to every way to promote, including API keys and the CLI. Generic Git environments keep their own setting, because n8n can't open reviews for Generic Git.
 
-With Git providers other than GitLab, **Always required** only pushes a new feature branch, because n8n can't see the review. See [Promotion reviews](promotion-reviews.md).
+For how reviews work with each provider, see [Promotion reviews](promotion-reviews.md).
 
 ## Review visibility and approval
 

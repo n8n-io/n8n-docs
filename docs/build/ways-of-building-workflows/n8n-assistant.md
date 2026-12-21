@@ -326,6 +326,7 @@ Self-hosted n8n doesn't use Assistant credits. On a self-hosted instance, n8n As
 
 * [Ways of building workflows](./)
 * [Work with Browser Use](n8n-assistant/browser-use.md)
+* [Work with the virtual browser](n8n-assistant/virtual-browser.md)
 * [Use n8n MCP server](connect-to-n8n-mcp-server.md)
 * [Use templates](use-templates.md)
 * [Use Ask n8n AI](use-the-ai-assistant.md)

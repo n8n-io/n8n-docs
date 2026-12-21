@@ -364,6 +364,22 @@ For the instance MCP server, this means MCP access isn't on for your instance. T
 
 Ask an instance owner or admin to turn it on, see [Enabling MCP access](connect-to-n8n-mcp-server.md#enabling-mcp-access), then connect the client again.
 
+### ChatGPT can't find an MCP tool
+
+ChatGPT can keep an outdated tool list after you disable or remove a tool in n8n. For example, if you turn off [user preferences](connect-to-n8n-mcp-server/mcp-server-tools-reference.md#user-preferences), ChatGPT may still call `get_user_preferences`. You might see `-32602 Tool get_user_preferences not found` or `INVALID_ARGUMENT`. ChatGPT may still read workflows but fail to create or update them.
+
+**Direct connection:** If you [connected a custom app to ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt) and can manage it:
+
+1. In ChatGPT on the web, open **Settings > Plugins** and select your connected n8n app.
+2. Under **Manage app**, select **Refresh tools**. Reloading the page isn't enough.
+3. Retry your request. If needed, start a new chat.
+
+**Published workspace app (ChatGPT Business, Enterprise, or Edu):** Ask an admin to [refresh the tools in the workspace app settings](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt). They need permission to manage the app and a valid connection to it. Ask them to review and publish updates as needed, then retry your request.
+
+Admins can turn on **Use dynamic tools** so each new connection discovers its own tools. Otherwise, ChatGPT uses a shared snapshot until an admin reviews and publishes an update.
+
+Refreshing the list doesn't change permissions or restore unavailable tools. You don't need to turn disabled tools back on. If ChatGPT still calls a missing tool, check your instructions for references to it.
+
 ### MCP request headers <a href="#mcp-request-headers" id="mcp-request-headers"></a>
 
 {% hint style="info" %}

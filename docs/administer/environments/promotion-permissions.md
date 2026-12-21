@@ -73,9 +73,12 @@ Instance-level promote and apply, and adding missing projects on apply, stay wit
 
 ## Custom project roles for promotions
 
-To grant promotion access without the full project admin or editor role, add the project-level scopes to a [custom project role](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md). For example, a role with only `promotions:promote` and `project:read` lets its members promote one project and nothing else.
+To grant promotion access without the full project admin or editor role, add the project-level scopes to a [custom project role](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md). For example, a reviewer role holds `promotions:readReviews` and `promotions:approveReviews` for one project.
 
-In the project role editor, checking **Approve reviews** also checks **Read reviews**, because approving a review assumes you can see it. The link goes one way: unchecking **Read reviews** leaves **Approve reviews** checked. A role you create through the public API with only `promotions:approveReviews` can approve a review but can't list reviews, so grant both scopes together.
+These scopes don't work alone:
+
+- `promotions:approveReviews` needs `promotions:readReviews`, because you can't approve a review you can't see.
+- `promotions:promote` and `promotions:apply` rely on the role's other project scopes. n8n checks the role for each resource a promote or apply touches, so an apply writes only the workflows, folders, and project-owned credentials the role can create or update. The preview flags anything it can't.
 
 ## Require approval
 

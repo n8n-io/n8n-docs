@@ -212,7 +212,7 @@ Promotion scopes control who can promote, apply, and review changes with Environ
 * `promotions:readReviews` - See a project's promotion reviews in the Inbox
 * `promotions:approveReviews` - Approve a project's promotion reviews
 
-In the role editor, checking **Approve reviews** also checks **Read reviews**, because approving a review assumes you can see it. The link goes one way: unchecking **Read reviews** leaves **Approve reviews** checked. A role you create through the public API with only `promotions:approveReviews` can approve a review but can't list reviews, so grant both scopes together.
+`promotions:approveReviews` needs `promotions:readReviews`: a role can't approve a review it can't see, so grant both together. Similarly, `promotions:promote` and `promotions:apply` rely on the role's other project scopes. An apply writes only the workflows, folders, and project-owned credentials the role can create or update, and the preview flags the rest.
 
 Instance-level promotes and applies, and setting up environments and providers, stay with instance owners and admins. See [Promotion permissions](../../environments/promotion-permissions.md).
 
@@ -245,11 +245,9 @@ A role for users who can publish workflows without full edit access:
 * `credential:read`
 * `project:read`
 
-### Promotion approver <a href="#promotion-approver" id="promotion-approver"></a>
-A role for users who review and approve promotions in a project without promoting themselves:
+### Promotion reviewer <a href="#promotion-reviewer" id="promotion-reviewer"></a>
+A role for users who review and approve a project's promotions without promoting themselves:
 * `promotions:readReviews`, `promotions:approveReviews`
-* `workflow:read`
-* `project:read`
 
 {% hint style="info" %}
 **Combining scopes**

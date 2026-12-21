@@ -17,13 +17,12 @@ With automatic OAuth client registration, some OAuth2 credentials connect withou
 
 Client ID Metadata Documents (CIMD) are available on:
 
+- **n8n Cloud:** All plans
 - **Self-hosted:** All editions
-
-CIMD isn't available on n8n Cloud. n8n Cloud instances use Dynamic Client Registration (DCR).
 
 CIMD and the **Register Client Automatically** toggle are available from n8n 2.47.0 and n8n 3.1.0. The **Automatic (recommended)** option for app credentials is available from n8n 2.49.0 and n8n 3.2.2.
 
-On self-hosted instances, CIMD is off by default.
+On n8n Cloud, CIMD is on. On self-hosted instances, CIMD is off by default.
 {% endhint %}
 
 ## Credentials that support automatic registration
@@ -48,7 +47,7 @@ With Dynamic Client Registration (DCR, [RFC 7591](https://www.rfc-editor.org/rfc
 
 n8n uses CIMD when all these conditions are true:
 
-- CIMD is on for the instance. Refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
+- CIMD is on for the instance. It's on for n8n Cloud. On a self-hosted instance, refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
 - The document URL is an HTTPS URL with a path.
 - The OAuth2 server supports CIMD, PKCE with the `S256` method, and public clients.
 - The credential doesn't use [JWE token decryption](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/decrypt-oauth-20-tokens-with-jwe).
@@ -56,6 +55,18 @@ n8n uses CIMD when all these conditions are true:
 Otherwise n8n uses DCR, and shows an error if the server doesn't support DCR either. A server that supports only CIMD works only when CIMD is on.
 
 From n8n 2.49.0 and n8n 3.2.2, DCR also needs a server that supports PKCE with `S256`.
+
+## CIMD on n8n Cloud
+
+On n8n Cloud, CIMD is on and you don't configure anything. All n8n Cloud instances share one client metadata document:
+
+```
+https://oauth.n8n.cloud/client-metadata.json
+```
+
+When n8n uses CIMD, this URL is the client ID that the OAuth2 server sees. The document lists `https://oauth.n8n.cloud/oauth2/callback` as its redirect URL, because n8n Cloud sends all OAuth callbacks through that address.
+
+If the OAuth2 server doesn't support CIMD, n8n Cloud uses DCR, as described in [How n8n registers the client: CIMD and DCR](#how-n8n-registers-the-client-cimd-and-dcr).
 
 ## Turn on CIMD on a self-hosted instance
 
@@ -111,7 +122,7 @@ If your instance's OAuth callback URL changes, update `redirect_uris`. If the do
 
 ## Existing credentials and automatic registration
 
-n8n registers the client when you select **Connect my account**, so credentials you connected before turning on CIMD keep their DCR client ID. When you reconnect one, n8n switches to CIMD only if all the conditions in [How n8n registers the client: CIMD and DCR](#how-n8n-registers-the-client-cimd-and-dcr) are true. After the switch, the client ID is the document URL and n8n deletes the stored client secret.
+n8n registers the client when you select **Connect my account**, so credentials you connected before CIMD was on keep their DCR client ID. This applies to self-hosted instances where you turned on CIMD, and to n8n Cloud credentials connected before CIMD reached your instance. When you reconnect one, n8n switches to CIMD only if all the conditions in [How n8n registers the client: CIMD and DCR](#how-n8n-registers-the-client-cimd-and-dcr) are true. After the switch, the client ID is the document URL and n8n deletes the stored client secret.
 
 Token refreshes use the stored client ID and don't register a new client.
 
@@ -119,23 +130,27 @@ Token refreshes use the stored client ID and don't register a new client.
 
 ### An error shows on the OAuth2 server's page
 
-When CIMD fails, the OAuth2 server shows the error on its own page, not in n8n. For example: `This authorization request is invalid.` The most common cause is that the server can't download the metadata document.
+When CIMD fails, the OAuth2 server shows the error on its own page, not in n8n. For example: `This authorization request is invalid.` On a self-hosted instance, the most common cause is that the server can't download the metadata document.
 
-To fix it, do one of the following:
+To fix it on a self-hosted instance, do one of the following:
 
 - Check that the document loads from outside your network. Refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
 - Set `N8N_OAUTH_CIMD_ENABLED` to `false`, restart n8n, and reconnect the credential. n8n then uses DCR.
 - Use your own OAuth app. In an MCP credential, turn off **Register Client Automatically**. In other credentials, select **Custom OAuth2**. Then enter a client ID and client secret.
 
+On n8n Cloud, you can't turn off CIMD. Use your own OAuth app instead, or contact the server's provider.
+
 ### The OAuth2 server doesn't support automatic client registration
 
-n8n shows this error when the server supports neither CIMD nor DCR, or supports only CIMD while CIMD is off:
+n8n shows this error when the server supports neither CIMD nor DCR, or supports only CIMD while CIMD is off on a self-hosted instance:
 
 ```
 The OAuth2 server does not support automatic client registration. Enter the client ID of your own OAuth app instead.
 ```
 
-If the server supports CIMD, turn CIMD on. If not, use your own OAuth app.
+On a self-hosted instance, if the server supports CIMD, turn CIMD on. If it doesn't, use your own OAuth app.
+
+On n8n Cloud, use your own OAuth app.
 
 ### The OAuth2 server doesn't support PKCE
 

@@ -36,7 +36,7 @@ To find a project ID, open the project in n8n. The ID is the part of the URL aft
 
 The endpoints return these errors:
 
-- `403 Forbidden`: your license doesn't include type policies.
+- `403 Forbidden`: your license doesn't include type policies, your role can't call the endpoint, or your API key doesn't have the policy scope.
 - `503 Service Unavailable`: the type policies module is turned off, or n8n started before you added the license. In the second case, restart n8n.
 - `400 Bad Request`: from n8n 3.5.0, a `PUT` for a personal project. Only team projects can have a policy.
 

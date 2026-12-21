@@ -37,8 +37,8 @@ Custom MCP servers let you bring workflows, agents, nodes, and skills together i
 
 Custom MCP servers are available on:
 
-* **n8n Cloud:** Starter, Pro, Enterprise
-* **Self-hosted:** Community, Registered Community, Business, Enterprise
+* **n8n Cloud:** Starter, Pro
+* **Self-hosted:** Community, Registered Community, Business
 
 Custom MCP servers are available from n8n 3.6.0.
 {% endhint %}
@@ -74,7 +74,7 @@ A server belongs to one project. It has a name, a URL, a description, and the it
 | **Tools** | A tool that runs one node, such as an HTTP request or a Slack message | The node can run as a tool. See [Add nodes as tools](build-custom-mcp-servers.md#add-nodes-as-tools). |
 | **Skills** | Instructions that the AI client reads | A [skill](../agentic-context-management/skills.md) of the project, or a Global skill. See [Add skills](build-custom-mcp-servers.md#add-skills). |
 
-The server's description goes to AI clients as the instructions of the server. Each tool's description tells AI clients when to call the tool.
+The server's description goes to AI clients as the server's instructions. Each tool's description tells AI clients when to call the tool.
 
 ### Server limits
 
@@ -150,7 +150,7 @@ Select a workflow tool, then open **Advanced**. **Inputs** lists the inputs that
 2. Select a published agent of the project.
 3. Select **Add**.
 
-An AI client sends a message to the agent and gets its answer. An agent can't ask an AI client for approval. If a tool of the agent has **Require approval** on, the call returns an error when the agent tries to use that tool. To prevent this, turn off **Require approval** for that tool in the agent.
+An AI client sends a message to the agent and gets its answer. An agent can't ask an AI client for approval. If one of the agent's tools has **Require approval** on, the call returns an error when the agent tries to use that tool. To prevent this, turn off **Require approval** for that tool in the agent.
 
 ## Add nodes as tools
 
@@ -168,7 +168,7 @@ The credential must belong to the project or be shared with it.
 ## Add skills
 
 1. On the **Build** tab, in **Skills**, select **Add skill**.
-2. Search for a skill, then select **Add**. You can add the skills of the project and Global skills.
+2. Search for a skill, then select **Add**. You can add the project's skills and Global skills.
 
 AI clients get the skills in one of two ways:
 
@@ -200,13 +200,13 @@ An MCP client connected to the [instance-level n8n MCP server](https://app.gitbo
 | `list_custom_mcp_servers` | Lists the servers you can see |
 | `get_custom_mcp_server` | Reads a server with its tools and skills |
 | `create_custom_mcp_server` | Creates a server |
-| `update_custom_mcp_server` | Changes the name, the URL, the description, or the skills of a server |
+| `update_custom_mcp_server` | Changes a server's name, URL, description, or skills |
 | `delete_custom_mcp_server` | Deletes a server |
 | `list_custom_mcp_server_tool_candidates` | Lists the workflows, agents, and skills that you can add, and why an item can't be added |
 | `add_custom_mcp_server_workflow_tools` | Adds workflows as tools |
 | `add_custom_mcp_server_agent_tool` | Adds an agent as a tool |
 | `add_custom_mcp_server_node_tool` | Adds a node as a tool |
-| `update_custom_mcp_server_tool` | Changes the name, the description, or the inputs of a tool |
+| `update_custom_mcp_server_tool` | Changes a tool's name, description, or inputs |
 | `remove_custom_mcp_server_tool` | Removes a tool |
 
 The roles of [Who can build and connect](build-custom-mcp-servers.md#who-can-build-and-connect) apply to these tools.
@@ -229,7 +229,7 @@ The steps are the same as on the share page. See [Connect an AI client to a cust
 
 ## Share a server
 
-Open the server's **Options menu** <img src="../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line">, then select **Copy share link**. Send the link to the members of the project. You can share a server after you add one or more tools.
+Open the server's **Options menu** <img src="../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line">, then select **Copy share link**. Send the link to the project's members. You can share a server after you add one or more tools.
 
 The share page shows the server's name, its tools, its URL, and the setup steps for each AI client. People who aren't signed in to n8n see a message that they must sign in. Only members of the project can connect. For a personal project, only the owner can connect.
 
@@ -248,7 +248,7 @@ Open the share link, then choose your AI client. The share page has steps for th
 | Cursor, VS Code | Select **Add to** and the client name, or paste the URL where the client asks for a server URL. |
 | Antigravity, Devin | Add the entry from the share page to the MCP configuration file of the client. |
 
-After you add the server, the client opens n8n. Sign in, then select **Allow**. The client can now see the tools of the server, and use them on your behalf.
+After you add the server, the client opens n8n. Sign in, then select **Allow**. The client can now see the server's tools, and use them on your behalf.
 
 n8n refuses the connection in these cases:
 
@@ -262,9 +262,9 @@ The **Access** tab of a server lists each person who connected, with their clien
 
 | Action | What it does |
 | ------ | ------------ |
-| **Block** | All the clients of the person lose access now. The person can't connect again until you restore access. |
+| **Block** | All the person's clients lose access now. The person can't connect again until you restore access. |
 | **Restore access** | Ends the block. The person must sign in again from their AI client. |
-| **Remove** | Deletes the connections of the person from the list and ends a block. A member of the project can connect again. |
+| **Remove** | Deletes the person's connections from the list and ends a block. A member of the project can connect again. |
 
 To stop a person from connecting for good, remove them from the project.
 
@@ -276,7 +276,7 @@ The **Logs** tab lists each tool call with the **Tool**, the **Person**, the **C
 * **Error**: the tool returned an error.
 * **Unfinished**: the run didn't end before the call returned.
 
-Filter the log by tool, person, status, or start time. Select **View execution** to open the execution of a workflow tool. Turn on **Auto refresh** to see new calls as they come in.
+Filter the log by tool, person, status, or start time. Select **View execution** to open a workflow tool's execution. Turn on **Auto refresh** to see new calls as they come in.
 
 ## Rename, change the URL, or delete a server
 
@@ -287,7 +287,7 @@ Open the server's **Options menu** <img src="../.gitbook/assets/three-dot-option
 
 ## Tools that stop working
 
-n8n checks the tools of a server each time you open it. A tool that can't run shows a badge, and AI clients get an error when they call it:
+n8n checks a server's tools each time you open it. A tool that can't run shows a badge, and AI clients get an error when they call it:
 
 | Badge | Cause | Fix |
 | ----- | ----- | --- |
@@ -336,7 +336,7 @@ Custom MCP servers are part of the `mcp-servers` module. If you turned off this 
 
 On a self-hosted instance, first check the feature flag. When the flag is off, n8n also hides **Instance settings** > **MCP servers**. See [Turn on custom MCP servers on a self-hosted instance](build-custom-mcp-servers.md#turn-on-custom-mcp-servers-on-a-self-hosted-instance).
 
-Then check that custom MCP servers are on in **Instance settings** > **MCP servers**. On the Enterprise plan, this switch is off by default.
+Then check that custom MCP servers are on in **Instance settings** > **MCP servers**.
 
 ### A workflow doesn't appear in Add workflow, or you can't select it
 

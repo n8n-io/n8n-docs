@@ -15,6 +15,12 @@ layout:
 n8n uses API keys to authenticate API calls.
 
 {% hint style="info" %}
+**Calling n8n from software, not as a person?**
+
+An API key belongs to the user who created it. For integrations and scripts, use a [service account](authenticate-with-a-service-account.md), which has its own role and doesn't depend on one person's account.
+{% endhint %}
+
+{% hint style="info" %}
 **Feature availability**
 
 The n8n API is available on:

@@ -156,6 +156,10 @@ If you lose your token or need to rotate it:
     n8n revokes the previous token when you generate a new one.
 5. Update all connected MCP clients with the new value.
 
+### Using a service account
+
+For an MCP client that runs without a person, such as a scheduled agent, use a [service account](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/service-accounts) instead of a personal account. [Enable MCP access](connect-to-n8n-mcp-server.md#enabling-mcp-access) first. Then request an access token with the `<N8N_HOST>/mcp-server/http` resource, then send it as the bearer token. Refer to [Authenticate with a service account](n8n-api/authenticate-with-a-service-account.md).
+
 ## Exposing workflows to MCP clients <a href="#exposing-workflows-to-mcp-clients" id="exposing-workflows-to-mcp-clients"></a>
 
 MCP clients can discover previews of all workflows the current user has access to using `search_workflows`. Clients can't access full workflow data, execute, or modify a workflow unless you explicitly enable MCP access for that workflow.

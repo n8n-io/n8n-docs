@@ -3,9 +3,13 @@ title: Work with the virtual browser
 description: >-
   Let n8n Assistant do browser tasks in a virtual browser in the cloud, with
   nothing to install, and save logins for later tasks.
+status: preview
 layout:
   description:
     visible: false
+tags:
+  - tag: preview
+    primary: true
 ---
 
 # Work with the virtual browser
@@ -17,15 +21,19 @@ The virtual browser runs in the background, so you can keep chatting while n8n A
 {% hint style="info" %}
 **Feature availability**
 
-<!-- TODO: confirm plans and the first release with the PM. -->
-
 The virtual browser is available on:
 
-- **n8n Cloud:** TODO
+- **n8n Cloud:** Starter, Pro
 
-It isn't available on self-hosted n8n.
+It isn't available on n8n Cloud Enterprise or on self-hosted n8n.
 
-n8n is rolling out the virtual browser to instances gradually. If **Virtual browser** doesn't appear in **Instance settings** > **Assistant**, your instance doesn't have it yet.
+The virtual browser is rolling out gradually on n8n Cloud from n8n 3.8.0. If **Virtual browser** doesn't appear in **Instance settings** > **Assistant**, your instance doesn't have it yet.
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+The virtual browser is in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Don't rely on it for production work.
 {% endhint %}
 
 ## Virtual browser and local browser
@@ -36,14 +44,14 @@ n8n Assistant can use two kinds of browser:
 |---|---|---|
 | Where it runs | In the cloud | In Chrome on your computer |
 | Setup | None | Install and connect the n8n Browser Use extension |
-| Chat while it works | Yes. The task runs in the background. | No. You can't chat until the task is done. |
+| Chat while it works | Yes. The task runs in the background. | No. You can't chat until the task finishes. |
 | Signed-in sites | Starts signed out, unless you saved the login | Uses the sites you're already signed in to |
 
 When the local browser isn't connected, n8n Assistant uses the virtual browser. To use your local browser instead, select **+** beside the chat input, then select **Connect browser**.
 
 ## Requirements
 
-**Virtual browser** in **Instance settings** > **Assistant** is on by default. On Enterprise plans, an instance owner or admin must turn it on first.
+**Virtual browser** in **Instance settings** > **Assistant** is on by default. Instance owners and admins can turn it off there.
 
 ## Run a browser task
 
@@ -128,13 +136,23 @@ To allow saved logins only for the sites your team needs, use **Specific sites**
   - **Fetch URLs** (in **Web**): **Allow** skips the site prompt. **Block** stops browser tasks from starting.
   - **Create credentials from a browser session** (in **Credentials**): **Block** stops n8n Assistant from creating credentials in the virtual browser. With **Allow** or **Ask first**, n8n Assistant still asks before it saves each credential, because the prompt is where you check the credential's details.
 
+## Virtual browser credit usage
+
+The virtual browser uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits), on top of the credits n8n Assistant uses for the AI model's tokens:
+
+| Usage | Assistant credits |
+|---|---|
+| Each minute a browser is open, including while you have control | 0.2 |
+| Each MB of data through a location proxy | 1.2 |
+
+n8n counts browser time from when the browser opens until it closes, rounded up to the next full minute. n8n Assistant only uses a location proxy when a task needs the browser to appear in a specific country, for example to check local prices.
+
 ## Virtual browser limitations
 
 - n8n closes the browser after 15 minutes without use.
 - If you don't give control back within 30 minutes, n8n closes the browser.
 - The virtual browser can't use the sites you're signed in to in your own browser. Use the [local browser](browser-use.md) for that, or save the login.
 - The virtual browser can't run as part of a published workflow.
-<!-- TODO: credit usage, number of browsers at the same time. -->
 
 ## Related resources
 

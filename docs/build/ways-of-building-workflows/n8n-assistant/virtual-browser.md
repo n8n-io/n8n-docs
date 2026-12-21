@@ -16,7 +16,7 @@ tags:
 
 The virtual browser lets n8n Assistant work in a browser that runs in the cloud. You don't need to install anything. n8n Assistant can navigate sites, click, type, read pages, and set up credentials for you.
 
-The virtual browser runs in the background, so you can keep chatting while n8n Assistant works. n8n Assistant opens a new browser for each task, and you can watch it or take over when it needs you. To let n8n Assistant use the sites you're already signed in to, use the [local browser](browser-use.md).
+The virtual browser runs in the background, so you can keep chatting while n8n Assistant works. n8n Assistant opens a new browser for each task, and you can watch it or take over when it needs you. To let n8n Assistant work in Chrome on your computer, use the [local browser](browser-use.md).
 
 {% hint style="info" %}
 **Feature availability**
@@ -25,7 +25,7 @@ The virtual browser is available on:
 
 - **n8n Cloud:** Starter, Pro
 
-It isn't available on n8n Cloud Enterprise or on self-hosted n8n.
+The virtual browser isn't available on n8n Cloud Enterprise or self-hosted n8n yet.
 
 The virtual browser is rolling out gradually on n8n Cloud from n8n 3.8.0. If **Virtual browser** doesn't appear in **Instance settings** > **Assistant**, your instance doesn't have it yet.
 {% endhint %}
@@ -132,9 +132,9 @@ To allow saved logins only for the sites your team needs, use **Specific sites**
 
 - **Sites:** before n8n Assistant opens a new site, it asks for your permission: **Allow n8n Assistant to open `<host>` in the "`<task>`" browser?** Select **Always allow `<host>` during this session** for the rest of the conversation, **Allow once** for this browser task, or **Deny**.
 - **Credentials:** before n8n Assistant saves a credential it set up in the browser, it asks for your permission: **Allow n8n Assistant to save a credential from the "`<task>`" browser?** It asks for each credential. n8n Assistant never sees the secret. n8n moves it from the page straight into the credential. You need permission to create credentials in the project.
-- **Admin permissions:** instance owners and admins can change both prompts in **Instance settings** > **Assistant** > **Permissions**. The local browser uses the same permissions:
+- **Admin permissions:** instance owners and admins can change both prompts in **Instance settings** > **Assistant** > **Permissions**. The local browser uses the same settings:
   - **Fetch URLs** (in **Web**): **Allow** skips the site prompt. **Block** stops browser tasks from starting.
-  - **Create credentials from a browser session** (in **Credentials**): **Block** stops n8n Assistant from creating credentials in the virtual browser. With **Allow** or **Ask first**, n8n Assistant still asks before it saves each credential, because the prompt is where you check the credential's details.
+  - **Create credentials from a browser session** (in **Credentials**): **Block** stops n8n Assistant from creating credentials in either browser. In the virtual browser, n8n Assistant asks before it saves each credential, also with **Allow**, because the prompt is where you check the credential's details.
 
 ## Virtual browser credit usage
 

@@ -266,11 +266,11 @@ Be aware that:
 
 ## Data and privacy
 
-On n8n Cloud, n8n receives your messages and sends them with relevant context to an AI model provider. See [n8n's list of sub-processors](https://n8n.io/legal/sub-processors/).
+**On n8n Cloud**, n8n processes your data and sends it to an AI model provider. See [n8n's list of sub-processors](https://n8n.io/legal/sub-processors/).
 
-On self-hosted instances, n8n Assistant uses your own credentials to send your messages and relevant context to the model provider you choose.
+**On self-hosted instances**, n8n Assistant uses your own credentials to send data to the model provider you choose. These requests don't pass through n8n's servers. If you configure a third-party sandbox, its provider can receive workflow data. If web search is on, your configured search provider receives search queries.
 
-Depending on the task, this can include:
+Depending on the task, the data shared can include:
 
 * your prompts and chat messages,
 * workflow structure and node configuration,
@@ -280,8 +280,6 @@ Depending on the task, this can include:
 * the names of the workflows in the project you opened it in,
 * a record of recent workflow and credential changes in that project,
 * which of those workflows ran, and which executions failed.
-
-If n8n Assistant uses a third-party sandbox, the sandbox provider can receive workflow data. If n8n Assistant searches the web, the search provider receives the query.
 
 n8n Assistant doesn't require you to paste secrets into chat. Enter API keys, passwords, and tokens through the standard n8n credential screens.
 

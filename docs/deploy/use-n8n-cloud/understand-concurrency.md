@@ -54,7 +54,7 @@ If **Workers** isn't in **Instance settings**, [contact n8n](https://n8n-communi
 
 n8n sets the number of workers for your instance. To change it, [contact n8n](https://n8n-community.typeform.com/to/y9X2YuGa).
 
-For how queue mode works, refer to [Enable queue mode](../host-n8n/configure-n8n/scaling/enable-queue-mode.md). That page is about self-hosted n8n.
+For how queue mode works, refer to [Enable queue mode](../host-n8n/configure-n8n/scaling/enable-queue-mode.md) in the self-hosted docs.
 
 [^1]: In n8n, evaluation allows you to tag and organize execution history and compare it against new executions. You can use this to understand how your workflow performs over time as you make changes. In particular, this is useful while developing AI-centered workflows.
 

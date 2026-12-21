@@ -73,19 +73,24 @@ Instance-level promote and apply, and adding missing projects on apply, stay wit
 
 ## Custom project roles for promotions
 
-To grant promotion access without the full project admin or editor role, add the project-level scopes to a [custom project role](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md). For example, a reviewer role holds `promotions:readReviews` and `promotions:approveReviews` for one project.
+To grant promotion access without the full project admin or editor role, add the project-level scopes to a [custom project role](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md). For example, a reviewer role holds **View reviews** and **Approve reviews** for one project.
 
-These scopes don't work alone:
+Promotion scopes depend on other project permissions, which the role editor lists in each scope's tooltip:
 
-- `promotions:approveReviews` needs `promotions:readReviews`, because you can't approve a review you can't see.
-- `promotions:promote` and `promotions:apply` rely on the role's other project scopes. n8n checks the role for each resource a promote or apply touches, so an apply writes only the workflows, folders, and project-owned credentials the role can create or update. The preview flags anything it can't.
+- **Approve reviews** needs **View reviews**, because you can't approve a review you can't see.
+- **Promote** also needs **View reviews**, **View** and **Export** on the project, **Export** on workflows, and **View** on folders and data tables.
+- **Apply** also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders, data tables, and credentials. Writing each change also needs the matching folder and workflow permissions, and updating a credential's name, description, or expression fields needs **Edit** on credentials.
 
-## Require approval
+## Promotion reviews settings
 
-The **Require approval** setting decides whether promotions need a review before they reach an environment's branch. Find it on the promotion reviews card in **Instance settings** > **Environments**. Changing it needs the `securitySettings:manage` scope.
+The promotion reviews card in **Instance settings** > **Environments** controls reviews across the instance. Changing these settings needs the `securitySettings:manage` scope.
 
-- **When configured** (default): each environment uses its own review setting.
-- **Always required:** every environment opens a promotion review, and n8n locks each environment's review setting on. This applies to every way to promote, including API keys and the CLI.
+**Enable promotion reviews** turns reviews on or off for the whole instance. When it's off, every promote pushes directly to the environment's branch, with no review.
+
+When it's on, **Require approval** decides how reviews apply:
+
+- **Set per environment** (default): each environment uses its own review setting.
+- **Always required:** every environment opens a promotion review, and n8n locks each environment's setting on. This applies to every way to promote, including API keys and the CLI.
 
 With Git providers other than GitLab, **Always required** only pushes a new feature branch, because n8n can't see the review. See [Promotion reviews](promotion-reviews.md).
 

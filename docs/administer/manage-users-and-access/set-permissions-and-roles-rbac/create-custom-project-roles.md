@@ -49,7 +49,7 @@ To create a custom role:
 	* **Data table permissions**: View tables, view rows, edit tables, edit rows, create, or delete tables
 	* **Project variable permissions**: View, edit, create, or delete project variables
 	* **Source control**: Push to source control
-	* **Promotions**: Promote or apply changes, and read or approve promotion reviews, for [Environments](../../environments/promotion-permissions.md)
+	* **Promotions**: Promote, apply, view reviews, or approve reviews for [Environments](../../environments/promotion-permissions.md)
 5. Select **Create role**.
 
 ## Assign a custom role to users <a href="#assign-a-custom-role-to-users" id="assign-a-custom-role-to-users"></a>
@@ -212,7 +212,11 @@ Promotion scopes control who can promote, apply, and review changes with Environ
 * `promotions:readReviews` - See a project's promotion reviews in the Inbox
 * `promotions:approveReviews` - Approve a project's promotion reviews
 
-`promotions:approveReviews` needs `promotions:readReviews`: a role can't approve a review it can't see, so grant both together. Similarly, `promotions:promote` and `promotions:apply` rely on the role's other project scopes. An apply writes only the workflows, folders, and project-owned credentials the role can create or update, and the preview flags the rest.
+Promotion scopes depend on other project permissions, which the role editor lists in each scope's tooltip:
+
+* **Approve reviews** needs **View reviews**, because you can't approve a review you can't see.
+* **Promote** also needs **View reviews**, **View** and **Export** on the project, **Export** on workflows, and **View** on folders and data tables.
+* **Apply** also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders, data tables, and credentials. Writing each change also needs the matching folder and workflow permissions, and updating a credential's name, description, or expression fields needs **Edit** on credentials.
 
 Instance-level promotes and applies, and setting up environments and providers, stay with instance owners and admins. See [Promotion permissions](../../environments/promotion-permissions.md).
 

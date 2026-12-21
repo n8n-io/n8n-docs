@@ -165,7 +165,11 @@ n8n integrates AI-powered features that use large language models. To answer you
 - **Output data.** The actual data processed by your workflows  
 - **Sensitive information** that you have not explicitly put into node parameters or into the code of a [Code node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.code)
 
-Data is only sent to AI services if your workspace has opted in to use the Assistant, which is on by default for n8n Cloud. Node-specific data is transmitted only during a direct interaction with the Assistant. This data is not used to train the AI services' models.
+n8n Assistant is on by default for n8n Cloud Starter and Pro plans and for self-hosted Community, Registered Community, and Business plans.
+
+On self-hosted Enterprise, n8n Assistant is off by default. An instance owner or admin can enable it. If your Enterprise instance already uses n8n Assistant, it stays on when you upgrade.
+
+n8n Assistant sends node-specific data to AI services only when you interact with it. AI services don't use this data to train their models. See [what n8n Assistant can share when troubleshooting workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#data-and-privacy).
 
 ## Documentation telemetry
 

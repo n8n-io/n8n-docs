@@ -1,0 +1,23 @@
+docs/administer/policies-and-limits/limit-workflow-executions.md
+  s_283221645abcca::t_b2bb3a9904ec84 33,75,135,147
+docs/deploy/host-n8n/configure-n8n/security/block-specific-nodes.md
+  s_283221645abcca::t_b2bb3a9904ec84 21
+docs/connect/n8n-api/execution-limits.md
+  s_283221645abcca::t_b2bb3a9904ec84 33,249,274
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e96fc8ae87bc5b050fa91253c3529a70fe5138a9",
+  "prompts": {},
+  "sessions": {
+    "s_283221645abcca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7bbab8f9-2e6e-4d7f-b5a5-c6092dc4c7b9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "konstantintieber <konstantin.tieber@n8n.io>"
+    }
+  }
+}

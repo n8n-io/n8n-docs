@@ -1,0 +1,21 @@
+docs/integrations/builtin/app-nodes/n8n-nodes-base.postgres/README.md
+  s_3b892942aed98f::t_bf33619a77bb65 33-40
+docs/integrations/builtin/credentials/postgres.md
+  s_3b892942aed98f::t_536816ad2ad6d3 53-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c3707b9ab9f9aa6ffab90f86b685d4a3f7d2d2ea",
+  "prompts": {},
+  "sessions": {
+    "s_3b892942aed98f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dd046a25-3299-4cab-b1da-87281bd66429",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Csaba Tuncsik <csaba.tuncsik@gmail.com>"
+    }
+  }
+}

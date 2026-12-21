@@ -30,7 +30,7 @@ Workflow execution limits are available on:
 Workflow execution limits are available from n8n 3.7.0.
 {% endhint %}
 
-Instance owners and admins set limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
+Instance owners and admins set limits and read usage through the [n8n public API](https://docs.n8n.io/connect/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
 
 ## What counts toward a limit
 
@@ -72,7 +72,7 @@ A limit has a period (`day`, `week`, or `month`) and a maximum number of executi
 
 You can also give every new team project a policy when someone creates it, and set one shared limit for all personal projects.
 
-For the endpoints, API key scopes, request examples, and how to read usage, refer to [Execution limits and usage API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits).
+For the endpoints, API key scopes, request examples, and how to read usage, refer to [Execution limits and usage API](https://docs.n8n.io/connect/n8n-api/execution-limits).
 
 ## What happens when usage reaches a limit
 
@@ -132,7 +132,7 @@ Because refused executions don't appear in the **Executions** list, use [log str
 
 ## Limitations
 
-- **No settings page yet:** you configure execution limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). A settings page is planned.
+- **No settings page yet:** you configure execution limits and read usage through the [n8n public API](https://docs.n8n.io/connect/n8n-api/execution-limits). A settings page is planned.
 - **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions).
 
 ## Related resources
@@ -144,5 +144,5 @@ Because refused executions don't appear in the **Executions** list, use [log str
 * [Move workflows and credentials](../manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials.md)
 * [Track usage with Insights](../observe-and-log/track-usage-with-insights.md)
 * [Stream logs to external systems](../observe-and-log/stream-logs-to-external-systems.md)
-* [Execution limits and usage API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits)
+* [Execution limits and usage API](https://docs.n8n.io/connect/n8n-api/execution-limits)
 * [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference)

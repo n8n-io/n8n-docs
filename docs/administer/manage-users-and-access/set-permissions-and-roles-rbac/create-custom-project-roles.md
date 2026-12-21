@@ -39,9 +39,9 @@ To create a custom role:
 2. Select **Create role**.
 3. Enter a role name and optional description.
 4. Select the permissions (scopes) for this role:
-	* **Workflow permissions**: View, execute, edit, create, publish, transfer, delete, or manage data redaction for workflows
+	* **Workflow permissions**: View, execute, execute in chat, edit, create, publish, transfer, delete, export, import, or manage data redaction for workflows
 	* **Credential permissions**: View, edit, create, share, unshare, transfer, or delete credentials
-	* **Project permissions**: View, edit, or delete projects
+	* **Project permissions**: View, edit, delete, or export projects
 	* **Folder permissions**: View, edit, create, transfer, or delete folders
 	* **Execution permission**: Reveal redacted execution data
 	* **Secret vault permissions**: View, create, edit, delete, or sync secret vaults of a project
@@ -134,6 +134,9 @@ n8n pairs some scopes together, so they don't appear as separate checkboxes:
 * `workflow:move` - Transfer workflows between projects
 * `workflow:enableRedaction` - Turn on data redaction for a workflow (refer to [Execution data redaction](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/redact-execution-data))
 * `workflow:disableRedaction` - Turn off data redaction for a workflow (refer to [Execution data redaction](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/redact-execution-data))
+* `workflow:export` - Include workflows in a package export
+* `workflow:import` - Import workflows from a package into the project
+* `workflow:execute-chat` - Execute workflows in chat
 
 ### Credential scopes <a href="#credential-scopes" id="credential-scopes"></a>
 * `credential:create` - Create new credentials
@@ -148,6 +151,7 @@ n8n pairs some scopes together, so they don't appear as separate checkboxes:
 * `project:read` - View project details
 * `project:update` - Edit project settings
 * `project:delete` - Delete projects
+* `project:export` - Include projects in a package export
 
 ### Folder scopes <a href="#folder-scopes" id="folder-scopes"></a>
 * `folder:create` - Create new folders

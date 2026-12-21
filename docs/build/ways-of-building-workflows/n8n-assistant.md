@@ -266,20 +266,22 @@ Be aware that:
 
 ## Data and privacy
 
-When you use n8n Assistant, it sends data to the AI model provider.
+On n8n Cloud, n8n receives your messages and sends them with relevant context to an AI model provider. See [n8n's list of sub-processors](https://n8n.io/legal/sub-processors/).
+
+On self-hosted instances, n8n Assistant uses your own credentials to send your messages and relevant context to the model provider you choose.
 
 Depending on the task, this can include:
 
 * your prompts and chat messages,
 * workflow structure and node configuration,
-* node outputs and error messages for troubleshooting, depending on your permissions and data sharing settings,
+* selected execution and error details used for troubleshooting,
 * credential names, types, descriptions, or connection status,
 * approved web pages or domains, when you enable web access,
 * the names of the workflows in the project you opened it in,
 * a record of recent workflow and credential changes in that project,
 * which of those workflows ran, and which executions failed.
 
-On self-hosted instances, you connect n8n Assistant to your chosen model provider with your own credentials. If you use a third-party sandbox, its provider can receive workflow data. If n8n Assistant searches the web, your search provider receives the query.
+If n8n Assistant uses a third-party sandbox, the sandbox provider can receive workflow data. If n8n Assistant searches the web, the search provider receives the query.
 
 n8n Assistant doesn't require you to paste secrets into chat. Enter API keys, passwords, and tokens through the standard n8n credential screens.
 
@@ -290,8 +292,6 @@ Don't paste sensitive data into chat unless it's necessary for the task. AI-gene
 ### Telemetry for self-hosted instances
 
 When telemetry is on, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant. This includes user and conversation IDs, token counts, tool names, and run status.
-
-From n8n 3.6.0, n8n Assistant telemetry events for messages and workflow executions exclude prompt text, replies, workflow inputs and outputs, and execution error messages.
 
 <!-- vale from-microsoft.Contractions = NO -->
 Setting [`N8N_DIAGNOSTICS_ENABLED=false`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/control-telemetry#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.

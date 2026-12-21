@@ -80,6 +80,7 @@ This section provides explanations of important AI concepts, and workflow templa
 
 * [Integrate AI](./)
 * [MCP servers](mcp-servers.md)
+* [Build custom MCP servers](build-custom-mcp-servers.md)
 * [Understand AI components](understand-ai-components/README.md)
 * [LangChain in n8n](langchain-in-n8n.md)
 * [Test and improve AI workflows](test-and-improve-ai-workflows/README.md)

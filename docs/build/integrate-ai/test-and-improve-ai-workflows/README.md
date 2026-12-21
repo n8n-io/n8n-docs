@@ -18,6 +18,7 @@ Use n8n evaluations to build reliable AI workflows and compare output against kn
 
 * [Integrate AI](../)
 * [MCP servers](../mcp-servers.md)
+* [Build custom MCP servers](../build-custom-mcp-servers.md)
 * [Understand AI components](../understand-ai-components/README.md)
 * [LangChain in n8n](../langchain-in-n8n.md)
 * [AI examples](../ai-examples.md)

@@ -116,9 +116,11 @@ An instance owner or admin can turn on and change the limits in three ways:
 
 A change in the settings or with the API applies at once. You don't need to restart n8n.
 
+When you turn rate limiting on or off, or change a limit or a window, in the settings or with the API, n8n sends an audit event to each log streaming destination that subscribes to it. Refer to [Public API rate limit events](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/observe-and-log/stream-logs-to-external-systems#public-api-rate-limit-events).
+
 ### In the n8n settings
 
-1. Go to **Settings** > **Policies**.
+1. Go to **Instance settings** > **Policies**.
 2. Under **Public API Limits**, turn on **Enable API key rate limits**.
 3. Set the limits and windows for **All endpoints** and **Individual endpoints**. Each field starts with the default value.
 4. Select **Enable limits**.
@@ -206,5 +208,6 @@ In a multi-main setup, all main instances share one count for each API key throu
 * [Authentication](authentication.md)
 * [Pagination](pagination.md)
 * [Idempotency](idempotency.md)
+* [Execution limits and usage](execution-limits.md)
 * [Use an API playground](use-an-api-playground.md)
 * [Endpoint reference](api-reference.md)

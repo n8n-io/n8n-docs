@@ -31,9 +31,9 @@ On this page, you'll find a list of operations the OpenAI node supports and link
 {% hint style="warning" %}
 **Feature availability**
 
-The OpenAI node V2 is available from n8n 1.117.0. It supports the OpenAI Responses API, and removes support for [the Assistants API, which OpenAI has announced plans to retire](https://platform.openai.com/docs/assistants/migration).
+OpenAI node version 2 is available from n8n 1.117.0. It supports the OpenAI Responses API, and removes support for [the Assistants API, which OpenAI has announced plans to retire](https://platform.openai.com/docs/assistants/migration).
 
-From n8n 1.29.0, the OpenAI node replaces the OpenAI assistant node.
+The OpenAI node is available from n8n 1.29.0, replacing the OpenAI assistant node.
 {% endhint %}
 
 {% hint style="info" %}
@@ -81,6 +81,8 @@ Refer to [OpenAI's documentation](https://developers.openai.com/api/docs) for mo
 Refer to [OpenAI's assistants documentation](https://platform.openai.com/docs/assistants/how-it-works/objects) for more information about how assistants work.
 
 For help dealing with rate limits, refer to [Handling rate limits](../../handle-rate-limits.md).
+
+This node reaches an OpenAI-compatible gateway or proxy through a **Base URL** override on its credential. When the gateway needs an authentication method this credential can't send, such as a key in a named header with no `Authorization` header or OAuth2 client credentials, use the [**Custom Model Endpoint**](../n8n-nodes-langchain.custommodelendpoint.md) node instead.
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/96ifDzfcUuwOyYrubZUt/" %}
 

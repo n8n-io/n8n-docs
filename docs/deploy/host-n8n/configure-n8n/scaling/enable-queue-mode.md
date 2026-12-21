@@ -11,12 +11,14 @@ layout:
 
 # Queue mode <a href="#queue-mode" id="queue-mode"></a>
 
+Queue mode lets you run n8n at scale: a main instance receives triggers and webhooks, Redis queues the executions, and you scale by adding or removing workers.
+
 You can run n8n in different modes depending on your needs. The queue mode provides the best scalability.
 
 {% hint style="info" %}
 **Binary data storage**
 
-n8n doesn't support queue mode with binary data storage in filesystem. If your workflows need to persist binary data in queue mode, you can use [S3 external storage](use-external-storage.md).
+In queue mode, n8n stores binary data in the database by default unless you configure another storage mode. If your license includes the relevant [external storage](use-external-storage.md) option, you can use AWS S3 or Azure Blob Storage. If you use filesystem storage, all main instances, workers, and webhook processors that handle binary data must access the same shared volume at the same configured path. Refer to [Handle binary data](handle-binary-data.md) for details.
 {% endhint %}
 
 ## How it works <a href="#how-it-works" id="how-it-works"></a>
@@ -161,7 +163,7 @@ Viewing running workers is available on:
 On n8n Cloud Enterprise, [contact n8n](https://n8n-community.typeform.com/to/y9X2YuGa) to enable it.
 {% endhint %}
 
-You can view running workers and their performance metrics in n8n by selecting **Settings** > **Workers**.
+You can view running workers and their performance metrics in n8n by selecting **Instance settings** > **Workers**.
 
 ## Running n8n with queues <a href="#running-n8n-with-queues" id="running-n8n-with-queues"></a>
 
@@ -254,7 +256,7 @@ The same limit applies to a tool result an MCP Trigger workflow returns from a w
 
 Set `N8N_WEBHOOK_RESPONSE_RELAY_OFFLOAD_ENABLED=true` on your workers to store a response body above the limit in [binary data storage](../basic-configuration/use-environment-variables/binary-data.md) instead of failing the node. The queue message then carries a reference, the main instance streams the body from storage to the client, and n8n deletes the stored body once it delivers the response.
 
-Offloading needs storage that every instance can read. Every mode except `default` stores, so set `N8N_DEFAULT_BINARY_DATA_MODE` to `filesystem`, `database`, `s3`, or `azure`:
+Offloading needs storage that every instance can read. In queue mode, `N8N_DEFAULT_BINARY_DATA_MODE` defaults to `database`, which works. For large responses, set it to `s3` or `azure`:
 
 ```bash
 export N8N_WEBHOOK_RESPONSE_RELAY_SIZE_MAX=64
@@ -275,7 +277,6 @@ Only main and webhook instances running n8n 2.34.0 or later fully handle an offl
 | Error | Cause | Fix |
 | :---- | :---- | :-- |
 | `The response is too large to be sent back from the worker`, naming `N8N_WEBHOOK_RESPONSE_RELAY_OFFLOAD_ENABLED` | Offloading is off on the worker. | Set the variable on your workers, or raise `N8N_WEBHOOK_RESPONSE_RELAY_SIZE_MAX`. |
-| `The response is too large to be sent back from the worker`, naming `N8N_DEFAULT_BINARY_DATA_MODE` | Binary data storage keeps data in memory, so there's nowhere to offload to. | Set `N8N_DEFAULT_BINARY_DATA_MODE` to `filesystem`, `database`, `s3`, or `azure`. |
 | `The response is too large for the binary-data store to hold` | `database` mode refused the body for its own size limit. | Raise `N8N_BINARY_DATA_DATABASE_MAX_FILE_SIZE`, up to the 1 GB a database column holds, or switch to `filesystem`, `s3`, or `azure`, which apply no limit of their own. |
 | `The stored webhook response body could not be read` | The main instance can't read the storage the worker wrote to. | Point every instance at the same storage. In `filesystem` mode, every instance needs to mount the same disk, which n8n doesn't recommend. |
 

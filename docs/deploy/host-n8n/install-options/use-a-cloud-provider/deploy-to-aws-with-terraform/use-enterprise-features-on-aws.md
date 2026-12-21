@@ -63,7 +63,7 @@ module "n8n" {
 }
 ```
 
-The module doesn't deploy a collector. Deploy one separately, for example with the upstream `open-telemetry/opentelemetry-collector` Helm chart. See [Trace executions with OpenTelemetry](../../../keep-n8n-running/trace-executions-with-opentelemetry.md) for the available tuning variables and what n8n traces.
+The module doesn't deploy a collector. Deploy one separately, for example with the upstream `open-telemetry/opentelemetry-collector` Helm chart. See [Trace executions with OpenTelemetry](../../../keep-n8n-running/trace-executions-with-opentelemetry/README.md) for the available tuning variables and what n8n traces.
 
 ## Log streaming
 
@@ -99,7 +99,7 @@ n8n reapplies these destinations on every startup, and the Log Streaming setting
 
 n8n's [External Secrets](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/use-external-secret-stores) feature resolves workflow credential values from an external vault at runtime. It requires an Enterprise license with the `feat:externalSecrets` entitlement, and is on by default (`n8n_external_secrets_enabled = true`); set it to `false` to disable it even on a license that includes it.
 
-Connecting a vault provider is a manual step in the n8n UI (**Settings** > **External Secrets**) in every case. Terraform can't create that connection. What the module can do is grant the n8n pod's Pod Identity role read access to specific AWS Secrets Manager secrets, so you can choose automatic credential detection in the UI instead of pasting static IAM user keys:
+Connecting a vault provider is a manual step in the n8n UI (**Instance settings** > **External secrets**) in every case. Terraform can't create that connection. What the module can do is grant the n8n pod's Pod Identity role read access to specific AWS Secrets Manager secrets, so you can choose automatic credential detection in the UI instead of pasting static IAM user keys:
 
 ```hcl
 module "n8n" {

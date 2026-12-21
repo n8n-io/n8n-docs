@@ -48,6 +48,12 @@ The [remaining variables](basic-configuration/use-environment-variables/schedule
 
 ### Use the in-memory scheduler
 
+{% hint style="warning" %}
+**Feature availability**
+
+The in-memory scheduler and `N8N_SCHEDULER_ENABLED` are deprecated from n8n 2.45.0. They remain available as a fallback, but a future version will remove them.
+{% endhint %}
+
 To keep or restore in-memory scheduling, set this environment variable and restart n8n:
 
 ```bash
@@ -56,15 +62,15 @@ export N8N_SCHEDULER_ENABLED=false
 
 This applies to all Schedule Trigger and legacy Cron nodes on the instance. In a multi-main setup, use the same value on every main instance.
 
-n8n 2.45.0 deprecates the in-memory scheduler and `N8N_SCHEDULER_ENABLED`. They remain available as a fallback, but a future version will remove them. If you set `N8N_SCHEDULER_ENABLED` or `N8N_SCHEDULER_TRIGGER_NODE_MODE`, n8n logs a deprecation warning at startup. If the value matches the new default, remove the variable.
+If you set `N8N_SCHEDULER_ENABLED` or `N8N_SCHEDULER_TRIGGER_NODE_MODE`, n8n logs a deprecation warning at startup. If the value matches the new default, remove the variable.
 
-n8n 2.45.0 also removes the **Skip Durable Scheduler** node setting and `N8N_ENV_FEAT_SKIP_DURABLE_SCHEDULER`. Existing node settings no longer keep individual triggers in memory. Use `N8N_SCHEDULER_ENABLED=false` to switch the whole instance instead.
+The **Skip Durable Scheduler** node setting and `N8N_ENV_FEAT_SKIP_DURABLE_SCHEDULER` are removed from n8n 2.45.0. Existing node settings no longer keep individual triggers in memory. Use `N8N_SCHEDULER_ENABLED=false` to switch the whole instance instead.
 
 ### Poll triggers and system tasks
 
 Poll triggers (trigger nodes with a **Poll Times** parameter, such as Google Sheets Trigger or Airtable Trigger) stay on the in-memory scheduler unless you also opt them in with [`N8N_SCHEDULER_POLL_TRIGGERS_ENABLED`](basic-configuration/use-environment-variables/scheduler.md#enable-vars), available from n8n 2.33.0. Poll trigger support isn't 100% stable yet, so keep it off in production unless you're prepared to keep a close watch on your polling workflows. For how polls behave under the durable scheduler, and for the [durable poll cursors](#durable-poll-cursors) that n8n recommends turning on together with `N8N_SCHEDULER_POLL_TRIGGERS_ENABLED`, see [Poll triggers](#poll-triggers).
 
-n8n's internal maintenance jobs also stay on in-process timers unless you opt them in with [`N8N_SCHEDULER_SYSTEM_TASKS_ENABLED`](basic-configuration/use-environment-variables/scheduler.md#enable-vars), from n8n 2.45.0. See [Run system tasks on the durable scheduler](system-tasks.md#run-system-tasks-on-the-durable-scheduler).
+n8n's internal maintenance jobs that support durable mode also run on the durable scheduler from n8n 2.51.0, and the rest keep their timer mode. In earlier versions, from n8n 2.45.0, they stay on in-process timers unless you set [`N8N_SCHEDULER_SYSTEM_TASKS_ENABLED`](basic-configuration/use-environment-variables/scheduler.md#enable-vars) to `true`. To opt out, set it to `false`. See [Run system tasks on the durable scheduler](system-tasks.md#run-system-tasks-on-the-durable-scheduler).
 
 ## How the durable scheduler works <a href="#how-it-works" id="how-it-works"></a>
 

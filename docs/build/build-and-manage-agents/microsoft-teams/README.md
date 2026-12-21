@@ -185,3 +185,6 @@ If n8n can't download a file, it tells the agent why, so the agent can explain i
 ## Related resources
 
 * [Build and manage agents](../)
+* [Guardrails and approvals](../guardrails-and-approvals.md)
+* [Connect an agent to WhatsApp](../whatsapp/README.md)
+* [Connect an agent to your app with the API channel](../api/README.md)

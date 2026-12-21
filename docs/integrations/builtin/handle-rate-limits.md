@@ -28,6 +28,8 @@ layout:
 
 # Handle rate limits
 
+When a node hits an API rate limit, it errors: turn on **Retry On Fail** for short waits, or batch requests with pauses using **Loop Over Items** and **Wait**. **Retry On Fail** allows at most five tries, up to 5 seconds apart.
+
 API[^1] rate limits are restrictions on request frequency. For example, an API may limit the number of requests you can make per minute, or per day.
 
 APIs can also limits how much data you can send in one request, or how much data the API sends in a single response.
@@ -65,7 +67,13 @@ Use the Loop Over Items node to batch the input items, and the Wait node to intr
 1. Add the Loop Over Items node before the node that calls the API. Refer to [Loop Over Items](core-nodes/n8n-nodes-base.splitinbatches.md) for information on how to configure the node.
 2. Add the Wait node after the node that calls the API, and connect it back to the Loop Over Items node. Refer to [Wait](core-nodes/n8n-nodes-base.wait.md) for information on how to configure the node.
 
-For example, to handle rate limits when using OpenAI:
+For example, to handle rate limits when using OpenAI, connect the nodes in a loop:
+
+1. Connect the **loop** output of the **Loop Over Items** node to the **OpenAI** node.
+2. Connect the **OpenAI** node to the **Wait** node.
+3. Connect the **Wait** node back to the **Loop Over Items** node.
+
+Each pass sends one batch of items to OpenAI, then pauses before the next batch:
 
 ![Workflow using Loop Over Items and Wait nodes to pace requests to the OpenAI API](../.gitbook/assets/loop-wait.png)
 

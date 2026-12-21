@@ -215,6 +215,7 @@ OTel
 OTLP
 Ortto
 Oura
+Palo
 PDFs?
 Peekalink
 [Pp]erformant
@@ -226,6 +227,7 @@ Pinecone
 [Pp]laintext
 Plivo
 Pluralsight
+Portkey
 Postbin
 Postgres
 PostHog
@@ -347,3 +349,4 @@ iCalendar
 [Ww]alkthrough
 [Ss]ubpath
 [Aa]utoscaling
+quickjs

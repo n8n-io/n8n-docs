@@ -74,6 +74,7 @@ N8N_RUNNERS_AUTH_TOKEN=change-me-runner-auth-token
 # Sandbox service secrets — pick your own values
 SANDBOX_API_KEYS=change-me-api-key
 SANDBOX_RUNNER_REGISTRATION_TOKEN=change-me-registration-token
+SANDBOX_API_RUNNER_REGISTRATION_TOKEN=change-me-registration-token
 SANDBOX_RUNNER_API_KEYS=change-me-runner-key
 
 # Must match a value in SANDBOX_API_KEYS above — this is how n8n authenticates to the sandbox
@@ -144,7 +145,7 @@ Launch n8n by pointing your web browser to `http://localhost:5678`
 
 ## Optional: Turn on n8n Assistant
 
-Everything above runs the full sandbox stack, but n8n Assistant itself stays off until you give it a model to use. You can do this from the n8n UI (in the instance's AI settings) once n8n is running, or using `.env` if you'd rather configure it before first login:
+Everything above runs the full sandbox stack. To use n8n Assistant, you still need to configure a model provider. Open **Instance settings** > **Assistant**. Add your model API key there. To configure it before first login, use `.env`:
 
 1.  Add your AI provider key to `.env`:
 
@@ -156,6 +157,8 @@ Everything above runs the full sandbox stack, but n8n Assistant itself stays off
     ```bash
     docker compose up -d n8n
     ```
+
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. If n8n Assistant is disabled, an instance owner or admin can [enable it](../configure-n8n/set-up-n8n-assistant.md#enable-n8n-assistant).
 
 Web search runs through the bundled SearXNG service by default. If you'd rather use Brave Search instead, you can set it from the UI or add your Brave API key to `.env`; it takes priority over SearXNG once set:
 
@@ -236,8 +239,8 @@ SQLite is fine for trying things out, but for a production instance that must ha
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sandbox-api` or `sandbox-runner-1` fail to start, cert errors          | `sandbox-certs` didn't complete. Check `docker compose logs sandbox-certs`.                                                                                                                                                                                                                                     |
 | `sandbox-api` never becomes `healthy`                                   | Check its logs; also confirm `wget` actually exists in that image.                                                                                                                                                                                                                                              |
-| `sandbox-runner-1` crash-loops on startup with `... must be set` errors | It's missing required environment variables, most commonly `SANDBOX_RUNNER_API_KEYS` or `SANDBOX_RUNNER_REGISTRATION_TOKEN`. For the full list of environment variables the runner requires, run `strings /usr/local/bin/sandbox-runner \| grep -oE 'SANDBOX_[A-Z_]+ must be set'` inside the runner container. |
-| Runner never registers with the API                                     | `SANDBOX_RUNNER_REGISTRATION_TOKEN` mismatch, or `SANDBOX_RUNNER_API_GRPC_ADDR` wrong.                                                                                                                                                                                                                          |
+| `sandbox-runner-1` crash-loops on startup with `... must be set` errors | It's missing required environment variables, most commonly `SANDBOX_RUNNER_API_KEYS`, `SANDBOX_RUNNER_REGISTRATION_TOKEN`, or `SANDBOX_API_RUNNER_REGISTRATION_TOKEN`. For the full list of environment variables the runner requires, run `strings /usr/local/bin/sandbox-runner \| grep -oE 'SANDBOX_[A-Z_]+ must be set'` inside the runner container. |
+| Runner never registers with the API                                     | `SANDBOX_RUNNER_REGISTRATION_TOKEN`/`SANDBOX_API_RUNNER_REGISTRATION_TOKEN` mismatch, or `SANDBOX_RUNNER_API_GRPC_ADDR` wrong.                                                                                                                                                                                                                          |
 | n8n's sandbox calls fail                                                | Sandbox URL/key in `.env` doesn't match `sandbox-api`'s address or `SANDBOX_API_KEYS`.                                                                                                                                                                                                                          |
 | Works on Linux, fails on WSL                                            | Usually a bind-mount path issue. Keep the project inside the WSL filesystem, not `/mnt/c/...`.                                                                                                                                                                                                                  |
 
@@ -282,5 +285,7 @@ n8n sends code execution requests to `sandbox-api`, which hands them to `sandbox
 * [One-line setup](one-line-setup.md)
 * [Install with npm](install-with-npm.md)
 * [Install with Docker](install-with-docker.md)
+* [Install with Helm](install-with-helm.md)
+* [Production requirements](production-requirements.md)
 * [Use a cloud provider](use-a-cloud-provider/README.md)
 * [Set up n8n Assistant](../configure-n8n/set-up-n8n-assistant.md)

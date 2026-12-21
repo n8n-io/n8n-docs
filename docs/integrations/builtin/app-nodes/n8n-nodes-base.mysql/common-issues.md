@@ -25,7 +25,9 @@ Here are some common errors and issues with the [MySQL node](README.md) and step
 
 ## Update rows by composite key <a href="#update-rows-by-composite-key" id="update-rows-by-composite-key"></a>
 
-The MySQL node's **Update** operation lets you to update rows in a table by providing a **Column to Match On** and a value. This works for tables where single column values can uniquely identify individual rows.
+On node version 2.6 and earlier, the **MySQL** node's **Update** operation lets you update rows in a table by providing a **Column to Match On** and a value. This works for tables where single column values can uniquely identify individual rows.
+
+From n8n 3.6.0, on node version 2.7 and higher, you choose the column in **Column to match on**, inside the **Columns** parameter. The node matches on one column only, in both **Update** and **Insert or Update**. If **Columns** has more than one column to match on, the node stops with `Select only one column to match on`. **Update** can match on any column. **Insert or Update** only offers a column that has the primary key or a unique index on that column alone.
 
 You can't use this pattern for tables that use [composite keys](https://en.wikipedia.org/wiki/Composite_key), where you need multiple columns to uniquely identify a row. A example of this is MySQL's [`user` table](https://mariadb.com/kb/en/mysql-user-table/) in the `mysql` database, where you need both the `user` and `host` columns to uniquely identify rows.
 
@@ -45,7 +47,7 @@ The solution depends on how you're hosting the two components.
 
 If only MySQL is running in Docker, configure MySQL to listen on all interfaces by binding to `0.0.0.0` inside of the container (the official images are already configured this way).
 
-When running the container, [publish the port](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/) with the `-p` flag. By default, MySQL runs on port 3306, so your Docker command should look like this:
+When running the container, [publish the port](https://docs.docker.com/engine/network/port-publishing/) with the `-p` flag. By default, MySQL runs on port 3306, so your Docker command should look like this:
 
 ```shell
 docker run -p 3306:3306 --name my-mysql -d mysql:latest
@@ -83,6 +85,6 @@ If MySQL and n8n are running in the same Docker container, the `localhost` addre
 
 By default, the MySQL node returns [`DECIMAL` values](https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html) as strings. This is done intentionally to avoid loss of precision that can occur due to limitation with the way JavaScript represents numbers. You can learn more about the decision in the documentation for the [MySQL library](https://sidorares.github.io/node-mysql2/docs/api-and-configurations) that n8n uses.
 
-To output decimal values as numbers instead of strings and ignore the risks in loss of precision, enable the **Output Decimals as Numbers** option. This will output the values as numbers instead of strings.
+Turn on the **Output Decimals as Numbers** option and n8n converts the value to a JavaScript number instead. A JavaScript number holds about 15 significant digits, and MySQL stores `DECIMAL` to 65 digits without rounding. The conversion rounds values past that limit to the nearest number, and it doesn't warn you. Leave the option off for money, identifiers, and any other value you compare or store again. MySQL treats `NUMERIC` as another name for `DECIMAL`, so this option controls both.
 
 As an alternative, you can manually	convert from the string to a decimal using the `toFloat()` function with [`toFixed()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) or with the [Edit Fields (Set) node](../../core-nodes/n8n-nodes-base.set.md) after the MySQL node. Be aware that you may still need to account for a potential loss of precision.

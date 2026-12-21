@@ -9,9 +9,25 @@ layout:
 
 # Top up Gateway credits
 
+{% hint style="info" %}
+**Feature availability**
+
+Gateway credit top-ups are available on:
+
+- **n8n Cloud:** Starter, Pro
+
+They aren't available on n8n Cloud Enterprise or self-hosted n8n. Gateway credit top-ups require an active paid subscription. Free trials include Gateway credits, but not top-ups: if you use up your free credit during a trial, upgrade to a paid plan to add more.
+{% endhint %}
+
 When your [Gateway credits](README.md) balance runs low, top it up from the n8n Cloud console. You can add credit manually whenever you need it, or turn on auto top-up so n8n refills your balance for you.
 
-Only the instance owner can top up, and topping up requires an active paid subscription. Free trials include Gateway credits, but not top-ups: if you use up your free credit during a trial, upgrade to a paid plan to add more.
+Only the instance owner can top up.
+
+## Topping up Gateway credits after subscription cancellation
+
+Gateway credit top-ups are available only with an active paid n8n Cloud subscription on Starter or Pro plans. If you cancel your subscription renewal, you keep access to your instance and any remaining Gateway credits until the end of your current billing period. However, you can't purchase additional Gateway credits during this time, and the **Top up** option no longer appears on the Gateway credits page.
+
+To buy more Gateway credits after canceling your subscription renewal, resubscribe to a paid Starter or Pro plan in the [Cloud console](../use-the-cloud-console.md). After you resubscribe, you can select **Top up** again under **Gateway credits** → **Balance**.
 
 {% hint style="warning" %}
 **Gateway credits don't pay for n8n Assistant**

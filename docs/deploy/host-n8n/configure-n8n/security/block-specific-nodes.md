@@ -18,7 +18,7 @@ For security reasons, you may want to block your users from accessing or working
 
 Use the `NODES_EXCLUDE` environment variable to prevent your users from accessing specific nodes.
 
-To block nodes per project, or without restarting n8n, use [node type policies](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability) instead. `NODES_EXCLUDE` stops n8n from loading a node at all, so it's the stronger option for nodes that must never run.
+To block nodes per project, or without restarting n8n, use [node and credential type policies](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/control-node-availability) instead. `NODES_EXCLUDE` stops n8n from loading a node at all, so it's the stronger option for nodes that must never run.
 
 ## Exclude nodes <a href="#exclude-nodes" id="exclude-nodes"></a>
 
@@ -33,6 +33,16 @@ NODES_EXCLUDE: "[\"n8n-nodes-base.executeCommand\", \"n8n-nodes-base.readWriteFi
 Blocks the [Execute Command](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.executecommand) and [Read/Write Files from Disk](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.readwritefile) nodes.
 
 Your n8n users won't be able to search for or use these nodes.
+
+{% hint style="warning" %}
+**`NODES_EXCLUDE` replaces the default list**
+
+By default, n8n blocks the **Execute Command** (`n8n-nodes-base.executeCommand`) and **Local File Trigger** (`n8n-nodes-base.localFileTrigger`) nodes. When you set `NODES_EXCLUDE`, your value replaces that default instead of adding to it. The example above unblocks **Local File Trigger**. To keep both default nodes blocked and block more, include them in your list:
+
+```
+NODES_EXCLUDE: "[\"n8n-nodes-base.executeCommand\", \"n8n-nodes-base.localFileTrigger\", \"n8n-nodes-base.readWriteFile\"]"
+```
+{% endhint %}
 
 ## Suggested nodes to block <a href="#suggested-nodes-to-block" id="suggested-nodes-to-block"></a>
 

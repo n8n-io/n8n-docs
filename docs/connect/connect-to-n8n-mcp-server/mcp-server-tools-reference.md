@@ -7,7 +7,7 @@ url: >-
   https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference
 description: >-
   Complete reference for all tools exposed by the n8n MCP server, including
-  workflow management, workflow builder, agent management, user preference, and
+  workflow management, workflow builder, agent management, skill, user preference, and
   data table tools.
 layout:
   width: default
@@ -56,6 +56,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `sortBy`            | `string`   | No       | `"updatedAt:desc"` | Sort order for results. One of: `"updatedAt:desc"`, `"updatedAt:asc"`, `"createdAt:desc"`, `"createdAt:asc"`, `"name:asc"`, `"name:desc"`                              |
 | `folderId`          | `string`   | No       |                    | Filter by folder. Pass `"0"` to match only workflows that sit at the project root rather than in a folder.                                                             |
 | `includeSubfolders` | `boolean`  | No       | `true`             | Whether a `folderId` search also covers that folder's subfolders. Set to `false` to match only workflows directly inside the folder. Ignored when `folderId` is `"0"`. |
+| `availableInMCP`    | `boolean`  | No       |                    | Filter by MCP access. Pass `true` to return only workflows that MCP tools can read, execute, or change. Pass `false` to return only workflows without MCP access, including workflows where you haven't enabled MCP access. Omit it to return both. `availableInMCP` is available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -69,7 +70,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `data[].createdAt`      | `string \| null`  | ISO timestamp when the workflow was created                               |
 | `data[].updatedAt`      | `string \| null`  | ISO timestamp when the workflow was last saved                            |
 | `data[].triggerCount`   | `number \| null`  | The number of triggers associated with the workflow                       |
-| `data[].availableInMCP` | `boolean`         | Whether the workflow is visible to MCP tools                              |
+| `data[].availableInMCP` | `boolean`         | Whether MCP tools can read, execute, or change the workflow. When `false`, other MCP tools refuse the workflow until you enable MCP access for it in n8n. |
 | `data[].parentFolderId` | `string \| null`  | The ID of the folder holding the workflow, or null if at the project root |
 | `data[].tags`           | `array`           | Tags assigned to the workflow, each with `id` and `name`                  |
 | `count`                 | `integer`         | Total number of workflows that match the filters                          |
@@ -82,6 +83,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 * Results no longer include `scopes` or `canExecute` from n8n 2.35.0. Use `get_workflow_details` to check permissions for a single workflow.
 * Filtering by `folderId`, and the `parentFolderId` field in results, are available from n8n 2.37.0. Use `search_folders` to resolve a folder name to an ID, or pass the `parentFolderId` of a workflow you already found to list its siblings.
 * **IMPORTANT**: This tool can list all workflows a user has access to, regardless of their `Available in MCP` setting.
+* Other MCP tools refuse a workflow with `availableInMCP: false` until you enable MCP access for it in n8n. Pass `availableInMCP: true` to list only workflows that MCP tools can use. Filtering by `availableInMCP` is available from n8n 3.7.0.
 
 ### get\_workflow\_details <a href="#getworkflowdetails" id="getworkflowdetails"></a>
 
@@ -92,7 +94,7 @@ Get detailed information about a specific workflow, including trigger details.
 | Name          | Type     | Required      | Default | Description                        |
 | ------------- | -------- | ------------- | ------- | ---------------------------------- |
 | `workflowId`  | `string` | Yes           |         | The ID of the workflow to retrieve |
-| `detailLevel` | \`"full" | "execution"\` | No      | `"full"`                           |
+| `detailLevel` | `"full" \| "execution"`  | No      | `"full"` | The level of detail to return: the full workflow or only the metadata and trigger information needed to run it. |
 
 {% hint style="info" %}
 **Feature availability**
@@ -102,35 +104,42 @@ Get detailed information about a specific workflow, including trigger details.
 
 #### Output <a href="#output" id="output"></a>
 
-| Field                                | Type             | Description                                                                                                                                                                                    |
-| ------------------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `workflow`                           | `object`         | Sanitized workflow data safe for MCP consumption                                                                                                                                               |
-| `workflow.id`                        | `string`         | Workflow ID                                                                                                                                                                                    |
-| `workflow.name`                      | `string \| null` | Workflow name                                                                                                                                                                                  |
-| `workflow.active`                    | `boolean`        | Whether the workflow has a published active version                                                                                                                                            |
-| `workflow.isArchived`                | `boolean`        | Whether the workflow is archived                                                                                                                                                               |
-| `workflow.versionId`                 | `string`         | The current workflow version ID                                                                                                                                                                |
-| `workflow.activeVersionId`           | `string \| null` | The active workflow version ID, if available                                                                                                                                                   |
-| `workflow.triggerCount`              | `number`         | Number of triggers                                                                                                                                                                             |
-| `workflow.nodeCount`                 | `number`         | Number of nodes in the workflow. Returned at both detail levels                                                                                                                                |
-| `workflow.createdAt`                 | `string \| null` | ISO timestamp when the workflow was created                                                                                                                                                    |
-| `workflow.updatedAt`                 | `string \| null` | ISO timestamp when the workflow was last saved                                                                                                                                                 |
-| `workflow.settings`                  | `object \| null` | Workflow settings                                                                                                                                                                              |
-| `workflow.connections`               | `object`         | Workflow connections graph                                                                                                                                                                     |
-| `workflow.nodes`                     | `array`          | List of workflow nodes. Credential references are stripped                                                                                                                                     |
-| `workflow.nodeGroups`                | `array`          | Node groups in the workflow. Only returned when `detailLevel` is `"full"`                                                                                                                      |
-| `workflow.activeVersion`             | `object \| null` | Active workflow graph, if available                                                                                                                                                            |
-| `workflow.activeVersion.sameAsDraft` | `boolean`        | When `true`, the published version matches the current draft, so use the top-level `nodes`, `connections`, and `nodeGroups`. When `false`, the published graph is returned in the fields below |
-| `workflow.activeVersion.nodes`       | `array`          | Nodes from the active workflow version. Credential references are stripped                                                                                                                     |
-| `workflow.activeVersion.connections` | `object`         | Connections from the active workflow version                                                                                                                                                   |
-| `workflow.activeVersion.nodeGroups`  | `array`          | Node groups in the published version. Present only when `sameAsDraft` is `false`                                                                                                               |
-| `workflow.tags`                      | `array`          | Tags with `id` and `name`                                                                                                                                                                      |
-| `workflow.meta`                      | `object \| null` | Workflow metadata                                                                                                                                                                              |
-| `workflow.parentFolderId`            | `string \| null` | Parent folder ID                                                                                                                                                                               |
-| `workflow.description`               | `string`         | Workflow description, if set                                                                                                                                                                   |
-| `workflow.scopes`                    | `string[]`       | User permissions for this workflow                                                                                                                                                             |
-| `workflow.canExecute`                | `boolean`        | Whether the user has permission to execute this workflow                                                                                                                                       |
-| `triggerInfo`                        | `string`         | Human-readable instructions describing how to trigger the workflow                                                                                                                             |
+| Field                                      | Type             | Description                                                                                                                                                                                    |
+| ------------------------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `workflow`                                 | `object`         | Sanitized workflow data safe for MCP consumption                                                                                                                                               |
+| `workflow.id`                              | `string`         | Workflow ID                                                                                                                                                                                    |
+| `workflow.name`                            | `string \| null` | Workflow name                                                                                                                                                                                  |
+| `workflow.active`                          | `boolean`        | Whether the workflow has a live version. From n8n 2.50.0, when `workflow.publicationStatus` is present, n8n sets this field from `workflow.publicationStatus.liveVersionId`                    |
+| `workflow.publicationStatus`               | `object`         | Status of the latest publication request, including trigger activation. Returned at both detail levels. Present only when the workflow publication service is on (`N8N_USE_WORKFLOW_PUBLICATION_SERVICE`, default `true`). `workflow.publicationStatus` is available from n8n 2.50.0. |
+| `workflow.publicationStatus.status`        | `string`         | The publication state: `"in_progress"`, `"published"` (all triggers activated), `"partial"` (some triggers failed to activate), `"failed"` (all triggers failed to activate), or `"not_published"` (no version is live). `workflow.publicationStatus.status` is available from n8n 2.50.0. |
+| `workflow.publicationStatus.liveVersionId` | `string \| null` | The ID of the version whose triggers are live, or `null` when no version is live. `workflow.publicationStatus.liveVersionId` is available from n8n 2.50.0. |
+| `workflow.publicationStatus.pendingVersionId` | `string \| null` | The ID of the version that n8n is publishing. `null` unless `status` is `"in_progress"`. `workflow.publicationStatus.pendingVersionId` is available from n8n 2.50.0. |
+| `workflow.publicationStatus.versionId`     | `string \| null` | The version ID of the latest publication request. `workflow.publicationStatus.versionId` is available from n8n 2.50.0. |
+| `workflow.publicationStatus.errorMessage`  | `string \| null` | The trigger activation error when publication fails. `workflow.publicationStatus.errorMessage` is available from n8n 2.50.0. |
+| `workflow.publicationStatus.triggers`      | `array`          | Activation status of each trigger. Each item has `nodeId`, `status` (`"activated"` or `"failed"`), and `errorMessage`. `workflow.publicationStatus.triggers` is available from n8n 2.50.0. |
+| `workflow.isArchived`                      | `boolean`        | Whether the workflow is archived                                                                                                                                                               |
+| `workflow.versionId`                       | `string`         | The current workflow version ID                                                                                                                                                                |
+| `workflow.activeVersionId`                 | `string \| null` | The published version ID. From n8n 2.50.0, check `workflow.publicationStatus` to confirm that n8n activated the triggers                                                                       |
+| `workflow.triggerCount`                    | `number`         | Number of triggers                                                                                                                                                                             |
+| `workflow.nodeCount`                       | `number`         | Number of nodes in the workflow. Returned at both detail levels                                                                                                                                |
+| `workflow.createdAt`                       | `string \| null` | ISO timestamp when the workflow was created                                                                                                                                                    |
+| `workflow.updatedAt`                       | `string \| null` | ISO timestamp when the workflow was last saved                                                                                                                                                 |
+| `workflow.settings`                        | `object \| null` | Workflow settings                                                                                                                                                                              |
+| `workflow.connections`                     | `object`         | Workflow connections graph                                                                                                                                                                     |
+| `workflow.nodes`                           | `array`          | List of workflow nodes. Credential references are stripped                                                                                                                                     |
+| `workflow.nodeGroups`                      | `array`          | Node groups in the workflow. Only returned when `detailLevel` is `"full"`                                                                                                                      |
+| `workflow.activeVersion`                   | `object \| null` | Active workflow graph, if available                                                                                                                                                            |
+| `workflow.activeVersion.sameAsDraft`       | `boolean`        | When `true`, the published version matches the current draft, so use the top-level `nodes`, `connections`, and `nodeGroups`. When `false`, the published graph is returned in the fields below |
+| `workflow.activeVersion.nodes`             | `array`          | Nodes from the active workflow version. Credential references are stripped                                                                                                                     |
+| `workflow.activeVersion.connections`       | `object`         | Connections from the active workflow version                                                                                                                                                   |
+| `workflow.activeVersion.nodeGroups`        | `array`          | Node groups in the published version. Present only when `sameAsDraft` is `false`                                                                                                               |
+| `workflow.tags`                            | `array`          | Tags with `id` and `name`                                                                                                                                                                      |
+| `workflow.meta`                            | `object \| null` | Workflow metadata                                                                                                                                                                              |
+| `workflow.parentFolderId`                  | `string \| null` | Parent folder ID                                                                                                                                                                               |
+| `workflow.description`                     | `string`         | Workflow description, if set                                                                                                                                                                   |
+| `workflow.scopes`                          | `string[]`       | User permissions for this workflow                                                                                                                                                             |
+| `workflow.canExecute`                      | `boolean`        | Whether the user has permission to execute this workflow                                                                                                                                       |
+| `triggerInfo`                              | `string`         | Human-readable instructions describing how to trigger the workflow                                                                                                                             |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -138,6 +147,7 @@ Get detailed information about a specific workflow, including trigger details.
 * Includes active version details if the workflow is published.
 * Includes user permission scopes and whether the workflow can be executed by the current user.
 * Use `triggerInfo` to understand how supported trigger nodes can be invoked.
+* From n8n 2.47.0, if n8n can't read the credential of a webhook that uses header or JWT authentication, `triggerInfo` still states that the webhook requires authentication. It asks the user for the header name and value, or for the JWT credentials.
 * Use `detailLevel: "execution"` when you only need to run the workflow with `execute_workflow`. It omits the node graph, which keeps the response small.
 
 ***
@@ -153,7 +163,7 @@ Execute a workflow by ID. Returns the execution ID immediately without waiting f
 | `workflowId`      | `string`                   | Yes      |         | The ID of the workflow to execute                                                                                                                                                                                                                                                                    |
 | `executionMode`   | `"manual" \| "production"` | Yes      |         | `"manual"` tests the current version, `"production"` executes the published (active) version                                                                                                                                                                                                         |
 | `triggerNodeName` | `string`                   | No       |         | Name of the trigger node to execute. Required when providing `inputs`. If omitted, the workflow must have exactly one eligible trigger that doesn't require inputs, such as a **Schedule Trigger** or a **Manual Trigger** in manual mode. Use `get_workflow_details` to see available trigger names |
-| `inputs`          | `object`                   | No       |         | Inputs to provide to the workflow (discriminated union, see below)                                                                                                                                                                                                                                   |
+| `inputs`          | `object`                   | No       |         | Inputs to provide to the workflow, as a `chat`, `form`, or `webhook` variant selected by the `type` field                                                                                                                                                                                            |
 
 **`inputs` variants (discriminated by `type`):**
 
@@ -225,13 +235,22 @@ Test a workflow using pin data to bypass external services. Trigger nodes, nodes
 | ------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `executionId` | `string \| null` | The test execution ID                                                                                                                       |
 | `status`      | `string`         | The status of the test execution. One of: `"success"`, `"error"`, `"running"`, `"waiting"`, `"canceled"`, `"crashed"`, `"new"`, `"unknown"` |
-| `error`       | `string`         | Error message if the execution failed                                                                                                       |
+| `error`       | `string`         | Error message if the execution failed. From n8n 3.7.0, n8n replaces secrets in the message with `[REDACTED]`, then cuts the message after `500` characters and adds `...`. |
+| `nodeResults` | `array`          | The nodes that ran, in execution order. Absent when you can't read executions of this workflow, or when n8n doesn't save manual executions. `nodeResults` is available from n8n 3.7.0. |
+| `nodeResults[].nodeName` | `string` | The name of the node. `nodeResults[].nodeName` is available from n8n 3.7.0. |
+| `nodeResults[].status` | `string` | The execution status of the node's last run. One of: `"success"`, `"error"`, `"running"`, `"waiting"`, `"canceled"`, `"crashed"`, `"new"`, `"unknown"`. `nodeResults[].status` is available from n8n 3.7.0. |
+| `nodeResults[].itemCounts` | `integer[]` | The number of output items on each main output of the node, in output order. If the node runs more than once, for example in a loop, n8n adds the counts of all runs together. `nodeResults[].itemCounts` is available from n8n 3.7.0. |
+| `nodeResults[].error` | `string` | Error message if the node's last run failed. n8n replaces secrets with `[REDACTED]`, then cuts the message after `500` characters and adds `...`. `nodeResults[].error` is available from n8n 3.7.0. |
+| `truncated`   | `boolean`        | `true` when more than `50` nodes ran. `nodeResults` then leaves out the earliest nodes. `truncated` is available from n8n 3.7.0. |
 
 #### Notes <a href="#notes" id="notes"></a>
 
 * Can be used to test workflow logic without setting up credentials or hitting external services.
 * This tool executes workflows synchronously (waits for execution to finish).
 * Has an enforced MCP execution timeout, five minutes by default. Use `timeout` to raise it, up to 60 minutes.
+* From n8n 2.47.0, if execution data redaction applies to you, `error` holds the redacted error instead of the original message. If n8n can't load or redact the execution, `error` holds `Error details hidden because the execution data redaction check failed`.
+* From n8n 3.7.0, the result lists each node that ran, with its status, the item count of each output, and its error message. `nodeResults` holds up to `50` nodes and contains no item data.
+* `nodeResults` appears only when you can read executions of the workflow. You need the `execution:read` permission on the workflow. If you connect with OAuth, your grant must also include the `execution:read` scope, which `get_workflow_execution` uses too.
 
 ***
 
@@ -269,6 +288,7 @@ Prepare test pin data for a workflow. Trigger nodes, nodes with credentials, and
 
 * Schemas should be used to generate realistic sample data for `test_workflow`.
 * Renamed from `prepare_test_pin_data` in n8n 2.34.0.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return the message in an `error` field.
 
 ***
 
@@ -291,12 +311,21 @@ Publish (activate) a workflow to make it available for production execution. Thi
 
 #### Output <a href="#output" id="output"></a>
 
-| Field             | Type             | Description                            |
-| ----------------- | ---------------- | -------------------------------------- |
-| `success`         | `boolean`        | Whether publishing succeeded           |
-| `workflowId`      | `string`         | The workflow ID                        |
-| `activeVersionId` | `string \| null` | The active version ID after publishing |
-| `error`           | `string`         | Error message if publishing failed     |
+| Field               | Type             | Description                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `success`           | `boolean`        | Whether publishing succeeded. From n8n 2.50.0, when the response includes `publicationStatus`, `success` is `true` only when `publicationStatus.status` is `"published"` and the requested version is live                                                                                                                                                      |
+| `workflowId`        | `string`         | The workflow ID                                                                                                                                                                                                                                                                                                                                                   |
+| `activeVersionId`   | `string \| null` | The active version ID after publishing                                                                                                                                                                                                                                                                                                                            |
+| `publicationStatus` | `object`         | Trigger activation status for this request, with the same fields as `workflow.publicationStatus` in `get_workflow_details`. Present only when the instance uses the workflow publication service. If `status` is `"in_progress"`, poll `get_workflow_details` and check `workflow.publicationStatus` before you report the workflow as live. `publicationStatus` is available from n8n 2.50.0. |
+| `error`             | `string`         | Error message if publishing failed. From n8n 2.50.0, it holds the trigger activation error when activation fails. If another publication replaced this request, it holds `Another publication replaced this request. Check the current workflow publication status.`                                                                                            |
+| `reason`            | `string`         | Why a workflow review blocked the publication. Present only when a review blocks it. One of `review_pending`, `changes_requested`, or `review_required`. `review_required` is available from n8n 2.50.0. |
+| `versionId`         | `string`         | The ID of the workflow version that needs an approved review before you can publish it. Present only when n8n rejects the publication because the version has no approved review. `versionId` is available from n8n 2.50.0. |
+
+#### Notes
+
+* From n8n 2.50.0, when the workflow publication service is on, `publish_workflow` waits up to five seconds for n8n to activate the triggers of the requested version. If activation doesn't finish in that time, the response has `success: false` and `publicationStatus.status` is `"in_progress"`.
+* When `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` is `false`, the response has no `publicationStatus`. In multi-main mode, `publish_workflow` can return `success: true` before the leader registers the triggers.
+* From n8n 2.50.0, an instance can require an approved review for every new version of a team project workflow. [Workflow reviews](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/workflow-reviews) are an Enterprise feature in Preview. When this policy is on, `publish_workflow` rejects a version with no approved review. The response has `success: false`, `reason: "review_required"`, and the `versionId` of the version. `publish_workflow` can't submit a review. Submit the version for review in the n8n editor, then call `publish_workflow` after a reviewer approves it. This rule applies to all users, including instance owners and admins. It doesn't apply to workflows in a personal space.
 
 ***
 
@@ -501,6 +530,7 @@ Search for projects accessible to the current user. Use this to resolve a projec
 | `count`               | `integer`              | Total number of matching projects                                                                                                                                                                                                                                                                                                    |
 | `teamProjectsEnabled` | `boolean`              | Whether team projects are licensed on this instance. When `false`, `projectId` is omitted by default on `create_workflow_from_code`, so the workflow is created in the caller's personal project, unless the user explicitly selects one of the returned accessible projects. Omitted on error responses. Available from n8n 2.26.0. |
 | `hint`                | `string`               | Guidance for picking a result. Present when the match is ambiguous (for example, no exact match but multiple partial matches), or when team projects aren't licensed on this instance                                                                                                                                                |
+| `error`               | `string`               | Error message when the search fails. Present only on failure. `data` is then empty and `count` is `0`. `error` is available from n8n 3.6.0.                                                                                                                                                                                          |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -605,7 +635,7 @@ Get execution details by execution ID and workflow ID. By default returns metada
 | `executionId`  | `string`   | Yes      | The ID of the execution to retrieve                                                                       |
 | `includeData`  | `boolean`  | No       | Whether to include full execution result data. Defaults to false (metadata only).                         |
 | `nodeNames`    | `string[]` | No       | When `includeData` is true, return data only for these nodes. If omitted, data for all nodes is included. |
-| `truncateData` | `integer`  | No       | When `includeData` is true, limit the number of data items returned per node output.                      |
+| `truncateData` | `integer`  | No       | When `includeData` is true, limit the number of data items returned per node output. From n8n 3.6.0, this limit also applies to the pinned data of each node. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -621,13 +651,14 @@ Get execution details by execution ID and workflow ID. By default returns metada
 | `execution.retryOf`        | `string \| null` | ID of the execution this is a retry of                          |
 | `execution.retrySuccessId` | `string \| null` | ID of the successful retry execution                            |
 | `execution.waitTill`       | `string \| null` | ISO timestamp the execution is waiting until                    |
-| `data`                     | `unknown`        | Execution result data (only present when `includeData` is true) |
+| `data`                     | `unknown`        | Execution result data (only present when `includeData` is true). From n8n 3.6.0, `data` holds only `resultData` and `redactionInfo`. `resultData` holds `runData`, `pinData`, `error`, `redactedError`, `lastNodeExecuted`, `failedBeforeStart`, and `metadata`. Earlier versions return the full execution data, including engine state such as `executionData`. |
 | `error`                    | `string`         | Error message if the request failed                             |
 
 #### Notes <a href="#notes" id="notes"></a>
 
 * Use lightweight metadata queries (default) when full execution data isn't needed.
 * Filtering by `nodeNames` and truncating via `truncateData` helps manage large result sets.
+* From n8n 3.6.0, when you pass `nodeNames`, `data.resultData` doesn't include `metadata`. Nodes write this custom data without a node name, so n8n can't filter it by node.
 * Renamed from `get_execution` in n8n 2.34.0.
 
 ***
@@ -957,13 +988,13 @@ The response holds per-user data and n8n serves it uncached. Two users who read 
 `get_workflow_sdk_reference` is available from n8n 2.12.0.
 {% endhint %}
 
-Get the n8n Workflow SDK reference documentation including patterns, expression syntax, functions, rules, import syntax, guidelines, and design guidance. For an introduction to the SDK and a worked example, refer to [Workflow SDK](../workflow-sdk/README.md).
+Get the n8n Workflow SDK reference documentation. It covers `workflow()`, `trigger()` and `node()`, `.add()` and `.to()`, `expr()`, credential patterns, and the rules that workflow code must follow. For an introduction to the SDK and a worked example, refer to [Workflow SDK](../workflow-sdk/README.md).
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
 | Name      | Type     | Required | Default | Description                                                                                                                                                                                                        |
 | --------- | -------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `section` | `string` | No       | `"all"` | Documentation section to retrieve. One of: `"patterns"`, `"patterns_detailed"`, `"expressions"`, `"functions"`, `"rules"`, `"import"`, `"guidelines"`, `"design"`, `"groups"` (available from n8n 2.41.0), `"all"` |
+| `section` | `string` | No       | `"all"` | Documentation section to retrieve. One of: `"nodes"`, `"wiring"`, `"parameters"`, `"expressions"`, `"ai"`, `"language"`, `"rules"`, `"groups"` (available from n8n 2.41.0), `"all"`. The earlier values `"patterns"`, `"patterns_detailed"`, `"functions"`, `"import"`, `"guidelines"`, and `"design"` still work. `"nodes"`, `"wiring"`, `"parameters"`, `"ai"`, and `"language"` are available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -973,9 +1004,8 @@ Get the n8n Workflow SDK reference documentation including patterns, expression 
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* Should be called first before building any workflows.
+* Call it once, without `section`, before you write workflow code.
 * Omit `section`, or set it to `"all"`, to retrieve the full reference.
-* Use `"patterns_detailed"` for expanded workflow pattern examples.
 * Use `"groups"` for the rules that node groups must follow. The full reference also covers them.
 * Renamed from `get_sdk_reference` in n8n 2.34.0.
 
@@ -1145,7 +1175,7 @@ Resolve the real values behind a node's resource locator or load-options dropdow
 `validate_workflow` is available from n8n 2.12.0.
 {% endhint %}
 
-Validate n8n Workflow SDK code. Parses the code into a workflow and checks for errors. Always validate before creating or updating a workflow.
+Check n8n Workflow SDK code without saving it. Parses the code into a workflow and checks for errors.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
@@ -1169,7 +1199,7 @@ Validate n8n Workflow SDK code. Parses the code into a workflow and checks for e
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* Must be called before `create_workflow_from_code` or `update_workflow`.
+* This tool reports a node group that breaks the node group rules as an error. `create_workflow_from_code` drops the group instead and lists it in `skippedGroups`.
 * Warnings may be present even when the code is valid.
 * From n8n 2.41.0, if the code defines node groups, the tool checks them against the node group rules. A violation sets `valid` to `false`. The `errors` array then holds the same message that the save path returns when it rejects the group.
 * If `valid` is `false` and `hint` is present, follow the hint before retrying.
@@ -1184,7 +1214,7 @@ Validate n8n Workflow SDK code. Parses the code into a workflow and checks for e
 `validate_node_config` is available from n8n 2.25.1.
 {% endhint %}
 
-Validate one or more node configurations independently against their generated node schemas. Useful while composing nodes, before assembling workflow code or calling `update_workflow`.
+Check one or more node configurations independently against their generated node schemas. Use it as an optional check before `update_workflow`, or when you're unsure which of several parameter shapes is right.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
@@ -1229,13 +1259,13 @@ Validate one or more node configurations independently against their generated n
 `create_workflow_from_code` is available from n8n 2.12.0.
 {% endhint %}
 
-Create a workflow in n8n from validated SDK code. Parses the code into a workflow and saves it.
+Create a workflow in n8n from n8n Workflow SDK code. Validates and parses the code into a workflow, then saves it.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
 | Name          | Type       | Required | Description                                                                                                                             |
 | ------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`        | `string`   | Yes      | Full TypeScript/JavaScript workflow code using the n8n Workflow SDK. Must be validated first with `validate_workflow`.                  |
+| `code`        | `string`   | Yes      | Full workflow code using the n8n Workflow SDK.                                                                                          |
 | `skillsUsed`  | `string[]` | No       | Names of n8n skills used by the MCP client to produce this workflow. Values are normalized server-side.                                 |
 | `name`        | `string`   | No       | Optional workflow name (max 128 chars). If not provided, uses the name from the code.                                                   |
 | `description` | `string`   | No       | Workflow description. Text longer than 255 characters is shortened to 255 before saving.                                                |
@@ -1273,6 +1303,7 @@ Create a workflow in n8n from validated SDK code. Parses the code into a workflo
 
 #### Notes <a href="#notes" id="notes"></a>
 
+* If the code fails to parse, read the error, fix the code, and call the tool again. If the response has `warnings`, repair them with `update_workflow`.
 * Automatically assigns available credentials to nodes.
 * HTTP Request nodes are skipped during credential auto-assignment and must be configured manually.
 * Sets `availableInMCP` flag to true on the created workflow.
@@ -1312,7 +1343,7 @@ Update an existing workflow in n8n by applying an ordered batch of targeted part
 | ---------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `updateNodeParameters` | `nodeName`, `parameters`                                      | `replace`                                                                                        | Deep-merges `parameters` into an existing node's parameters. If `replace` is `true`, replaces the full parameters object.                                                                                           |
 | `setNodeParameter`     | `nodeName`, `path`, `value`                                   |                                                                                                  | Sets one parameter using an RFC 6901 JSON Pointer path, for example `/jsonSchema` or `/options/systemMessage`. Creates intermediate objects as needed. Array indices aren't supported; set the whole array instead. |
-| `addNode`              | `node.name`, `node.type`, `node.typeVersion`                  | `node.id`, `node.parameters`, `node.position`, `node.credentials`, `node.disabled`, `node.notes` | Adds a node. `position` is `[x, y]`. `id` is generated if omitted. Node names must be unique.                                                                                                                       |
+| `addNode`              | `node.name`, `node.type`, `node.typeVersion`                  | `node.id`, `node.parameters`, `node.position`, `node.credentials`, `node.disabled`, `node.notes`, `node.notesInFlow` | Adds a node. `position` is `[x, y]`. n8n generates `id` if you omit it. Node names must be unique. Set `node.notesInFlow` to `true` to show the note as a subtitle under the node on the canvas. From n8n 2.51.0, n8n doesn't save an empty `node.notes`. `node.notesInFlow` is available from n8n 2.51.0. |
 | `removeNode`           | `nodeName`                                                    |                                                                                                  | Removes a node and all inbound and outbound connections. Connected sub-nodes remain in the workflow but become disconnected.                                                                                        |
 | `renameNode`           | `oldName`, `newName`                                          |                                                                                                  | Renames a node and rewrites connection references. The new name must be unique.                                                                                                                                     |
 | `addConnection`        | `source`, `target`                                            | `sourceIndex`, `targetIndex`, `connectionType`                                                   | Adds a connection. `sourceIndex` and `targetIndex` default to `0`; `connectionType` defaults to `main`. Existing identical connections aren't duplicated.                                                           |
@@ -1320,6 +1351,7 @@ Update an existing workflow in n8n by applying an ordered batch of targeted part
 | `setNodeCredential`    | `nodeName`, `credentialKey`, `credentialId`, `credentialName` |                                                                                                  | Sets or replaces a node credential reference. The credential must be accessible and match the node type's accepted credential key.                                                                                  |
 | `setNodePosition`      | `nodeName`, `position`                                        |                                                                                                  | Updates a node's canvas position as `[x, y]`.                                                                                                                                                                       |
 | `setNodeDisabled`      | `nodeName`, `disabled`                                        |                                                                                                  | Enables or disables a node.                                                                                                                                                                                         |
+| `setNodeNotes`         | `nodeName`                                                    | `notes`, `notesInFlow`                                                                           | Sets the note on an existing node. The node keeps its ID, parameters, and connections. Pass at least one of `notes` or `notesInFlow`. n8n leaves an omitted field unchanged. `notes` replaces the existing note. Pass `""` to remove the note. If you also omit `notesInFlow`, n8n removes that setting too. Set `notesInFlow` to `true` to show the note as a subtitle under the node on the canvas. You can't use this operation on a sticky note. To change a sticky note's text, set its `content` parameter with `updateNodeParameters` or `setNodeParameter`. `setNodeNotes` is available from n8n 2.51.0. |
 | `setNodeSettings`      | `nodeName`, `settings`                                        |                                                                                                  | Updates node-level execution settings. `settings` must include at least one supported setting.                                                                                                                      |
 | `setWorkflowMetadata`  |                                                               | `name`, `description`                                                                            | Updates workflow metadata. `name` has a maximum length of 128 characters; `description` has a maximum length of 255 characters.                                                                                     |
 | `setNodeGroups`        | `nodeGroups`                                                  |                                                                                                  | Replaces all node groups. Pass `[]` to clear them. Each group has `name` and `nodeNames`, plus optional `id` and `description`. Group members are node names, not IDs. Available from n8n 2.41.0.                   |
@@ -1369,6 +1401,7 @@ Update an existing workflow in n8n by applying an ordered batch of targeted part
 #### Notes <a href="#notes" id="notes"></a>
 
 * Operations are applied in order and saved atomically, apart from node group operations, which n8n skips and reports in `skippedOperations`.
+* From n8n 2.51.0, each operation accepts only its own fields. A field that belongs to a different operation fails the call with an `operation <index>: Unrecognized key(s)` error, and n8n saves no changes. Earlier versions ignore the field and report success.
 * The node group operations must produce a valid, connected, trigger-free section of the graph. n8n checks this on save. A group `description` has a maximum length of 145 characters.
 * Other operations in the batch can make an existing node group invalid. n8n removes that group and reports it in `removedGroups`. The rest of the batch still saves.
 * Read `skippedOperations` and `removedGroups` after the call and repair any node group that the update skipped or removed.
@@ -1408,6 +1441,7 @@ Archive a workflow in n8n by its ID.
 #### Notes <a href="#notes" id="notes"></a>
 
 * Idempotent - skips already-archived workflows.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return the message in an `error` field.
 
 ***
 
@@ -1506,10 +1540,13 @@ Read an agent draft, its skills, tasks, custom tools, runnable state, and `confi
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
-| Name        | Type     | Required | Description                                                                                                                                                      |
-| ----------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `agentId`   | `string` | Yes      | The ID of the agent to retrieve                                                                                                                                  |
-| `versionId` | `string` | No       | Read a published version snapshot instead of the draft, for example the agent's `activeVersionId`. Snapshots are read-only, so the response has no `configHash`. |
+| Name              | Type     | Required | Description                                                                                                                                                                                                                                      |
+| ----------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `agentId`         | `string` | Yes      | The ID of the agent to retrieve                                                                                                                                                                                                                  |
+| `versionId`       | `string` | No       | Read a published version snapshot instead of the draft, for example the agent's `activeVersionId`. Snapshots are read-only, so the response has no `configHash`. From n8n 2.51.0, with `skillId`, n8n reads the skill from this version instead. |
+| `skillId`         | `string` | No       | Read bounded reference text from one skill attached to the agent, or to the version in `versionId`, instead of the full agent snapshot. `skillId` is available from n8n 2.51.0.                                                                  |
+| `referencePath`   | `string` | No       | With `skillId`, the path of one skill file to read. The response then holds the text of this file only. `referencePath` is available from n8n 2.51.0.                                                                                          |
+| `referenceOffset` | `number` | No       | With `skillId` and `referencePath`, the position in the file to read from. Pass `nextOffset` from the previous response to read the next part of a long file. `referenceOffset` is available from n8n 2.51.0.                                  |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -1530,10 +1567,12 @@ When `versionId` is omitted, the response describes the current draft:
 | `configHash`            | `string`         | Hash of the full persisted configuration. Pass this as `baseConfigHash` to `mutate_agent`.                                                         |
 | `isRunnable`            | `boolean`        | Whether the agent has everything it needs to run                                                                                                   |
 | `missing`               | `string[]`       | Config paths still needed before the agent is runnable                                                                                             |
-| `skills`                | `object`         | Map of skill ID to skill body (`name`, `description`, `instructions`, and optionally `allowedTools`, `references`)                                 |
+| `skills`                | `object`         | Map of skill ID to skill body (`name`, `description`, `instructions`, and optionally `allowedTools`, `references`). From n8n 2.51.0, each entry in `references` has `path` and `characterCount`, and `isBinary` for a binary file, but no `content`. Pass `skillId` to read the text. |
+| `skillHashes`           | `object`         | Map of skill ID to a hash of the skill body. Pass a skill's hash as `baseSkillHash` to `skill.upsert` in `mutate_agent`.                           |
+| `outdatedSkillIds`      | `string[]`       | IDs of the skills that the agent pins to a saved version that has a newer version. Available from n8n 2.46.0.                                      |
 | `tasks`                 | `array`          | Scheduled tasks, each with `id`, `name`, `objective`, `cronExpression`, and `enabled`                                                              |
 | `customTools`           | `array`          | Custom tools, each with `id` and `descriptor` (`name`, `description`, `inputSchema`, `outputSchema`, and related metadata)                         |
-| `integrations`          | `array`          | Configured Slack, Telegram, or Linear integrations. Read-only here; manage with `update_agent_integration`.                                        |
+| `integrations`          | `array`          | Configured Slack, Telegram, Linear, or API (type `"webhook"`) integrations. Read-only here; manage with `update_agent_integration`.                |
 
 When `versionId` is provided, the response describes that published snapshot instead:
 
@@ -1546,14 +1585,32 @@ When `versionId` is provided, the response describes that published snapshot ins
 | `version.createdAt` | `string`  | ISO timestamp when this version was published                                           |
 | `version.isActive`  | `boolean` | Whether this version is the currently published one                                     |
 | `config`            | `object`  | The editable agent configuration at that version                                        |
-| `skills`            | `object`  | Skills at that version                                                                  |
+| `skills`            | `object`  | Skills at that version. From n8n 2.51.0, each entry in `references` has `path` and `characterCount`, and `isBinary` for a binary file, but no `content`. |
 | `tasks`             | `array`   | Tasks at that version, each with `id`, `name`, `objective`, `cronExpression`, `enabled` |
 | `customTools`       | `array`   | Custom tools at that version                                                            |
+
+When `skillId` is provided, the response describes one attached skill instead:
+
+| Field       | Type      | Description                                                                                                   |
+| ----------- | --------- | ------------------------------------------------------------------------------------------------------------- |
+| `ok`        | `boolean` | `true`. `ok` is available from n8n 2.51.0.                                                                    |
+| `agentId`   | `string`  | The agent ID. `agentId` is available from n8n 2.51.0.                                                         |
+| `versionId` | `string`  | The version n8n read the skill from. Present only when you pass `versionId`. `versionId` is available from n8n 2.51.0. |
+| `skillId`   | `string`  | The skill ID. `skillId` is available from n8n 2.51.0.                                                         |
+| `skillHash` | `string`  | Hash of the skill body. Present only when you read the draft. `skillHash` is available from n8n 2.51.0.       |
+
+The response also has the `skill`, `truncated`, and `omittedReferencePaths` fields that [get\_skill](mcp-server-tools-reference.md#getskill) returns, with the same 40 KiB limit on the skill content.
 
 #### Notes <a href="#notes" id="notes"></a>
 
 * A version snapshot response has no `configHash` and can't be used as a `mutate_agent` baseline; mutations only ever apply to the draft.
 * Use `list_agent_versions` to find a `versionId` to inspect.
+* From n8n 2.51.0, `skills` lists the files of each skill with `path` and `characterCount`, without `content`. To read the text of a file of an attached skill, pass `skillId`, with optional `referencePath`, `referenceOffset`, and `versionId` for a published version.
+* Reading a skill with `skillId` uses the `agent:read` scope on the agent's project, so an MCP client with access to the agent can read the files of its attached skills.
+* If you pass `referencePath` or `referenceOffset` without `skillId`, the tool returns the error `Pass skillId with referencePath or referenceOffset.`
+* If you pass `referenceOffset` without `referencePath`, the tool returns the error `Pass referencePath with referenceOffset.`
+* If the skill isn't attached to the version in `versionId`, the tool returns the error `Skill "<skillId>" is not attached to version "<versionId>".`
+* If the skill has no file at `referencePath`, the tool returns the error `Skill reference not found: <path>`.
 
 ***
 
@@ -1591,7 +1648,7 @@ Discover model catalogs, chat integrations, attachable workflows, published sub-
 | `projectId`      | `string`                                                                   | Yes      | The project to discover assets in                                                                                                                                                                                                       |
 | `kind`           | `"models" \| "integrations" \| "workflows" \| "subagents" \| "mcpServers"` | Yes      | The kind of asset to discover                                                                                                                                                                                                           |
 | `query`          | `string`                                                                   | No       | Filter for model IDs, `workflows`, `subagents`, or `mcpServers`. From n8n 2.43.0, with `kind=models` and a `provider`, `query` keeps only models whose ID contains the text, ignoring case. Earlier versions ignore `query` for models. |
-| `provider`       | `string`                                                                   | No       | Model provider for `kind=models` (for example `"openai"`, `"anthropic"`). Omit to get a provider summary without model lists.                                                                                                           |
+| `provider`       | `string`                                                                   | No       | Model provider for `kind=models` (for example `"openai"`, `"anthropic"`). Omit to get a provider summary without model lists. `"ollama"` is available from n8n 3.7.0. |
 | `credentialId`   | `string`                                                                   | No       | Accessible credential used to verify live models for the selected provider                                                                                                                                                              |
 | `excludeAgentId` | `string`                                                                   | No       | Agent to omit when `kind=subagents`                                                                                                                                                                                                     |
 
@@ -1601,9 +1658,9 @@ The `data` field's shape depends on `kind`:
 
 | `kind`                     | `data` shape                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `models` (no `provider`)   | `{ providers: [{ provider, name, modelCount }], hint }`, a provider summary. Pass `provider` to list its models.                                                                                                                                                                                                                                                                                                                                                          |
-| `models` (with `provider`) | `{ provider, verified, models: [{ id, name, toolCall, releaseDate?, reasoning?, cost?, limits? }], truncated, hint? }`. `verified` is true when the list was confirmed against the provider's own API using `credentialId`. From n8n 2.43.0, `models` holds at most 50 entries. `truncated` is `true` when more models match, and `hint` then asks you to pass `query` to filter models by ID. Earlier versions return the full model list without `truncated` or `hint`. |
-| `integrations`             | Array of `{ type, label, icon, credentialTypes, settingsRequired, settingsSchema?, settingsGuidance?, setupGuidance? }`. Telegram entries include `settingsSchema` and `settingsGuidance`. Slack entries include `setupGuidance`, which explains the managed setup flow.                                                                                                                                                                                                  |
+| `models` (no `provider`)   | `{ providers: [{ provider, name, modelCount }], hint }`, a provider summary. Pass `provider` to list its models. From n8n 3.7.0, `providers` also holds an Ollama entry, `{ provider: "ollama", name: "Ollama", requiresCredential: true, credentialType: "ollamaApi" }`, with no `modelCount`. `credentialType` names the credential type the provider needs. From n8n 3.7.0, `hint` tells you to find a credential of that type with `list_credentials` and pass its ID as `credentialId`. |
+| `models` (with `provider`) | `{ provider, verified, unavailable?, models: [{ id, name, toolCall, releaseDate?, reasoning?, cost?, limits? }], truncated, hint? }`. `verified` is `true` when n8n confirmed the list against the provider's own API using `credentialId`. `unavailable` is `true` when n8n can't list the models for `credentialId`. From n8n 2.43.0, `models` holds at most 50 entries. `truncated` is `true` when more models match, and `hint` then asks you to pass `query` to filter models by ID. Earlier versions return the full model list without `truncated` or `hint`. |
+| `integrations`             | Array of `{ type, label, icon, credentialTypes, settingsRequired, settingsSchema?, settingsGuidance?, setupGuidance? }`. Telegram and API channel (type `"webhook"`) entries include `settingsSchema` and `settingsGuidance`. Slack entries include `setupGuidance`, which explains the managed setup flow.                                                                                                                                                               |
 | `workflows`                | Array of `{ name, active, triggerType }`, for workflows with a trigger supported for attaching as a `type: "workflow"` tool                                                                                                                                                                                                                                                                                                                                               |
 | `subagents`                | Array of `{ agentId, name }`, for published agents in the project, excluding `excludeAgentId`                                                                                                                                                                                                                                                                                                                                                                             |
 | `mcpServers`               | Array of MCP registry servers, each with `name`, `title`, `description`, `url`, `transport`, `authentication`, `credentialType`, `tools`, `metadata`                                                                                                                                                                                                                                                                                                                      |
@@ -1614,6 +1671,8 @@ Top-level response: `{ ok, kind, data }`.
 
 * Omitting `provider` for `kind=models` returns a summary only; the full model catalog is too large for most MCP clients' token limits.
 * For `kind=models` with a `provider`, n8n returns up to 50 models. If `truncated` is `true`, call again with `query` set to part of the model ID you want. The `truncated` and `hint` fields are available from n8n 2.43.0.
+* The Ollama provider entry, with its `requiresCredential` and `credentialType` fields, is available from n8n 3.7.0. When a provider entry has `requiresCredential: true`, call `list_credentials` with `type` set to the entry's `credentialType` to find a credential. Then pass the credential's ID as `credentialId`, together with `provider`, to list the models.
+* From n8n 3.7.0, `provider: "ollama"` lists the models installed on the Ollama server that the credential connects to. Without `credentialId`, `models` is empty and `verified` is `false`. If n8n can't reach the server, `data.unavailable` is `true` and `models` is empty. Use `unavailable` to tell an unreachable server from a server with no installed models. n8n doesn't fall back to a static model list for Ollama.
 * For `kind=mcpServers`, omit `query` to list up to 20 registry servers; pass `query` to search by name.
 * Attaching a discovered asset (a workflow, sub-agent, or MCP server) still requires adding it to the agent's config with `mutate_agent`.
 * The `setupGuidance` field for Slack entries is available from n8n 2.43.0.
@@ -1667,8 +1726,8 @@ Apply one config, skill, task, or custom-tool mutation to an agent draft. Return
 | ------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `config.replace`    | `config: object`                                       | Replace the full editable agent configuration. Can't include `integrations`.                                                                                                    |
 | `config.patch`      | `patch: array` (min 1)                                 | Apply an array of RFC 6902 JSON Patch operations (`add`, `remove`, `replace`, `move`, `copy`, `test`). Paths under `/integrations` are rejected.                                |
-| `skill.upsert`      | `skill: object`, `skillId?: string`                    | Omit `skillId` to create and attach a new skill; pass it to replace an existing skill body                                                                                      |
-| `skill.delete`      | `skillId: string`                                      | Delete a skill and remove its config reference                                                                                                                                  |
+| `skill.upsert`      | `skill: object`, `skillId?: string`, `baseSkillHash?: string` | Omit `skillId` to create a skill in the agent's project and attach it. Pass `skillId` to save the next version of an attached skill. Pass `baseSkillHash` from the `skillHashes` field of `get_agent` to reject the save if the skill changed since you read it. Skills ignore `allowedTools`. |
+| `skill.delete`      | `skillId: string`                                      | Detach the skill from the agent. The skill stays in the skills hub, available to other agents.                                                                                  |
 | `task.upsert`       | `task: object`, `taskId?: string`, `enabled?: boolean` | Omit `taskId` to create a new scheduled task; pass it to replace an existing one. `task` has `name`, `objective`, and `cronExpression` (a standard five-field cron expression). |
 | `task.delete`       | `taskId: string`                                       | Delete a task and remove its config reference                                                                                                                                   |
 | `customTool.upsert` | `code: string`                                         | Compile, validate, store, and attach a custom tool from source code                                                                                                             |
@@ -1698,9 +1757,12 @@ On a stale configuration:
 #### Notes <a href="#notes" id="notes"></a>
 
 * Every mutation requires `baseConfigHash` from `get_agent` or the previous successful mutation. If the agent changed since that hash was read, the call returns `stale_config` instead of applying the mutation; call `get_agent` and retry against the returned `configHash`.
-* Integrations (Slack, Telegram, Linear) can't be changed through `config.replace` or `config.patch`; use [update\_agent\_integration](mcp-server-tools-reference.md#updateagentintegration).
+* Integrations (Slack, Telegram, Linear, API) can't be changed through `config.replace` or `config.patch`; use [update\_agent\_integration](mcp-server-tools-reference.md#updateagentintegration).
 * Custom tool code may only import `@n8n/agents` and `zod`. Its default export must be a `Tool` builder chain with `description`, `input` (a Zod schema), and `handler`; `output` is optional.
 * Fetch [get\_agent\_builder\_reference](mcp-server-tools-reference.md#getagentbuilderreference) for the full configuration schema and worked examples before calling `config.replace` or `config.patch`.
+* From n8n 2.46.0, agents keep their skills in the [skills hub](mcp-server-tools-reference.md#skills). Agents can share a skill, so a new version from `skill.upsert` applies to every agent that uses the latest version of that skill. In earlier versions, `skill.upsert` with a `skillId` replaces the skill body, and `skill.delete` deletes the skill.
+* A skill ref with `versionId` in the agent config pins that saved version of the skill. `get_agent` lists pinned skills that have a newer version in `outdatedSkillIds`. To use the latest version, remove `versionId` from the ref with `config.patch`. Don't delete and add the skill again.
+* From n8n 2.51.0, when `skill.upsert` passes `references`, they replace the text files of the skill, so pass every text file that stays. A binary file that you don't name stays in the skill. Read the text of the current files with `get_agent` and `skillId` first.
 
 ***
 
@@ -1721,6 +1783,7 @@ Validate an agent draft, its sidecar references, and user-accessible credentials
 | `valid`   | `boolean`  | Whether the agent is valid and runnable                |
 | `errors`  | `string[]` | Configuration schema errors                            |
 | `missing` | `string[]` | Config paths still needed before the agent is runnable |
+| `warnings` | `string[]` | Problems that don't change `valid`, for example two skills with names that are hard to tell apart. Present only when there are warnings. Available from n8n 2.46.0. |
 | `url`     | `string`   | The URL to open the agent in the n8n editor            |
 
 #### Notes <a href="#notes" id="notes"></a>
@@ -1749,10 +1812,10 @@ Test an agent draft through the built-in Preview chat. Start or continue a conve
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
-| Name      | Type     | Required | Description                                                                |
-| --------- | -------- | -------- | -------------------------------------------------------------------------- |
-| `agentId` | `string` | Yes      | The ID of the agent to test                                                |
-| `request` | `object` | Yes      | What to do, either a `message` request or an `approval` request. See below |
+| Name      | Type     | Required | Description                                                                                                                |
+| --------- | -------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `agentId` | `string` | Yes      | The ID of the agent to test                                                                                                |
+| `request` | `object` | Yes      | What to do: a `message` request to start or continue a conversation, or an `approval` request to resume a pending approval |
 
 To start or continue a conversation, pass a `message` request:
 
@@ -1965,7 +2028,7 @@ List the recorded sessions of an agent, newest first, with their status, origin,
 | `limit` | `integer` | No | `20` | Limit the number of results (min 1, max 50) |
 | `cursor` | `string` | No | | Cursor for pagination. Pass the `nextCursor` from an earlier `list_agent_sessions` result |
 | `status` | `string` | No | | Filter by session status. One of: `"running"`, `"succeeded"`, `"error"`, `"cancelled"`, `"interrupted"` |
-| `origin` | `string` | No | | Filter by where the session started. One of: `"preview"`, `"instance-ai"`, `"mcp"`, `"sub-agent"`, `"schedule"`, `"workflow"`, `"n8n_chat_production"`, `"slack"`, `"telegram"`, `"linear"`, `"discord"`, `"whatsapp"`, `"teams"`. `call_agent` test runs have the origin `"mcp"` |
+| `origin` | `string` | No | | Filter by where the session started. One of: `"preview"`, `"instance-ai"`, `"mcp"`, `"sub-agent"`, `"schedule"`, `"workflow"`, `"n8n_chat_production"`, `"slack"`, `"telegram"`, `"linear"`, `"discord"`, `"whatsapp"`, `"teams"`, `"webhook"` (the API channel). `call_agent` test runs have the origin `"mcp"` |
 | `updatedAfter` | `string` | No | | ISO 8601 timestamp. Only return sessions updated after this time |
 | `updatedBefore` | `string` | No | | ISO 8601 timestamp. Only return sessions updated before this time |
 
@@ -2032,20 +2095,20 @@ The tool returns a transcript of the session. Each turn shows its status, error,
 
 ### update\_agent\_integration <a href="#updateagentintegration" id="updateagentintegration"></a>
 
-Configure or disconnect a Slack, Telegram, or Linear conversation integration. This is the only way to manage integrations; `config.replace` and `config.patch` in `mutate_agent` can't change them. For Slack, n8n recommends that you connect without `credentialId` first, so that n8n can create the Slack app for the agent. You can also connect an existing `slackApi` credential.
+Configure or disconnect a Slack, Telegram, Linear, or API conversation integration. The API channel uses the integration type `"webhook"`. This is the only way to manage integrations; `config.replace` and `config.patch` in `mutate_agent` can't change them. For Slack, n8n recommends that you connect without `credentialId` first, so that n8n can create the Slack app for the agent. You can also connect an existing `slackApi` credential.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
-| Name                   | Type                        | Required | Description                                                                                                                                                                  |
-| ---------------------- | --------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `agentId`              | `string`                    | Yes      | The ID of the agent                                                                                                                                                          |
-| `action`               | `"connect" \| "disconnect"` | Yes      | Whether to connect or disconnect the integration                                                                                                                             |
-| `type`                 | `string`                    | Yes      | Integration type returned by `discover_agent_assets` (`"slack"`, `"telegram"`, or `"linear"`)                                                                                |
-| `credentialId`         | `string`                    | No       | Accessible credential for this integration. Required for `disconnect` and for `connect` on every type other than Slack. Omit it to connect Slack through managed setup       |
-| `managerCredentialId`  | `string`                    | No       | Slack managed setup only: the `managerCredentialId` returned by a Slack connect call without `credentialId`                                                                  |
-| `workspaceId`          | `string`                    | No       | Slack managed setup only: the `workspaceId` returned by a Slack connect call without `credentialId`                                                                          |
-| `replacesCredentialId` | `string`                    | No       | On `connect`, the credential of the same type that this one replaces. Swaps both in one operation instead of a separate `disconnect`                                         |
-| `settings`             | `object`                    | No       | Integration settings. Required for Telegram `connect` operations (`accessMode`: `"public"` with `allowedUsers: []`, or `"private"` with at least one allowed Telegram user). |
+| Name                   | Type                        | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------- | --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `agentId`              | `string`                    | Yes      | The ID of the agent                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `action`               | `"connect" \| "disconnect"` | Yes      | Whether to connect or disconnect the integration                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `type`                 | `string`                    | Yes      | Integration type returned by `discover_agent_assets` (`"slack"`, `"telegram"`, `"linear"`, or `"webhook"` for the API channel)                                                                                                                                                                                                                                                                                                                                            |
+| `credentialId`         | `string`                    | No       | Accessible credential for this integration. Required for `disconnect` and for `connect` on every type other than Slack. Omit it to connect Slack through managed setup, and to connect or disconnect the API channel (type `"webhook"`) when its authentication is `"none"`                                                                                                                                                                                               |
+| `managerCredentialId`  | `string`                    | No       | Slack managed setup only: the `managerCredentialId` returned by a Slack connect call without `credentialId`                                                                                                                                                                                                                                                                                                                                                               |
+| `workspaceId`          | `string`                    | No       | Slack managed setup only: the `workspaceId` returned by a Slack connect call without `credentialId`                                                                                                                                                                                                                                                                                                                                                                       |
+| `replacesCredentialId` | `string`                    | No       | On `connect`, the credential of the same type that this one replaces. Swaps both in one operation instead of a separate `disconnect`                                                                                                                                                                                                                                                                                                                                      |
+| `settings`             | `object`                    | No       | Integration settings. Required for Telegram and API channel (type `"webhook"`) `connect` operations. For Telegram, pass `accessMode`: `"public"` with `allowedUsers: []`, or `"private"` with at least one allowed Telegram user. For the API channel, pass `authentication`: `"headerAuth"` with an `httpHeaderAuth` credential, `"jwtAuth"` with a `jwtAuth` credential, or `"none"` with no credential. Use `"none"` only when anyone with the URL can call the agent. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -2083,6 +2146,8 @@ Every call can also return `ok`, and a failed call returns `ok: false` with `cod
 * Configuring an integration never publishes the agent. If the agent is already published, connecting starts the channel immediately; otherwise the channel stays inactive until `publish_agent` is called.
 * Disconnecting tears down the live channel immediately, whether or not the agent is published.
 * Confirm with the user before connecting a channel on an already-published agent, since it connects immediately.
+* The API channel (type `"webhook"`) is available from n8n 2.49.0. An external system or backend sends a message to the published agent over HTTP and gets the reply in the same response.
+* To connect the API channel, pass `settings.authentication`. Omit `credentialId` when the authentication is `"none"`.
 * Slack managed setup is available from n8n 2.43.0. This covers the `managerCredentialId` and `workspaceId` parameters, and the `status`, `code`, `managerCredentials`, `appId`, `installUrl`, `agentUrl`, `nextStep`, and `slackApp` fields. From n8n 2.43.0, `credentialId` is optional for Slack `connect`. Earlier versions require `credentialId` on every call, and return `configured: true` for any accessible `slackApi` credential without checking the Slack app.
 * A Slack app sends events only to the request URL in its own configuration, so a Slack channel works only with a Slack app that points at this agent. A `slackApi` credential made for another use, such as a Slack Trigger or another agent, passes every credential check but the agent receives nothing.
 * To connect Slack, call with `action: "connect"`, `type: "slack"`, and no `credentialId` first. Nothing changes. n8n returns the workspaces where it can create a Slack app for the agent, or the steps the user must take in n8n.
@@ -2134,6 +2199,225 @@ For MCP clients that support resources, n8n also exposes the agent builder refer
 
 ***
 
+## Skills
+
+{% hint style="info" %}
+**Feature availability**
+
+Skills tools are available from n8n 2.46.0, when the agents module is enabled on the instance. Without the agents module, n8n doesn't register these tools.
+{% endhint %}
+
+A skill is a set of reusable instructions, with optional reference files, that agents can attach. n8n keeps skills in the skills hub. These tools let an MCP client search, read, create, update, and delete skills in the skills hub. To attach a skill to an agent or detach it, use [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
+
+Two OAuth scopes cover these tools:
+
+| OAuth scope   | Consent screen label                 | Tools                                                                          |
+| ------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
+| `skill:read`  | **List and read skills**             | `search_n8n_skills`, `get_skill`                                               |
+| `skill:write` | **Create, update and delete skills** | `create_skill`, `update_skill`, `delete_skill`, `search_n8n_skills`, `get_skill` |
+
+Each skill has one of two scopes:
+
+| Scope      | Who can use the skill                                    |
+| ---------- | -------------------------------------------------------- |
+| `project`  | Agents in one project                                    |
+| `instance` | Agents in every project on the instance                  |
+
+A skill body has these fields and limits:
+
+| Field          | Type     | Required | Description                                                                                                                                                                  |
+| -------------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`         | `string` | Yes      | Up to 128 characters. Must be unique in the skill's scope.                                                                                                                  |
+| `description`  | `string` | Yes      | Up to 1,024 characters                                                                                                                                                       |
+| `instructions` | `string` | Yes      | Up to 65,536 characters. Can't be only white space.                                                                                                                         |
+| `references`   | `array`  | No       | The other files of the skill, each with `path`, `content`, and optionally `isBinary`. From n8n 2.51.0, a skill holds up to 500 files. `path` is a relative path in the skill folder, for example `references/api.md` or `scripts/check.py`, of up to 512 characters, and can't be `SKILL.md`. A text file holds up to 1,048,576 characters. A binary file has `isBinary` set to `true` and holds up to 1 MiB of data as Base64 in `content`. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, a skill holds up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total. |
+
+When a skills tool fails with an error that its own section doesn't list, the response has `ok: false`, `code: "skill_tool_error"`, and the error message in `error`.
+
+### search\_n8n\_skills
+
+Search the skills the current user can access.
+
+#### Parameters
+
+| Name                  | Type                        | Required | Default | Description                                                                         |
+| --------------------- | --------------------------- | -------- | ------- | ----------------------------------------------------------------------------------- |
+| `query`               | `string`                    | No       |         | Filter by skill name or description (max 200 characters)                            |
+| `scope`               | `"project" \| "instance"`   | No       |         | Only return skills with this scope                                                  |
+| `projectId`           | `string`                    | No       |         | Only return skills of this project                                                  |
+| `attachableToAgentId` | `string`                    | No       |         | Only return skills this agent can attach. Don't combine it with `scope` or `projectId`. |
+| `limit`               | `integer`                   | No       | `50`    | Limit the number of results (max 100)                                               |
+| `skip`                | `integer`                   | No       | `0`     | Number of skills to skip, to read the next page                                     |
+
+#### Output
+
+| Field                   | Type             | Description                                                    |
+| ----------------------- | ---------------- | -------------------------------------------------------------- |
+| `count`                 | `integer`        | Total number of skills that match the filters                  |
+| `skills`                | `array`          | The skills on this page                                        |
+| `skills[].id`           | `string`         | The skill ID                                                   |
+| `skills[].name`         | `string`         | The skill name                                                 |
+| `skills[].description`  | `string`         | The skill description                                          |
+| `skills[].scope`        | `string`         | `"project"` or `"instance"`                                    |
+| `skills[].projectId`    | `string \| null` | The project of a project skill                                 |
+| `skills[].projectName`  | `string \| null` | The name of that project                                       |
+| `skills[].latestVersion`| `number`         | The number of the latest saved version                         |
+| `skills[].availableToAssistant` | `boolean` | Whether n8n Assistant can use the skill. Present only when n8n Assistant can use skills on the instance. |
+| `skills[].usedByAgents` | `number`         | Number of agents that use the skill                            |
+| `skills[].canEdit`      | `boolean`        | Whether the current user can update the skill                  |
+| `skills[].canDelete`    | `boolean`        | Whether the current user can delete the skill                  |
+| `skills[].updatedAt`    | `string`         | ISO timestamp when the skill was last updated                  |
+
+#### Notes
+
+* Use `attachableToAgentId` to find skills to attach to an agent. An agent can attach the skills of its own project and instance skills.
+
+***
+
+### get\_skill
+
+Read a skill with its instructions, reference paths, bounded text content, `skillHash`, and the agents that use it.
+
+#### Parameters
+
+| Name              | Type     | Required | Description                                                                                                                          |
+| ----------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `skillId`         | `string` | Yes      | The skill ID, from `search_n8n_skills`                                                                                               |
+| `referencePath`   | `string` | No       | The path of one skill file to read, for example a path from `omittedReferencePaths`. The response then holds the text of this file only. `referencePath` is available from n8n 2.51.0. |
+| `referenceOffset` | `number` | No       | The position in the file at `referencePath` to read from. Pass `nextOffset` from the previous response to read the next part of a long file. Requires `referencePath`. `referenceOffset` is available from n8n 2.51.0. |
+
+#### Output
+
+The response has every `skills[]` field from `search_n8n_skills`, without the `skills[]` prefix, and these fields:
+
+| Field                | Type      | Description                                                                                                         |
+| -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------- |
+| `skill`              | `object`  | The body of the latest version: `name`, `description`, `instructions`, and optionally `references`                  |
+| `skill.references`   | `array`   | One entry for each file of the skill. From n8n 2.51.0, an entry has these fields. In earlier versions, an entry has `path` and `content`. |
+| `skill.references[].path` | `string` | The path of the file in the skill folder |
+| `skill.references[].characterCount` | `number` | The length of the stored content, in characters. A binary file counts with its Base64 length. `characterCount` is available from n8n 2.51.0. |
+| `skill.references[].isBinary` | `boolean` | `true` for a binary file. A binary file never has `content`. `isBinary` is available from n8n 2.51.0. |
+| `skill.references[].content` | `string` | The text of the file, from `referenceOffset`. Present only for a text file that fits in the response. |
+| `skill.references[].contentTruncated` | `boolean` | `true` when `content` holds only part of the file. `contentTruncated` is available from n8n 2.51.0. |
+| `skill.references[].nextOffset` | `number` | Pass it as `referenceOffset`, with the same `referencePath`, to read the next part of the file. `nextOffset` is available from n8n 2.51.0. |
+| `truncated` | `boolean` | `true` when the response leaves out the text of some files. `truncated` is available from n8n 2.51.0. |
+| `omittedReferencePaths` | `string[]` | The text files whose content the response leaves out. Read each one with `referencePath`. `omittedReferencePaths` is available from n8n 2.51.0. |
+| `missingReferencePaths` | `string[]` | Present when the skill has no file at `referencePath`. `missingReferencePaths` is available from n8n 2.51.0. |
+| `skillHash`          | `string`  | Hash of the latest version. Pass it as `baseSkillHash` to `update_skill`.                                           |
+| `usedBy`             | `object`  | The agents that use the skill, limited to the agents you can read                                                   |
+| `usedBy.drafts`      | `array`   | Agents whose draft uses the skill, each with `agentId`, `agentName`, `projectId`, `version`, and `pinned`           |
+| `usedBy.pins`        | `array`   | Agents whose published version pins the skill, each with `agentId`, `agentName`, `projectId`, and `version`         |
+| `usedBy.hiddenAgents`| `number`  | Number of agents that use the skill in projects you can't read                                                      |
+
+From n8n 2.51.0, one response holds up to 40 KiB of skill content, measured as JSON. Without `referencePath`, the response holds the text of the files in order until it reaches the limit. In earlier versions, the response holds the full content of every file.
+
+If you pass `referenceOffset` without `referencePath`, the response has `ok: false`, `skillId`, and the error `Pass referencePath with referenceOffset.`
+
+***
+
+### create\_skill
+
+Create a skill in the skills hub.
+
+#### Parameters
+
+| Name        | Type                      | Required | Description                                                                                         |
+| ----------- | ------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
+| `scope`     | `"project" \| "instance"` | Yes      | `"project"` lets the agents in one project use the skill. `"instance"` lets agents in every project use it. |
+| `projectId` | `string`                  | No       | The project to create the skill in. Required when `scope` is `"project"`.                           |
+| `skill`     | `object`                  | Yes      | The skill body, with `name`, `description`, `instructions`, and optionally `references`. Can't include `allowedTools`. |
+| `availableToAssistant` | `boolean`      | No       | Let n8n Assistant use the skill. Defaults to `false`. Available only when n8n Assistant can use skills on the instance. |
+
+#### Output
+
+On success, the response has the same fields as `get_skill`.
+
+When another skill in the same scope has the name:
+
+| Field     | Type      | Description                                      |
+| --------- | --------- | ------------------------------------------------ |
+| `ok`      | `boolean` | `false`                                          |
+| `code`    | `string`  | `"skill_name_taken"`                             |
+| `message` | `string`  | Tells you to choose a different name and retry   |
+
+#### Notes
+
+* Creating a skill doesn't attach it to an agent. To attach it, add a skill ref to the agent config with `mutate_agent`.
+
+***
+
+### update\_skill
+
+Update a skill. Pass only the fields to change. A change to the content saves the next version of the skill.
+
+#### Parameters
+
+| Name            | Type                      | Required | Description                                                                                                  |
+| --------------- | ------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `skillId`       | `string`                  | Yes      | The skill to update                                                                                          |
+| `baseSkillHash` | `string`                  | Yes      | The `skillHash` from `get_skill`. n8n refuses the update if the skill changed since you read it.             |
+| `name`          | `string`                  | No       | The new name                                                                                                 |
+| `description`   | `string`                  | No       | The new description                                                                                          |
+| `instructions`  | `string`                  | No       | The new instructions                                                                                         |
+| `references`    | `array`                   | No       | The new reference files. From n8n 2.51.0, replaces the text files of the skill, and a binary file that you don't name stays in the skill. Read all parts of the files you want to keep before you replace them. |
+| `scope`         | `"project" \| "instance"` | No       | Move the skill to this scope. n8n refuses the move if an agent that uses the skill can't use it in the new scope. |
+| `projectId`     | `string`                  | No       | The project to move the skill to. Required when `scope` is `"project"`.                                      |
+| `availableToAssistant` | `boolean`          | No       | Let n8n Assistant use the skill, or stop it. A change to only this setting doesn't save a new version. Available only when n8n Assistant can use skills on the instance. |
+
+#### Output
+
+On success:
+
+| Field       | Type      | Description                                                                                    |
+| ----------- | --------- | ---------------------------------------------------------------------------------------------- |
+| `id`        | `string`  | The skill ID                                                                                   |
+| `versionId` | `string`  | The ID of the latest version                                                                   |
+| `version`   | `number`  | The number of the latest version                                                               |
+| `created`   | `boolean` | `false` when the content matched the latest version, so n8n saved no new version               |
+| `skillHash` | `string`  | Hash of the latest version. Pass it as `baseSkillHash` to the next update.                     |
+
+When the skill changed since you read it:
+
+| Field       | Type      | Description                                                              |
+| ----------- | --------- | ------------------------------------------------------------------------ |
+| `ok`        | `boolean` | `false`                                                                  |
+| `skillId`   | `string`  | The skill ID                                                             |
+| `code`      | `string`  | `"stale_skill"`                                                          |
+| `skillHash` | `string`  | The current hash of the skill                                            |
+| `message`   | `string`  | `"The skill changed since you read it. Call get_skill before retrying."` |
+
+When another skill in the same scope has the new name, the response has `ok: false`, `skillId`, `code: "skill_name_taken"`, and `message`.
+
+#### Notes
+
+* Agents that use the latest version of the skill run the new version. Agents that pin an older version keep it until you remove the pin. See [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
+
+***
+
+### delete\_skill
+
+Permanently delete a skill from the skills hub.
+
+#### Parameters
+
+| Name      | Type     | Required | Description          |
+| --------- | -------- | -------- | -------------------- |
+| `skillId` | `string` | Yes      | The skill to delete  |
+
+#### Output
+
+| Field     | Type      | Description          |
+| --------- | --------- | -------------------- |
+| `deleted` | `boolean` | `true`               |
+| `skillId` | `string`  | The deleted skill ID |
+
+#### Notes
+
+* n8n refuses to delete a skill while an agent uses it, in its draft or in a published version. The error names the agents you can read. To detach the skill from an agent draft, use `skill.delete` in `mutate_agent`.
+* You can't restore a deleted skill.
+
+***
+
 ## User preferences
 
 {% hint style="info" %}
@@ -2154,6 +2438,10 @@ Preferences are part of agentic context management, which is in Preview and may 
 From n8n 2.48.0, the preferences tools no longer depend on the `111_context_preferences` feature flag. n8n registers them on every instance, including self-hosted instances with telemetry turned off, and offers their OAuth scopes on the consent screen. A client still needs the matching scope to use each tool.
 
 In earlier versions, the tools are on by default but stay off on a self-hosted instance with telemetry turned off (`N8N_DIAGNOSTICS_ENABLED=false`), or one that can't reach n8n's feature flag service. To turn them on in those versions, set `N8N_FEATURE_FLAG_OVERRIDES` to `{"111_context_preferences":"variant"}`, preserving any other entries in the JSON object, then restart n8n. The value must be the string `"variant"`, not `true`. With preferences off, n8n doesn't register these tools and doesn't offer their OAuth scopes on the consent screen.
+
+From n8n 2.50.0, instance owners and admins turn preferences on and off for the whole instance with the switch next to the **Preferences** title in **Instance settings** > **Context** > **Preferences**. When preferences are off, n8n doesn't register `get_user_preferences`, `save_user_preference`, `update_user_preference`, or `undo_user_preference`, and the server instructions don't tell clients to call `get_user_preferences`. n8n keeps the saved preferences. Preferences are also off when both n8n Assistant and instance-level MCP access are off. A new instance on an Enterprise plan starts with preferences off. An Enterprise instance that already has saved preferences keeps preferences on when it upgrades.
+
+To control the switch from environment variables on a self-hosted instance, set `N8N_PREFERENCES_MANAGED_BY_ENV` to `true` and `N8N_PREFERENCES_ENABLED` to `true` or `false`. n8n applies the value on every startup and locks the switch in the UI. `N8N_PREFERENCES_ENABLED` defaults to `false`.
 {% endhint %}
 
 [Preferences](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/preferences) are short instructions, such as "Name nodes in English", that the user wants every AI tool to apply when it works in n8n. These tools let an MCP client read the preferences that apply to the current user, and save, change, or remove them.
@@ -2295,7 +2583,321 @@ Remove a preference that an MCP client saved for the current user. Use it when t
 
 #### Notes
 
-* The tool only removes preferences an MCP client saved for this user, which are still in the `user` scope. It refuses a preference the user wrote in settings, one n8n Assistant saved, and one saved for a project or the whole instance. The user removes those in **Settings** > **Context** > **Preferences**.
+* The tool only removes preferences an MCP client saved for this user, which are still in the `user` scope. It refuses a preference the user wrote in settings, one n8n Assistant saved, and one saved for a project or the whole instance. The user removes those in **Instance settings** > **Context** > **Preferences**.
+
+***
+
+## Skills
+
+{% hint style="info" %}
+**Feature availability**
+
+The skill tools are available from n8n 2.45.0. In n8n 2.45, the search tool has the name `search_skills`. The `availableToAssistant` and `availableToMCP` fields, and the MCP skills extension, are available from n8n 2.46.0. The skill source tools (`list_skill_sources`, `discover_skill_source`, and `import_skills_from_source`), and the `sourceId`, `syncState`, and `syncedFrom` fields, are available from n8n 2.50.0.
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+Skills are part of agentic context management, which is in Preview and may change in future releases.&#x20;
+{% endhint %}
+
+[Skills](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills) are instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. MCP clients, such as Claude Code, can find, read, create, change, and delete the skills the current user has access to. They can also import skills from a public GitHub repository.
+
+Two OAuth scopes cover these tools:
+
+| OAuth scope   | Consent screen label                 | Tools                                                                            |
+| ------------- | ------------------------------------ | -------------------------------------------------------------------------------- |
+| `skill:read`  | **List and read skills**             | `search_n8n_skills`, `get_skill`, `list_skill_sources`                           |
+| `skill:write` | **Create, update and delete skills** | `create_skill`, `update_skill`, `delete_skill`, `search_n8n_skills`, `get_skill`, `list_skill_sources`, `discover_skill_source`, `import_skills_from_source` |
+
+Each skill has one of three scopes:
+
+| Scope      | Who can use the skill            | Who can write it                                    |
+| ---------- | -------------------------------- | --------------------------------------------------- |
+| `instance` | Agents in every project          | Instance owners and admins                          |
+| `project`  | Agents in one team project       | Project admins and project editors                  |
+| `project`  | Agents in one personal project   | The owner of the personal project                   |
+
+A skill has these limits:
+
+* Name: up to 128 characters. Two skills in one scope can't have the same name.
+* Description: up to 1,024 characters.
+* Instructions: up to 65,536 characters.
+* Files: from n8n 2.51.0, up to 500 files at relative paths in the skill folder, such as `references/api.md` or `scripts/check.py`. A text file holds up to 1,048,576 characters. A binary file, with `isBinary` set to `true`, holds up to 1 MiB of data as Base64. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total.
+
+Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
+
+From n8n 3.8.0, the n8n MCP server offers the MCP skills extension only when the **Skills** setting is on for the instance. Users with the `mcp:manage` scope turn it on or off in **Instance settings** > **Instance-level MCP** > **Context**. If `N8N_MCP_MANAGED_BY_ENV` is `true`, `N8N_MCP_SKILLS_ENABLED` sets it. When **Skills** is off, the server doesn't offer `skills/list` and `skills/get`, even when `128_mcp_skills_extension` is on. The skill tools, their parameters, and the `availableToMCP` value on each skill stay the same. If nobody changed the setting, **Skills** is off on an Enterprise plan and on for other plans.
+
+The three skill source tools appear only when the **Skill Sync** setting is on for the instance. Instance owners and admins [turn Skill Sync on or off](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#turn-skill-sync-on-or-off) in **Instance settings** > **Context** > **Skills**. While Skill Sync is off, the n8n instance MCP doesn't expose these tools to clients, and the OAuth consent screen doesn't list them.
+
+From n8n 3.7.0, the tools don't depend on the `136_skill_sync` feature flag. In earlier versions, the `136_skill_sync` flag must also be on for the current user. The consent screen in those versions checks only the instance setting, so it can list these tools for a user who doesn't get them.
+
+### search\_n8n\_skills
+
+Search the skills the current user can see.
+
+#### Parameters
+
+| Name                  | Type     | Required | Description                                                                         |
+| --------------------- | -------- | -------- | ----------------------------------------------------------------------------------- |
+| `query`               | `string` | No       | Filter by skill name or description. Up to 200 characters.                          |
+| `scope`               | `string` | No       | Only skills of this scope. One of: `"instance"`, `"project"`.                       |
+| `projectId`           | `string` | No       | Only skills of this project                                                         |
+| `attachableToAgentId` | `string` | No       | Only the skills this agent can use. Don't combine it with `scope` or `projectId`.   |
+| `limit`               | `number` | No       | Skills to return, from 1 to 100. Default: 50.                                       |
+| `skip`                | `number` | No       | Skills to skip, for the next page. Default: 0.                                      |
+
+#### Output
+
+| Field                         | Type      | Description                                                                          |
+| ----------------------------- | --------- | ------------------------------------------------------------------------------------ |
+| `count`                       | `number`  | Total number of matching skills                                                      |
+| `skills`                      | `array`   | The skills on this page                                                              |
+| `skills[].id`                 | `string`  | Skill ID. Pass it to `get_skill`, `update_skill`, or `delete_skill`.                 |
+| `skills[].name`               | `string`  | Skill name                                                                           |
+| `skills[].description`        | `string`  | When to use the skill                                                                |
+| `skills[].scope`              | `string`  | One of: `"instance"`, `"project"`                                                    |
+| `skills[].projectId`          | `string`  | The project of a project skill                                                       |
+| `skills[].projectName`        | `string`  | Name of that project                                                                 |
+| `skills[].availableToAssistant` | `boolean` | Whether n8n Assistant can use the skill. Only with `130_attach_skills_to_assistant`. |
+| `skills[].availableToMCP`     | `boolean` | Whether MCP clients load the skill automatically. Only with `128_mcp_skills_extension`. |
+| `skills[].latestVersion`      | `number`  | Number of the latest version                                                         |
+| `skills[].usedByAgents`       | `number`  | Number of agents that use the skill                                                  |
+| `skills[].canEdit`            | `boolean` | Whether the current user can change the skill                                        |
+| `skills[].canDelete`          | `boolean` | Whether the current user can delete the skill                                        |
+| `skills[].sourceId`           | `string \| null` | The source that syncs the skill. `null` for a skill that isn't synced.               |
+| `skills[].syncState`          | `string \| null` | For a synced skill, one of: `"up_to_date"`, `"update_available"`, `"update_blocked"`, `"source_unavailable"`. `null` for a skill that isn't synced. |
+| `skills[].updatedAt`          | `string`  | Time of the last change                                                              |
+
+***
+
+### get\_skill
+
+Read one skill with its instructions, reference paths, bounded text content, `skillHash`, and the agents that use it.
+
+#### Parameters
+
+| Name              | Type     | Required | Description                                                                                                                          |
+| ----------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `skillId`         | `string` | Yes      | The skill ID from `search_n8n_skills`                                                                                                |
+| `referencePath`   | `string` | No       | The path of one skill file to read, for example a path from `omittedReferencePaths`. The response then holds the text of this file only. `referencePath` is available from n8n 2.51.0. |
+| `referenceOffset` | `number` | No       | The position in the file at `referencePath` to read from. Pass `nextOffset` from the previous response to read the next part of a long file. Requires `referencePath`. `referenceOffset` is available from n8n 2.51.0. |
+
+#### Output
+
+The fields of one `search_n8n_skills` item, plus:
+
+| Field       | Type     | Description                                                                                                  |
+| ----------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `skill`     | `object` | The content: `name`, `description`, `instructions`, and `references`                                         |
+| `skill.references` | `array` | One entry for each file of the skill. From n8n 2.51.0, an entry has these fields. In earlier versions, an entry has `path` and `content`. |
+| `skill.references[].path` | `string` | The path of the file in the skill folder |
+| `skill.references[].characterCount` | `number` | The length of the stored content, in characters. A binary file counts with its Base64 length. `characterCount` is available from n8n 2.51.0. |
+| `skill.references[].isBinary` | `boolean` | `true` for a binary file. A binary file never has `content`. `isBinary` is available from n8n 2.51.0. |
+| `skill.references[].content` | `string` | The text of the file, from `referenceOffset`. Present only for a text file that fits in the response. |
+| `skill.references[].contentTruncated` | `boolean` | `true` when `content` holds only part of the file. `contentTruncated` is available from n8n 2.51.0. |
+| `skill.references[].nextOffset` | `number` | Pass it as `referenceOffset`, with the same `referencePath`, to read the next part of the file. `nextOffset` is available from n8n 2.51.0. |
+| `truncated` | `boolean` | `true` when the response leaves out the text of some files. `truncated` is available from n8n 2.51.0. |
+| `omittedReferencePaths` | `string[]` | The text files whose content the response leaves out. Read each one with `referencePath`. `omittedReferencePaths` is available from n8n 2.51.0. |
+| `missingReferencePaths` | `string[]` | Present when the skill has no file at `referencePath`. `missingReferencePaths` is available from n8n 2.51.0. |
+| `skillHash` | `string` | Hash of the current content. Pass it to `update_skill` as `baseSkillHash`.                                   |
+| `usedBy`    | `object` | The agents that use the skill: `drafts`, `pins` (published versions), and `hiddenAgents` (agents in projects the user can't read) |
+| `syncedFrom` | `object \| null` | For a synced skill, where it comes from: `sourceId`, `type`, `label` (such as `owner/repository`), `ref` (the branch, or `null` for a source type that has no branches), `webUrl`, and `canStopSyncing`. `null` for a skill that isn't synced. |
+
+From n8n 2.51.0, one response holds up to 40 KiB of skill content, measured as JSON. Without `referencePath`, the response holds the text of the files in order until it reaches the limit. In earlier versions, the response holds the full content of every file.
+
+If you pass `referenceOffset` without `referencePath`, the response has `ok: false`, `skillId`, and the error `Pass referencePath with referenceOffset.`
+
+***
+
+### create\_skill
+
+Create a skill.
+
+#### Parameters
+
+| Name                   | Type      | Required | Description                                                                                       |
+| ---------------------- | --------- | -------- | ------------------------------------------------------------------------------------------------- |
+| `scope`                | `string`  | Yes      | `"project"`: one project can use the skill. `"instance"`: every project can use it.               |
+| `projectId`            | `string`  | No       | Required when `scope` is `"project"`. Get it from `search_projects`.                              |
+| `skill`                | `object`  | Yes      | The content: `name`, `description`, `instructions`, and optional `references` (array of `path` and `content`). See the limits at the start of this section. |
+| `availableToAssistant` | `boolean` | No       | Allow n8n Assistant to use the skill. Default: `false`. Only with `130_attach_skills_to_assistant`. |
+| `availableToMCP`       | `boolean` | No       | Serve the skill to MCP clients that support skills. Default: `false`. Only with `128_mcp_skills_extension`. |
+
+#### Output
+
+A created skill, with the fields that `get_skill` returns. If n8n refuses the create, the result has `ok: false`, a `code`, and a `message`:
+
+* `skill_name_taken`: the scope already has a skill with this name. Choose another name.
+
+***
+
+### update\_skill
+
+Change a skill. Pass only the fields to change. A change to the content creates a new version. A change to only `availableToAssistant` or `availableToMCP` keeps the version.
+
+#### Parameters
+
+| Name                   | Type      | Required | Description                                                                                   |
+| ---------------------- | --------- | -------- | --------------------------------------------------------------------------------------------- |
+| `skillId`              | `string`  | Yes      | The skill to change                                                                           |
+| `baseSkillHash`        | `string`  | Yes      | `skillHash` from `get_skill`. n8n refuses the update if the skill changed since.              |
+| `name`                 | `string`  | No       | New name                                                                                      |
+| `description`          | `string`  | No       | New description                                                                               |
+| `instructions`         | `string`  | No       | New instructions                                                                              |
+| `references`           | `array`   | No       | New references. From n8n 2.51.0, replaces the text files of the skill, and a binary file that you don't name stays in the skill. Read all parts of the files you want to keep before you replace them. |
+| `scope`                | `string`  | No       | Moves the skill. One of: `"project"`, `"instance"`. Refused if an agent that uses the skill can't use it in the new scope. |
+| `projectId`            | `string`  | No       | Required when `scope` is `"project"`                                                          |
+| `availableToAssistant` | `boolean` | No       | Only with `130_attach_skills_to_assistant`                                                    |
+| `availableToMCP`       | `boolean` | No       | Only with `128_mcp_skills_extension`                                                          |
+
+#### Output
+
+The skill after the change, without its content. If n8n refuses the update, the result has `ok: false`, the `skillId`, and a `code`:
+
+* `stale_skill`: the skill changed since the client read it. The result has the new `skillHash`. Call `get_skill` before you retry.
+* `skill_name_taken`: the scope already has a skill with this name.
+* `skill_synced`: the skill comes from GitHub, and n8n keeps it read-only. Change it in GitHub.
+
+***
+
+### delete\_skill
+
+Delete a skill permanently. n8n refuses while an agent uses the skill.
+
+#### Parameters
+
+| Name      | Type     | Required | Description         |
+| --------- | -------- | -------- | ------------------- |
+| `skillId` | `string` | Yes      | The skill to delete |
+
+#### Output
+
+| Field     | Type      | Description                        |
+| --------- | --------- | ---------------------------------- |
+| `deleted` | `boolean` | `true` when n8n deleted the skill  |
+| `skillId` | `string`  | The ID the call asked for          |
+
+***
+
+### list\_skill\_sources
+
+List the skill sources the current user can see, with their sync status and update counts. A skill source is a GitHub repository, or a folder in one, that someone connected to import skills.
+
+This tool has no parameters.
+
+#### Output
+
+| Field                          | Type       | Description                                                                              |
+| ------------------------------ | ---------- | ---------------------------------------------------------------------------------------- |
+| `sources`                      | `array`    | The sources the current user can see                                                     |
+| `sources[].id`                 | `string`   | Source ID. It matches the `sourceId` of the skills that the source syncs.                |
+| `sources[].type`               | `string`   | `"github"`                                                                               |
+| `sources[].label`              | `string`   | The repository, such as `owner/repository`                                               |
+| `sources[].ref`                | `string \| null` | The branch. `null` for a source type that has no branches.                               |
+| `sources[].path`               | `string`   | The folder that the source reads. Empty for the whole repository.                        |
+| `sources[].webUrl`             | `string`   | The page of the source on GitHub                                                         |
+| `sources[].projectId`          | `string \| null` | The project of the source. `null` for a source with the `instance` scope.                |
+| `sources[].projectName`        | `string \| null` | Name of that project. `null` for a source with the `instance` scope. |
+| `sources[].projectType`        | `string \| null` | `"personal"` or `"team"`. `null` for a source with the `instance` scope.                 |
+| `sources[].projectIcon`        | `object \| null` | Icon of that project. `null` for a source with the `instance` scope, and for a project with no icon. |
+| `sources[].skillCount`         | `number`   | Number of synced skills of the source                                                    |
+| `sources[].updatesAvailable`   | `number`   | Updates that wait for review                                                             |
+| `sources[].updatesBlocked`     | `number`   | Updates that the security check blocked                                                  |
+| `sources[].newSkillsAvailable` | `number`   | Skills in the source that nobody imported yet                                            |
+| `sources[].health`             | `string`   | One of: `"connected"`, `"credential_issue"`, `"source_unavailable"`, `"delayed"`         |
+| `sources[].lastCheckedAt`      | `string \| null` | Time of the last check of the source. `null` before the first check.                     |
+| `sources[].missingSkills`      | `string[]` | Names of synced skills whose folders the source no longer has                            |
+| `sources[].canReplaceCredential`, `canReview`, `canImport`, `canMove`, `canDelete` | `boolean` | What the current user can do with the source in **Instance settings** > **Context** > **Skills** |
+
+#### Usage notes
+
+* The tool only reads. To review and accept updates, use **Instance settings** > **Context** > **Skills**.
+
+***
+
+### discover\_skill\_source
+
+Preview the skills in a public GitHub repository, a folder, or one `SKILL.md` file, for a scope. The tool stores nothing. Show the user the check results before you import.
+
+This tool needs the `skill:write` scope.
+
+#### Parameters
+
+| Name        | Type     | Required | Description                                                                                      |
+| ----------- | -------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `url`       | `string` | Yes      | A link to a public GitHub repository, a folder, or one `SKILL.md` file. Up to 2,048 characters. |
+| `scope`     | `string` | Yes      | Where the skills go. `"project"`: one project. `"instance"`: every project.                      |
+| `projectId` | `string` | No       | Required when `scope` is `"project"`. Get it from `search_projects`.                             |
+
+#### Output
+
+| Field                | Type      | Description                                                                                          |
+| -------------------- | --------- | ---------------------------------------------------------------------------------------------------- |
+| `source`             | `object`  | The source the link points to: `type`, `label`, `ref`, `path`, and `webUrl`                          |
+| `duplicate`          | `object`  | Whether the repository is already connected. `kind` is `"none"`, `"blocked"`, or `"warning"`. With `"blocked"`, the repository is already connected in the `instance` scope or in this scope (`where`), and an import fails. With `"warning"`, `projects` lists the other projects that have it, and an import works. |
+| `revision`           | `string \| null` | The commit that n8n read. Pass it to `import_skills_from_source`. Can be `null`.                     |
+| `skills`             | `array`   | The skills n8n found                                                                                 |
+| `skills[].key`       | `string`  | Key of the skill. Pass it to `import_skills_from_source` in `skillKeys`.                             |
+| `skills[].location`  | `string`  | Where the skill is in the source, such as its folder                                                 |
+| `skills[].name`      | `string \| null` | Skill name. `null` when n8n can't read the skill.                                                    |
+| `skills[].nameTaken` | `boolean` | Whether the scope already has a skill with this name                                                 |
+| `skills[].webUrl`    | `string`  | The page of the skill on GitHub, at the previewed revision                                           |
+| `skills[].verdict`   | `string \| null` | Result of the security check. One of: `"pass"`, `"needs_review"`, `"blocked"`. Can be `null`.        |
+| `skills[].reason`    | `string \| null` | Why n8n can't read the skill, such as `"parse_error"`. `null` when n8n can read it.                  |
+| `truncated`          | `boolean` | `true` when the source has more than 200 skills. n8n lists the first 200.                            |
+| `tooDeep`            | `number`  | Number of skills n8n didn't list, because they're more than 8 folders below the link                 |
+
+#### Usage notes
+
+* `import_skills_from_source` takes a skill only when its `verdict` is `"pass"`, its `reason` is `null`, and `nameTaken` is `false`.
+* A user can import a skill with the verdict `"needs_review"` in **Instance settings** > **Context** > **Skills**, after they read the warnings. Nobody can import a skill with the verdict `"blocked"`.
+* The tool doesn't read private repositories. Use **Instance settings** > **Context** > **Skills** for those.
+
+***
+
+### import\_skills\_from\_source
+
+Connect a public GitHub source and import the selected skills as synced skills. A synced skill is read-only in n8n, and changes only in GitHub. Call `discover_skill_source` first, and confirm the source, the scope, and the selection with the user.
+
+#### Parameters
+
+| Name        | Type       | Required | Description                                                                              |
+| ----------- | ---------- | -------- | ---------------------------------------------------------------------------------------- |
+| `url`       | `string`   | Yes      | The same link as in the preview                                                          |
+| `scope`     | `string`   | Yes      | The same scope as in the preview                                                         |
+| `projectId` | `string`   | No       | Required when `scope` is `"project"`                                                     |
+| `skillKeys` | `string[]` | Yes      | The `key` of each selected skill, from `discover_skill_source`. From 1 to 200 keys.      |
+| `revision`  | `string \| null` | Yes      | The `revision` from `discover_skill_source`. Pass `null` when the preview returned `null`. |
+
+#### Output
+
+| Field                | Type     | Description                                                                         |
+| -------------------- | -------- | ----------------------------------------------------------------------------------- |
+| `sourceId`           | `string` | ID of the connected source                                                          |
+| `imported`           | `array`  | The skills n8n imported                                                             |
+| `imported[].key`     | `string` | Key of the skill in the source                                                      |
+| `imported[].skillId` | `string` | ID of the new skill. Pass it to `get_skill`.                                        |
+| `imported[].name`    | `string` | Name of the new skill                                                               |
+| `failed`             | `array`  | The selected skills n8n didn't import. Each item has a `key`, a `name`, and a `reason`, such as `"blocked_by_check"`, `"review_required"`, `"name_taken"`, or `"not_found"`. |
+
+If n8n refuses a preview or an import, the result has `ok: false`, a `code`, and an `error` message. Both tools use these codes:
+
+* `stale`: the source changed since the preview. n8n imported nothing. Call `discover_skill_source` again.
+* `duplicate_source`: the repository is already connected in the `instance` scope or in this scope. To import more of its skills, use **Instance settings** > **Context** > **Skills**.
+* `rate_limited`: the user made 15 preview and import requests in 5 minutes, or GitHub limits the requests. Wait 5 minutes.
+* `invalid_url`, `unsupported_provider`: the link isn't a GitHub link that n8n accepts.
+* `not_found`: n8n can't read the repository. It's private or doesn't exist.
+* `no_skills_found`: the link has no `SKILL.md` file.
+* `blocked_by_check`, `review_required`, `name_taken`: none of the selected skills can come in, for this reason.
+
+#### Usage notes
+
+* n8n reads the source again before it imports, and runs the security check again. If one selected skill can't come in, the others still do.
+* n8n has no approval step for this tool. The `skill:write` scope covers it, as for `create_skill`.
+* An imported skill starts with `availableToAssistant` and `availableToMCP` set to `false`, and no agent uses it.
+* The tool doesn't import from private repositories, import a skill that has warnings, or accept updates. It also doesn't import more skills from a source that's already connected. Use **Instance settings** > **Context** > **Skills** for those.
 
 ***
 
@@ -2335,6 +2937,7 @@ Search for data tables accessible to the current user. Use this to find a data t
 | `data[].columns[].type`  | `string`  | Column data type. One of: `"string"`, `"number"`, `"boolean"`, `"date"` |
 | `data[].columns[].index` | `integer` | Column position in the table                                            |
 | `count`                  | `integer` | Total number of matching data tables                                    |
+| `error`                  | `string`  | Error message when the search fails. Present only on failure. `data` is then empty and `count` is `0`. `error` is available from n8n 3.6.0. |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -2375,6 +2978,7 @@ Create a new data table with the specified columns.
 * At least one column is required.
 * Table name must be unique within the project.
 * Column names must match the pattern: `^[a-zA-Z][a-zA-Z0-9_]*$` (max 63 chars).
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return the message in an `error` field.
 
 ***
 
@@ -2412,6 +3016,7 @@ Add a new column to an existing data table.
 
 * Column names must match the pattern: `^[a-zA-Z][a-zA-Z0-9_]*$` (max 63 chars).
 * Column type is immutable (through MCP) after creation.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return `success: false` and the message in `message`.
 
 ***
 
@@ -2448,6 +3053,7 @@ Rename a column in a data table.
 #### Notes <a href="#notes" id="notes"></a>
 
 * New name must follow column naming rules: `^[a-zA-Z][a-zA-Z0-9_]*$` (max 63 chars).
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return `success: false` and the message in `message`.
 
 ***
 
@@ -2543,6 +3149,7 @@ Insert rows into an existing data table. Each row is an object mapping column na
 * Maximum 1000 rows per call.
 * Row values must be `string`, `number`, `boolean`, or `null`.
 * Column names in row objects must match existing column names in the data table.
+* From n8n 3.6.0, if the call fails, the tool returns an error result that holds only the error message as text, with no structured output. Earlier versions return `success: false`, `insertedCount: 0`, and the message in `error`.
 
 ## Related resources
 

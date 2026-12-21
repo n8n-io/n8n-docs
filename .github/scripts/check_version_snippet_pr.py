@@ -5,27 +5,36 @@ The DocOps version-snippet automation opens PRs that change only the two semver
 strings in
 docs/reusable-content/.gitbook/includes/self-hosting/installation/latest-next-version.md:
 
-    Current `stable`: 2.36.7
-    Current `beta`: 2.37.3
+    Current `stable`: 3.4.3
+    Current `beta`: 3.5.2
 
 This script compares, per tag (stable and beta independently):
   base = the version on main (the GitBook Git Sync source, so authoritative)
-  head = the version the PR proposes
-  npm  = the current npm dist-tag
+  head     = the version the PR proposes
+  registry = the version the n8nio/n8n Docker Hub `stable` / `beta` tag points at
 and prints a JSON verdict the auto-merge workflow branches on. It never merges or
 closes anything itself; it only decides. It always exits 0 (the workflow reads
 the JSON); a usage error exits 2.
 
 Verdicts (see .github/workflows/docops-auto-merge.yml):
-  merge          both tags base <= head <= npm, and at least one head > base
-  close_outdated both tags head <= base, and base <= npm (PR improves nothing)
-  escalate       structural check fails, OR any head > npm, OR any base > npm,
-                 OR one tag improves while the other regresses below base
+  merge          both tags base <= head <= registry, and at least one head > base
+  close_outdated both tags head <= base, and base <= registry (PR improves nothing)
+  escalate       structural check fails, OR any head > registry, OR any
+                 base > registry, OR one tag improves while the other regresses
+                 below base
 
 checks_failed / checks_timeout are decided by the workflow from CI, not here.
 
+Why Docker Hub and not npm: since n8n 3.x became the stable line (3 Dec 2026), n8n
+ships as a Docker image only, with no npm package, so npm dist-tags no longer say
+what `stable` and `beta` are (DOC-2724). Docker Hub tags carry no version in the
+`stable` / `beta` names, so registry_versions() maps each one to the single plain
+X.Y.Z tag whose linux/amd64 image has the same digest. It is pure: the orchestrator
+fetches the two alias tags and the version tags and passes them in.
+
 Usage:
-    check_version_snippet_pr.py --base FILE --head FILE --npm-stable X --npm-beta Y
+    check_version_snippet_pr.py --base FILE --head FILE \
+        --registry-stable X --registry-beta Y
 
 Stdlib only, no network. Mirrors .github/scripts/check_internal_links.py /
 gitbook_preview_links.py conventions.
@@ -99,19 +108,71 @@ def _structural(base_text: str, head_text: str):
     return True, None, {"bs": bs, "bb": bb, "hs": hs, "hb": hb}
 
 
-def evaluate(base_text: str, head_text: str, npm_stable: str, npm_beta: str) -> dict:
-    """Pure verdict function. Returns {verdict, reason, base, head, npm}."""
-    ns_ok, nb_ok = _semver(npm_stable), _semver(npm_beta)
+def _amd64_digest(tag: dict):
+    """The linux/amd64 image digest of a Docker Hub tag object, or None."""
+    for img in tag.get("images") or []:
+        if img.get("architecture") == "amd64" and img.get("os") == "linux":
+            return img.get("digest") or None
+    return None
+
+
+def alias_versions(alias_tag, version_tags: list) -> list:
+    """The plain X.Y.Z tag names in `version_tags` whose linux/amd64 digest equals
+    the one of `alias_tag`, sorted. Empty if the alias has no amd64 image.
+
+    Suffixed tags (3.4.3-debian, 3.4.3-amd64, ...) share the digest but are not
+    plain X.Y.Z, so they never count.
+    """
+    digest = _amd64_digest(alias_tag) if isinstance(alias_tag, dict) else None
+    if not digest:
+        return []
+    names = {t["name"] for t in version_tags or []
+             if isinstance(t, dict) and _semver(t.get("name"))
+             and _amd64_digest(t) == digest}
+    return sorted(names, key=_semver)
+
+
+def registry_versions(stable_tag, beta_tag, version_tags: list):
+    """Map the Docker Hub `stable` and `beta` tags to plain X.Y.Z versions.
+
+    `stable_tag` / `beta_tag` are the tag objects from
+    https://hub.docker.com/v2/repositories/n8nio/n8n/tags/<alias> (None if the tag
+    does not exist). `version_tags` are the tag objects collected from the paged
+    https://hub.docker.com/v2/repositories/n8nio/n8n/tags?name=.&ordering=last_updated
+    list. Each alias must resolve to exactly one plain X.Y.Z tag with the same
+    linux/amd64 digest. Returns (stable, beta, error); on any doubt (tag missing, no
+    amd64 image, zero or several matching versions) stable and beta are None and
+    error says why, so the caller fails closed.
+    """
+    found = {}
+    for alias, tag in (("stable", stable_tag), ("beta", beta_tag)):
+        if not isinstance(tag, dict):
+            return None, None, f"Docker Hub tag `{alias}` not found"
+        if not _amd64_digest(tag):
+            return None, None, f"Docker Hub tag `{alias}` has no linux/amd64 image"
+        versions = alias_versions(tag, version_tags)
+        if len(versions) != 1:
+            got = ", ".join(versions) if versions else "none"
+            return None, None, (f"Docker Hub tag `{alias}` must map to exactly one "
+                                f"X.Y.Z tag by amd64 digest, found: {got}")
+        found[alias] = versions[0]
+    return found["stable"], found["beta"], None
+
+
+def evaluate(base_text: str, head_text: str, registry_stable: str,
+             registry_beta: str) -> dict:
+    """Pure verdict function. Returns {verdict, reason, base, head, registry}."""
+    ns_ok, nb_ok = _semver(registry_stable), _semver(registry_beta)
     out = {
         "verdict": "escalate",
         "reason": "",
         "base": {"stable": None, "beta": None},
         "head": {"stable": None, "beta": None},
-        "npm": {"stable": npm_stable, "beta": npm_beta},
+        "registry": {"stable": registry_stable, "beta": registry_beta},
     }
 
     if ns_ok is None or nb_ok is None:
-        out["reason"] = "npm dist-tag is not a plain X.Y.Z semver (stable/beta)"
+        out["reason"] = "registry version is not a plain X.Y.Z semver (stable/beta)"
         return out
 
     ok, reason, p = _structural(base_text, head_text)
@@ -125,12 +186,12 @@ def evaluate(base_text: str, head_text: str, npm_stable: str, npm_beta: str) -> 
     out["base"] = {"stable": p["bs"], "beta": p["bb"]}
     out["head"] = {"stable": p["hs"], "beta": p["hb"]}
 
-    # A wrong number reaching docs, or npm moving backwards -> escalate.
+    # A wrong number reaching docs, or the registry moving backwards -> escalate.
     if hs > ns or hb > nb:
-        out["reason"] = "head proposes a version npm does not publish (head > npm)"
+        out["reason"] = "head proposes a version Docker Hub does not publish (head > registry)"
         return out
     if bs > ns or bb > nb:
-        out["reason"] = "docs are ahead of npm (base > npm) - possible rollback/unpublish"
+        out["reason"] = "docs are ahead of Docker Hub (base > registry) - possible rollback/retag"
         return out
 
     # One tag improves while the other regresses below base -> escalate.
@@ -140,13 +201,13 @@ def evaluate(base_text: str, head_text: str, npm_stable: str, npm_beta: str) -> 
         out["reason"] = "mixed change: one tag improves while the other regresses below base"
         return out
 
-    # merge: both within [base, npm], at least one strictly improves.
+    # merge: both within [base, registry], at least one strictly improves.
     if bs <= hs <= ns and bb <= hb <= nb and (stable_improves or beta_improves):
         out["verdict"] = "merge"
-        out["reason"] = "improves at least one tag toward npm; nothing regresses"
+        out["reason"] = "improves at least one tag toward Docker Hub; nothing regresses"
         return out
 
-    # close_outdated: improves nothing and base is not ahead of npm.
+    # close_outdated: improves nothing and base is not ahead of the registry.
     if hs <= bs and hb <= bb and bs <= ns and bb <= nb:
         out["verdict"] = "close_outdated"
         out["reason"] = "PR improves nothing over what is already on main"
@@ -160,8 +221,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Decide a version-snippet PR verdict.")
     ap.add_argument("--base", required=True, help="path to the snippet file on main")
     ap.add_argument("--head", required=True, help="path to the snippet file on the PR head")
-    ap.add_argument("--npm-stable", required=True)
-    ap.add_argument("--npm-beta", required=True)
+    ap.add_argument("--registry-stable", required=True,
+                    help="version the Docker Hub `stable` tag points at")
+    ap.add_argument("--registry-beta", required=True,
+                    help="version the Docker Hub `beta` tag points at")
     args = ap.parse_args()
 
     try:
@@ -171,7 +234,8 @@ def main() -> int:
         sys.stderr.write(f"cannot read snippet file: {e}\n")
         return 2
 
-    print(json.dumps(evaluate(base_text, head_text, args.npm_stable, args.npm_beta)))
+    print(json.dumps(evaluate(base_text, head_text, args.registry_stable,
+                              args.registry_beta)))
     return 0
 
 

@@ -15,6 +15,8 @@ layout:
 
 # Human-in-the-loop for AI tool calls <a href="#human-in-the-loop-for-ai-tool-calls" id="human-in-the-loop-for-ai-tool-calls"></a>
 
+You can make an AI agent wait for human approval, in Slack, n8n Chat, or another channel, before it runs a specific tool.
+
 You can require human approval before an AI Agent executes a specific tool. When a tool requires human review, the workflow pauses and waits for a person to take one of the following actions:
 
 - **Approve**: The tool executes with the input specified by the AI.
@@ -101,6 +103,26 @@ The AI wants to use {{ $tool.name }} with the following parameters:
 ```
 
 This helps reviewers understand exactly what action the AI is attempting before they approve or deny the request.
+
+### Showing source context and policy version <a href="#showing-source-context-and-policy-version" id="showing-source-context-and-policy-version"></a>
+
+When an AI agent acts on its interpretation of a rule or document, such as approving a payment or updating a record under a policy that changes over time, you can show the reviewer the source text and policy version alongside the proposed tool call:
+
+```
+Proposed action: {{ $tool.name }}
+Parameters:
+{{ JSON.stringify($tool.parameters, null, 2) }}
+
+Policy version: {{ $json.policyVersion }}
+Source clause: {{ $json.sourceClause }}
+Review required: {{ $json.reviewRequired }}
+```
+
+`policyVersion`, `sourceClause`, and `reviewRequired` are example field names. n8n doesn't provide them. In a human review step, `$json` is the input item the AI Agent received, so these fields only contain values if an earlier node in the workflow passes them to the agent. If the agent gets the policy through one of its own tools, such as a vector store, these fields are empty.
+
+When the reviewer approves, n8n runs the tool with the exact parameters shown in the message. Before approving, the reviewer should check that the parameters are consistent with the current policy version. If the policy has changed or a required review condition isn't met, the reviewer should deny the request.
+
+To check the policy version automatically when the tool runs, put the check inside the gated tool. For example, use a [Call n8n Workflow Tool](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolworkflow) whose sub-workflow checks the version before it performs the action.
 
 ### Using $fromAI() in human review tools <a href="#using-dollarfromai-in-human-review-tools" id="using-dollarfromai-in-human-review-tools"></a>
 

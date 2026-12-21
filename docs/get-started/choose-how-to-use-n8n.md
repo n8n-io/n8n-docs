@@ -54,7 +54,7 @@ Use this guide to choose a deployment option:
 | Don't want to manage infrastructure | **n8n Cloud** | n8n handles hosting, updates, and scaling |
 | Need full control over deployment | **Self-hosted** | You control the environment and configuration |
 | Have customized use cases | **Self-hosted** | Full control over deployment and configuration |
-| Need enterprise features (SSO, environments, projects, etc.) | **Both options work** | Enterprise plans (paid) are available with both |
+| Need enterprise features (SSO, environments, projects, etc.) | **Both options work** | Enterprise plans (paid) are available with both. See the [Enterprise Hub](enterprise-hub.md) |
 | Have infrastructure and technical resources | **Self-hosted** | You can manage your own deployment |
 | Want to run n8n for free | **Self-hosted (Community edition)** | Free with almost the complete feature set |
 
@@ -118,7 +118,7 @@ Every self-hosted installation runs on the same underlying product. You can stic
 
 For the differences between editions and how to register or license an instance, see [Compare plans and editions](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/community-edition-features). For what each plan includes, see the [pricing page](https://n8n.io/pricing/).
 
-To register a Community edition instance for the extra free features, go to **Settings > Plan & usage** and select **Unlock**.
+To register a Community edition instance for the extra free features, go to **Instance settings > Plan & usage** and select **Unlock**.
 
 ## Which features need a paid plan or edition <a href="#which-features-need-a-paid-plan-or-edition" id="which-features-need-a-paid-plan-or-edition"></a>
 
@@ -150,5 +150,6 @@ For the current plans, editions, licenses, and prices, always check the [pricing
 
 * [n8n Docs](./)
 * [Build your first workflow](build-your-first-workflow.md)
+* [Build your first agent](build-your-first-agent.md)
 * [Learning paths](learning-paths.md)
 * [Key concept glossary](key-concept-glossary.md)

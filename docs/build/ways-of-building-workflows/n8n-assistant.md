@@ -38,8 +38,10 @@ The result is a normal n8n workflow. You can open it, inspect it, edit it, test 
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro, Enterprise
+- **n8n Cloud:** Starter, Pro
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
+
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Refer to [Set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) for the setup steps.
 {% endhint %}
 
 {% hint style="info" %}
@@ -48,11 +50,12 @@ n8n Assistant is available on:
 n8n Assistant has Limited enterprise readiness. It partially supports the following Enterprise capabilities:
 
 - **RBAC and project scoping**
+- **Audit events and log streaming**
 - **Data residency**
 - **Queue mode and multi-main**
 - **Environments and source control**
 
-Other Enterprise capabilities either don't apply to n8n Assistant or it doesn't support them yet. See [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
+Other Enterprise capabilities either don't apply to n8n Assistant or it doesn't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 
 n8n Assistant can make mistakes. Always review generated workflows before using them in production.
@@ -142,9 +145,11 @@ In a conversation, n8n Assistant applies the **Global** preferences, your own pr
 
 To see which preferences n8n Assistant applied to its latest reply, open the **+** menu in the chat input, then select **Preferences**.
 
-When you state a lasting rule in the chat, for example "From now on, always add an error workflow", n8n Assistant saves it as a preference that applies only to you, in every project. It shows a card with the saved text. Select **Edit** on the card to change the text or the scope, or to remove the preference. Instance owners and admins can stop n8n Assistant from saving preferences with the **Save preferences from chat** permission in **Settings** > **Assistant** > **Permissions**.
+When you state a lasting rule in the chat, for example "From now on, always add an error workflow", n8n Assistant saves it as a preference that applies only to you, in every project. It shows a card with the saved text. Select **Edit** on the card to change the text or the scope, or to remove the preference. Instance owners and admins can stop n8n Assistant from saving preferences with the **Save preferences from chat** permission in **Instance settings** > **Assistant** > **Permissions**.
 
-To manage all your preferences, go to **Settings** > **Context** > **Preferences**.
+To manage all your preferences, go to **Instance settings** > **Context** > **Preferences**.
+
+From n8n 2.50.0, instance owners and admins can turn preferences off for the whole instance. With preferences off, n8n Assistant doesn't read or save preferences, and doesn't show the preference card. n8n keeps the saved preferences. Refer to [Turn preferences on or off for your instance](../agentic-context-management/preferences.md#turn-preferences-on-or-off-for-your-instance).
 
 ## Before you start
 
@@ -207,7 +212,20 @@ Before you use an AI-generated workflow in production:
 * Check execution results and error handling.
 * Confirm that the workflow doesn't perform unintended actions.
 
-n8n Assistant asks for confirmation before high-impact actions, such as publishing, deleting, or making other important changes.
+Some actions need approval before they run, such as running or publishing a workflow, changing rows in a data table, or deleting something. For these actions, n8n Assistant shows an approval card in the chat.
+
+### Choose an approval mode for n8n Assistant
+
+{% hint style="info" %}
+**Feature availability**
+
+Approval modes are available from n8n 2.49.1.
+{% endhint %}
+
+Use the approval mode selector in the chat input to choose who approves the actions that need approval:
+
+* **Ask for approval:** you approve each action on its approval card before it runs.
+* **Approve for me:** n8n Assistant checks each action against what you asked for. It runs routine actions without a card and marks each one as **Approved automatically** in the chat. When it's unsure, it shows the approval card with the reason. Some actions always show the card, such as deleting a credential or a data table, or archiving or unpublishing a workflow.
 
 ## Credential handling
 
@@ -266,6 +284,16 @@ n8n Assistant doesn't require you to paste secrets into chat. Enter API keys, pa
 {% hint style="warning" %}
 Don't paste sensitive data into chat unless it's necessary for the task. AI-generated outputs can be incorrect, so review workflows and configurations before using them in production.
 {% endhint %}
+
+### Telemetry for self-hosted instances
+
+<!-- vale from-write-good.Passive = NO -->
+When telemetry is enabled, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant.
+<!-- vale from-write-good.Passive = YES -->
+
+<!-- vale from-microsoft.Contractions = NO -->
+Setting [`N8N_DIAGNOSTICS_ENABLED=false`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/control-telemetry#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.
+<!-- vale from-microsoft.Contractions = YES -->
 
 ### Instance context stays inside one project
 

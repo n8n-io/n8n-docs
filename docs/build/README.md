@@ -46,6 +46,12 @@ Build agents alongside your workflows, then publish them for people to reach thr
 
 <a href="build-and-manage-agents/" class="button secondary">Open</a>
 
+[**Build apps**](build-apps/)
+
+Build dashboards, forms, and trackers with n8n Assistant, backed by your workflows, data tables, and agents.
+
+<a href="build-apps/" class="button secondary">Open</a>
+
 [**Ways of building workflows**](ways-of-building-workflows/)
 
 Choose the fastest path with templates, AI, MCP, or manual building.

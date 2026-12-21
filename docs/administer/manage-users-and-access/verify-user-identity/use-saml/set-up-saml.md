@@ -24,11 +24,11 @@ Configuring SAML using environment variables instead of the UI is available from
 
 ## Enable SAML <a href="#enable-saml" id="enable-saml"></a>
 
-1. In n8n, go to **Settings** > **Authentication** > **Single sign-on (SSO)**.
-1. Make a note of the n8n **Redirect URL** and **Entity ID**.
-	* **Optional**: If your IdP allows you to set up SAML from imported metadata, navigate to the **Entity ID** URL and save the XML. 
+1. In n8n, go to **Instance settings** > **Authentication** > **Single sign-on (SSO)**.
+1. Make a note of the n8n **Redirect URL** and **Entity ID URL**.
+	* **Optional**: If your IdP allows you to set up SAML from imported metadata, navigate to the **Entity ID URL** and save the XML. 
 	* **Optional**: If you are running n8n behind a load balancer make sure you have `N8N_EDITOR_BASE_URL` configured. 
-1. Set up SAML with your identity provider (IdP). You need the **Redirect URL** and **Entity ID**. You may also need an email address and name for the IdP user.
+1. Set up SAML with your identity provider (IdP). You need the **Redirect URL** and **Entity ID URL**. You may also need an email address and name for the IdP user.
 1. After completing setup in your IdP, load the metadata XML into n8n. You can use a metadata URL or raw XML:
 	* **Metadata URL**: Copy the metadata URL from your IdP into the **Identity Provider Settings** field in n8n.
 	* **Raw XML**: Download the metadata XML from your IdP, toggle **Identiy Provider Settings** to **XML**, and then copy the raw XML into **Identity Provider Settings**.
@@ -37,9 +37,33 @@ Configuring SAML using environment variables instead of the UI is available from
 1. Set SAML 2.0 to **Activated**.
 
 {% hint style="info" %}
-**SAML Request Type**
+**SAML request type**
 
-n8n doesn't support `POST` binding. Configure your IdP to use `HTTP` request binding instead.
+By default, n8n sends the login request to your IdP using the HTTP Redirect binding. n8n also supports the HTTP POST binding, which you turn on with the `loginBinding` setting in the SAML configuration API. Configure your IdP to accept the binding n8n uses.
+
+With POST binding, n8n sends the request through an auto-submitting form. If you set a custom Content Security Policy, don't include `form-action 'self'`, because it blocks that form.
+{% endhint %}
+
+{% hint style="warning" %}
+**Upgrade note: n8n validates SAML responses**
+
+n8n checks that each SAML response is for your instance:
+
+* The audience in the response must match the n8n **Entity ID URL**.
+* The destination and the recipient in the response must match the n8n **Redirect URL**.
+* n8n accepts each SAML response only once.
+* The IdP metadata must contain a signing certificate.
+
+These checks are in n8n 1.123.102, 2.49.7, 2.50.2, 3.4.1, and later releases. n8n 2.50.0 and 2.50.1 don't have them.
+
+If your IdP uses different values, for example because you configured it with a different domain, SSO sign-in fails after you upgrade. Copy the **Entity ID URL** and **Redirect URL** from **Instance settings** > **Authentication** > **Single sign-on (SSO)** into your IdP. Put the **Entity ID URL** in the audience field and the **Redirect URL** in the destination and recipient fields:
+
+* Okta: **Audience URI** and **Single sign-on URL**. If **Use this for Recipient URL and Destination URL** is cleared, put the **Redirect URL** in both **Recipient URL** and **Destination URL**.
+* Microsoft Entra: **Identifier** and **Reply URL**.
+
+If n8n shows the wrong domain in these fields, set `N8N_EDITOR_BASE_URL` to the public URL of your n8n instance.
+
+The instance owner can still sign in with email and password if SSO sign-in fails. For error codes, see [Troubleshooting SAML SSO](troubleshoot-saml.md#sign-in-errors).
 {% endhint %}
 
 ## Generic IdP setup <a href="#generic-idp-setup" id="generic-idp-setup"></a>
@@ -70,7 +94,7 @@ Role provisioning is available from n8n 1.122.2.
 
 #### Choose how roles are assigned <a href="#choose-how-roles-are-assigned" id="choose-how-roles-are-assigned"></a>
 
-In n8n, go to **Settings** > **Authentication** > **Single sign-on (SSO)**. Use the **Role assignment** dropdown to choose how n8n assigns roles to users who sign in via SSO. The default is **Assigned manually in n8n**.
+In n8n, go to **Instance settings** > **Authentication** > **Single sign-on (SSO)**. Use the **Role assignment** dropdown to choose how n8n assigns roles to users who sign in via SSO. The default is **Assigned manually in n8n**.
 
 The options are:
 
@@ -84,6 +108,8 @@ Roles are re-evaluated on every login, so changes in the IdP take effect at the 
 **Existing access will be overwritten**
 
 When you enable one of the SSO provisioning modes, any access granted inside n8n that isn't reflected in the IdP response is removed from users on their next login.
+
+One exception: with **Map rules on your IdP**, if the `n8n_instance_role` attribute is missing and you never changed the **Default condition**, existing users keep their instance role. Refer to [Map rules on your IdP](#map-rules-on-your-idp).
 
 Before saving this change, n8n asks you to download two CSV files containing your current access settings. Keep these for reference.
 {% endhint %}
@@ -106,7 +132,15 @@ Configure these attributes on the groups or individual users in your IdP:
 
 **Configuring the `n8n_instance_role` attribute**
 
-`n8n_instance_role` is a string configured for a group or user on your IdP. If no value is set, n8n falls back to `global:member`.
+`n8n_instance_role` is a string configured for a group or user on your IdP.
+
+If the attribute is missing, empty, or doesn't match an n8n instance role, n8n uses the **Default condition** setting below **Role mapping method**. The setting is available from n8n 2.34.0:
+
+- If you never changed the setting: it shows **Member**, but n8n doesn't change the role of existing users. Removing the value on your IdP doesn't remove the role in n8n. New users get the Member role.
+- If you changed it to a role and saved: n8n assigns that role.
+- If you changed it to **Block access** and saved: n8n blocks the sign-in and doesn't create an account for new users.
+
+Saving the settings page without changing this setting doesn't count as a change. After you change and save it, you can't return to the first behavior from the settings page.
 
 Supported instance roles:
 

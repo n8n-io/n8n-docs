@@ -17,16 +17,21 @@ n8n uses API keys to authenticate API calls.
 {% hint style="info" %}
 **Feature availability**
 
-The n8n API isn't available during the free trial. Please upgrade to access this feature.
+The n8n API is available on:
+
+- **n8n Cloud:** Starter, Pro, Enterprise
+- **Self-hosted:** All editions
+
+It isn't available on the free trial.
 {% endhint %}
 
 ## Create an API key <a href="#create-an-api-key" id="create-an-api-key"></a>
 
 1. Log in to n8n.
-1. Go to **Settings** > **n8n API**.
+1. Go to **Instance settings** > **n8n API**.
 1. Select **Create an API key**.
 1. Choose a **Label** and set an **Expiration** time for the key.
-1. If you're on an Enterprise plan, choose the **Scopes** to give the key. Refer to [API Scopes](#api-scopes) for the full list of available scopes.
+1. If your instance is n8n 2.14.0 or a newer release, or you have an Enterprise plan on an earlier version, choose the **Scopes** to give the key. Refer to [API Scopes](#api-scopes) for the full list of available scopes.
 1. Copy **My API Key** and use this key to authenticate your calls.
 
 ## Call the API using your key <a href="#call-the-api-using-your-key" id="call-the-api-using-your-key"></a>
@@ -55,7 +60,7 @@ To call the n8n API from within a workflow, use the [n8n node](https://app.gitbo
 
 - **API Key**: paste the key you created in [Create an API key](#create-an-api-key).
 - **Base URL**: enter your instance's API root in one of these formats:
-	- Cloud: `https://<name>.app.n8n.cloud/api/v1`, where `<name>` is your Cloud subdomain.
+	- n8n Cloud: `https://<name>.app.n8n.cloud/api/v1`, where `<name>` is your n8n Cloud subdomain.
 	- Self-hosted: `https://<your-instance-url>/api/v1`.
 
 For the available operations and parameters, refer to the [n8n node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.n8n) documentation.
@@ -63,20 +68,20 @@ For the available operations and parameters, refer to the [n8n node](https://app
 ## Delete an API key <a href="#delete-an-api-key" id="delete-an-api-key"></a>
 
 1. Log in to n8n.
-2. Go to **Settings** > **n8n API**.
+2. Go to **Instance settings** > **n8n API**.
 3. Select **Delete** next to the key you want to delete.
 4. Confirm the delete by selecting **Delete Forever**.
 
 ## API Scopes <a href="#api-scopes" id="api-scopes"></a>
 
-On [Enterprise instances](https://n8n.io/enterprise/), you can limit which resources and actions an API key can access with scopes. Choose the minimum scopes needed for the key's intended purpose.
+You can limit which resources and actions an API key can access with scopes. Scopes are available on all plans from n8n 2.14.0. On earlier versions, you need an Enterprise plan to use scopes. Choose the minimum scopes needed for the key's intended purpose.
 
-Non-Enterprise API keys have full access to all the account's resources and capabilities.
+On versions before 2.14.0, non-Enterprise API keys have full access to all the account's resources and capabilities.
 
 {% hint style="info" %}
 **API key scopes vs. project role scopes**
 
-API key scopes control what an API key can do at the instance level. They differ from the **project role scopes** used to define custom roles inside a project. For project role scopes, refer to [Custom project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-roles).
+API key scopes control what an API key can do at the instance level. They differ from the **project role scopes** used to define custom roles inside a project. For project role scopes, refer to [Custom project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles).
 {% endhint %}
 
 The following tables list the scopes available when you create a scoped API key, grouped by resource.
@@ -139,6 +144,15 @@ The following tables list the scopes available when you create a scoped API key,
 | `execution:retry` | Retry a failed execution. |
 | `execution:stop` | Stop a running execution. |
 | `execution:delete` | Delete an execution. |
+
+### Execution limit scopes <a href="#execution-limit-scopes" id="execution-limit-scopes"></a>
+
+These scopes need an Enterprise plan. Refer to [Execution limits and usage](execution-limits.md) for feature availability.
+
+| Scope | Description |
+|-------|-------------|
+| `executionLimit:read` | Read execution limits, named policies, and execution usage. |
+| `executionLimit:update` | Set and remove execution limits, and create, change, assign, and delete named policies. |
 
 ### Execution tags scopes <a href="#execution-tags-scopes" id="execution-tags-scopes"></a>
 
@@ -239,6 +253,7 @@ The following tables list the scopes available when you create a scoped API key,
 * [Pagination](pagination.md)
 * [Idempotency](idempotency.md)
 * [Rate limits](rate-limits.md)
+* [Execution limits and usage](execution-limits.md)
 * [Use an API playground](use-an-api-playground.md)
 * [Endpoint reference](api-reference.md)
 

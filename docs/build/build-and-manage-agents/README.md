@@ -31,6 +31,8 @@ tags:
 
 An agent is an autonomous assistant you build in n8n. Each agent has a language model, instructions, and capabilities you configure, like tools, skills, and access to your knowledge base. Agents live alongside your workflows as first-class artifacts in your project. Use an agent when work is too open-ended for a fixed workflow, and you need an assistant that can reason about requests, pick the right tools, and adapt to responses.
 
+If it's your first time building an agent, try the [Build your first agent](https://app.gitbook.com/s/CxSeOtVxqqhfxMSac0AV/build-your-first-agent) quickstart.
+
 {% hint style="info" %}
 **Feature availability**
 
@@ -50,7 +52,7 @@ Agents are in Preview. They can make mistakes, and their behavior may change whi
 
 Agents are on by default on all plans, including Enterprise. Instance owners and admins can change this setting for the whole instance:
 
-1. Open **Settings > Agents**.
+1. Open **Instance settings > Agents**.
 2. Turn **Enable Agents** on or off.
 
 n8n saves your choice across restarts and license changes. The setting is separate from the n8n Assistant setting.
@@ -72,7 +74,7 @@ Agents and n8n Assistant share the same sandbox connection. Changes apply to bot
 
 On self-hosted instances, an instance owner or admin can configure the connection:
 
-1. Open **Settings > Agents**.
+1. Open **Instance settings > Agents**.
 2. Under **Shared sandbox**, select **Add sandbox**. To edit an existing connection, select the **Code sandbox** row.
 3. Choose a sandbox provider and enter its connection details.
 4. Select **Save**. n8n checks the connection before saving it.
@@ -106,12 +108,14 @@ Configure these parts of an agent in the Agent Builder:
 | **Model**          | The language model that reasons and generates responses. Choose a provider and model when you set up the agent. |
 | **Instructions**   | The system prompt that describes the agent's role, tone, and constraints.                                       |
 | **Tools**          | Actions the agent can take: workflows, custom code, built-in n8n integrations, and [MCP servers](../integrate-ai/mcp-servers.md).                 |
+| **Guardrails**     | Checks on what the agent receives, sends, and passes to tools, with spend limits. See [Guardrails and approvals](guardrails-and-approvals.md). |
 | **Web search**     | Lets the agent search the web for current information, using the model's native search tool or a fallback service. |
-| **Skills**         | Reusable behavior bundles that package instructions with the tools needed for a specific task.                  |
+| **Skills**         | Reusable instructions, with optional reference files, for a specific task.                                      |
 | **Channels**       | Places people can reach the agent, like Slack, Telegram, or Linear.                                             |
 | **Schedules**      | Tasks the agent runs on a recurring basis once published.                                                       |
 | **Sub-agents**     | Other published agents this agent can delegate work to.                                                         |
 | **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted in Preview with a configured sandbox). |
+| **Collections**    | Sets of files that several agents in the same project can search and read. |
 | **Memory**         | Session memory keeps the current conversation. Episodic memory recalls context from earlier sessions.           |
 
 Model, Instructions, Tools, Skills, Knowledge, Memory, and Sub-agents are configured while building the agent. Channels and Schedules take effect once you publish.
@@ -163,16 +167,14 @@ In the **Capabilities** section enable **Web search** to let the agent look up c
 
 #### Bundle capabilities with skills
 
-A skill packages instructions with the tools needed for a specific task. Use skills when the agent handles several distinct tasks, each with its own steps.
+A skill is a set of instructions, with optional reference files, for a specific task. Use skills when the agent handles several distinct tasks, each with its own steps. You can share a skill across multiple agents, both within n8n and externally.
 
 To add a skill:
 
 1. Open the **Skills** section and select **Add skill**.
-2. Give the skill a name and a short description.
-3. Pick the tools the skill can use.
-4. Write the instructions the agent should follow when it runs the skill.
+2. Search for an existing skill and select it, or select **Create skill** to write a new one.
 
-The agent picks the right skill based on the description and the current request.
+The agent picks the right skill based on the skill's description and the current request. To create, import, and manage skills, see [Skills](../agentic-context-management/skills.md).
 
 #### Upload knowledge
 
@@ -191,6 +193,8 @@ On self-hosted, knowledge bases are in Preview and may change in future releases
 {% endhint %}
 
 Once you upload a file, the agent can search your knowledge base to answer questions and pull in context.
+
+To use the same files in more than one agent, put them in a collection and add the collection to each agent. See [Collections](../agentic-context-management/collections.md).
 
 #### Configure memory
 
@@ -224,10 +228,13 @@ If **Preview** is disabled, the draft has configuration errors. n8n lists the it
 Publish an agent to make it available to users, channels, and schedules. Only the published version runs in production, so you can keep editing the draft without changing what people see or what your schedules use.
 
 1. Open the agent in the Agent Builder.
-2. Check for errors. If **Publish** is disabled, n8n lists the configuration items you need to resolve.
-3. Select **Publish**.
+2. If the agent uses workflows as tools, publish those workflows first. n8n won't publish the agent until you publish every workflow it uses as a tool, and names the workflows you still need to publish.
+3. Check for errors. If **Publish** is disabled, n8n lists the configuration items you need to resolve.
+4. Select **Publish**.
 
 Publishing takes a snapshot of the current draft and marks it as the active version.
+
+You can publish an agent from a team project or from your personal project. In a team project, project admins and editors can publish. In your personal project, you can publish while the **Publishing workflows** personal space policy is on, which is the default. This policy covers agents as well as workflows. Refer to [Manage security policies](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/manage-security-policies#publishing-workflows).
 
 #### Update a published agent
 
@@ -259,6 +266,8 @@ n8n stores each conversation as a session. Review sessions in the **Sessions** t
 
 For sensitive tools, the agent pauses and asks for approval before running the tool. In the chat, select **Approve** to let the tool run, or **Reject** to cancel it. The agent continues from where it left off with your decision.
 
+You can also attach agent-wide rules, spend budgets, and channel or workflow approvals. See [Guardrails and approvals](guardrails-and-approvals.md).
+
 ### Reach agents from other places
 
 Connect a channel to let people reach the agent outside the Agent Builder chat.
@@ -269,8 +278,31 @@ Available channels:
 * **Telegram**
 * **Linear**
 * **Microsoft Teams**: see [Connect an agent to Microsoft Teams](microsoft-teams/README.md)
+* **WhatsApp**: see [Connect an agent to WhatsApp](whatsapp/README.md)
+* **API**: see [Connect an agent to your app with the API channel](api/README.md)
 
 Open the **Channels** section on the agent and follow the setup for the channel you want. Each channel has its own connection and permission model.
+
+### Share an agent with other users
+
+You can let someone use your agent, edit it with you, or import their own copy. The steps depend on where you built the agent. Some of these steps need direct workflow sharing or team projects, which aren't available on every plan. Refer to [Organize work in projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects) for team project availability.
+
+| You built the agent in | To let someone use it | To edit it together | To give someone a copy on another instance |
+| --- | --- | --- | --- |
+| An **AI Agent** node in a workflow | Publish the workflow with a Chat Trigger in **Hosted Chat** mode and send them the chat URL. To require sign-in, choose **n8n User Auth**. | [Share the workflow](../manage-workflows/share-with-others.md), or add them as an editor to the team project that contains it. | [Export the workflow as JSON](../manage-workflows/export-and-import.md) and have them import it. |
+| The standalone **Agents** tab | Publish the agent to a channel, such as Slack or n8n Chat. n8n Chat makes the agent available to everyone in the project. | Give them an editing role in the team project that owns the agent. | Export the agent as JSON and have them import it. |
+
+When you export an agent or workflow, stored credential secrets don't transfer. The person who imports it needs to reconnect credentials on their instance.
+
+#### What you can't do with a standalone agent
+
+Standalone agents don't share the way workflows do. Compared with workflow sharing:
+
+* **You can't add individual users to an agent.** For a workflow in your **Personal** space, you select **Share** and pick users. For an agent, access comes from the project that owns it, so you give people a role in that team project.
+* **You can't move an agent from your personal project to a team project.** **Duplicate** copies the agent into the same project, and moving an agent only changes its folder, so neither reaches a team project. To get the agent into a team project, export it as JSON, create a new agent in the team project, and select **Import JSON** on it.
+* **You can't give people a chat URL for the agent.** Hosted Chat URLs come from the Chat Trigger in a workflow. People reach a standalone agent through n8n Chat, through the other channels you connect to it, or through the chat in the Agent Builder if they have access to the project.
+* **You can't share an agent with read-only or run-only access directly.** Workflow sharing gives editors view, run, and update permissions. For an agent, access comes from the project role. Give someone the Viewer role for read-only access: they can view the agent and chat with it, but can't change it. Give someone the Chat user role for run-only access: they can chat with the agent in n8n Chat but can't view its configuration. To let people edit the agent, give them an editing role in the project.
+* **You can't move credentials with the agent.** Export and import carry the agent's configuration but not credential secrets.
 
 ### Manage agents through MCP
 
@@ -279,7 +311,7 @@ You can also build and manage agents from an MCP client, such as Claude Desktop 
 {% hint style="info" %}
 **Reconnect existing MCP clients**
 
-If you connected an MCP client to your n8n instance before agents were available, you'll need to reconnect the client to access the agent management tools. Go to **Settings > Instance-level MCP** and reconnect your client to get the new permissions for managing agents through MCP.
+If you connected an MCP client to your n8n instance before agents were available, you'll need to reconnect the client to access the agent management tools. Go to **Instance settings > Instance-level MCP** and reconnect your client to get the new permissions for managing agents through MCP.
 {% endhint %}
 
 ### Run agents on a schedule
@@ -319,7 +351,7 @@ To let an agent hand work to another agent, connect **Message an Agent Tool** to
 
 There are two ways to set up agents on self-hosted n8n:
 
-* **Build manually**: Agents are on by default. You pick the model, write the instructions, and attach tools and skills yourself. An instance owner or admin can turn agents on or off in **Settings > Agents**.
+* **Build manually**: Agents are on by default. You pick the model, write the instructions, and attach tools and skills yourself. An instance owner or admin can turn agents on or off in **Instance settings > Agents**.
 * **Full experience**: also set up [n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) (`instance-ai`) for AI-assisted building, where you describe an agent and n8n scaffolds it. The knowledge base needs a configured sandbox, and connecting channels needs a public `WEBHOOK_URL`.
 
 {% hint style="info" %}
@@ -344,6 +376,7 @@ Agents share the same execution quota as workflows. Executions from your agents 
 
 * [Build](../README.md)
 * [Understand workflows](../understand-workflows/README.md)
+* [Build apps](../build-apps/README.md)
 * [Ways of building workflows](../ways-of-building-workflows/README.md)
 * [Manage workflows](../manage-workflows/README.md)
 * [Flow logic](../flow-logic/README.md)

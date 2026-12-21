@@ -10,16 +10,26 @@ layout:
 
 # Top up Assistant credits
 
+{% hint style="info" %}
+**Feature availability**
+
+Assistant credit top-ups are available on:
+
+- **n8n Cloud:** Starter, Pro
+
+They aren't available on n8n Cloud Enterprise or self-hosted n8n. Assistant credit top-ups require an active paid subscription. Free trials include a one-time allowance of Assistant credits, but not top-ups: if you use up your trial credits, upgrade to a paid plan to get more.
+{% endhint %}
+
 Your n8n Cloud plan includes a monthly allowance of [Assistant credits](README.md) that resets on the first day of every month. If you use up your included credits before the reset, top up with extra credits so you can keep using n8n Assistant. n8n Assistant only draws from extra credits after your included credits run out, and uses them at the same rate.
 
 You can buy extra credits manually whenever you need them, or turn on auto top-up so n8n buys them for you.
 
-Only the instance owner can top up, and topping up requires an active paid subscription. Free trials include a one-time allowance of Assistant credits, but not top-ups: if you use up your trial credits, upgrade to a paid plan to get more.
+Only the instance owner can top up.
 
 {% hint style="warning" %}
 **Assistant credits only pay for n8n Assistant**
 
-Extra Assistant credits only pay for your conversations with n8n Assistant. They don't pay for AI model calls that your workflows or agents make when they run. For those, [top up Gateway credits](../gateway-credits/top-up-gateway-credits.md) instead, or use your own provider credentials. Top-ups are final, so check which balance you're topping up before you pay.
+Extra Assistant credits pay for your conversations with the n8n Assistant and [self-healing investigations](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/self-healing-workflows). They don't pay for AI model calls that your workflows or agents make when they run. For those, [top up Gateway credits](../gateway-credits/top-up-gateway-credits.md) instead, or use your own provider credentials. Top-ups are final, so check which balance you're topping up before you pay.
 {% endhint %}
 
 ## Top up manually

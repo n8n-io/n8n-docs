@@ -28,6 +28,12 @@ You can use these credentials to authenticate the following nodes:
 - JWT
 - OAuth2
 
+{% hint style="info" %}
+**Use JWT for unattended integrations**
+
+Use JWT for workflows that run without a person watching or that run only now and then. JWT doesn't use a refresh token, so Salesforce's 30-day idle limit for refresh tokens doesn't apply to it. The Salesforce node and the Salesforce Trigger node support JWT. The [**HTTP Request**](../core-nodes/n8n-nodes-base.httprequest/README.md) node can also use the **Salesforce JWT API** credential as a predefined credential type.
+{% endhint %}
+
 ## Related resources <a href="#related-resources" id="related-resources"></a>
 
 Refer to [Salesforce's developer documentation](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm) for more information about the service.
@@ -46,6 +52,11 @@ To configure this credential, you'll need a [Salesforce](https://www.salesforce.
 - A **Client ID**: Generated when you create an external client app or connected app.
 - Your Salesforce **Username**
 - A **Private Key** for a self-signed digital certificate
+- Your **My Domain URL** (optional): Required if your org is on Salesforce's Spring '26 release or later.
+
+If you set **My Domain URL**, n8n uses it as the JWT audience and requests the access token from the token endpoint at that URL, for example `https://mycompany.my.salesforce.com/services/oauth2/token`. If you leave it blank, n8n uses the default for your **Environment Type**: `https://login.salesforce.com` for Production or `https://test.salesforce.com` for Sandbox. Salesforce's Spring '26 release stopped redirecting these default hostnames, so if your org is on that release or later, JWT authentication fails without **My Domain URL**.
+
+Enter the full URL, for example `https://mycompany.my.salesforce.com`, or `https://mycompany--uat.sandbox.my.salesforce.com` for a sandbox. To find it in Salesforce, go to **Setup** and search for `My Domain` in the **Quick Find** box.
 
 ### Create an External Client App (recommended) <a href="#create-an-external-client-app-recommended" id="create-an-external-client-app-recommended"></a>
 
@@ -118,17 +129,16 @@ To set things up, first you'll create a private key and certificate, then a conn
         -----END PRIVATE KEY-----
         ```
 
-These steps are what's required on the n8n side. Salesforce recommends setting refresh token policies, session policies, and OAuth policies too:
+These steps are what's required on the n8n side. Salesforce recommends setting session policies and OAuth policies too:
 
 17. In Salesforce, select **Back to Manage Connected Apps**.
 18. Select **Manage**.
 19. Select **Edit Policies**.
-20. Review the **Refresh Token Policy** field. Salesforce recommends using expire refresh token after 90 days.
-21. In the **Session Policies** section, Salesforce recommends setting **Timeout Value** to 15 minutes.
-22. In the **OAuth Policies** section, select **Admin approved users are pre-authorized for permitted users** for **Permitted Users**, and select **OK**.
-23. Select **Save**.
-24. Select **Manage Profiles**, select the profiles that are pre-authorized to use this connected app, and select **Save**.
-25. Select **Manage Permission Sets** to select the permission sets. Create permission sets if necessary.
+20. In the **Session Policies** section, Salesforce recommends setting **Timeout Value** to 15 minutes.
+21. In the **OAuth Policies** section, select **Admin approved users are pre-authorized for permitted users** for **Permitted Users**, and select **OK**.
+22. Select **Save**.
+23. Select **Manage Profiles**, select the profiles that are pre-authorized to use this connected app, and select **Save**.
+24. Select **Manage Permission Sets** to select the permission sets. Create permission sets if necessary.
 
 Refer to Salesforce's [Create a Connected App in Your Org](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_connected_app.htm) documentation for more information.
 
@@ -200,10 +210,20 @@ These steps are what's required on the n8n side. Salesforce recommends setting r
 15. In Salesforce, select **Back to Manage Connected Apps**.
 16. Select **Manage**.
 17. Select **Edit Policies**.
-18. Review the **Refresh Token Policy** field. Salesforce recommends using expire refresh token after 90 days.
+18. Review the **Refresh Token Policy** field. Salesforce also invalidates any refresh token that isn't used for 30 days. Refer to [Refresh token idle limit](#refresh-token-idle-limit) for what this means in n8n.
 19. In the **Session Policies** section, Salesforce recommends setting **Timeout Value** to 15 minutes.
 
 Refer to Salesforce's [Create a Connected App in Your Org](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_connected_app.htm) documentation for more information.
+
+### Refresh token idle limit
+
+Salesforce invalidates an OAuth2 refresh token that isn't used for 30 days, and the credential then stops working. Salesforce enforces this limit from October 21, 2026 in sandboxes and from November 4, 2026 in production. Refer to Salesforce's [security updates](https://help.salesforce.com/s/articleView?id=005461287&language=en_US&type=1) and the [FAQ](https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1) for details.
+
+n8n uses the refresh token only when Salesforce rejects a request with a `401` error. It doesn't refresh the token on a schedule. A request that succeeds uses the access token, not the refresh token, so regular API calls don't reset the 30-day window.
+
+If the refresh token has expired, Salesforce rejects the refresh with an `invalid_grant` error. The node then fails with the error `The credential "<credential-name>" needs to be reconnected.` To fix it, open the credential in n8n and reconnect it. Set up an [error workflow](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/flow-logic/handle-errors-gracefully) so you know as soon as a workflow fails for this reason.
+
+To avoid this, use [JWT](#using-jwt) for workflows that run unattended or only now and then.
 
 ## Common issues <a href="#common-issues" id="common-issues"></a>
 
@@ -220,3 +240,17 @@ If you encounter connection issues when authenticating with Salesforce from n8n 
 7. Click **Save**.
 
 This permission isn't enabled by default, even for administrator profiles, and must be manually activated. Without this permission, you might experience authentication failures when trying to connect n8n to Salesforce.
+
+### JWT credential fails with `app_not_found`
+
+If the **Salesforce JWT API** credential fails with an `app_not_found` error and your org is on Salesforce's Spring '26 release or later, one cause is the JWT audience. Salesforce stopped redirecting `login.salesforce.com` and `test.salesforce.com` in that release, and External Client Apps in an affected org reject them as the audience.
+
+To fix it, open the credential, fill in **My Domain URL**, for example `https://mycompany.my.salesforce.com`, and test the credential again. Refer to [Using JWT](#using-jwt) for how to find the URL.
+
+### Credential needs to be reconnected after a period of inactivity
+
+An OAuth2 credential stops working when n8n hasn't used its refresh token for 30 days, because Salesforce then invalidates the refresh token. The node fails with the error `The credential "<credential-name>" needs to be reconnected.`
+
+To fix it, open the credential in n8n and reconnect it. Regular successful API calls don't keep the refresh token alive, because n8n uses the refresh token only after Salesforce rejects a request with a `401` error. Refer to [Refresh token idle limit](#refresh-token-idle-limit) for details.
+
+To stop it from happening again, switch to [JWT](#using-jwt). JWT doesn't use a refresh token, so the 30-day idle limit doesn't apply.

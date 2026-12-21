@@ -55,7 +55,7 @@ You must use the authentication method required by the app or service you want t
 
 ## Using n8n User Auth (OAuth2)
 
-This method doesn't use a credential. Only users of this n8n instance can call the webhook. Each call needs an OAuth2 bearer token that the instance issues, and the workflow runs as the calling user. Refer to [Using n8n User Auth (OAuth2)](../core-nodes/n8n-nodes-base.webhook/README.md#using-n8n-user-auth-oauth2) to set it up, and to [Calling a webhook that uses n8n User Auth (OAuth2)](../core-nodes/n8n-nodes-base.webhook/README.md#calling-a-webhook-that-uses-n8n-user-auth-oauth2) to call the webhook from your own application.
+This method doesn't use a credential. By default, only users of this n8n instance can call the webhook. Each call needs an OAuth2 bearer token that the instance issues, and the workflow runs as the calling user. Refer to [Using n8n User Auth (OAuth2)](../core-nodes/n8n-nodes-base.webhook/README.md#using-n8n-user-auth-oauth2) to set it up, and to [Calling a webhook that uses n8n User Auth (OAuth2)](../core-nodes/n8n-nodes-base.webhook/README.md#calling-a-webhook-that-uses-n8n-user-auth-oauth2) to call the webhook from your own application.
 
 ## Using JWT auth <a href="#using-jwt-auth" id="using-jwt-auth"></a>
 

@@ -31,7 +31,7 @@ Before you start, add the environment this instance promotes changes to. See [Pl
 
 ## Project promote
 
-A project promote sends the changes you select from one team project.
+A project promote sends the changes you select from one team project. Project admins and editors can run it, and you can grant `promotions:promote` to a custom project role. See [Promotion permissions](promotion-permissions.md).
 
 1. Open a team project. Next to the project name, a badge with an up arrow shows the number of changes to promote.
 2. Select the badge. The **Changes to promote** page opens.
@@ -51,7 +51,7 @@ Promoting a workflow marked **Deleted** removes it from the branch, and applying
 
 ## Instance promote
 
-An instance promote sends every team project and overwrites the project content on the branch to match the instance. Personal projects aren't included.
+An instance promote sends every team project and overwrites the project content on the branch to match the instance. Personal projects aren't included. Only instance owners and admins can run an instance promote.
 
 1. Go to **Instance settings** > **Environments**.
 2. On the environment under **Promote changes to**, select **Promote**.
@@ -85,6 +85,7 @@ An instance promote fails if a workflow references a workflow in a personal proj
 - [Your first promotion](first-promotion.md)
 - [Apply changes](apply-changes.md)
 - [Promotion reviews](promotion-reviews.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Known limitations](known-limitations.md)
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md)

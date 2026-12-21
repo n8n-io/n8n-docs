@@ -1,0 +1,117 @@
+---
+description: Who can promote, apply, and approve changes with Environments, and the promotion scopes you can assign to project roles.
+status: preview
+layout:
+  description:
+    visible: false
+---
+
+# Promotion permissions
+
+Environments control who can promote, apply, and approve changes through a set of promotion scopes. Instance owners and admins hold every promotion scope. Project admins and editors can promote, apply, and review changes in their own projects, and you can assign the same project-level scopes to custom project roles.
+
+{% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
+{% endhint %}
+
+## Instance-level and project-level actions
+
+Some promotion actions apply to the whole instance, and others apply within one team project.
+
+Instance owners and instance admins can do everything, including the instance-level actions:
+
+- Set up environments and providers.
+- Promote or apply the whole instance.
+- Add missing projects when they apply.
+- See and approve every promotion review.
+
+Project admins and project editors can act within the projects where they hold the role:
+
+- Promote the changes in that project.
+- Apply changes into that project.
+- See and approve that project's promotion reviews.
+
+Project viewers hold no promotion scopes. To grant the project-level actions without the full admin or editor role, use [custom project roles](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md).
+
+## Promotion scopes
+
+n8n controls promotion with eight scopes. The first four are instance-level and belong to instance owners and admins. The last four act within a project, so you can assign them to project roles.
+
+| Scope | What it allows | Level |
+|---|---|---|
+| `promotions:manageEnvironments` | Create and change environments | Instance |
+| `promotions:readEnvironments` | View environments | Instance |
+| `promotions:manageProviders` | Create and change Git providers | Instance |
+| `promotions:readProviders` | View Git providers | Instance |
+| `promotions:promote` | Promote a project's changes to an environment | Project |
+| `promotions:apply` | Apply an environment's changes into a project | Project |
+| `promotions:readReviews` | See a project's promotion reviews in the Inbox | Project |
+| `promotions:approveReviews` | Approve a project's promotion reviews | Project |
+
+## Default roles
+
+Promotion scopes come with the built-in roles:
+
+- **Instance owner and instance admin:** all eight scopes, across every project.
+- **Project admin and project editor:** `promotions:promote`, `promotions:apply`, `promotions:readReviews`, and `promotions:approveReviews`, in the projects where they hold the role.
+- **Project viewer:** none.
+
+Instance-level promote and apply, and adding missing projects on apply, stay with instance owners and admins. A project admin or editor can't run them, even through an API key.
+
+## Custom project roles for promotions
+
+To grant promotion access without the full project admin or editor role, add the project-level scopes to a [custom project role](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md). For example, a role with only `promotions:promote` and `project:read` lets its members promote one project and nothing else.
+
+In the project role editor, checking **Approve reviews** also checks **Read reviews**, because approving a review assumes you can see it. The link goes one way: unchecking **Read reviews** leaves **Approve reviews** checked. A role you create through the public API with only `promotions:approveReviews` can approve a review but can't list reviews, so grant both scopes together.
+
+## Require approval
+
+The **Require approval** setting decides whether promotions need a review before they reach an environment's branch. Find it on the promotion reviews card in **Instance settings** > **Environments**. Changing it needs the `securitySettings:manage` scope.
+
+- **When configured** (default): each environment uses its own review setting.
+- **Always required:** every environment opens a promotion review, and n8n locks each environment's review setting on. This applies to every way to promote, including API keys and the CLI.
+
+With Git providers other than GitLab, **Always required** only pushes a new feature branch, because n8n can't see the review. See [Promotion reviews](promotion-reviews.md).
+
+## Review visibility and approval
+
+Who sees and approves a promotion review depends on the review's project:
+
+- A review appears in the **Inbox** only for people with `promotions:readReviews` in its project. Instance owners and admins see every review.
+- Approving needs `promotions:approveReviews` in the review's project. A review from an instance-level promotion needs an instance owner or admin.
+- You can't approve a review that includes a promotion you ran, unless you're an instance owner or admin. In a project with a single admin or editor, an instance owner or admin approves that member's reviews.
+
+For how reviews work end to end, see [Promotion reviews](promotion-reviews.md).
+
+## Promotion scopes on API keys
+
+Members can add `promotions:promote`, `promotions:apply`, and `promotions:readReviews` to their API keys. A key acts in every project where its owner's role allows the action, so it can promote only the projects its owner can promote. Promoting or applying the whole instance still needs an instance owner or admin.
+
+Two details of the promotions API affect existing scripts:
+
+- `PATCH /api/v1/promotions/settings` replaces `PUT`. Send only the settings you want to change, and n8n keeps the rest.
+- Change details leave out any credential the caller can't read, and list it under `missingKeys`.
+
+## Related resources
+
+- [Environments](./)
+- [Plan your environments](plan-your-environments.md)
+- [Promote changes](promote-changes.md)
+- [Apply changes](apply-changes.md)
+- [Promotion reviews](promotion-reviews.md)
+- [Protect a production instance](protect-a-production-instance.md)
+- [Create custom project roles](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md)
+- [Known limitations](known-limitations.md)

@@ -49,6 +49,7 @@ To create a custom role:
 	* **Data table permissions**: View tables, view rows, edit tables, edit rows, create, or delete tables
 	* **Project variable permissions**: View, edit, create, or delete project variables
 	* **Source control**: Push to source control
+	* **Promotions**: Promote or apply changes, and read or approve promotion reviews, for [Environments](../../environments/promotion-permissions.md)
 5. Select **Create role**.
 
 ## Assign a custom role to users <a href="#assign-a-custom-role-to-users" id="assign-a-custom-role-to-users"></a>
@@ -196,6 +197,25 @@ The scope code uses the `externalSecret` prefix. The role editor lists this sect
 ### Source control scopes <a href="#source-control-scopes" id="source-control-scopes"></a>
 * `sourceControl:push` - Push changes to source control
 
+### Promotion scopes <a href="#promotion-scopes" id="promotion-scopes"></a>
+
+{% hint style="info" %}
+**Feature availability**
+
+Promotion scopes apply to [Environments](../../environments/README.md), which is in Preview and available on Enterprise. They appear in the role editor when Environments is enabled.
+{% endhint %}
+
+Promotion scopes control who can promote, apply, and review changes with Environments, within the project where the role is in use.
+
+* `promotions:promote` - Promote a project's changes to an environment
+* `promotions:apply` - Apply an environment's changes into a project
+* `promotions:readReviews` - See a project's promotion reviews in the Inbox
+* `promotions:approveReviews` - Approve a project's promotion reviews
+
+In the role editor, checking **Approve reviews** also checks **Read reviews**, because approving a review assumes you can see it. The link goes one way: unchecking **Read reviews** leaves **Approve reviews** checked. A role you create through the public API with only `promotions:approveReviews` can approve a review but can't list reviews, so grant both scopes together.
+
+Instance-level promotes and applies, and setting up environments and providers, stay with instance owners and admins. See [Promotion permissions](../../environments/promotion-permissions.md).
+
 ## Common custom role examples <a href="#common-custom-role-examples" id="common-custom-role-examples"></a>
 
 These are example custom project roles you can create for common use cases. Remember that these roles apply within individual projects, not across your entire n8n instance.
@@ -225,6 +245,12 @@ A role for users who can publish workflows without full edit access:
 * `credential:read`
 * `project:read`
 
+### Promotion approver <a href="#promotion-approver" id="promotion-approver"></a>
+A role for users who review and approve promotions in a project without promoting themselves:
+* `promotions:readReviews`, `promotions:approveReviews`
+* `workflow:read`
+* `project:read`
+
 {% hint style="info" %}
 **Combining scopes**
 
@@ -235,3 +261,4 @@ You can combine any scopes to create roles that match your specific needs. Consi
 
 * [Custom roles](README.md#custom-roles)
 * [Create custom instance roles](create-custom-instance-roles.md)
+* [Promotion permissions](../../environments/promotion-permissions.md)

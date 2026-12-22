@@ -30,7 +30,7 @@ They aren't available on n8n Cloud Enterprise or self-hosted n8n. Free trials in
 
 ## How Assistant credits work
 
-The n8n Assistant uses credits based on the tokens that the underlying AI model processes for each message or [self-healing investigation](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/self-healing-workflows). Longer conversations, larger workflows, and debugging sessions use more credits than short, focused requests. A message you stop partway through, or one that ends in an error, still uses credits for the work n8n Assistant did before it stopped.
+The n8n Assistant uses credits based on the tokens that the underlying AI model processes for each message or [self-healing investigation](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/self-healing-workflows). The [virtual browser](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant/virtual-browser#virtual-browser-credit-usage) also uses credits for each minute a browser is open and for data through a location proxy. Longer conversations, larger workflows, and debugging sessions use more credits than short, focused requests. A message you stop partway through, or one that ends in an error, still uses credits for the work n8n Assistant did before it stopped.
 
 Your Assistant credit balance has two parts:
 

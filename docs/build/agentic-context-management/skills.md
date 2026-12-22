@@ -22,6 +22,7 @@ layout:
     visible: true
   anchors:
     visible: true
+status: preview
 tags:
   - tag: preview
     primary: true
@@ -36,18 +37,35 @@ A skill is a set of instructions, with optional reference files, that agents and
 
 Skills are available on:
 
-* **n8n Cloud:** Starter, Pro
-* **Self-hosted:** Community, Registered Community, Business
+* **n8n Cloud:** Starter, Pro, Enterprise
+* **Self-hosted:** Community, Registered Community, Business, Enterprise
 
-Skills aren't available on n8n Cloud Enterprise or self-hosted Enterprise yet.
+On Enterprise, skills are available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line. No switch turns skills on or off for the whole instance. They're on when agents, n8n Assistant, or instance-level MCP access is on. [Skill Sync](skills.md#turn-skill-sync-on-or-off) is off by default on Enterprise. From n8n 3.8.0, the [**Skills** setting for instance-level MCP](skills.md#use-skills-in-clients-with-the-skills-extension), which controls the MCP skills extension, is also off by default on Enterprise.
 
-Skills are available from n8n 2.45.0. Managing skills from n8n Assistant, and the MCP skills extension on the n8n MCP server, are available from n8n 2.46.0. The **Enable for n8n Assistant** and **Enable for MCP clients** settings, and importing skills from GitHub, are available from n8n 2.47.0. Reviewing updates, changing the scope or the credential of a source, deleting a source, and the GitHub sign-in are available from n8n 2.49.0. The **Skill Sync** setting, and importing skills from GitHub with n8n Assistant and with MCP clients, are available from n8n 2.50.0.
+On other plans, skills are available from n8n 2.45.0. Managing skills from n8n Assistant, and the MCP skills extension on the n8n MCP server, are available from n8n 2.46.0. The **Enable for n8n Assistant** and **Enable for MCP clients** settings, and importing skills from GitHub, are available from n8n 2.47.0. Reviewing updates, changing the scope or the credential of a source, deleting a source, and the GitHub sign-in are available from n8n 2.49.0. The **Skill Sync** setting, and importing skills from GitHub with n8n Assistant and with MCP clients, are available from n8n 2.50.0. The **Skills** setting for instance-level MCP is available from n8n 3.8.0.
 {% endhint %}
 
 {% hint style="info" %}
 **Preview status**
 
-Skills are part of agentic context management, which is in Preview and may change in future releases. Avoid relying on it in production.
+Skills are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change in future releases. Avoid relying on skills in production.
+{% endhint %}
+
+{% hint style="info" %}
+**Limited enterprise readiness**
+
+Skills have Limited enterprise readiness. They support the following Enterprise capabilities:
+
+- **SSO:** Full
+- **RBAC and project scoping:** Full
+- **Data residency:** Full
+- **Queue mode and multi-main:** Full
+- **External secrets:** Full
+- **Environments and source control:** Partial
+- **OpenTelemetry tracing:** Partial
+- **Public API:** Partial
+
+Other Enterprise capabilities either don't apply to skills or they don't support them yet. See [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/KbKP88R2IFii1k97togq/" %}
@@ -64,7 +82,7 @@ Use a skill for a procedure that agents and n8n Assistant follow for a specific 
 
 n8n skills follow the open [Agent Skills](https://agentskills.io/home) format. A skill is a folder with a `SKILL.md` file. The file holds the skill's name, a description of when to use the skill, and the instructions. See the [Agent Skills specification](https://agentskills.io/specification) for the full format.
 
-In n8n, a skill keeps its `SKILL.md` and the Markdown files in its `references/` folder. From n8n 2.51.0, a skill that you [import from GitHub](skills.md#import-skills-from-github) also keeps its other files, such as scripts and images, at their paths in the skill folder. In earlier versions, n8n doesn't support scripts, templates, or other files in a skill. n8n never runs scripts.
+In n8n, a skill keeps its `SKILL.md` and the Markdown files in its `references/` folder. From n8n 3.4.1, a skill that you [import from GitHub](skills.md#import-skills-from-github) also keeps its other files, such as scripts and images, at their paths in the skill folder. In earlier versions, n8n doesn't support scripts, templates, or other files in a skill. n8n never runs scripts.
 
 In the n8n editor, the fields of a skill have these labels:
 
@@ -73,7 +91,7 @@ In the n8n editor, the fields of a skill have these labels:
 | `name` | **Name** | 128 characters, unique in the skill's scope |
 | `description` | **When to use this skill** | 1,024 characters |
 | Instructions after the frontmatter | **What the skill does** | 65,536 characters |
-| Files in the skill folder other than `SKILL.md` | **References** | From n8n 2.51.0: 500 files, 1,048,576 characters for each text file, 1 MiB for each binary file, and 2,097,152 characters in total. A binary file counts with its Base64 length. Earlier versions: 20 Markdown files, 65,536 characters each, 262,144 characters in total. |
+| Files in the skill folder other than `SKILL.md` | **References** | From n8n 3.4.1: 500 files, 1,048,576 characters for each text file, 1 MiB for each binary file, and 2,097,152 characters in total. A binary file counts with its Base64 length. Earlier versions: 20 Markdown files, 65,536 characters each, 262,144 characters in total. |
 
 ## Skill scopes
 
@@ -84,6 +102,8 @@ A skill's scope decides who can use it. When you create a skill, you choose its 
 | **Global** | Agents in every project | Instance owners and admins |
 | A team project | Agents in that project | Project admins and project editors. Project viewers can see the skill but not change it. |
 | **Personal project** | Only you | You |
+
+From n8n 3.6.0, you can't change skills in a protected environment, even if your role normally lets you edit them.
 
 To move a skill to another scope, open it and change its scope. You need permission to delete the skill in its current scope, because a move removes it from there. If an agent that uses the skill can't reach the new scope, n8n refuses the move.
 
@@ -114,9 +134,9 @@ Instance owners and admins control Skill Sync for the whole instance:
 2. Select **Skill settings**, the settings icon next to **Create skills**.
 3. Turn **Skill Sync** on or off.
 
-Skill Sync is on by default. On an Enterprise plan, it's off until an owner or admin turns it on.
+Skill Sync defaults to off on Enterprise and on for other plans. When you upgrade an Enterprise instance with a connected source and no saved **Skill Sync** setting, n8n keeps Skill Sync on at startup.
 
-When Skill Sync is off, nobody can import skills from GitHub, and n8n stops checking for updates. The sources and the synced skills stay, and agents keep using the skills.
+Turning off Skill Sync stops GitHub imports and update checks. n8n keeps the sources and synced skills. You can still use those skills, but their content stays read-only. Turning off Skill Sync isn't the same as selecting [**Stop syncing**](skills.md#work-with-synced-skills) for a skill. From n8n 3.8.0, you can still select **Stop syncing** while Skill Sync is off, to make a synced skill editable. In earlier releases, synced skills stay read-only until you turn Skill Sync back on.
 
 If the setting shows **Managed via environment variables**, you can't change it here. See [Turn on skills on a self-hosted instance](skills.md#turn-on-skills-on-a-self-hosted-instance).
 
@@ -138,7 +158,7 @@ n8n reads every folder with a `SKILL.md` file, up to 8 folders below the link. I
 
 The skill's name comes from the `name` in its frontmatter. If there's no `name`, n8n uses the folder name. Every skill needs a `description`.
 
-From n8n 2.51.0, n8n imports `SKILL.md` and the other files in the skill folder at their paths, so links in `SKILL.md` to those files work. This includes scripts and binary files, such as images. If a skill is over a limit, n8n keeps the files in `references/` first, then the files in `scripts/` and `assets/`, then other files. Files in dependency folders come last. The review step lists the files that n8n leaves out, and flags scripts and binary files. In earlier versions, n8n imports only `SKILL.md` and the Markdown files in `references/`. n8n never runs scripts from a skill.
+From n8n 3.4.1, n8n imports `SKILL.md` and the other files in the skill folder at their paths, so links in `SKILL.md` to those files work. This includes scripts and binary files, such as images. If a skill is over a limit, n8n keeps the files in `references/` first, then the files in `scripts/` and `assets/`, then other files. Files in dependency folders come last. The review step lists the files that n8n leaves out, and flags scripts and binary files. In earlier versions, n8n imports only `SKILL.md` and the Markdown files in `references/`. n8n never runs scripts from a skill.
 
 ### Import skills from a repository
 
@@ -329,7 +349,7 @@ An agent can use Global skills and the skills of its own project. The agent read
 {% hint style="info" %}
 **Preview status**
 
-Skills in n8n Assistant are in Preview and may change in future releases. They aren't on every instance yet.
+Skills in n8n Assistant are in Preview and may change in future releases.
 {% endhint %}
 
 To let n8n Assistant use a skill, turn on **Enable for n8n Assistant** in the skill's edit dialog. n8n Assistant reads Global skills and the skills of the project you opened the conversation in. In the skills list, the **n8n Assistant** badge shows which skills have this setting on.
@@ -341,7 +361,7 @@ An MCP client connected to the [n8n MCP server](https://app.gitbook.com/s/r7wKI4
 * **Manage skills:** find, read, create, change, and delete skills with the skill tools. This works in every MCP client.
 * **Use skills:** load n8n skills and follow them, as the client does with its own skills. This works only in MCP clients that support the MCP skills extension, and only for skills that you turn on for MCP clients.
 
-The scopes and permissions of skills apply to MCP clients in both cases.
+The scopes and permissions of skills apply to MCP clients in both cases. Turning off **Enable for MCP clients** for a skill stops clients from loading it through the extension. It doesn't revoke [permission to manage the skill](skills.md#mcp-client-permissions-for-skills) with the tools.
 
 ### Manage skills with the skill tools
 
@@ -389,7 +409,7 @@ To offer a skill to these clients, turn on **Enable for MCP clients** in the ski
 
 In an MCP client without the extension, this setting has no effect. Use the skill tools in that client instead.
 
-From n8n 3.8.0, the instance also needs instance-level MCP access and the **Skills** setting on. Users with the `mcp:manage` scope turn **Skills** on or off in **Instance settings** > **Instance-level MCP** > **Context**. If nobody changed the setting, **Skills** is off on an Enterprise plan and on for other plans. If `N8N_MCP_MANAGED_BY_ENV` is `true`, you can't change **Skills** in the UI, and `N8N_MCP_SKILLS_ENABLED` sets it. When **Skills** is off:
+From n8n 3.8.0, the instance also needs instance-level MCP access and the **Skills** setting on. Users with the `mcp:manage` scope turn **Skills** on or off in **Instance settings** > **Instance-level MCP** > **Context**. If nobody changed the setting, **Skills** is off on an Enterprise plan and on for other plans. Upgrading an Enterprise instance doesn't turn it on, even if skills already have **Enable for MCP clients** on. If `N8N_MCP_MANAGED_BY_ENV` is `true`, you can't change **Skills** in the UI, and `N8N_MCP_SKILLS_ENABLED` sets it. When **Skills** is off:
 
 * The n8n MCP server doesn't offer skills through the extension.
 * The skill's edit dialog doesn't show **Enable for MCP clients**, and the skills list doesn't show the MCP icon.
@@ -458,6 +478,8 @@ A synced skill gets a new version each time someone accepts an update from GitHu
 
 ## Manage skills
 
+From n8n 3.6.0, you can list, read, create, update, and delete skills through `/api/v1/skills`. The public API doesn't provide separate endpoints for sources, sync, versions, or files.
+
 The skills list shows each skill's **Scope**, the **Agents** that use it, **Created by**, and **Last updated**. Filter the list by scope, agent, creator, or source, or search by name. Synced skills appear under their source. See [Sources in the skills list](skills.md#sources-in-the-skills-list).
 
 Each skill's options menu has these actions:
@@ -481,23 +503,29 @@ n8n doesn't delete a skill that an agent uses. Remove the skill from each agent 
 
 Skills are part of the agents module, which is on by default. If you turned off the agents module with `N8N_DISABLED_MODULES`, skills are off too. Skills also need one or more of these features on: agents, n8n Assistant, or instance-level MCP access.
 
-n8n turns on three parts of skills step by step, with feature flags:
+From n8n 3.7.0, you can [turn on Skill Sync](skills.md#turn-skill-sync-on-or-off) without a feature flag, even with diagnostics off. In earlier releases that support GitHub imports, including n8n 2.50.x and n8n 3.6.x, imports also require the `136_skill_sync` flag.
 
-| Flag | Turns on |
-| ---- | -------- |
-| `136_skill_sync` | [Import skills from GitHub](skills.md#import-skills-from-github), in **Instance settings** > **Context** > **Skills**, in n8n Assistant, and in MCP clients. The **Skill Sync** setting must also be on. From n8n 3.7.0, n8n doesn't use this flag, and the **Skill Sync** setting alone controls the feature. |
-| `130_attach_skills_to_assistant` | **Enable for n8n Assistant**, and skills in n8n Assistant |
-| `128_mcp_skills_extension` | **Enable for MCP clients**, and loading skills automatically in MCP clients |
+From n8n 3.5.0, **Enable for n8n Assistant** no longer requires the `130_attach_skills_to_assistant` flag.
 
-To turn them on yourself, set `N8N_FEATURE_FLAG_OVERRIDES`. For example, add this value to your `.env` file. If `N8N_FEATURE_FLAG_OVERRIDES` already has other entries, keep them in the same JSON object.
+To turn on the [MCP skills extension](skills.md#use-skills-in-clients-with-the-skills-extension), add this value to your `.env` file. If `N8N_FEATURE_FLAG_OVERRIDES` already has other entries, keep them in the same JSON object.
 
 ```bash
-N8N_FEATURE_FLAG_OVERRIDES='{"136_skill_sync":true,"130_attach_skills_to_assistant":true,"128_mcp_skills_extension":true}'
+N8N_FEATURE_FLAG_OVERRIDES='{"128_mcp_skills_extension":true}'
 ```
 
-Restart n8n to apply the change. Set each value to the boolean `true`, not a string.
+From n8n 3.8.0, the extension also needs the [**Skills** setting](skills.md#use-skills-in-clients-with-the-skills-extension) on for instance-level MCP. To set it from your `.env` file, see [MCP](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/manage-settings-using-environment-variables#mcp).
+
+Before n8n 3.7.0, also add `"136_skill_sync":true` to import skills from GitHub. Before n8n 3.5.0, also add `"130_attach_skills_to_assistant":true` to use **Enable for n8n Assistant**. For example:
+
+```bash
+N8N_FEATURE_FLAG_OVERRIDES='{"128_mcp_skills_extension":true,"136_skill_sync":true,"130_attach_skills_to_assistant":true}'
+```
+
+Restart n8n to apply the changes.
 
 ### Skill Sync environment variables
+
+To lock the switch or return control to admins, see [Manage Skill Sync using environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/manage-settings-using-environment-variables#skill-sync).
 
 | Variable | Default | What it does |
 | -------- | ------- | ------------ |

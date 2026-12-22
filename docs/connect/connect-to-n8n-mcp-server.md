@@ -315,6 +315,10 @@ Consider using coding agents (such as Claude Code or Google ADK agents) instead 
 
 The n8n MCP server exposes tools for workflow management, workflow building, agent management, user preferences, and data tables. For a complete list of available tools and their parameters, refer to the [MCP server tools reference](connect-to-n8n-mcp-server/mcp-server-tools-reference.md).
 
+To offer the preferences tools, also turn on **Preferences** in both **Instance settings** > **Context** and **Instance settings** > **Instance-level MCP**. n8n hides the tools when either switch is off. Both switches start off on new Enterprise instances. See [Turn preferences on or off for your instance](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/preferences#turn-preferences-on-or-off-for-your-instance) and [Turn preferences on or off for MCP clients](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/preferences#turn-preferences-on-or-off-for-mcp-clients).
+
+From n8n 3.8.0, to offer skills through the MCP skills extension, also turn on **Skills** in **Instance settings** > **Instance-level MCP**. The setting is off by default on Enterprise. The skill tools don't need it. See [Use skills in clients with the skills extension](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#use-skills-in-clients-with-the-skills-extension).
+
 ## n8n Skills for coding agents
 
 When you connect a coding agent to the n8n MCP server, the agent can build and edit workflows, but it doesn't automatically know n8n's conventions for expressions, node configuration, error handling, and other patterns. n8n Skills give the agent that knowledge so it gets workflows right the first time.

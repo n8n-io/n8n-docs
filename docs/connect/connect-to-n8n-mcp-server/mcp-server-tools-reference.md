@@ -2415,7 +2415,7 @@ Remove a preference that an MCP client saved for the current user. Use it when t
 {% hint style="info" %}
 **Feature availability**
 
-The skill tools are available from n8n 2.45.0, when the agents module is enabled on the instance. Without the agents module, n8n doesn't register these tools. In n8n 2.45, the tools also need `N8N_AGENTS_SKILLS_HUB_ENABLED` set to `true`, and the search tool has the name `search_skills`. The `availableToAssistant` and `availableToMCP` fields, and the MCP skills extension, are available from n8n 2.46.0. The skill source tools (`list_skill_sources`, `discover_skill_source`, and `import_skills_from_source`), and the `sourceId`, `syncState`, and `syncedFrom` fields, are available from n8n 2.50.0.
+The skill tools are available from n8n 2.45.0, when the agents module is enabled on the instance. Without the agents module, n8n doesn't register these tools. In n8n 2.45, the tools also need `N8N_AGENTS_SKILLS_HUB_ENABLED` set to `true`, and the search tool has the name `search_skills`. The `availableToAssistant` field and the MCP skills extension are available from n8n 2.46.0. The `availableToMCP` field is available from n8n 2.47.0. The skill source tools (`list_skill_sources`, `discover_skill_source`, and `import_skills_from_source`), and the `sourceId`, `syncState`, and `syncedFrom` fields, are available from n8n 2.50.0.
 {% endhint %}
 
 {% hint style="info" %}
@@ -2446,7 +2446,7 @@ A skill has these limits:
 * Name: up to 128 characters. Two skills in one scope can't have the same name.
 * Description: up to 1,024 characters.
 * Instructions: up to 65,536 characters. Can't be only white space.
-* Files: from n8n 2.51.0, up to 500 files at relative paths in the skill folder, such as `references/api.md` or `scripts/check.py`. A text file holds up to 1,048,576 characters. A binary file, with `isBinary` set to `true`, holds up to 1 MiB of data as Base64. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total.
+* Files: from n8n 2.51.0, up to 500 files at relative paths in the skill folder, such as `references/api.md` or `scripts/check.py`. A path holds up to 512 characters and can't be `SKILL.md`. A text file holds up to 1,048,576 characters. A binary file, with `isBinary` set to `true`, holds up to 1 MiB of data as Base64. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total.
 
 Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
 
@@ -2553,7 +2553,7 @@ Create a skill.
 | ---------------------- | --------- | -------- | ------------------------------------------------------------------------------------------------- |
 | `scope`                | `string`  | Yes      | `"project"`: one project can use the skill. `"instance"`: every project can use it.               |
 | `projectId`            | `string`  | No       | Required when `scope` is `"project"`. Get it from `search_projects`.                              |
-| `skill`                | `object`  | Yes      | The content: `name`, `description`, `instructions`, and optional `references` (array of `path` and `content`). See the limits at the start of this section. |
+| `skill`                | `object`  | Yes      | The content: `name`, `description`, `instructions`, and optional `references` (array of `path` and `content`). Can't include `allowedTools`. See the limits at the start of this section. |
 | `availableToAssistant` | `boolean` | No       | Allow n8n Assistant to use the skill. Default: `false`. Only with `130_attach_skills_to_assistant`. |
 | `availableToMCP`       | `boolean` | No       | Serve the skill to MCP clients that support skills. Default: `false`. Only with `128_mcp_skills_extension`. |
 

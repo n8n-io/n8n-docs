@@ -52,7 +52,7 @@ If a user loses both their authenticator app and their recovery codes, they can'
 
 n8n's own 2FA and its 2FA enforcement apply only to users who sign in with email and password. To manage MFA centrally, set up [SAML](use-saml/README.md) or [OIDC](use-oidc/README.md) single sign-on with an identity provider such as Microsoft Entra ID or Okta. Enforce MFA in your identity provider, for example with an Entra ID Conditional Access policy. Your identity provider's rules decide how users register, change, or reset their MFA methods. They also decide how users must verify their identity before they make those changes.
 
-When you turn on SAML or OIDC, n8n turns off password sign-in for everyone except the instance owner and users with **Allow Manual Login**. Those accounts still sign in with email and password, so protect them with n8n's own 2FA, and [enforce 2FA](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/manage-security-policies#enforce-two-factor-authentication) to require it.
+When you turn on SAML or OIDC, n8n turns off password sign-in for everyone except the instance owner and users with **Allow Manual Login**. Those accounts still sign in with email and password, so protect them with n8n's own 2FA. On Enterprise plans, you can [enforce 2FA](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/manage-security-policies#enforce-two-factor-authentication) to require it.
 
 ## Disable 2FA for your instance <a href="#disable-2fa-for-your-instance" id="disable-2fa-for-your-instance"></a>
 

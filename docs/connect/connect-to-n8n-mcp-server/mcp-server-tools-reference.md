@@ -235,7 +235,13 @@ Test a workflow using pin data to bypass external services. Trigger nodes, nodes
 | ------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `executionId` | `string \| null` | The test execution ID                                                                                                                       |
 | `status`      | `string`         | The status of the test execution. One of: `"success"`, `"error"`, `"running"`, `"waiting"`, `"canceled"`, `"crashed"`, `"new"`, `"unknown"` |
-| `error`       | `string`         | Error message if the execution failed                                                                                                       |
+| `error`       | `string`         | Error message if the execution failed. From n8n 3.7.0, n8n replaces secrets in the message with `[REDACTED]`, then cuts the message after `500` characters and adds `...`. |
+| `nodeResults` | `array`          | The nodes that ran, in execution order. Absent when you can't read executions of this workflow, or when n8n doesn't save manual executions. `nodeResults` is available from n8n 3.7.0. |
+| `nodeResults[].nodeName` | `string` | The name of the node. `nodeResults[].nodeName` is available from n8n 3.7.0. |
+| `nodeResults[].status` | `string` | The execution status of the node's last run. One of: `"success"`, `"error"`, `"running"`, `"waiting"`, `"canceled"`, `"crashed"`, `"new"`, `"unknown"`. `nodeResults[].status` is available from n8n 3.7.0. |
+| `nodeResults[].itemCounts` | `integer[]` | The number of output items on each main output of the node, in output order. If the node runs more than once, for example in a loop, n8n adds the counts of all runs together. `nodeResults[].itemCounts` is available from n8n 3.7.0. |
+| `nodeResults[].error` | `string` | Error message if the node's last run failed. n8n replaces secrets with `[REDACTED]`, then cuts the message after `500` characters and adds `...`. `nodeResults[].error` is available from n8n 3.7.0. |
+| `truncated`   | `boolean`        | `true` when more than `50` nodes ran. `nodeResults` then leaves out the earliest nodes. `truncated` is available from n8n 3.7.0. |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -243,6 +249,8 @@ Test a workflow using pin data to bypass external services. Trigger nodes, nodes
 * This tool executes workflows synchronously (waits for execution to finish).
 * Has an enforced MCP execution timeout, five minutes by default. Use `timeout` to raise it, up to 60 minutes.
 * From n8n 2.47.0, if execution data redaction applies to you, `error` holds the redacted error instead of the original message. If n8n can't load or redact the execution, `error` holds `Error details hidden because the execution data redaction check failed`.
+* From n8n 3.7.0, the result lists each node that ran, with its status, the item count of each output, and its error message. `nodeResults` holds up to `50` nodes and contains no item data.
+* `nodeResults` appears only when you can read executions of the workflow. You need the `execution:read` permission on the workflow. If you connect with OAuth, your grant must also include the `execution:read` scope, which `get_workflow_execution` uses too.
 
 ***
 
@@ -792,7 +800,7 @@ Update the description of a credential. Use `list_credentials` to find the crede
 {% hint style="info" %}
 **Configuration**
 
-The `114_instance_activity_context` PostHog flag controls all four tools and the instance context resource. n8n evaluates it per instance, not per user. The same flag controls activity recording and instance context in n8n Assistant.
+The `114_instance_activity_context` PostHog flag controls all five tools and the instance context resource. n8n evaluates it per instance, not per user. The same flag controls activity recording and instance context in n8n Assistant.
 
 On a self-hosted instance, use `N8N_FEATURE_FLAG_OVERRIDES` to override the PostHog value. Preserve any other entries in the JSON object.
 
@@ -805,17 +813,17 @@ On a self-hosted instance, use `N8N_FEATURE_FLAG_OVERRIDES` to override the Post
 
 If PostHog flag evaluation fails, the feature is off unless a valid override enables it.
 
-`get_instance_context`, `get_instance_activity`, `expand_instance_activity`, and the [instance context resource](mcp-server-tools-reference.md#instance-context-resource) also require the `instance-ai` module to be active. `get_node_usage` requires the flag but not that module.
+`get_instance_context`, `get_instance_activity`, `expand_instance_activity`, and the [instance context resource](mcp-server-tools-reference.md#instance-context-resource) also require the `instance-ai` module to be active. `get_node_usage` and `get_dependencies` require the flag but not that module.
 {% endhint %}
 
-These tools read what this instance already contains: which workflows exist, what people recently changed, which node types the workflows here use, and what has run. All four sit under the `workflow:read` scope.
+These tools read what this instance already contains: which workflows exist, what people recently changed, which node types the workflows here use, and what has run. All five tools require the `workflow:read` scope.
 
 Two access rules apply across the whole section:
 
 * **`Available in MCP`**. `get_instance_context` and the two activity tools report only workflows marked **Available in MCP**, and treat an archived workflow as not available. `get_node_usage` counts every workflow you can read, like `search_workflows`, regardless of that setting.
 * **The scope of your grant**. The two activity tools drop credential entries when your grant lacks `credential:read`, or when you can't access the credential. `get_instance_context` never names a credential, and it drops run data when your grant lacks `execution:read`.
 
-By default each tool reads every project you can read workflows in. Pass `projectId` to narrow it to one. These tools are read-only, so `projectId` narrows what you can already see rather than widening it.
+`get_dependencies` looks up a single resource by ID. The other tools read every project you can read workflows in by default. Pass `projectId` to narrow the search to one project. These tools are read-only, so `projectId` narrows what you can already see rather than widening it.
 
 ### get\_instance\_context <a href="#getinstancecontext" id="getinstancecontext"></a>
 
@@ -945,8 +953,50 @@ Report which node types this instance already uses, and how widely. Call it befo
 
 * Maximum result limit is 100. Values outside 1 to 100 are clamped to that range.
 * Results come from the dependency index, so the tool counts node types only, never parameter values or credentials.
-* **IMPORTANT**: This tool counts all indexed, non-archived workflows in your scope, regardless of their `Available in MCP` setting. The other tools in this section only report workflows that setting exposes.
+* **IMPORTANT**: This tool counts all indexed, non-archived workflows in your scope, regardless of their `Available in MCP` setting.
 * When `truncated` is `true` on the histogram, a node type the response omits may still be in use. Don't report its absence as evidence.
+
+***
+
+### get_dependencies
+
+{% hint style="info" %}
+**Feature availability**
+
+`get_dependencies` is available from n8n 2.49.0.
+{% endhint %}
+
+Find out which workflows or agents use a workflow, credential, or data table before you change or delete it. For a workflow, the tool also lists what the workflow uses.
+
+#### Parameters
+
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ----------- |
+| `resourceType` | `string` | Yes | `workflow`, `credential`, or `dataTable` |
+| `resourceId` | `string` | Yes | Get the ID from `search_workflows`, `list_credentials`, or `search_data_tables` |
+| `limit` | `integer` | No | Results per page, from 1 to 100. Defaults to 50. |
+| `cursor` | `string` | No | Pass `nextCursor` from the previous page. Omit it for the first page. |
+
+#### Output
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `success` | `boolean` | Whether the lookup succeeded |
+| `resourceType`, `resourceId` | `string` | The resource type and ID you requested |
+| `dependencies` | `array` | Linked items in this page of results that you have permission to see. Each item includes `id`, `name`, and `projectId` when n8n knows the project. |
+| `dependencies[].type` | `string` | `parentWorkflow` or `agent` uses the resource. `errorWorkflowParent` uses it as an error workflow. The requested workflow uses each `credential`, `dataTable`, `subWorkflow`, or `errorWorkflow`. |
+| `dependencies[].versions` | `string` | Which version of the workflow contains the link, when known: `draft`, `published`, or `both` |
+| `dependencies[].archived` | `boolean` | `true` for an archived workflow. Otherwise, n8n omits this field. |
+| `nextCursor` | `string` or `null` | Cursor for the next page, or `null` on the last page |
+| `inaccessibleCount` | `integer` | Number of linked items you lack permission to see |
+| `withheldCount` | `integer` | Number of linked credentials, data tables, or agents your session lacks scope to read. n8n omits this field when the count is zero. |
+| `error` | `string` | Error message when `success` is `false` |
+
+#### Notes
+
+* You need read access to the resource. For a workflow, turn on **Available in MCP**. You can look up an archived workflow. Linked workflows can appear even without MCP access.
+* Your session needs `credential:read` to look up a credential or `dataTable:read` to look up a data table. Without the corresponding scope, n8n also omits those items from results. The same applies to linked agents without `agent:read`.
+* An empty list doesn't prove that nothing uses the resource. Check both counts (`inaccessibleCount` and `withheldCount`) before you delete it. The index can miss recent changes and references that nodes resolve at runtime, such as a data table selected by name or expression.
 
 ***
 
@@ -2618,6 +2668,8 @@ A skill has these limits:
 * Files: from n8n 2.51.0, up to 500 files at relative paths in the skill folder, such as `references/api.md` or `scripts/check.py`. A text file holds up to 1,048,576 characters. A binary file, with `isBinary` set to `true`, holds up to 1 MiB of data as Base64. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total.
 
 Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
+
+From n8n 3.8.0, the n8n MCP server offers the MCP skills extension only when the **Skills** setting is on for the instance. Users with the `mcp:manage` scope turn it on or off in **Instance settings** > **Instance-level MCP** > **Context**. If `N8N_MCP_MANAGED_BY_ENV` is `true`, `N8N_MCP_SKILLS_ENABLED` sets it. When **Skills** is off, the server doesn't offer `skills/list` and `skills/get`, even when `128_mcp_skills_extension` is on. The skill tools, their parameters, and the `availableToMCP` value on each skill stay the same. If nobody changed the setting, **Skills** is off on an Enterprise plan and on for other plans.
 
 The three skill source tools appear only when the **Skill Sync** setting is on for the instance. Instance owners and admins [turn Skill Sync on or off](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#turn-skill-sync-on-or-off) in **Instance settings** > **Context** > **Skills**. While Skill Sync is off, the n8n instance MCP doesn't expose these tools to clients, and the OAuth consent screen doesn't list them.
 

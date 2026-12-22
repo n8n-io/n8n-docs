@@ -309,7 +309,7 @@ Scopes determine what permissions an app has.
 * If you want your app to act on behalf of users who authorize the app, add the required scopes under the **User Token Scopes** section.
 * If you're building a bot, add the required scopes under the **Bot Token Scopes** section.
 
-Here's the list of scopes the OAuth credential requires, which are a good starting point. The app manifests above already include these scopes:
+Here's the list of scopes the OAuth credential requests by default, which are a good starting point. The app manifests above already include these scopes:
 
 | **Scope name**        | **Notes** |
 |-----------------------| -- |
@@ -340,6 +340,24 @@ Here's the list of scopes the OAuth credential requires, which are a good starti
 | `search:read.private` | Not available as a bot token scope |
 | `search:read.im`      | Not available as a bot token scope |
 | `search:read.mpim`    | Not available as a bot token scope |
+
+### Choose the scopes the OAuth2 credential requests
+
+{% hint style="info" %}
+**Feature availability**
+
+Custom scopes for the Slack OAuth2 credential are available from n8n 2.20.0.
+{% endhint %}
+
+By default, the Slack OAuth2 credential requests a fixed list of user scopes when you connect. To change that list:
+
+1. In the n8n credential, turn on **Custom Scopes**. The **User Scope** field appears, filled with the default scopes.
+2. Edit the space-separated list in **User Scope**.
+3. Connect the credential.
+
+Removing a default scope can stop some Slack node operations from working.
+
+Slack adds scopes to an existing token but never removes them. If the credential is already connected and you remove scopes, connecting again doesn't remove them from the token. Revoke the old token first, for example by uninstalling the app from your Slack workspace, then connect the credential again. Refer to Slack's [Installing with OAuth](https://docs.slack.dev/authentication/installing-with-oauth) for details.
 
 ## Common issues <a href="#common-issues" id="common-issues"></a>
 

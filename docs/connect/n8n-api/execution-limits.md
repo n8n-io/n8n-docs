@@ -1,15 +1,34 @@
 ---
-description: Set instance, project, and personal project execution limits, manage named policies, and read execution usage with the n8n public API.
 status: preview
+description: >-
+  Set instance, project, and personal project execution limits, manage named
+  policies, and read execution usage with the n8n public API.
+layout:
+  width: default
+  title:
+    visible: true
+  description:
+    visible: false
+  tableOfContents:
+    visible: true
+  outline:
+    visible: true
+  pagination:
+    visible: true
+  metadata:
+    visible: true
+  tags:
+    visible: true
+  actions:
+    visible: true
+  anchors:
+    visible: true
 tags:
   - tag: preview
     primary: true
-layout:
-  description:
-    visible: false
 ---
 
-# Execution limits and usage API
+# Execution limits and usage
 
 Use the n8n public API to set production workflow execution limits and check usage for your instance, each team project, and each personal project.
 
@@ -24,8 +43,8 @@ The execution limits and usage endpoints are in Preview and may change in future
 
 Workflow execution limits are available on:
 
-- **n8n Cloud:** Enterprise
-- **Self-hosted:** Enterprise
+* **n8n Cloud:** Enterprise
+* **Self-hosted:** Enterprise
 
 Workflow execution limits are available from n8n 3.7.0.
 {% endhint %}
@@ -36,13 +55,13 @@ To learn which executions count and what happens when you reach a limit, refer t
 
 n8n checks two limits before each counted workflow execution: the instance limit and the limit of the execution's project. The execution runs only if both are under their maximum. Counts can be about 10 seconds behind, so a few executions can still start just after a limit is reached.
 
-| Limit | What it covers | How you set it |
-| --- | --- | --- |
-| Instance limit | Every counted execution on the instance, in all projects | `PUT /api/v1/execution-limits/instance` |
-| Named policy | Each team project that has the policy, counted on its own | Create the policy, then assign it to projects |
-| Project's own limits | One team project only | `PUT /api/v1/execution-limits/projects/<project-id>` with `"source": "project"` |
-| `newProjects` scope | Each team project created after you set it | `PUT /api/v1/execution-limits/scopes/newProjects` |
-| `personalProjects` scope | Each personal project, counted on its own | `PUT /api/v1/execution-limits/scopes/personalProjects` |
+| Limit                    | What it covers                                            | How you set it                                                                  |
+| ------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Instance limit           | Every counted execution on the instance, in all projects  | `PUT /api/v1/execution-limits/instance`                                         |
+| Named policy             | Each team project that has the policy, counted on its own | Create the policy, then assign it to projects                                   |
+| Project's own limits     | One team project only                                     | `PUT /api/v1/execution-limits/projects/<project-id>` with `"source": "project"` |
+| `newProjects` scope      | Each team project created after you set it                | `PUT /api/v1/execution-limits/scopes/newProjects`                               |
+| `personalProjects` scope | Each personal project, counted on its own                 | `PUT /api/v1/execution-limits/scopes/personalProjects`                          |
 
 Each counted execution adds one to the instance usage and one to the usage of its project.
 
@@ -78,39 +97,39 @@ Send an API key in the `X-N8N-API-KEY` header. Refer to [Authentication](authent
 
 Only instance owners and admins can use these endpoints. The API key needs one of these scopes:
 
-| Request | API key scope |
-| --- | --- |
-| `GET` requests, including usage | `executionLimit:read` |
+| Request                                       | API key scope           |
+| --------------------------------------------- | ----------------------- |
+| `GET` requests, including usage               | `executionLimit:read`   |
 | `POST`, `PUT`, `PATCH`, and `DELETE` requests | `executionLimit:update` |
 
 ## Endpoints
 
 All paths start with `/api/v1/execution-limits`. For the instance endpoints, refer to the [Execution limits endpoint reference](https://docs.n8n.io/connect/n8n-api/instance-settings/execution-limits). For every other endpoint, refer to the [Endpoint reference](api-reference.md).
 
-| Endpoint | What it does |
-| --- | --- |
-| `GET` and `PUT /instance` | Read or set the instance limit |
-| `GET /instance/usage` | Read instance usage for the current period |
-| `GET /projects/<project-id>` | Read the limit of a project |
-| `PUT` and `DELETE /projects/<project-id>` | Set or remove the limit of a team project |
-| `GET /projects/<project-id>/usage` | Read the usage of one project |
-| `GET /projects/usage` | List the usage of every team project that has a limit |
-| `GET` and `PUT /scopes/newProjects` | Read or set the policy for new team projects |
-| `GET` and `PUT /scopes/personalProjects` | Read or set the policy for all personal projects |
-| `GET` and `POST /policies` | List or create named policies |
-| `GET`, `PATCH`, and `DELETE /policies/<policy-id>` | Read, change, or delete a named policy |
-| `POST /policies/<policy-id>/duplicate` | Copy a policy with a new name |
-| `GET`, `POST`, and `DELETE /policies/<policy-id>/projects` | List, add, or remove the projects of a policy |
+| Endpoint                                                   | What it does                                          |
+| ---------------------------------------------------------- | ----------------------------------------------------- |
+| `GET` and `PUT /instance`                                  | Read or set the instance limit                        |
+| `GET /instance/usage`                                      | Read instance usage for the current period            |
+| `GET /projects/<project-id>`                               | Read the limit of a project                           |
+| `PUT` and `DELETE /projects/<project-id>`                  | Set or remove the limit of a team project             |
+| `GET /projects/<project-id>/usage`                         | Read the usage of one project                         |
+| `GET /projects/usage`                                      | List the usage of every team project that has a limit |
+| `GET` and `PUT /scopes/newProjects`                        | Read or set the policy for new team projects          |
+| `GET` and `PUT /scopes/personalProjects`                   | Read or set the policy for all personal projects      |
+| `GET` and `POST /policies`                                 | List or create named policies                         |
+| `GET`, `PATCH`, and `DELETE /policies/<policy-id>`         | Read, change, or delete a named policy                |
+| `POST /policies/<policy-id>/duplicate`                     | Copy a policy with a new name                         |
+| `GET`, `POST`, and `DELETE /policies/<policy-id>/projects` | List, add, or remove the projects of a policy         |
 
 The list endpoints use cursor pagination. Refer to [Pagination](pagination.md). The `POST` endpoints accept an `Idempotency-Key` header. Refer to [Idempotency](idempotency.md).
 
 ## How writes work
 
-- **No version field.** No endpoint takes a `version` field. n8n applies the last write. Two admins who change the same limit at once can overwrite each other.
-- **`PUT` replaces.** A `PUT` replaces all the values of the limit. Send every field, not only the one you change.
-- **`PATCH` changes some fields.** Only policies use `PATCH`. Fields that aren't in the body keep their values.
-- **Policy assignments are added and removed.** `POST /policies/<policy-id>/projects` adds projects to a policy, and `DELETE` removes them. No request replaces the full list of a policy's projects.
-- **A `GET` body isn't always a valid `PUT` body.** It's valid for the instance limit. For a project limit or a scope, send only the fields that the `PUT` accepts.
+* **No version field.** No endpoint takes a `version` field. n8n applies the last write. Two admins who change the same limit at once can overwrite each other.
+* **`PUT` replaces.** A `PUT` replaces all the values of the limit. Send every field, not only the one you change.
+* **`PATCH` changes some fields.** Only policies use `PATCH`. Fields that aren't in the body keep their values.
+* **Policy assignments are added and removed.** `POST /policies/<policy-id>/projects` adds projects to a policy, and `DELETE` removes them. No request replaces the full list of a policy's projects.
+* **A `GET` body isn't always a valid `PUT` body.** It's valid for the instance limit. For a project limit or a scope, send only the fields that the `PUT` accepts.
 
 ## Set the instance limit
 
@@ -127,27 +146,26 @@ Send both fields. To remove the instance limit, send the same request with `"max
 
 ## Create and assign a named policy
 
-1. Create the policy with `POST /api/v1/execution-limits/policies`:
+1.  Create the policy with `POST /api/v1/execution-limits/policies`:
 
-	```json
-	{
-		"name": "Standard team",
-		"periodUnit": "week",
-		"maxExecutions": 1000
-	}
-	```
+    ```json
+    {
+    	"name": "Standard team",
+    	"periodUnit": "week",
+    	"maxExecutions": 1000
+    }
+    ```
 
-	The response has the policy `id` and a `projectCount` of 0. Each policy name must be unique. A name already in use returns `409`.
+    The response has the policy `id` and a `projectCount` of 0. Each policy name must be unique. A name already in use returns `409`.
+2.  Assign the policy to team projects with `POST /api/v1/execution-limits/policies/<policy-id>/projects`:
 
-2. Assign the policy to team projects with `POST /api/v1/execution-limits/policies/<policy-id>/projects`:
+    ```json
+    {
+    	"projectIds": ["<project-id-1>", "<project-id-2>"]
+    }
+    ```
 
-	```json
-	{
-		"projectIds": ["<project-id-1>", "<project-id-2>"]
-	}
-	```
-
-	You can send from 1 to 100 project IDs. The policy replaces the policy or own limits that each project had. If one ID doesn't exist, the whole request fails with `404` and no project changes. A personal project ID returns `400`.
+    You can send from 1 to 100 project IDs. The policy replaces the policy or own limits that each project had. If one ID doesn't exist, the whole request fails with `404` and no project changes. A personal project ID returns `400`.
 
 To assign a policy to one project, you can also send `PUT /api/v1/execution-limits/projects/<project-id>`:
 
@@ -160,10 +178,10 @@ To assign a policy to one project, you can also send `PUT /api/v1/execution-limi
 
 ### Change, remove, or delete a policy
 
-- **Change it:** send `PATCH /api/v1/execution-limits/policies/<policy-id>` with the fields to change, for example `{ "maxExecutions": 2000 }`. The new values apply to every project of the policy.
-- **Remove it from projects:** send `DELETE /api/v1/execution-limits/policies/<policy-id>/projects?projectIds=<project-id-1>,<project-id-2>`. A project that has a different policy keeps it. A removed project has no limit.
-- **Delete it:** send `DELETE /api/v1/execution-limits/policies/<policy-id>`. If a project, the `newProjects` scope, or the `personalProjects` scope still uses the policy, n8n returns `409`. Remove the policy from them first.
-- **Copy it:** send `POST /api/v1/execution-limits/policies/<policy-id>/duplicate` with `{ "name": "<new-name>" }`. The copy has the same period and maximum, and no projects.
+* **Change it:** send `PATCH /api/v1/execution-limits/policies/<policy-id>` with the fields to change, for example `{ "maxExecutions": 2000 }`. The new values apply to every project of the policy.
+* **Remove it from projects:** send `DELETE /api/v1/execution-limits/policies/<policy-id>/projects?projectIds=<project-id-1>,<project-id-2>`. A project that has a different policy keeps it. A removed project has no limit.
+* **Delete it:** send `DELETE /api/v1/execution-limits/policies/<policy-id>`. If a project, the `newProjects` scope, or the `personalProjects` scope still uses the policy, n8n returns `409`. Remove the policy from them first.
+* **Copy it:** send `POST /api/v1/execution-limits/policies/<policy-id>/duplicate` with `{ "name": "<new-name>" }`. The copy has the same period and maximum, and no projects.
 
 ## Give a project its own limits
 
@@ -181,11 +199,11 @@ The own limits replace any policy that the project had. To remove the project's 
 
 `GET /api/v1/execution-limits/projects/<project-id>` returns where the limit comes from in `source`:
 
-| `source` | Meaning |
-| --- | --- |
-| `policy` | The project has a named policy. `policyId` and `policyName` name it. |
-| `project` | The project has its own limits. |
-| `none` | The project has no limit. |
+| `source`  | Meaning                                                              |
+| --------- | -------------------------------------------------------------------- |
+| `policy`  | The project has a named policy. `policyId` and `policyName` name it. |
+| `project` | The project has its own limits.                                      |
+| `none`    | The project has no limit.                                            |
 
 ## Apply a policy to new projects
 
@@ -224,14 +242,14 @@ The usage endpoints return the usage of the current period.
 }
 ```
 
-| Field | Meaning |
-| --- | --- |
-| `periodUnit` | The period of the limit: `day`, `week`, or `month` |
-| `periodStart` | The first UTC day of the current period |
-| `resetsAt` | When the next period starts, at 00:00 UTC |
-| `maxExecutions` | The maximum for the period, or `null` for no limit |
-| `workflowExecutions` | The executions counted in the current period |
-| `remaining` | The executions left in the period, or `null` for no limit |
+| Field                | Meaning                                                   |
+| -------------------- | --------------------------------------------------------- |
+| `periodUnit`         | The period of the limit: `day`, `week`, or `month`        |
+| `periodStart`        | The first UTC day of the current period                   |
+| `resetsAt`           | When the next period starts, at 00:00 UTC                 |
+| `maxExecutions`      | The maximum for the period, or `null` for no limit        |
+| `workflowExecutions` | The executions counted in the current period              |
+| `remaining`          | The executions left in the period, or `null` for no limit |
 
 ### Project usage
 
@@ -243,23 +261,23 @@ When the project has no limit, `source` is `none` and every field except `source
 
 ### How n8n reports usage
 
-- **Periods use UTC.** A day starts at 00:00 UTC. A week starts on Monday at 00:00 UTC. A month is the UTC calendar month.
-- **Counts can be about 10 seconds behind.** The count doesn't include the most recent executions yet.
-- **Counting starts when execution limits turn on.** n8n counts executions from the moment execution limits are on for the instance. The first period can be incomplete.
-- **Only workflow executions count.** Agent messages and agent executions don't count. For the full list of what counts, refer to [What counts toward a limit](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions#what-counts-toward-a-limit).
-- **No limit means `null`.** When the instance or project has no maximum, `maxExecutions` and `remaining` are `null`.
-- **Usage can go over the maximum.** `workflowExecutions` can be higher than `maxExecutions`, for example after you lower a limit. `remaining` is then 0, never negative.
+* **Periods use UTC.** A day starts at 00:00 UTC. A week starts on Monday at 00:00 UTC. A month is the UTC calendar month.
+* **Counts can be about 10 seconds behind.** The count doesn't include the most recent executions yet.
+* **Counting starts when execution limits turn on.** n8n counts executions from the moment execution limits are on for the instance. The first period can be incomplete.
+* **Only workflow executions count.** Agent messages and agent executions don't count. For the full list of what counts, refer to [What counts toward a limit](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions#what-counts-toward-a-limit).
+* **No limit means `null`.** When the instance or project has no maximum, `maxExecutions` and `remaining` are `null`.
+* **Usage can go over the maximum.** `workflowExecutions` can be higher than `maxExecutions`, for example after you lower a limit. `remaining` is then 0, never negative.
 
 ## Errors
 
-| Status | When n8n returns it |
-| --- | --- |
-| `400` | The body isn't valid, you set or remove the limit of one personal project, a maximum is higher than the instance maximum, or the scope isn't `newProjects` or `personalProjects` |
-| `401` | The API key is missing or not valid |
-| `403` | The API key doesn't have the scope, the user isn't an owner or admin, or the instance doesn't have the license |
-| `404` | The project or policy doesn't exist |
-| `409` | A policy name is already in use, or you delete a policy that a project or scope still uses |
-| `503` | Execution limits are off for the instance |
+| Status | When n8n returns it                                                                                                                                                              |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | The body isn't valid, you set or remove the limit of one personal project, a maximum is higher than the instance maximum, or the scope isn't `newProjects` or `personalProjects` |
+| `401`  | The API key is missing or not valid                                                                                                                                              |
+| `403`  | The API key doesn't have the scope, the user isn't an owner or admin, or the instance doesn't have the license                                                                   |
+| `404`  | The project or policy doesn't exist                                                                                                                                              |
+| `409`  | A policy name is already in use, or you delete a policy that a project or scope still uses                                                                                       |
+| `503`  | Execution limits are off for the instance                                                                                                                                        |
 
 ## Related resources
 

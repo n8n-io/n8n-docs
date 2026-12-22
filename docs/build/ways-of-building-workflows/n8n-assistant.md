@@ -266,9 +266,11 @@ Be aware that:
 
 ## Data and privacy
 
-n8n Assistant processes the information it needs to help build and troubleshoot workflows.
+On **n8n Cloud**, n8n processes your data and sends it to an AI model provider. See [n8n's list of sub-processors](https://n8n.io/legal/sub-processors/).
 
-Depending on the task, this can include:
+On **self-hosted instances**, n8n Assistant uses your own credentials to send data to the model provider you choose. These requests don't pass through n8n's servers. If you configure a third-party sandbox, its provider can receive workflow data. If web search is on, your configured search provider receives search queries.
+
+Depending on the task, the data shared can include:
 
 * your prompts and chat messages,
 * workflow structure and node configuration,
@@ -287,9 +289,7 @@ Don't paste sensitive data into chat unless it's necessary for the task. AI-gene
 
 ### Telemetry for self-hosted instances
 
-<!-- vale from-write-good.Passive = NO -->
-When telemetry is enabled, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant.
-<!-- vale from-write-good.Passive = YES -->
+When telemetry is on, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant. This includes user and conversation IDs, token counts, tool names, and run status.
 
 <!-- vale from-microsoft.Contractions = NO -->
 Setting [`N8N_DIAGNOSTICS_ENABLED=false`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/control-telemetry#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.

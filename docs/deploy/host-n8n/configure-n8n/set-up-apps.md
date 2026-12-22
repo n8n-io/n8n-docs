@@ -334,3 +334,4 @@ If apps don't appear or don't work, find what you see below and follow the fix.
 * [Set up n8n Assistant](set-up-n8n-assistant.md)
 * [Apps environment variables](basic-configuration/use-environment-variables/apps.md)
 * [Build apps](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-apps)
+

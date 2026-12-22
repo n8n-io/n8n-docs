@@ -1,0 +1,38 @@
+docs/build/code-in-n8n/define-custom-variables.md
+  s_9cdc008c878aa8::t_c94069ab7c554a 36
+  s_9cdc008c878aa8::t_bce0f4ee366790 16-17,26,29,31,33-35,37,41,43-47,49,60-61,71,74
+  s_9cdc008c878aa8::t_b9ab60f2f91c31 39,53-54,58,64,66
+docs/deploy/host-n8n/configure-n8n/deploy-n8n-in-canvas-only-mode.md
+  s_9cdc008c878aa8::t_f3b255af94ab1a 11,46-49,51-57,59
+  s_9cdc008c878aa8::t_b9ab60f2f91c31 50,58
+  s_9cdc008c878aa8::t_e1f79b587eb4db 60
+docs/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment.md
+  s_9cdc008c878aa8::t_b9ab60f2f91c31 63
+docs/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles.md
+  s_9cdc008c878aa8::t_b9ab60f2f91c31 98-100
+  s_9cdc008c878aa8::t_0b837073e2ac3c 83-84,90,101-102
+docs/administer/manage-users-and-access/manage-users/add-and-remove-users.md
+  s_9cdc008c878aa8::t_0b837073e2ac3c 41-42
+docs/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/vars.md
+  s_9cdc008c878aa8::t_c94069ab7c554a 21,26,38,47-48,50,52
+  s_9cdc008c878aa8::t_0b837073e2ac3c 16-17
+  s_9cdc008c878aa8::t_b9ab60f2f91c31 29,32-34,40-41
+  s_9cdc008c878aa8::t_2ceb13a0dab76c 39
+  s_9cdc008c878aa8::t_e828855881985b 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a8d98902abf1d07af7f20aefa1d28510468ffe4c",
+  "prompts": {},
+  "sessions": {
+    "s_9cdc008c878aa8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29d08-e963-7fe1-a3b1-803111e6e17e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "kgrhartlage <kai.hartlage@n8n.io>"
+    }
+  }
+}

@@ -165,6 +165,8 @@ On n8n Cloud Enterprise, [contact n8n](https://n8n-community.typeform.com/to/y9X
 
 You can view running workers and their performance metrics in n8n by selecting **Instance settings** > **Workers**.
 
+On n8n Cloud, refer to [See the workers of a queue-mode instance](../../../use-n8n-cloud/understand-concurrency.md#see-the-workers-of-a-queue-mode-instance).
+
 ## Running n8n with queues <a href="#running-n8n-with-queues" id="running-n8n-with-queues"></a>
 
 When running n8n with queues, all the production workflow executions get processed by worker processes. For webhooks, this means the HTTP request is received by the main/webhook process, but the actual workflow execution is passed to a worker, which can add some overhead and latency.

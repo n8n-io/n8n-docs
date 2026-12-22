@@ -472,6 +472,7 @@
     * [Microsoft Teams Trigger](builtin/trigger-nodes/n8n-nodes-base.microsoftteamstrigger.md)
     * [MQTT Trigger](builtin/trigger-nodes/n8n-nodes-base.mqtttrigger.md)
     * [Netlify Trigger](builtin/trigger-nodes/n8n-nodes-base.netlifytrigger.md)
+    * [Nextcloud Trigger](builtin/trigger-nodes/n8n-nodes-base.nextcloudtrigger.md)
     * [Notion Trigger](builtin/trigger-nodes/n8n-nodes-base.notiontrigger.md)
     * [Onfleet Trigger](builtin/trigger-nodes/n8n-nodes-base.onfleettrigger.md)
     * [PayPal Trigger](builtin/trigger-nodes/n8n-nodes-base.paypaltrigger.md)

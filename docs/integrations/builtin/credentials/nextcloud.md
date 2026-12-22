@@ -21,6 +21,7 @@ layout:
 You can use these credentials to authenticate the following nodes:
 
 - [Nextcloud](../app-nodes/n8n-nodes-base.nextcloud.md)
+- [Nextcloud Trigger](../trigger-nodes/n8n-nodes-base.nextcloudtrigger.md)
 
 ## Supported authentication methods <a href="#supported-authentication-methods" id="supported-authentication-methods"></a>
 

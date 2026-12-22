@@ -35,7 +35,7 @@ Instance owners and instance admins can do everything, including the instance-le
 
 - Set up environments and providers.
 - Promote or apply the whole instance.
-- Add missing projects during an apply.
+- Add missing projects when they apply.
 - See and approve every promotion review.
 
 Project admins and project editors can act within the projects where they hold the role:
@@ -93,7 +93,7 @@ Who sees and approves a promotion review depends on the review's project:
 
 - A review appears in the **Inbox** only for people with `promotions:readReviews` in its project. Instance owners and admins see every review.
 - Approving needs `promotions:approveReviews` in the review's project. A review from an instance-level promotion needs an instance owner or admin.
-- You can't approve a review of your own promotion, unless you're an instance owner or admin. If no other member of the project has `promotions:approveReviews`, an instance owner or admin approves the review.
+- You can't approve a review that includes a promotion you ran, unless you're an instance owner or admin. If no other member of the project has `promotions:approveReviews`, an instance owner or admin approves the review.
 - Anyone with `promotions:approveReviews` in the review's project can close any review there, including another member's. The requester can also close their own review.
 
 For how reviews work end to end, see [Promotion reviews](promotion-reviews.md).

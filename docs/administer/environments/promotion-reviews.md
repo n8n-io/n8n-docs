@@ -37,7 +37,7 @@ You can't add changes to an open review. If n8n finds an open review that includ
 
 Promoting the whole instance doesn't check for open reviews.
 
-Who sees and approves a review depends on its project. A review appears in the **Inbox** for people with `promotions:readReviews` in its project, and approving needs `promotions:approveReviews` in that project. Instance owners and admins see and approve every review, and a review from an instance-level promotion needs an instance owner or admin. You can't approve a review of your own promotion, unless you're an instance owner or admin. See [Promotion permissions](promotion-permissions.md).
+Who sees and approves a review depends on its project. A review appears in the **Inbox** for people with `promotions:readReviews` in its project, and approving needs `promotions:approveReviews` in that project. Instance owners and admins see and approve every review, and a review from an instance-level promotion needs an instance owner or admin. You can't approve a review that includes a promotion you ran, unless you're an instance owner or admin. See [Promotion permissions](promotion-permissions.md).
 
 ### Promotion reviews settings
 

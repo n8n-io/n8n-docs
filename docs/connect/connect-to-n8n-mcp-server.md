@@ -129,11 +129,11 @@ In **Connection details**, select **Connect** to open the **Connect a client** d
 
 #### How OAuth sign-in works with SSO
 
-For instance-level MCP access, your n8n instance is the OAuth authorization server. MCP clients use the authorization code flow with PKCE (the `S256` method only), and register themselves through dynamic client registration, so you don't create an OAuth app in n8n or in your identity provider.
+For instance-level MCP access, your n8n instance is the OAuth authorization server. MCP clients use the authorization code flow with PKCE and the `S256` method only. They register themselves through dynamic client registration. You don't create an OAuth app in n8n or in your identity provider.
 
-When the client redirects you to n8n, you sign in the same way you sign in to n8n in the browser. If your instance uses [SAML](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/verify-user-identity/use-saml) or [OIDC](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/verify-user-identity/use-oidc), for example with Okta or Microsoft Entra ID, n8n sends you to your identity provider first, so its sign-in and MFA rules apply. n8n then issues the client its own access token.
+When the client redirects you to n8n, you sign in as you do in the browser. If you sign in through [SAML](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/verify-user-identity/use-saml) or [OIDC](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/verify-user-identity/use-oidc), n8n sends you to your identity provider first. For example, the provider might be Okta or Microsoft Entra ID. The provider's sign-in and MFA rules apply. The instance owner and users with **Allow Manual Login** can instead sign in with email and password. n8n then issues the client its own access token.
 
-The client acts as your n8n user. It can only reach workflows that your role and project membership give you access to, and only within the permissions you approved for that client.
+The client acts as your n8n user. It can discover previews of workflows that your role and project membership let you view. Full workflow data, execution, or modification also requires MCP access enabled on the workflow and the relevant permissions you approved for that client.
 
 #### Reviewing and revoking client access <a href="#revoking-client-access" id="revoking-client-access"></a>
 

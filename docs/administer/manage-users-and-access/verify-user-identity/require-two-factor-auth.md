@@ -42,7 +42,7 @@ n8n has no separate option to move 2FA to a new authenticator app. To change it,
 
 If your instance [enforces 2FA](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/manage-security-policies#enforce-two-factor-authentication), you can still turn off 2FA, but you must set it up again before you can keep using n8n.
 
-When a user turns off 2FA, n8n emits the `n8n.audit.user.mfa.disabled` audit event, which you can send to a SIEM with [log streaming](../../observe-and-log/stream-logs-to-external-systems.md).
+When a user turns off 2FA in n8n, n8n emits the `n8n.audit.user.mfa.disabled` audit event. On Enterprise plans, you can send this event to a SIEM with [log streaming](../../observe-and-log/stream-logs-to-external-systems.md). The `n8n mfa:disable` command described below changes the user's record directly and doesn't emit this event.
 
 ### Reset 2FA for a user who lost their authenticator
 
@@ -50,7 +50,7 @@ If a user loses both their authenticator app and their recovery codes, they can'
 
 ## Enforce MFA through your identity provider
 
-n8n's own 2FA and its 2FA enforcement only apply to users who sign in with email and password. To manage MFA centrally, for example with Microsoft Entra ID or Okta, set up [SAML](use-saml/README.md) or [OIDC](use-oidc/README.md) single sign-on and enforce MFA in your identity provider, for example with Entra ID Conditional Access policies. Your identity provider's rules then decide how users register, change, or reset their MFA methods, and how users must verify their identity before they make those changes.
+n8n's own 2FA and its 2FA enforcement apply only to users who sign in with email and password. To manage MFA centrally, set up [SAML](use-saml/README.md) or [OIDC](use-oidc/README.md) single sign-on with an identity provider such as Microsoft Entra ID or Okta. Enforce MFA in your identity provider, for example with an Entra ID Conditional Access policy. Your identity provider's rules decide how users register, change, or reset their MFA methods. They also decide how users must verify their identity before they make those changes.
 
 When you turn on SAML or OIDC, n8n turns off password sign-in for everyone except the instance owner and users with **Allow Manual Login**. Those accounts still sign in with email and password, so protect them with n8n's own 2FA, and [enforce 2FA](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/manage-security-policies#enforce-two-factor-authentication) to require it.
 

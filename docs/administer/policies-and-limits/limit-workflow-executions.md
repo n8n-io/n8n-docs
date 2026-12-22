@@ -1,8 +1,9 @@
 ---
 status: preview
 description: >-
-  Set workflow execution limits for an instance or a project with the n8n public
-  API, and understand how n8n counts executions and handles refusals.
+  Set the instance workflow execution limit in Settings, or set instance and
+  project limits with the n8n public API, and understand how n8n counts
+  executions and handles refusals.
 layout:
   width: default
   title:
@@ -49,7 +50,7 @@ Workflow execution limits are available on:
 Workflow execution limits are available from n8n 3.7.0.
 {% endhint %}
 
-Instance owners and admins set limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](limit-workflow-executions.md#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
+Instance owners and admins set the instance limit in [**Settings**](limit-workflow-executions.md#set-the-instance-limit-in-settings). They set project limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](limit-workflow-executions.md#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
 
 ## What counts toward a limit
 
@@ -80,9 +81,17 @@ You can set these limits:
 
 A project can use a different period from the instance. For example, a project can have a weekly limit and the instance a monthly limit. If both use the same period, or if the project uses a daily period, the project limit can't be higher than the instance limit.
 
+## Set the instance limit in Settings
+
+Instance owners and admins set the instance limit in **Settings** > **Policies** > **Workflow limits** > **Instance policy**.
+
+**Remove instance limits** removes the maximum and keeps the period. Project limits don't change.
+
+To do the same with the API, refer to [Set the instance limit](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits#set-the-instance-limit).
+
 ## Set limits with the API
 
-Instance owners and admins set limits and read usage with the n8n public API. Project admins can't change their own project's limit.
+Instance owners and admins set project limits, set the instance limit, and read usage with the n8n public API. Project admins can't change their own project's limit.
 
 A limit has a period (`day`, `week`, or `month`) and a maximum number of executions. A team project gets its limit in one of two ways:
 
@@ -151,7 +160,7 @@ Because refused executions don't appear in the **Executions** list, use [log str
 
 ## Limitations
 
-* **No settings page yet:** you configure execution limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). A settings page is planned.
+* **Only the instance limit in Settings:** you set project limits, named policies, and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits).
 * **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions).
 
 ## Related resources

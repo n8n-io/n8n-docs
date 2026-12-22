@@ -1,0 +1,51 @@
+docs/administer/environments/README.md
+  s_a16ef207eb9bec::t_bfea33bbe54709 117
+  s_a16ef207eb9bec::t_4dd7a488a1024c 26
+docs/administer/environments/promote-changes.md
+  s_a16ef207eb9bec::t_7f7f53e5350097 34
+  s_a16ef207eb9bec::t_3faf3bbdf15919 54
+  s_a16ef207eb9bec::t_859ce71054bf6e 88
+docs/administer/environments/promotion-permissions.md
+  s_a16ef207eb9bec::t_f69181e4dec185 1-81,83-117
+  s_a16ef207eb9bec::t_0e9965b7d7cbe6 82
+docs/administer/environments/protect-a-production-instance.md
+  s_a16ef207eb9bec::t_95083cbe5d52bf 75
+docs/administer/environments/upgrade-from-environments-classic.md
+  s_a16ef207eb9bec::t_dd7c2ec94e2812 42
+  s_a16ef207eb9bec::t_7023f0ef633a4c 108
+docs/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md
+  s_a16ef207eb9bec::t_00f4b5bb8519bf 52
+  s_a16ef207eb9bec::t_64b1161dffc868 248-253
+  s_a16ef207eb9bec::t_a815ce45d20c53 264
+  s_a16ef207eb9bec::t_2b2e078000d363 200-218
+docs/administer/environments/known-limitations.md
+  s_a16ef207eb9bec::t_22293692f35bb3 126
+  s_a16ef207eb9bec::t_cd136bd5d87b85 36
+docs/administer/SUMMARY.md
+  s_a16ef207eb9bec::t_8f98f8455959d3 46
+docs/administer/environments/apply-changes.md
+  s_a16ef207eb9bec::t_31d1f18ed71f91 80
+  s_a16ef207eb9bec::t_ca9883a06f4097 131
+  s_a16ef207eb9bec::t_45a0c003b05c51 34
+  s_a16ef207eb9bec::t_dfe2a4a2485af0 47
+docs/administer/environments/promotion-reviews.md
+  s_a16ef207eb9bec::t_b8cab54e7f60c4 111
+  s_a16ef207eb9bec::t_d429527d51dc38 34-35
+  s_a16ef207eb9bec::t_400481e9e87be8 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "d1364974a68d9f75d9a5578885f93f9e21741c34",
+  "prompts": {},
+  "sessions": {
+    "s_a16ef207eb9bec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a97f24f9-c0a9-4114-adcf-4fca00a09f10",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Sandra Zollner <sandra.zollner@n8n.io>"
+    }
+  }
+}

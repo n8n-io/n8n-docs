@@ -1,0 +1,22 @@
+docs/administer/environments/promotion-permissions.md
+  s_a16ef207eb9bec::t_34e4d47a99d075 86
+  s_a16ef207eb9bec::t_3fb92335563c70 93,95
+docs/administer/environments/promotion-reviews.md
+  s_a16ef207eb9bec::t_6dd888f283cab6 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "c04d915d192de8add15b44cfac12de7e9f4bd9d0",
+  "prompts": {},
+  "sessions": {
+    "s_a16ef207eb9bec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a97f24f9-c0a9-4114-adcf-4fca00a09f10",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Sandra Zollner <sandra.zollner@n8n.io>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+docs/administer/environments/promotion-permissions.md
+  s_a16ef207eb9bec::t_5a3a2c098d98ef 104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "447ea1a0a2419c9d5f5c94e7d8681ced83b1d6cd",
+  "prompts": {},
+  "sessions": {
+    "s_a16ef207eb9bec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a97f24f9-c0a9-4114-adcf-4fca00a09f10",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Sandra Zollner <sandra.zollner@n8n.io>"
+    }
+  }
+}

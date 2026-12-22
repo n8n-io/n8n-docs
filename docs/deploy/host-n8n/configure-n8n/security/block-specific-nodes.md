@@ -67,10 +67,12 @@ Some nodes, like Execute Command, are blocked by default. Remove them from the e
 
 ```
 NODES_EXCLUDE: "[]"
+```
+
 n8n blocks some nodes by default in two different ways:
 
 * Some nodes, like **Execute Command** and **Local File Trigger** are in the default `NODES_EXCLUDE` list. To enable them, remove them from the list: `NODES_EXCLUDE: "[]"`
-* From n8n 3.8.0, n8n disables the **Git** node on new instances. `NODES_EXCLUDE` doesn't control this. To enable it, set `N8N_OVERRIDE_SOFT_EXCLUDE` to the same value on every n8n process, including workers and webhook processes, then restart n8n: `N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"`
+* From n8n 3.8.0, n8n disables the **Git** node on new instances. `NODES_EXCLUDE` doesn't control this. To enable it, add it to the list: `N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"`
 
 ## Related resources <a href="#related-resources" id="related-resources"></a>
 

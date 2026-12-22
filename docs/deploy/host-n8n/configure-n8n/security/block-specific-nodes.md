@@ -47,7 +47,7 @@ NODES_EXCLUDE: "[\"n8n-nodes-base.executeCommand\", \"n8n-nodes-base.localFileTr
 {% hint style="info" %}
 **Git node**
 
-From n8n 3.8.0, n8n disables the [Git](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.git) node by default on new instances. To enable it, set `N8N_OVERRIDE_SOFT_EXCLUDE` and restart n8n:
+From n8n 3.8.0, n8n disables the [Git](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.git) node. When you upgrade, n8n removes it if no workflows use it. If workflows use it, they keep running, but you can’t add or edit Git nodes. To enable it, set `N8N_OVERRIDE_SOFT_EXCLUDE` and restart n8n:
 
 ```
 N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"
@@ -72,7 +72,7 @@ NODES_EXCLUDE: "[]"
 n8n blocks some nodes by default in two different ways:
 
 * Some nodes, like **Execute Command** and **Local File Trigger** are in the default `NODES_EXCLUDE` list. To enable them, remove them from the list: `NODES_EXCLUDE: "[]"`
-* From n8n 3.8.0, n8n disables the **Git** node on new instances. `NODES_EXCLUDE` doesn't control this. To enable it, add it to the list: `N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"`
+* From n8n 3.8.0, n8n disables the **Git** node. `NODES_EXCLUDE` doesn't control this. To enable it, add it to the list: `N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"`
 
 ## Related resources <a href="#related-resources" id="related-resources"></a>
 

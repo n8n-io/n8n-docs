@@ -22,7 +22,7 @@ layout:
 {% hint style="warning" %}
 **Security considerations**
 
-The Git node can run commands on the host machine. This is a security risk if your instance has untrusted users, so from n8n 3.8.0, n8n [disables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes#exclude-nodes) the node by default on new instances. 
+The Git node can run commands on the host machine. This is a security risk if your instance has untrusted users, so from n8n 3.8.0, n8n [disables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes#exclude-nodes) the node by default. 
 {% endhint %}
 
 {% hint style="info" %}
@@ -32,7 +32,7 @@ The Git node is available on:
 
 - **Self-hosted:** All editions
 
-It isn't available on new n8n Cloud instances.
+It isn't available on n8n Cloud instances.
 {% endhint %}
 
 {% hint style="info" %}

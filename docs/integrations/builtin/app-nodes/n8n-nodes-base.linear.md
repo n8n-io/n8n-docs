@@ -144,7 +144,7 @@ These operations are available in node version 2:
     * **Get** a workflow state.
     * **Get Many**: Get a list of workflow states. You can filter them by team.
 
-## Select an issue or other record <a href="#select-an-issue-or-other-record" id="select-an-issue-or-other-record"></a>
+## Select an issue or other record
 
 In node version 2, most fields that point to a Linear record, such as **Issue**, **Team**, or **Project**, let you choose how to identify it:
 
@@ -154,7 +154,7 @@ In node version 2, most fields that point to a Linear record, such as **Issue**,
 
 Some records don't have a list, such as comments, attachments, and project milestones. For these, enter the ID. You can get it from the output of a **Get Many** operation.
 
-## Filter issues <a href="#filter-issues" id="filter-issues"></a>
+## Filter issues
 
 In node version 2, the **Issue > Get Many** operation has these **Filters**. If you add more than one, the node returns only issues that match every filter.
 
@@ -170,7 +170,7 @@ Date filters include the date you enter. For the created and updated filters, n8
 
 The **Get Many** and **Search** operations return up to 25 labels for each issue.
 
-## Linear node version 1 operations <a href="#linear-node-version-1-operations" id="linear-node-version-1-operations"></a>
+## Linear node version 1 operations
 
 Existing workflows keep their node version and run as before. Node versions 1 and 1.1 support these operations:
 
@@ -191,7 +191,7 @@ To use the node version 2 operations in an existing workflow, add a new Linear n
 
 [Browse Linear node documentation integration templates](https://n8n.io/integrations/linear) or [search all templates](https://n8n.io/workflows/)
 
-## Related resources <a href="#related-resources" id="related-resources"></a>
+## Related resources
 
 n8n provides a trigger node for Linear. Refer to the [Linear Trigger node documentation](../trigger-nodes/n8n-nodes-base.lineartrigger.md) for more information.
 

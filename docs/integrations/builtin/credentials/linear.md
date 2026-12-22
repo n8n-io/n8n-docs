@@ -57,7 +57,7 @@ To configure this credential, you'll need:
 
 Refer to the [Linear OAuth2 Authentication documentation](https://developers.linear.app/docs/oauth/authentication) for more detailed instructions and explanations. Use the n8n **OAuth Redirect URL** as the **Redirect callback URL** in your Linear OAuth2 application.
 
-## Using client credentials <a href="#using-client-credentials" id="using-client-credentials"></a>
+## Using client credentials
 
 {% hint style="info" %}
 **Feature availability**
@@ -74,10 +74,16 @@ To configure this credential, you'll need:
 
 To set it up:
 
-1. In Linear, [create an OAuth2 application](https://linear.app/settings/api/applications/new), or edit an existing one.
+1. In Linear, [create an OAuth2 application](https://linear.app/settings/api/applications/new) to use only for client credentials.
 2. Turn on client credentials tokens for the application.
 3. Copy the client ID and client secret into your n8n credential.
 4. In the Linear node, set **Authentication** to **Client Credentials** and select the credential. You need node version 2 of the Linear node.
+
+{% hint style="warning" %}
+**Use a separate OAuth2 application**
+
+Don't reuse an application that an OAuth2 credential uses with **Actor** set to **Application**. When n8n requests a client credentials token, Linear replaces the application's existing authorization in that workspace. Workflows that use the OAuth2 credential can then lose access to Linear.
+{% endhint %}
 
 This method has some limits:
 

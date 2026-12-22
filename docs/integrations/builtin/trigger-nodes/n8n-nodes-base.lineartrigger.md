@@ -45,7 +45,7 @@ For usage examples and templates to help you get started, refer to n8n's [Linear
 - Issue Label
 - Project
 
-## Webhook signature verification <a href="#webhook-signature-verification" id="webhook-signature-verification"></a>
+## Webhook signature verification
 
 {% hint style="info" %}
 **Feature availability**

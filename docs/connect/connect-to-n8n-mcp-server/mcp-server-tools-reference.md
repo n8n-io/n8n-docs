@@ -2241,225 +2241,6 @@ For MCP clients that support resources, n8n also exposes the agent builder refer
 
 ***
 
-## Skills
-
-{% hint style="info" %}
-**Feature availability**
-
-Skills tools are available from n8n 2.46.0, when the agents module is enabled on the instance. Without the agents module, n8n doesn't register these tools.
-{% endhint %}
-
-A skill is a set of reusable instructions, with optional reference files, that agents can attach. n8n keeps skills in the skills hub. These tools let an MCP client search, read, create, update, and delete skills in the skills hub. To attach a skill to an agent or detach it, use [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
-
-Two OAuth scopes cover these tools:
-
-| OAuth scope   | Consent screen label                 | Tools                                                                          |
-| ------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
-| `skill:read`  | **List and read skills**             | `search_n8n_skills`, `get_skill`                                               |
-| `skill:write` | **Create, update and delete skills** | `create_skill`, `update_skill`, `delete_skill`, `search_n8n_skills`, `get_skill` |
-
-Each skill has one of two scopes:
-
-| Scope      | Who can use the skill                                    |
-| ---------- | -------------------------------------------------------- |
-| `project`  | Agents in one project                                    |
-| `instance` | Agents in every project on the instance                  |
-
-A skill body has these fields and limits:
-
-| Field          | Type     | Required | Description                                                                                                                                                                  |
-| -------------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`         | `string` | Yes      | Up to 128 characters. Must be unique in the skill's scope.                                                                                                                  |
-| `description`  | `string` | Yes      | Up to 1,024 characters                                                                                                                                                       |
-| `instructions` | `string` | Yes      | Up to 65,536 characters. Can't be only white space.                                                                                                                         |
-| `references`   | `array`  | No       | The other files of the skill, each with `path`, `content`, and optionally `isBinary`. From n8n 2.51.0, a skill holds up to 500 files. `path` is a relative path in the skill folder, for example `references/api.md` or `scripts/check.py`, of up to 512 characters, and can't be `SKILL.md`. A text file holds up to 1,048,576 characters. A binary file has `isBinary` set to `true` and holds up to 1 MiB of data as Base64 in `content`. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, a skill holds up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total. |
-
-When a skills tool fails with an error that its own section doesn't list, the response has `ok: false`, `code: "skill_tool_error"`, and the error message in `error`.
-
-### search\_n8n\_skills
-
-Search the skills the current user can access.
-
-#### Parameters
-
-| Name                  | Type                        | Required | Default | Description                                                                         |
-| --------------------- | --------------------------- | -------- | ------- | ----------------------------------------------------------------------------------- |
-| `query`               | `string`                    | No       |         | Filter by skill name or description (max 200 characters)                            |
-| `scope`               | `"project" \| "instance"`   | No       |         | Only return skills with this scope                                                  |
-| `projectId`           | `string`                    | No       |         | Only return skills of this project                                                  |
-| `attachableToAgentId` | `string`                    | No       |         | Only return skills this agent can attach. Don't combine it with `scope` or `projectId`. |
-| `limit`               | `integer`                   | No       | `50`    | Limit the number of results (max 100)                                               |
-| `skip`                | `integer`                   | No       | `0`     | Number of skills to skip, to read the next page                                     |
-
-#### Output
-
-| Field                   | Type             | Description                                                    |
-| ----------------------- | ---------------- | -------------------------------------------------------------- |
-| `count`                 | `integer`        | Total number of skills that match the filters                  |
-| `skills`                | `array`          | The skills on this page                                        |
-| `skills[].id`           | `string`         | The skill ID                                                   |
-| `skills[].name`         | `string`         | The skill name                                                 |
-| `skills[].description`  | `string`         | The skill description                                          |
-| `skills[].scope`        | `string`         | `"project"` or `"instance"`                                    |
-| `skills[].projectId`    | `string \| null` | The project of a project skill                                 |
-| `skills[].projectName`  | `string \| null` | The name of that project                                       |
-| `skills[].latestVersion`| `number`         | The number of the latest saved version                         |
-| `skills[].availableToAssistant` | `boolean` | Whether n8n Assistant can use the skill. Present only when n8n Assistant can use skills on the instance. |
-| `skills[].usedByAgents` | `number`         | Number of agents that use the skill                            |
-| `skills[].canEdit`      | `boolean`        | Whether the current user can update the skill                  |
-| `skills[].canDelete`    | `boolean`        | Whether the current user can delete the skill                  |
-| `skills[].updatedAt`    | `string`         | ISO timestamp when the skill was last updated                  |
-
-#### Notes
-
-* Use `attachableToAgentId` to find skills to attach to an agent. An agent can attach the skills of its own project and instance skills.
-
-***
-
-### get\_skill
-
-Read a skill with its instructions, reference paths, bounded text content, `skillHash`, and the agents that use it.
-
-#### Parameters
-
-| Name              | Type     | Required | Description                                                                                                                          |
-| ----------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `skillId`         | `string` | Yes      | The skill ID, from `search_n8n_skills`                                                                                               |
-| `referencePath`   | `string` | No       | The path of one skill file to read, for example a path from `omittedReferencePaths`. The response then holds the text of this file only. `referencePath` is available from n8n 2.51.0. |
-| `referenceOffset` | `number` | No       | The position in the file at `referencePath` to read from. Pass `nextOffset` from the previous response to read the next part of a long file. Requires `referencePath`. `referenceOffset` is available from n8n 2.51.0. |
-
-#### Output
-
-The response has every `skills[]` field from `search_n8n_skills`, without the `skills[]` prefix, and these fields:
-
-| Field                | Type      | Description                                                                                                         |
-| -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------- |
-| `skill`              | `object`  | The body of the latest version: `name`, `description`, `instructions`, and optionally `references`                  |
-| `skill.references`   | `array`   | One entry for each file of the skill. From n8n 2.51.0, an entry has these fields. In earlier versions, an entry has `path` and `content`. |
-| `skill.references[].path` | `string` | The path of the file in the skill folder |
-| `skill.references[].characterCount` | `number` | The length of the stored content, in characters. A binary file counts with its Base64 length. `characterCount` is available from n8n 2.51.0. |
-| `skill.references[].isBinary` | `boolean` | `true` for a binary file. A binary file never has `content`. `isBinary` is available from n8n 2.51.0. |
-| `skill.references[].content` | `string` | The text of the file, from `referenceOffset`. Present only for a text file that fits in the response. |
-| `skill.references[].contentTruncated` | `boolean` | `true` when `content` holds only part of the file. `contentTruncated` is available from n8n 2.51.0. |
-| `skill.references[].nextOffset` | `number` | Pass it as `referenceOffset`, with the same `referencePath`, to read the next part of the file. `nextOffset` is available from n8n 2.51.0. |
-| `truncated` | `boolean` | `true` when the response leaves out the text of some files. `truncated` is available from n8n 2.51.0. |
-| `omittedReferencePaths` | `string[]` | The text files whose content the response leaves out. Read each one with `referencePath`. `omittedReferencePaths` is available from n8n 2.51.0. |
-| `missingReferencePaths` | `string[]` | Present when the skill has no file at `referencePath`. `missingReferencePaths` is available from n8n 2.51.0. |
-| `skillHash`          | `string`  | Hash of the latest version. Pass it as `baseSkillHash` to `update_skill`.                                           |
-| `usedBy`             | `object`  | The agents that use the skill, limited to the agents you can read                                                   |
-| `usedBy.drafts`      | `array`   | Agents whose draft uses the skill, each with `agentId`, `agentName`, `projectId`, `version`, and `pinned`           |
-| `usedBy.pins`        | `array`   | Agents whose published version pins the skill, each with `agentId`, `agentName`, `projectId`, and `version`         |
-| `usedBy.hiddenAgents`| `number`  | Number of agents that use the skill in projects you can't read                                                      |
-
-From n8n 2.51.0, one response holds up to 40 KiB of skill content, measured as JSON. Without `referencePath`, the response holds the text of the files in order until it reaches the limit. In earlier versions, the response holds the full content of every file.
-
-If you pass `referenceOffset` without `referencePath`, the response has `ok: false`, `skillId`, and the error `Pass referencePath with referenceOffset.`
-
-***
-
-### create\_skill
-
-Create a skill in the skills hub.
-
-#### Parameters
-
-| Name        | Type                      | Required | Description                                                                                         |
-| ----------- | ------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
-| `scope`     | `"project" \| "instance"` | Yes      | `"project"` lets the agents in one project use the skill. `"instance"` lets agents in every project use it. |
-| `projectId` | `string`                  | No       | The project to create the skill in. Required when `scope` is `"project"`.                           |
-| `skill`     | `object`                  | Yes      | The skill body, with `name`, `description`, `instructions`, and optionally `references`. Can't include `allowedTools`. |
-| `availableToAssistant` | `boolean`      | No       | Let n8n Assistant use the skill. Defaults to `false`. Available only when n8n Assistant can use skills on the instance. |
-
-#### Output
-
-On success, the response has the same fields as `get_skill`.
-
-When another skill in the same scope has the name:
-
-| Field     | Type      | Description                                      |
-| --------- | --------- | ------------------------------------------------ |
-| `ok`      | `boolean` | `false`                                          |
-| `code`    | `string`  | `"skill_name_taken"`                             |
-| `message` | `string`  | Tells you to choose a different name and retry   |
-
-#### Notes
-
-* Creating a skill doesn't attach it to an agent. To attach it, add a skill ref to the agent config with `mutate_agent`.
-
-***
-
-### update\_skill
-
-Update a skill. Pass only the fields to change. A change to the content saves the next version of the skill.
-
-#### Parameters
-
-| Name            | Type                      | Required | Description                                                                                                  |
-| --------------- | ------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
-| `skillId`       | `string`                  | Yes      | The skill to update                                                                                          |
-| `baseSkillHash` | `string`                  | Yes      | The `skillHash` from `get_skill`. n8n refuses the update if the skill changed since you read it.             |
-| `name`          | `string`                  | No       | The new name                                                                                                 |
-| `description`   | `string`                  | No       | The new description                                                                                          |
-| `instructions`  | `string`                  | No       | The new instructions                                                                                         |
-| `references`    | `array`                   | No       | The new reference files. From n8n 2.51.0, replaces the text files of the skill, and a binary file that you don't name stays in the skill. Read all parts of the files you want to keep before you replace them. |
-| `scope`         | `"project" \| "instance"` | No       | Move the skill to this scope. n8n refuses the move if an agent that uses the skill can't use it in the new scope. |
-| `projectId`     | `string`                  | No       | The project to move the skill to. Required when `scope` is `"project"`.                                      |
-| `availableToAssistant` | `boolean`          | No       | Let n8n Assistant use the skill, or stop it. A change to only this setting doesn't save a new version. Available only when n8n Assistant can use skills on the instance. |
-
-#### Output
-
-On success:
-
-| Field       | Type      | Description                                                                                    |
-| ----------- | --------- | ---------------------------------------------------------------------------------------------- |
-| `id`        | `string`  | The skill ID                                                                                   |
-| `versionId` | `string`  | The ID of the latest version                                                                   |
-| `version`   | `number`  | The number of the latest version                                                               |
-| `created`   | `boolean` | `false` when the content matched the latest version, so n8n saved no new version               |
-| `skillHash` | `string`  | Hash of the latest version. Pass it as `baseSkillHash` to the next update.                     |
-
-When the skill changed since you read it:
-
-| Field       | Type      | Description                                                              |
-| ----------- | --------- | ------------------------------------------------------------------------ |
-| `ok`        | `boolean` | `false`                                                                  |
-| `skillId`   | `string`  | The skill ID                                                             |
-| `code`      | `string`  | `"stale_skill"`                                                          |
-| `skillHash` | `string`  | The current hash of the skill                                            |
-| `message`   | `string`  | `"The skill changed since you read it. Call get_skill before retrying."` |
-
-When another skill in the same scope has the new name, the response has `ok: false`, `skillId`, `code: "skill_name_taken"`, and `message`.
-
-#### Notes
-
-* Agents that use the latest version of the skill run the new version. Agents that pin an older version keep it until you remove the pin. See [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
-
-***
-
-### delete\_skill
-
-Permanently delete a skill from the skills hub.
-
-#### Parameters
-
-| Name      | Type     | Required | Description          |
-| --------- | -------- | -------- | -------------------- |
-| `skillId` | `string` | Yes      | The skill to delete  |
-
-#### Output
-
-| Field     | Type      | Description          |
-| --------- | --------- | -------------------- |
-| `deleted` | `boolean` | `true`               |
-| `skillId` | `string`  | The deleted skill ID |
-
-#### Notes
-
-* n8n refuses to delete a skill while an agent uses it, in its draft or in a published version. The error names the agents you can read. To detach the skill from an agent draft, use `skill.delete` in `mutate_agent`.
-* You can't restore a deleted skill.
-
-***
-
 ## User preferences
 
 {% hint style="info" %}
@@ -2634,7 +2415,7 @@ Remove a preference that an MCP client saved for the current user. Use it when t
 {% hint style="info" %}
 **Feature availability**
 
-The skill tools are available from n8n 2.45.0. In n8n 2.45, the search tool has the name `search_skills`. The `availableToAssistant` and `availableToMCP` fields, and the MCP skills extension, are available from n8n 2.46.0. The skill source tools (`list_skill_sources`, `discover_skill_source`, and `import_skills_from_source`), and the `sourceId`, `syncState`, and `syncedFrom` fields, are available from n8n 2.50.0.
+The skill tools are available from n8n 2.45.0, when the agents module is enabled on the instance. Without the agents module, n8n doesn't register these tools. In n8n 2.45, the tools also need `N8N_AGENTS_SKILLS_HUB_ENABLED` set to `true`, and the search tool has the name `search_skills`. The `availableToAssistant` and `availableToMCP` fields, and the MCP skills extension, are available from n8n 2.46.0. The skill source tools (`list_skill_sources`, `discover_skill_source`, and `import_skills_from_source`), and the `sourceId`, `syncState`, and `syncedFrom` fields, are available from n8n 2.50.0.
 {% endhint %}
 
 {% hint style="info" %}
@@ -2643,7 +2424,7 @@ The skill tools are available from n8n 2.45.0. In n8n 2.45, the search tool has 
 Skills are part of agentic context management, which is in Preview and may change in future releases.&#x20;
 {% endhint %}
 
-[Skills](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills) are instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. MCP clients, such as Claude Code, can find, read, create, change, and delete the skills the current user has access to. They can also import skills from a public GitHub repository.
+[Skills](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills) are instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. n8n keeps skills in the skills hub. MCP clients, such as Claude Code, can find, read, create, change, and delete the skills the current user has access to. They can also import skills from a public GitHub repository. To attach a skill to an agent or detach it, use [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
 
 Two OAuth scopes cover these tools:
 
@@ -2652,7 +2433,7 @@ Two OAuth scopes cover these tools:
 | `skill:read`  | **List and read skills**             | `search_n8n_skills`, `get_skill`, `list_skill_sources`                           |
 | `skill:write` | **Create, update and delete skills** | `create_skill`, `update_skill`, `delete_skill`, `search_n8n_skills`, `get_skill`, `list_skill_sources`, `discover_skill_source`, `import_skills_from_source` |
 
-Each skill has one of three scopes:
+Each skill has one of two scopes, `instance` or `project`. A project skill belongs to a team project or a personal project:
 
 | Scope      | Who can use the skill            | Who can write it                                    |
 | ---------- | -------------------------------- | --------------------------------------------------- |
@@ -2664,7 +2445,7 @@ A skill has these limits:
 
 * Name: up to 128 characters. Two skills in one scope can't have the same name.
 * Description: up to 1,024 characters.
-* Instructions: up to 65,536 characters.
+* Instructions: up to 65,536 characters. Can't be only white space.
 * Files: from n8n 2.51.0, up to 500 files at relative paths in the skill folder, such as `references/api.md` or `scripts/check.py`. A text file holds up to 1,048,576 characters. A binary file, with `isBinary` set to `true`, holds up to 1 MiB of data as Base64. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total.
 
 Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
@@ -2674,6 +2455,8 @@ From n8n 3.8.0, the n8n MCP server offers the MCP skills extension only when the
 The three skill source tools appear only when the **Skill Sync** setting is on for the instance. Instance owners and admins [turn Skill Sync on or off](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#turn-skill-sync-on-or-off) in **Instance settings** > **Context** > **Skills**. While Skill Sync is off, the n8n instance MCP doesn't expose these tools to clients, and the OAuth consent screen doesn't list them.
 
 From n8n 3.7.0, the tools don't depend on the `136_skill_sync` feature flag. In earlier versions, the `136_skill_sync` flag must also be on for the current user. The consent screen in those versions checks only the instance setting, so it can list these tools for a user who doesn't get them.
+
+When a skill tool fails with an error that its own section doesn't list, the response has `ok: false`, `code: "skill_tool_error"`, and the error message in `error`.
 
 ### search\_n8n\_skills
 
@@ -2700,8 +2483,8 @@ Search the skills the current user can see.
 | `skills[].name`               | `string`  | Skill name                                                                           |
 | `skills[].description`        | `string`  | When to use the skill                                                                |
 | `skills[].scope`              | `string`  | One of: `"instance"`, `"project"`                                                    |
-| `skills[].projectId`          | `string`  | The project of a project skill                                                       |
-| `skills[].projectName`        | `string`  | Name of that project                                                                 |
+| `skills[].projectId`          | `string \| null` | The project of a project skill                                                |
+| `skills[].projectName`        | `string \| null` | Name of that project                                                          |
 | `skills[].availableToAssistant` | `boolean` | Whether n8n Assistant can use the skill. Only with `130_attach_skills_to_assistant`. |
 | `skills[].availableToMCP`     | `boolean` | Whether MCP clients load the skill automatically. Only with `128_mcp_skills_extension`. |
 | `skills[].latestVersion`      | `number`  | Number of the latest version                                                         |
@@ -2711,6 +2494,10 @@ Search the skills the current user can see.
 | `skills[].sourceId`           | `string \| null` | The source that syncs the skill. `null` for a skill that isn't synced.               |
 | `skills[].syncState`          | `string \| null` | For a synced skill, one of: `"up_to_date"`, `"update_available"`, `"update_blocked"`, `"source_unavailable"`. `null` for a skill that isn't synced. |
 | `skills[].updatedAt`          | `string`  | Time of the last change                                                              |
+
+#### Usage notes
+
+* Use `attachableToAgentId` to find skills to attach to an agent. An agent can attach the skills of its own project and instance skills.
 
 ***
 
@@ -2744,7 +2531,10 @@ The fields of one `search_n8n_skills` item, plus:
 | `omittedReferencePaths` | `string[]` | The text files whose content the response leaves out. Read each one with `referencePath`. `omittedReferencePaths` is available from n8n 2.51.0. |
 | `missingReferencePaths` | `string[]` | Present when the skill has no file at `referencePath`. `missingReferencePaths` is available from n8n 2.51.0. |
 | `skillHash` | `string` | Hash of the current content. Pass it to `update_skill` as `baseSkillHash`.                                   |
-| `usedBy`    | `object` | The agents that use the skill: `drafts`, `pins` (published versions), and `hiddenAgents` (agents in projects the user can't read) |
+| `usedBy`    | `object` | The agents that use the skill, limited to the agents the user can read                                       |
+| `usedBy.drafts` | `array` | Agents whose draft uses the skill, each with `agentId`, `agentName`, `projectId`, `version`, and `pinned` |
+| `usedBy.pins` | `array` | Agents whose published version pins the skill, each with `agentId`, `agentName`, `projectId`, and `version` |
+| `usedBy.hiddenAgents` | `number` | Number of agents that use the skill in projects the user can't read                              |
 | `syncedFrom` | `object \| null` | For a synced skill, where it comes from: `sourceId`, `type`, `label` (such as `owner/repository`), `ref` (the branch, or `null` for a source type that has no branches), `webUrl`, and `canStopSyncing`. `null` for a skill that isn't synced. |
 
 From n8n 2.51.0, one response holds up to 40 KiB of skill content, measured as JSON. Without `referencePath`, the response holds the text of the files in order until it reaches the limit. In earlier versions, the response holds the full content of every file.
@@ -2773,6 +2563,10 @@ A created skill, with the fields that `get_skill` returns. If n8n refuses the cr
 
 * `skill_name_taken`: the scope already has a skill with this name. Choose another name.
 
+#### Usage notes
+
+* Creating a skill doesn't attach it to an agent. To attach it, add a skill ref to the agent configuration with `mutate_agent`.
+
 ***
 
 ### update\_skill
@@ -2796,11 +2590,25 @@ Change a skill. Pass only the fields to change. A change to the content creates 
 
 #### Output
 
-The skill after the change, without its content. If n8n refuses the update, the result has `ok: false`, the `skillId`, and a `code`:
+On success, the skill after the change, without its content:
 
-* `stale_skill`: the skill changed since the client read it. The result has the new `skillHash`. Call `get_skill` before you retry.
+| Field       | Type      | Description                                                                      |
+| ----------- | --------- | -------------------------------------------------------------------------------- |
+| `id`        | `string`  | The skill ID                                                                     |
+| `versionId` | `string`  | The ID of the latest version                                                     |
+| `version`   | `number`  | The number of the latest version                                                 |
+| `created`   | `boolean` | `false` when the content matched the latest version, so n8n saved no new version |
+| `skillHash` | `string`  | Hash of the latest version. Pass it as `baseSkillHash` to the next update.       |
+
+If n8n refuses the update, the result has `ok: false`, the `skillId`, a `code`, and a `message`:
+
+* `stale_skill`: the skill changed since the client read it. The result has the new `skillHash`, and the message `The skill changed since you read it. Call get_skill before retrying.` Call `get_skill` before you retry.
 * `skill_name_taken`: the scope already has a skill with this name.
 * `skill_synced`: the skill comes from GitHub, and n8n keeps it read-only. Change it in GitHub.
+
+#### Usage notes
+
+* Agents that use the latest version of the skill run the new version. Agents that pin an older version keep it until you remove the pin. See [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
 
 ***
 
@@ -2820,6 +2628,11 @@ Delete a skill permanently. n8n refuses while an agent uses the skill.
 | --------- | --------- | ---------------------------------- |
 | `deleted` | `boolean` | `true` when n8n deleted the skill  |
 | `skillId` | `string`  | The ID the call asked for          |
+
+#### Usage notes
+
+* n8n refuses to delete a skill while an agent uses it, in its draft or in a published version. The error names the agents you can read. To detach the skill from an agent draft, use `skill.delete` in `mutate_agent`.
+* You can't restore a deleted skill.
 
 ***
 

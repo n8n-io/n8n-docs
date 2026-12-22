@@ -69,7 +69,7 @@ You can ask n8n Assistant to:
 * **Create workflows:** describe the automation you want, and n8n Assistant can generate a workflow.
 * **Build agents:** describe the agent you want, and n8n Assistant can suggest instructions, tools, and skills to add. Agents also run on self-hosted with the `agents` module. See [Build and manage agents](../build-and-manage-agents/) and [Enable agents](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-agents).
 * **Connect MCP servers:** connect a server from the [MCP servers](../integrate-ai/mcp-servers.md) registry directly to the assistant, both to perform tasks and to gather context while it builds workflows for you.
-* **Work in your browser:** connect [Browser Use](n8n-assistant/browser-use.md) so n8n Assistant can browse sites, fill in forms, and set up credentials for you.
+* **Work in a browser:** n8n Assistant can browse sites, fill in forms, and set up credentials for you in a virtual browser in the cloud, or in your own browser with the n8n Browser Use extension. Refer to [Work with the virtual browser](n8n-assistant/virtual-browser.md) and [Work with Browser Use](n8n-assistant/browser-use.md).
 * **Edit workflows:** ask it to change a workflow, add nodes, update logic, or adjust configuration.
 * **Test and troubleshoot workflows:** ask it to run checks, inspect relevant errors, and suggest fixes.
 * **Help with credentials:** prompt you to select an existing credential or create a new one, without pasting secrets into chat.
@@ -242,7 +242,7 @@ When a workflow needs credentials, n8n Assistant prompts you with a credential c
 * Select an existing credential that you have access to in the project.
 * Create a new credential.
 
-You can also ask n8n Assistant to create the credential for you in your browser with [Browser Use](n8n-assistant/browser-use.md#set-up-credentials-with-browser-use). The secret goes straight into the credential and the AI never sees it.
+You can also ask n8n Assistant to create the credential for you in the [virtual browser](n8n-assistant/virtual-browser.md) or in your own browser with [Browser Use](n8n-assistant/browser-use.md#set-up-credentials-with-browser-use). The secret goes straight into the credential and the AI never sees it.
 
 If you create a new credential yourself, you enter the secret in the standard n8n credential screen, not in the chat. Don't paste API keys, passwords, or tokens into the conversation.
 
@@ -305,7 +305,7 @@ Looking up an activity-entry ID outside the conversation's project gives the sam
 
 ## Credit usage
 
-On n8n Cloud, n8n Assistant uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits), based on the tokens processed by the underlying AI model. Your plan includes a monthly allowance of Assistant credits that resets on the first day of every month. If you use it up, the instance owner can buy extra credits to keep using n8n Assistant until the next reset. Everyone on the instance shares one balance.
+On n8n Cloud, n8n Assistant uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits), based on the tokens processed by the underlying AI model. The [virtual browser](n8n-assistant/virtual-browser.md#virtual-browser-credit-usage) also uses credits for each minute a browser is open and for data through a location proxy. Your plan includes a monthly allowance of Assistant credits that resets on the first day of every month. If you use it up, the instance owner can buy extra credits to keep using n8n Assistant until the next reset. Everyone on the instance shares one balance.
 
 Assistant credits and [Gateway credits](../understand-workflows/use-gateway-credits.md) are separate. Assistant credits pay for your conversations with n8n Assistant, not for the AI models your workflows or agents call when they run. Gateway credits pay for those model calls, not for n8n Assistant. Topping up one doesn't add to the other.
 

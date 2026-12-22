@@ -30,6 +30,7 @@ Create a [Linear](https://linear.app/) account.
 
 - API key
 - OAuth2
+- Client credentials (Linear node only)
 
 ## Related resources <a href="#related-resources" id="related-resources"></a>
 
@@ -55,3 +56,33 @@ To configure this credential, you'll need:
 - To use this credential with the [Linear Trigger](../trigger-nodes/n8n-nodes-base.lineartrigger.md) node, you must enable the **Include Admin Scope** toggle.
 
 Refer to the [Linear OAuth2 Authentication documentation](https://developers.linear.app/docs/oauth/authentication) for more detailed instructions and explanations. Use the n8n **OAuth Redirect URL** as the **Redirect callback URL** in your Linear OAuth2 application.
+
+## Using client credentials <a href="#using-client-credentials" id="using-client-credentials"></a>
+
+{% hint style="info" %}
+**Feature availability**
+
+The **Linear Client Credentials OAuth2 API** credential is available from n8n 3.9.0. No n8n 2.x release includes it.
+{% endhint %}
+
+Use this method to connect as a Linear application, without a user signing in. Linear shows the application as the author of the changes n8n makes.
+
+To configure this credential, you'll need:
+
+- A **Client ID**: Generated when you create a new OAuth2 application.
+- A **Client Secret**: Generated when you create a new OAuth2 application.
+
+To set it up:
+
+1. In Linear, [create an OAuth2 application](https://linear.app/settings/api/applications/new), or edit an existing one.
+2. Turn on client credentials tokens for the application.
+3. Copy the client ID and client secret into your n8n credential.
+4. In the Linear node, set **Authentication** to **Client Credentials** and select the credential. You need node version 2 of the Linear node.
+
+This method has some limits:
+
+- **Triggers**: You can't use it with the [Linear Trigger](../trigger-nodes/n8n-nodes-base.lineartrigger.md) node. Use an API key or OAuth2 instead.
+- **Teams**: By default, the application can access only the public teams in your workspace. To change this, edit the application's team access in Linear.
+- **Customers and initiatives**: Linear requires extra scopes for applications to access these, and the credential doesn't request them. For the **Customer**, **Customer Need**, and **Initiative** resources, use an API key, or OAuth2 with **Actor** set to **User**.
+
+Refer to Linear's [client credentials documentation](https://linear.app/developers/oauth-2-0-authentication#client-credentials-tokens) for more information.

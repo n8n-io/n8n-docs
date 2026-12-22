@@ -133,6 +133,8 @@ The list endpoints use cursor pagination. Refer to [Pagination](pagination.md). 
 
 ## Set the instance limit
 
+You can also set the instance limit in the n8n UI. Refer to [Set the instance limit in Instance settings](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions#set-the-instance-limit-in-instance-settings).
+
 This request caps the instance at 100,000 executions each month. Send it with `PUT /api/v1/execution-limits/instance`:
 
 ```json

@@ -63,12 +63,6 @@ The nodes that can pose security risks vary based on your use case and user prof
 
 ## Enable nodes that are blocked by default <a href="#enable-nodes-that-are-blocked-by-default" id="enable-nodes-that-are-blocked-by-default"></a>
 
-Some nodes, like Execute Command, are blocked by default. Remove them from the exclude list to enable them:
-
-```
-NODES_EXCLUDE: "[]"
-```
-
 n8n blocks some nodes by default in two different ways:
 
 * Some nodes, like **Execute Command** and **Local File Trigger**, are in the default `NODES_EXCLUDE` list. To enable them, remove them from the list: `NODES_EXCLUDE: "[]"`

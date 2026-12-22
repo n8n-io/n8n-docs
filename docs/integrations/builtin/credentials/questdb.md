@@ -49,4 +49,6 @@ To configure this credential, you'll need:
 - **Ignore SSL Issues (Insecure)**: Optional. If turned on, n8n keeps the connection encrypted but doesn't check the server's certificate. You can't use this together with a **CA Certificate**, because skipping the check would ignore the certificate authority you supplied. This field appears when **SSL** is **Allow** or **Require**.
 - The **Port**: Enter the port number to use for the connection. Default is `8812`.
 
+The **CA Certificate** and **Ignore SSL Issues (Insecure)** fields are available from n8n 2.50.0 and n8n 3.4.0.
+
 QuestDB supports SSL on its PostgreSQL endpoint in QuestDB Enterprise and QuestDB Cloud only. Refer to [TLS](https://questdb.io/docs/operations/tls/) and the [List of supported connection properties](https://questdb.io/docs/reference/api/postgres/#list-of-supported-connection-properties) for more information.

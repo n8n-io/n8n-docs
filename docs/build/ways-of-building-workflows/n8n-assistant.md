@@ -69,7 +69,7 @@ You can ask n8n Assistant to:
 * **Create workflows:** describe the automation you want, and n8n Assistant can generate a workflow.
 * **Build agents:** describe the agent you want, and n8n Assistant can suggest instructions, tools, and skills to add. Agents also run on self-hosted with the `agents` module. See [Build and manage agents](../build-and-manage-agents/) and [Enable agents](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-agents).
 * **Connect MCP servers:** connect a server from the [MCP servers](../integrate-ai/mcp-servers.md) registry directly to the assistant, both to perform tasks and to gather context while it builds workflows for you.
-* **Work in your browser:** connect [Browser Use](n8n-assistant/browser-use.md) so n8n Assistant can browse sites, fill in forms, and set up credentials for you.
+* **Work in a browser:** n8n Assistant can browse sites, fill in forms, and set up credentials for you in a virtual browser in the cloud, or in your own browser with the n8n Browser Use extension. Refer to [Work with the virtual browser](n8n-assistant/virtual-browser.md) and [Work with Browser Use](n8n-assistant/browser-use.md).
 * **Edit workflows:** ask it to change a workflow, add nodes, update logic, or adjust configuration.
 * **Test and troubleshoot workflows:** ask it to run checks, inspect relevant errors, and suggest fixes.
 * **Help with credentials:** prompt you to select an existing credential or create a new one, without pasting secrets into chat.
@@ -242,7 +242,7 @@ When a workflow needs credentials, n8n Assistant prompts you with a credential c
 * Select an existing credential that you have access to in the project.
 * Create a new credential.
 
-You can also ask n8n Assistant to create the credential for you in your browser with [Browser Use](n8n-assistant/browser-use.md#set-up-credentials-with-browser-use). The secret goes straight into the credential and the AI never sees it.
+You can also ask n8n Assistant to create the credential for you in the [virtual browser](n8n-assistant/virtual-browser.md) or in your own browser with [Browser Use](n8n-assistant/browser-use.md#set-up-credentials-with-browser-use). The secret goes straight into the credential and the AI never sees it.
 
 If you create a new credential yourself, you enter the secret in the standard n8n credential screen, not in the chat. Don't paste API keys, passwords, or tokens into the conversation.
 
@@ -266,9 +266,11 @@ Be aware that:
 
 ## Data and privacy
 
-n8n Assistant processes the information it needs to help build and troubleshoot workflows.
+On **n8n Cloud**, n8n processes your data and sends it to an AI model provider. See [n8n's list of sub-processors](https://n8n.io/legal/sub-processors/).
 
-Depending on the task, this can include:
+On **self-hosted instances**, n8n Assistant uses your own credentials to send data to the model provider you choose. These requests don't pass through n8n's servers. If you configure a third-party sandbox, its provider can receive workflow data. If web search is on, your configured search provider receives search queries.
+
+Depending on the task, the data shared can include:
 
 * your prompts and chat messages,
 * workflow structure and node configuration,
@@ -287,9 +289,7 @@ Don't paste sensitive data into chat unless it's necessary for the task. AI-gene
 
 ### Telemetry for self-hosted instances
 
-<!-- vale from-write-good.Passive = NO -->
-When telemetry is enabled, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant.
-<!-- vale from-write-good.Passive = YES -->
+When telemetry is on, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant. This includes user and conversation IDs, token counts, tool names, and run status.
 
 <!-- vale from-microsoft.Contractions = NO -->
 Setting [`N8N_DIAGNOSTICS_ENABLED=false`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/control-telemetry#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.
@@ -305,7 +305,7 @@ Looking up an activity-entry ID outside the conversation's project gives the sam
 
 ## Credit usage
 
-On n8n Cloud, n8n Assistant uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits), based on the tokens processed by the underlying AI model. Your plan includes a monthly allowance of Assistant credits that resets on the first day of every month. If you use it up, the instance owner can buy extra credits to keep using n8n Assistant until the next reset. Everyone on the instance shares one balance.
+On n8n Cloud, n8n Assistant uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits), based on the tokens processed by the underlying AI model. The [virtual browser](n8n-assistant/virtual-browser.md#virtual-browser-credit-usage) also uses credits for each minute a browser is open and for data through a location proxy. Your plan includes a monthly allowance of Assistant credits that resets on the first day of every month. If you use it up, the instance owner can buy extra credits to keep using n8n Assistant until the next reset. Everyone on the instance shares one balance.
 
 Assistant credits and [Gateway credits](../understand-workflows/use-gateway-credits.md) are separate. Assistant credits pay for your conversations with n8n Assistant, not for the AI models your workflows or agents call when they run. Gateway credits pay for those model calls, not for n8n Assistant. Topping up one doesn't add to the other.
 
@@ -326,6 +326,7 @@ Self-hosted n8n doesn't use Assistant credits. On a self-hosted instance, n8n As
 
 * [Ways of building workflows](./)
 * [Work with Browser Use](n8n-assistant/browser-use.md)
+* [Work with the virtual browser](n8n-assistant/virtual-browser.md)
 * [Use n8n MCP server](connect-to-n8n-mcp-server.md)
 * [Use templates](use-templates.md)
 * [Use Ask n8n AI](use-the-ai-assistant.md)

@@ -409,6 +409,12 @@ To offer a skill to these clients, turn on **Enable for MCP clients** in the ski
 
 In an MCP client without the extension, this setting has no effect. Use the skill tools in that client instead.
 
+From n8n 3.8.0, the instance also needs instance-level MCP access and the **Skills** setting on. Users with the `mcp:manage` scope turn **Skills** on or off in **Instance settings** > **Instance-level MCP** > **Context**. If nobody changed the setting, **Skills** is off on an Enterprise plan and on for other plans. If `N8N_MCP_MANAGED_BY_ENV` is `true`, you can't change **Skills** in the UI, and `N8N_MCP_SKILLS_ENABLED` sets it. When **Skills** is off:
+
+* The n8n MCP server doesn't offer skills through the extension.
+* The skill's edit dialog doesn't show **Enable for MCP clients**, and the skills list doesn't show the MCP icon.
+* n8n keeps the **Enable for MCP clients** value of each skill. The skill tools work as before.
+
 ### MCP client permissions for skills
 
 When you connect an MCP client with OAuth, n8n asks you to approve two permissions in the **Skills** group:

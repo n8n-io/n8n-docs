@@ -571,7 +571,7 @@ This applies to any method on this page marked **Source: Custom n8n functionalit
 
 **Parameters:**
 
-  * `values ` (Object) - An object containing the units to set and corresponding values to assign. Possible keys are <code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code>, <code>minute</code>, <code>second</code> and <code>millsecond</code>.
+  * `values ` (Object) - An object containing the units to set and corresponding values to assign. Possible keys are <code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code>, <code>minute</code>, <code>second</code> and <code>millisecond</code>.
 
 **Examples:**
 

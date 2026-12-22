@@ -31,12 +31,13 @@ Both kinds have the same endpoints. Replace the path prefix to switch between th
 |----------|-----------------|
 | `GET` and `PUT /instance` | Instance owners and admins |
 | `GET` and `PUT /projects/<project-id>` | Instance owners and admins, and admins of that project |
+| All methods on `/policies` and `/scopes/<scope-id>/attachments` | Instance owners and admins, also for a project scope |
 
 To find a project ID, open the project in n8n. The ID is the part of the URL after `/projects/`.
 
 The endpoints return these errors:
 
-- `403 Forbidden`: your license doesn't include type policies.
+- `403 Forbidden`: your license doesn't include type policies, your role can't call the endpoint, or your API key doesn't have the policy scope.
 - `503 Service Unavailable`: the type policies module is turned off, or n8n started before you added the license. In the second case, restart n8n.
 - `400 Bad Request`: from n8n 3.5.0, a `PUT` for a personal project. Only team projects can have a policy.
 
@@ -182,11 +183,14 @@ The `allow` rule is necessary. The project's `defaultAction: allow` doesn't turn
 
 ## Share one policy across scopes
 
-The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/node-type-policies` and `/credential-type-policies`, let instance admins reuse one set of rules in more than one project. Most setups don't need them. A `GET` on the attachments endpoint returns the attached policies and the `version` that the `PUT` needs. Refer to the endpoint reference for [node type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) and [credential type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy) for details.
+The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/node-type-policies` and `/credential-type-policies`, let instance admins reuse one set of rules in more than one project. Most setups don't need them. Only instance owners and admins can call them, also for a project scope.
+
+A `GET` on the attachments endpoint returns the attached policies and the `version` that the `PUT` needs. The `GET` and the `PUT` both return the attachments in the order n8n evaluates them: floor attachments (`isFloor: true`) first, then by ascending `priority`. n8n checks the rules in that order and the first matching rule decides, so the rules of a floor attachment always run before the rules of a normal attachment and a normal attachment can't override them. Refer to the endpoint reference for [node type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) and [credential type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy) for details.
 
 ## Related resources
 
 * [Node and credential policies](./)
 * [Node type policies](node-type-policies.md)
 * [Credential type policies](credential-type-policies.md)
-* [Set a policy in the UI](set-a-policy-in-the-ui.md)
+* [Set an instance policy in the UI](set-a-policy-in-the-ui.md)
+* [Set a project policy in the UI](set-a-project-policy-in-the-ui.md)

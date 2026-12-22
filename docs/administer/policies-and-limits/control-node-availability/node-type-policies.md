@@ -35,7 +35,7 @@ When a node is blocked in a project, users in that project see:
 
 - **Nodes panel:** blocked nodes don't appear when browsing. They still appear in search, at the end of the list, with a lock. Users can't add them.
 - **Canvas:** a blocked node already in a workflow shows a **Restricted** label.
-- **Node details:** n8n shows **This node is restricted** in place of the node's parameters. Users can select **Contact instance admin** or **Contact project admin**, depending on which policy blocks the node, or **Replace node**.
+- **Node details:** n8n shows **This node is restricted** in place of the node's parameters. Users can select **Contact instance admin** or **Contact project admin**, depending on which policy blocks the node, or **Replace node**. Refer to [Ask an admin for access to a blocked type](./#ask-an-admin-for-access-to-a-blocked-type) for who the dialog lists.
 - **Publish and run:** n8n refuses the action and lists each blocked node type, grouped under **Restricted on this instance** and **Restricted in this project**. Where n8n can find the node, **Show in workflow** selects it. n8n refuses a save in the same way if the save adds a blocked node type that the workflow doesn't already contain.
 
 ## What users see when a node is blocked in agents
@@ -47,11 +47,12 @@ When a node is blocked in a project, users in that project see:
 
 ## Set a node type policy
 
-To set a node type policy, use the [UI](set-a-policy-in-the-ui.md) or the [public API](set-a-policy-with-the-api.md).
+To set a node type policy, use the UI for the [instance](set-a-policy-in-the-ui.md) or a [project](set-a-project-policy-in-the-ui.md), or use the [public API](set-a-policy-with-the-api.md).
 
 ## Related resources
 
 * [Node and credential policies](./)
 * [Credential type policies](credential-type-policies.md)
-* [Set a policy in the UI](set-a-policy-in-the-ui.md)
+* [Set an instance policy in the UI](set-a-policy-in-the-ui.md)
+* [Set a project policy in the UI](set-a-project-policy-in-the-ui.md)
 * [Set a policy with the API](set-a-policy-with-the-api.md)

@@ -216,10 +216,10 @@ Always use the current version in new workflows to get the latest features and b
 | MongoDB Atlas Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | MongoDB Chat Memory | 1.1 | 1 |
 | Moonshot Kimi Chat Model | 1.1 | 1 |
-| MySQL | 2.6 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5 |
+| MySQL | 2.7 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6 |
 | n8n Form | 2.6 | 1, 2.3, 2.4, 2.5 |
 | n8n Form Trigger | 2.8 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7 |
-| Nextcloud | 1.1 | 1 |
+| Nextcloud | 1.2 | 1, 1.1 |
 | NocoDB | 4 | 1, 2, 3 |
 | Notion | 3 | 1, 2, 2.1, 2.2 |
 | Notion Trigger | 1.1 | 1 |
@@ -281,7 +281,7 @@ Always use the current version in new workflows to get the latest features and b
 | Typeform Trigger | 1.1 | 1 |
 | Unleashed Software | 1.1 | 1 |
 | Vector Store Question Answer Tool | 1.1 | 1 |
-| Wait | 1.2 | 1, 1.1 |
+| Wait | 1.3 | 1, 1.1, 1.2 |
 | Weaviate Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Webflow | 2 | 1 |
 | Webflow Trigger | 2 | 1 |

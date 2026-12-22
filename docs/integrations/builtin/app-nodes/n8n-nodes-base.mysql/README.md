@@ -121,6 +121,7 @@ Enter these parameters:
 
 - **Connection Timeout**: The number of seconds to wait when connecting to the database. Default is 30. Until you add this option, the node uses the credential's **Connect Timeout**. See [How long the node waits to connect](#how-long-the-node-waits-to-connect).
 - **Connections Limit**: The maximum number of connections to the database. Default is 10.
+- **Load Rows With LOAD DATA**: Whether to send all rows in one `LOAD DATA LOCAL INFILE` statement, which is faster for many rows. Default is off. The server must have `local_infile` set to `ON`. When on, the node hides **Query Batching**, **Priority**, and **Output Query Execution Details**, and outputs one item for all rows. **Load Rows With LOAD DATA** is available from n8n 3.6.0, on node version 2.5 and higher. Refer to [Insert rows in bulk with LOAD DATA](#insert-rows-in-bulk-with-load-data).
 - **Output Query Execution Details**: Whether to output the details of the executed query for each statement, instead of a confirmation of success. Default is off.
 - **Priority**: The priority of the INSERT statement. The node sends no priority keyword until you add this option. MySQL honours the setting only on storage engines that lock whole tables, such as MyISAM. On InnoDB, the default engine, both choices do nothing.
     - **Low Priority**: Delays the insert until no other client reads from the table. n8n selects this choice when you add the option.
@@ -130,7 +131,7 @@ Enter these parameters:
     - **Independent**: One query for each incoming item.
     - **Transaction**: All queries in one transaction. If one query fails, the node rolls back every change.
 - **Replace Empty Strings with NULL**: Whether to replace empty strings in the input with NULL. Default is off.
-- **Skip on Conflict**: Whether to skip a row that duplicates an existing primary key or unique index, instead of throwing an error. Default is off. The node sends `INSERT IGNORE`, so MySQL also turns some other errors into warnings and stores an adjusted value, for example a truncated string. Refer to MySQL's [IGNORE documentation](https://dev.mysql.com/doc/refman/8.4/en/sql-mode.html#ignore-effect-on-execution).
+- **Skip on Conflict**: Whether to skip a row that duplicates an existing primary key or unique index, instead of throwing an error. Default is off. The node sends `INSERT IGNORE`, so MySQL also turns some other errors into warnings and stores an adjusted value, for example a truncated string. Refer to MySQL's [IGNORE documentation](https://dev.mysql.com/doc/refman/8.4/en/sql-mode.html#ignore-effect-on-execution). With **Load Rows With LOAD DATA** on, this option also decides whether the node keeps the valid rows when MySQL rejects some. Refer to [How LOAD DATA handles rejected rows](#how-load-data-handles-rejected-rows).
 
 ### Insert or Update <a href="#insert-or-update" id="insert-or-update"></a>
 
@@ -144,12 +145,16 @@ Enter these parameters:
 - **Operation**: Select **Insert or Update**.
 - **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
-- **Data Mode**: How to map incoming data to the table columns:
+- **Columns**: The values to write and the column that identifies the row. **Columns** is available from n8n 3.6.0, on node version 2.7 and higher. Refer to [Map columns for Update and Insert or Update](#map-columns-for-update-and-insert-or-update).
+    - **Mapping Column Mode**: How to map incoming data to the table columns. **Map Each Column Manually** is the default. **Map Automatically** sends the fields of the input item, so their names must match the column names.
+    - **Column to match on**: The column that identifies the row. You can only choose a column that has the primary key or a unique index on that column alone.
+    - **Values to Send**: The value for each column. Available when **Mapping Column Mode** is **Map Each Column Manually**.
+- **Data Mode**: How to map incoming data to the table columns. **Data Mode** is available on node version 2.6 and earlier.
     - **Auto-Map Input Data to Columns**: Use this when the names of the incoming fields match the column names. This is the default.
     - **Map Each Column Below**: Set the value for each column yourself.
-- **Column to Match On**: The column that identifies the row. The node keeps this column out of the update part of the statement, so an update never changes it. Give this column the primary key or a unique index, because MySQL uses those keys to find the row.
-- **Value of Column to Match On**: The value to look for in **Column to Match On**. Available when **Data Mode** is **Map Each Column Below**.
-- **Values to Send**: The **Column** and **Value** pairs to write. Available when **Data Mode** is **Map Each Column Below**.
+- **Column to Match On**: The column that identifies the row. The node keeps this column out of the update part of the statement, so an update never changes it. Give this column the primary key or a unique index, because MySQL uses those keys to find the row. **Column to Match On** is available on node version 2.6 and earlier.
+- **Value of Column to Match On**: The value to look for in **Column to Match On**. **Value of Column to Match On** is available on node version 2.6 and earlier, when **Data Mode** is **Map Each Column Below**.
+- **Values to Send**: The **Column** and **Value** pairs to write. **Values to Send** is available on node version 2.6 and earlier, when **Data Mode** is **Map Each Column Below**.
 
 #### Insert or Update options <a href="#insert-or-update-options" id="insert-or-update-options"></a>
 
@@ -246,12 +251,16 @@ Enter these parameters:
 - **Operation**: Select **Update**.
 - **Database**: The database that contains the table. Select **From List** to choose the database from the dropdown list, or **Name** to enter the database name. Empty by default. Leave it empty to use the credential's database. When you set it, the **From List** option of **Table** and the column lists show the tables and columns of that database. Refer to [Use a table in another MySQL database](#use-a-table-in-another-mysql-database).
 - **Table**: Choose the table that you want to work on. Select **From List** to choose the table from the dropdown list, or **Name** to enter the table name.
-- **Data Mode**: How to map incoming data to the table columns:
+- **Columns**: The values to write and the column that selects the rows to update. **Columns** is available from n8n 3.6.0, on node version 2.7 and higher. Refer to [Map columns for Update and Insert or Update](#map-columns-for-update-and-insert-or-update).
+    - **Mapping Column Mode**: How to map incoming data to the table columns. **Map Each Column Manually** is the default. **Map Automatically** sends the fields of the input item, so their names must match the column names.
+    - **Column to match on**: The column that selects the rows to update. You can choose any column. The node writes it into the `WHERE` clause and never changes it.
+    - **Values to Update**: The value for each column. Available when **Mapping Column Mode** is **Map Each Column Manually**.
+- **Data Mode**: How to map incoming data to the table columns. **Data Mode** is available on node version 2.6 and earlier.
     - **Auto-Map Input Data to Columns**: Use this when the names of the incoming fields match the column names. This is the default.
     - **Map Each Column Below**: Set the value for each column yourself.
-- **Column to Match On**: The column that selects the rows to update. The node writes it into the `WHERE` clause, and keeps it out of the `SET` clause, so an update never changes it.
-- **Value of Column to Match On**: The value to look for in **Column to Match On**. Available when **Data Mode** is **Map Each Column Below**.
-- **Values to Send**: The **Column** and **Value** pairs to write. Available when **Data Mode** is **Map Each Column Below**.
+- **Column to Match On**: The column that selects the rows to update. The node writes it into the `WHERE` clause, and keeps it out of the `SET` clause, so an update never changes it. **Column to Match On** is available on node version 2.6 and earlier.
+- **Value of Column to Match On**: The value to look for in **Column to Match On**. **Value of Column to Match On** is available on node version 2.6 and earlier, when **Data Mode** is **Map Each Column Below**.
+- **Values to Send**: The **Column** and **Value** pairs to write. **Values to Send** is available on node version 2.6 and earlier, when **Data Mode** is **Map Each Column Below**.
 
 #### Update options <a href="#update-options" id="update-options"></a>
 
@@ -291,11 +300,131 @@ The node stops with one of these errors when it can't build the table name:
 | `The Table value already contains a database name` | **Database** has a value and **Table** has a qualified name like `other_database.table_name`. | Remove the database name from **Table**, or clear **Database**. |
 | `The Database value did not resolve to a name` | An expression in **Database** resolves to an empty value. | Make sure the expression returns a non-empty string. |
 | `The Table value did not resolve to a name` | **Database** has a value and **Table** resolves to an empty value. | Make sure **Table** returns a non-empty string. |
-| `The Database or Table value is not the same for all items` | In the **Insert** operation, with **Query Batching** set to **Single Query**, **Database** uses an expression, and the database or table differs between items. **Single Query** inserts all items into one table. | Set **Options** > **Query Batching** to **Independent** or **Transaction** to insert each item into its own table. |
+| `The Database or Table value is not the same for all items` | In the **Insert** operation, **Database** uses an expression, and the database or table differs between items. This happens with **Query Batching** set to **Single Query**, or with **Load Rows With LOAD DATA** on. Both insert all items into one table. | Set **Options** > **Query Batching** to **Independent** or **Transaction** to insert each item into its own table. If **Load Rows With LOAD DATA** is on, turn it off first, because it hides **Query Batching**. |
+
+## Insert rows in bulk with LOAD DATA
+
+{% hint style="info" %}
+**Feature availability**
+
+The **Load Rows With LOAD DATA** option of the **MySQL** node is available from n8n 3.6.0, on node version 2.5 and higher. No n8n 2.x release includes it.
+{% endhint %}
+
+Turn on **Load Rows With LOAD DATA** in the options of the **Insert** operation to send all input items to MySQL in one `LOAD DATA LOCAL INFILE` statement, instead of `INSERT` statements. This is faster for many rows. Default is off. **Data Mode**, **Replace Empty Strings with NULL**, and **Skip on Conflict** still apply.
+
+The option hides **Query Batching**, **Priority**, and **Output Query Execution Details**. The node ignores their values and loads all items in one statement, into one table.
+
+The MySQL server must have the `local_infile` variable set to `ON`. If it's `OFF`, the node stops with this error:
+
+```text
+The MySQL server does not allow LOAD DATA LOCAL (local_infile is OFF)
+```
+
+To check the setting, run `SHOW GLOBAL VARIABLES LIKE 'local_infile';` with the **Execute SQL** operation.
+
+To fix it, ask the database administrator to set `local_infile` to `ON`, or turn off **Load Rows With LOAD DATA**. On a managed MySQL service, check your provider's documentation for where to set `local_infile`, for example in the server parameters or database flags.
+
+### What the MySQL node outputs with LOAD DATA
+
+With **Load Rows With LOAD DATA** on, the **MySQL** node outputs one item for all input items, not one item for each row. The item has these fields:
+
+- `affectedRows`: The number of rows that MySQL inserted.
+- `warnings`: The warnings from the server. Each warning has a `Level`, a `Code`, and a `Message`. The node asks MySQL to leave out notes, which have the `Note` level.
+
+The nodes after the **MySQL** node run once for this item, not once for each row. To get one output item for each input item, turn off **Load Rows With LOAD DATA** and set **Query Batching** to **Independent** or **Transaction**. With the default **Single Query**, the node also outputs one item for all rows. With **Independent** or **Transaction**, each output item is a `success: true` confirmation for one input item by default, not the row data.
+
+When you set **On Error** to continue and the load fails, the node outputs one item with `message` and `error`. When the error is about the **Database** or **Table** value, for example `The Database or Table value is not the same for all items`, the item has `message`, `item`, and `itemIndex` instead, and the node loads no rows.
+
+### How LOAD DATA handles rejected rows
+
+With `LOAD DATA LOCAL`, MySQL continues after duplicate keys and data-interpretation errors. It skips a row that duplicates a primary key or unique index, and it turns a value that doesn't fit the column into a warning. Other errors still stop the load. With **Load Rows With LOAD DATA** on, the **MySQL** node runs the load in a transaction and checks the result. What happens next depends on **Skip on Conflict**.
+
+With **Skip on Conflict** off, the node rolls back the load when MySQL skips a row or reports a warning or an error. It then stops with this error:
+
+```text
+LOAD DATA rejected rows: <inserted> of <sent> inserted, <count> warnings
+```
+
+`<inserted>` is the number of rows that MySQL loaded before the rollback, `<sent>` is the number of input items, and `<count>` is the number of server warnings. The error details list up to five of the warnings.
+
+An InnoDB table keeps none of the rows. A table that can't roll back a load, such as a MyISAM table, keeps the rows that loaded before the error. Fix the data, or turn on **Skip on Conflict**.
+
+With **Skip on Conflict** on, the node sends `LOAD DATA ... IGNORE`. MySQL skips the rejected rows, and stores an adjusted value where a value doesn't fit the column, as with `INSERT IGNORE`. The node commits the valid rows and lists the server warnings in `warnings`.
+
+If MySQL stops the load with an error, for example when a column doesn't exist or the connection drops, the node rolls back the load and stops with that error. This happens with any **Skip on Conflict** setting. A MyISAM table keeps the rows that loaded before the error.
+
+MySQL notes don't stop the load, for example when MySQL rounds a value to fit a `DECIMAL` column.
+
+### Other LOAD DATA errors and differences
+
+With **Load Rows With LOAD DATA** on, the **MySQL** node stops with this error when no input item has a column value:
+
+```text
+Load Rows With LOAD DATA needs at least one column value
+```
+
+In **Auto-Map Input Data to Columns** mode, this means the input items have no fields. In **Map Each Column Manually** mode, add at least one column to **Values to Send**.
+
+Some values go into the table differently than with `INSERT`:
+
+- An object or an array goes in as JSON text.
+- In a `BIT` column, the text `1` stores the number 1, where `INSERT` stores the code of the character `1`. A non-integer value, such as `1.5`, gives a warning, so with **Skip on Conflict** off the load stops.
+
+Before every load, the node reads the table's columns with a prepared statement. A server or proxy that doesn't support prepared statements can't use **Load Rows With LOAD DATA**.
+
+## Map columns for Update and Insert or Update
+
+{% hint style="info" %}
+**Feature availability**
+
+The **Columns** resource mapper in the **MySQL** node is available from n8n 3.6.0, on node version 2.7 and higher. No n8n 2.x release includes it.
+{% endhint %}
+
+The **Update** and **Insert or Update** operations of the **MySQL** node take the values to write and the column to match on from the **Columns** parameter. A new **MySQL** node uses node version 2.7. Workflows with node version 2.6 and earlier keep **Data Mode**, **Column to Match On**, **Value of Column to Match On**, and **Values to Send**, and run as before.
+
+An existing **MySQL** node keeps its node version. To use **Columns** in an existing workflow, add a new **MySQL** node in place of the old one and set it up again. Refer to [Node versions](../../node-versions.md).
+
+To set the columns:
+
+1. In **Columns**, choose a **Mapping Column Mode**:
+    - **Map Each Column Manually**: Set the value for each column yourself. This is the default.
+    - **Map Automatically**: The node sends the fields of the input item, so the field names must match the column names. If they don't match, use an [**Edit Fields (Set)** node](../../core-nodes/n8n-nodes-base.set.md) before the **MySQL** node to rename the fields.
+2. In **Column to match on**, choose one column. If the primary key of the table is one column, n8n selects it for you.
+3. In **Map Each Column Manually** mode, enter the values in **Values to Update** (**Update**) or **Values to Send** (**Insert or Update**).
+
+The column to match on follows these rules:
+
+- You can choose only one column.
+- **Update** can match on any column. The node writes it into the `WHERE` clause and never changes it.
+- **Insert or Update** can only match on a column that has the primary key or a unique index on that column alone. MySQL finds the existing row by the whole index, so a column of a unique index on several columns isn't in the list.
+- To match on several columns, use the **Execute SQL** operation. Refer to [Update rows by composite key](common-issues.md#update-rows-by-composite-key).
+
+**Columns** shows every column as a text field. The node sends each value as you enter it, and MySQL converts it to the column type, the same as in node version 2.6. If you never fill in a field, or remove the column from the list, the node leaves that column out of the statement. **Update** then keeps the current value of the column. **Insert or Update** keeps it for an existing row, and a new row gets the column default.
+
+A field that you fill in and then clear keeps an empty string. The node writes the empty string to the column. For a number column, MySQL stores `0` or stops with an error, depending on the SQL mode. To keep the current value of a column, remove the column from the list instead of clearing the field. When you open the node again, n8n can remove a cleared value, so to write an empty string on purpose, enter the expression `{{ "" }}` in the field.
+
+The node checks **Columns** for each input item and stops with one of these errors:
+
+| Error | Cause | Fix |
+| --- | --- | --- |
+| `Select a column to match on` | **Columns** has no column to match on. | Choose a column in **Column to match on**. |
+| `Select only one column to match on` | **Columns** has more than one column to match on. The editor offers one, so this can happen in a workflow that you import or edit as JSON. | Keep one column to match on. To match on several columns, use **Execute SQL**. |
+| `The column to match on, "<column>", has no value` | The column to match on has no value for the item. The value is missing, `null`, or text that's empty or has only spaces. `<column>` is the name of your column to match on. The node stops because MySQL turns empty text into `0` for a number column, so the node would change the row where the column is `0`. | In **Map Automatically** mode, add the field to the input item. In **Map Each Column Manually** mode, set a value for the column in **Columns**. |
+| `There are no columns to update` | The item has no column other than the column to match on. | Give at least one other column a value. |
+
+When you set **On Error** to continue, the node outputs an item with `message`, `item`, and `itemIndex` for the item that failed, and runs the other items.
 
 ## How long the node waits to connect <a href="#how-long-the-node-waits-to-connect" id="how-long-the-node-waits-to-connect"></a>
 
-Two settings control this and the node takes the first one it finds:
+{% hint style="info" %}
+**Feature availability**
+
+The **MySQL** node applies the **Connection Timeout** option and the credential's **Connect Timeout** field from n8n 2.50.0 and n8n 3.4.0, on node version 2 and higher. Before n8n 2.50.0, and in n8n 3.0.x to 3.3.x, these node versions ignore both settings. The MySQL driver then waits 10 seconds.
+
+The node ignores a **Connection Timeout** that you added before you upgraded. Add the option again, in seconds.
+{% endhint %}
+
+Two settings control how long the node waits to connect, and the node takes the first one it finds:
 
 1. The **Connection Timeout** option on the node, in seconds.
 2. The **Connect Timeout** field of the [MySQL credential](../../credentials/mysql.md), in milliseconds. It defaults to 10000, so this is what applies until you add the option on the node.

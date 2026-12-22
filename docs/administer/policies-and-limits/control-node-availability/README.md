@@ -32,16 +32,17 @@ Type policies are available on:
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-Node type policies and credential type policies are available from n8n 2.45.0. The restrictions that builders see in the editor are available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x.
+Node type policies and credential type policies are available from n8n 2.45.0. The restrictions that builders see in the editor are available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The project policy pages are available from n8n 3.7.0. n8n 3.4.1 to 3.5 have an earlier version of them, with fewer features. In n8n 3.6, set project policies with the API.
 {% endhint %}
 
-An instance owner or admin sets an instance policy. A user with the **Admin** role in a project can then restrict that project further. You can set an instance policy [in the UI](set-a-policy-in-the-ui.md). You can set instance and project policies with the [public API](set-a-policy-with-the-api.md).
+An instance owner or admin sets the instance policy, and can give a team project its own policy that restricts types further or allows types set to **Projects decide**. They can do both in the UI or with the [public API](set-a-policy-with-the-api.md). For the UI, refer to [Set an instance policy in the UI](set-a-policy-in-the-ui.md) and [Set a project policy in the UI](set-a-project-policy-in-the-ui.md). A user with the **Admin** role in a project can set that project's policy with the public API.
 
 ## In this section
 
 * [Node type policies](node-type-policies.md): the node selectors, and what users see when a node is blocked.
 * [Credential type policies](credential-type-policies.md): the credential selectors, including `extends`, and what users see when a credential type is blocked.
-* [Set a policy in the UI](set-a-policy-in-the-ui.md): allow or restrict nodes and credential types for the instance.
+* [Set an instance policy in the UI](set-a-policy-in-the-ui.md): allow or restrict nodes and credential types for the instance.
+* [Set a project policy in the UI](set-a-project-policy-in-the-ui.md): give a team project its own policy, restrict or allow types for that project, and delete the policy.
 * [Set a policy with the API](set-a-policy-with-the-api.md): set instance and project policies, with examples.
 
 ## How type policies work
@@ -60,13 +61,13 @@ n8n checks the rules in order and uses the first rule that matches. If no rule m
 
 n8n evaluates the instance policy first, then the project policy:
 
-| Instance verdict | Result |
-|------------------|--------|
-| `deny` | The node or credential type is blocked. A project can't allow it again. |
-| `allow` | The project policy decides. A project can only restrict further. |
-| `delegate` | The node or credential type is blocked unless the project has an explicit `allow` rule for it. The project's `defaultAction` doesn't count. |
+| Instance verdict | In the UI | Result |
+|------------------|-----------|--------|
+| `deny` | **Restricted** | The node or credential type is blocked. A project can't allow it again. |
+| `allow` | **Allowed** | The project policy decides. A project can only restrict further. |
+| `delegate` | **Projects decide** | The node or credential type is blocked unless the project has an explicit `allow` rule for it. The project's `defaultAction` doesn't count. |
 
-Use `delegate` for nodes or credential types you want blocked by default but that a user with the **Admin** role in a project can turn on for that project. Only the instance policy accepts `delegate`.
+Use `delegate` for nodes or credential types you want blocked by default but that a project policy can turn on for that project. An instance owner or admin can turn the type on in the UI, and a user with the **Admin** role in the project can turn it on with the API. Only the instance policy accepts `delegate`.
 
 A personal project always follows the instance policy. You can't set a policy for a personal project.
 
@@ -149,6 +150,15 @@ For a credential of a blocked type:
 | Sign in with OAuth | Refused if the instance policy denies or delegates the type. Refer to the [limitation for OAuth sign-in](#limitations). |
 | Move it to another project | Allowed. n8n warns you first. Workflows in the target project can't use it if that project blocks its type. |
 
+## Ask an admin for access to a blocked type
+
+Where n8n shows a blocked node or credential type, users can contact an admin to ask for access. n8n picks the admin from the policy that blocks the type:
+
+- **Contact instance admin:** the instance policy blocks the type, or the workflow is in a personal project. The dialog lists instance owners and admins.
+- **Contact project admin:** the project policy blocks the type, or the instance sets it to **Projects decide** and the project hasn't allowed it. The dialog lists members with the **Admin** role in the project. If the project has no such member, the dialog lists instance owners and admins instead.
+
+The dialog shows each admin's name and email address. Select an email address to write to them with the subject already filled in. If n8n can't list anyone, the dialog tells users to ask the person who manages the project or the instance.
+
 ## Limitations
 
 - **No wildcards:** a `name` rule matches one exact node type or credential type. For a node, it also matches the generated tool versions of that node. To match many, use a `package` rule or, for credential types, an `extends` rule.
@@ -162,6 +172,7 @@ For a credential of a blocked type:
 - **Source control pulls:** a workflow or credential that n8n skips stays different in Git and in n8n until you allow the node or credential type, or remove it. Before you pull, the pull dialog lists these items under **Not pulled · blocked by policy**.
 - **Sub-workflows:** n8n checks a sub-workflow against its own project's policy, not the policy of the workflow that calls it. The exception is a sub-workflow that you define inside a node's parameters. When you save or publish the parent workflow, n8n doesn't check the nodes of that sub-workflow. When the parent workflow runs, n8n checks them against the project of the parent workflow.
 - **Checks that can't finish:** if n8n can't finish a policy check in time, it refuses the action.
+- **Turning type policies off:** on self-hosted instances, the type policies module loads by default. To turn it off, add `type-availability-policies` to `N8N_DISABLED_MODULES` and restart n8n.
 - **Queue mode:** turn type policies on or off the same way on the main instance and on every worker. If you turn them off only on workers, n8n still checks saves and publishes on the main instance, but it doesn't check executions on the workers.
 - **License:** if the license no longer includes type policies while n8n runs, n8n stops enforcing them.
 

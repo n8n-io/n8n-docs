@@ -678,3 +678,4 @@ If n8n Assistant doesn't appear or doesn't work, check for these issues.
 
 * [Configure n8n](./)
 * [n8n Assistant environment variables](basic-configuration/use-environment-variables/n8n-assistant.md)
+* [Set up apps](set-up-apps.md)

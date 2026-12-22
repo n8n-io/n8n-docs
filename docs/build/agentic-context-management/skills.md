@@ -40,9 +40,9 @@ Skills are available on:
 * **n8n Cloud:** Starter, Pro, Enterprise
 * **Self-hosted:** Community, Registered Community, Business, Enterprise
 
-On Enterprise, skills are available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line. Skills don't have their own switch. They're on when agents, n8n Assistant, or instance-level MCP access is on. [Skill Sync](skills.md#turn-skill-sync-on-or-off) is off by default on Enterprise.
+On Enterprise, skills are available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line. No switch turns skills on or off for the whole instance. They're on when agents, n8n Assistant, or instance-level MCP access is on. [Skill Sync](skills.md#turn-skill-sync-on-or-off) is off by default on Enterprise. From n8n 3.8.0, the [**Skills** setting for instance-level MCP](skills.md#use-skills-in-clients-with-the-skills-extension), which controls the MCP skills extension, is also off by default on Enterprise.
 
-On other plans, skills are available from n8n 2.45.0. Managing skills from n8n Assistant, and the MCP skills extension on the n8n MCP server, are available from n8n 2.46.0. The **Enable for n8n Assistant** and **Enable for MCP clients** settings, and importing skills from GitHub, are available from n8n 2.47.0. Reviewing updates, changing the scope or the credential of a source, deleting a source, and the GitHub sign-in are available from n8n 2.49.0. The **Skill Sync** setting, and importing skills from GitHub with n8n Assistant and with MCP clients, are available from n8n 2.50.0.
+On other plans, skills are available from n8n 2.45.0. Managing skills from n8n Assistant, and the MCP skills extension on the n8n MCP server, are available from n8n 2.46.0. The **Enable for n8n Assistant** and **Enable for MCP clients** settings, and importing skills from GitHub, are available from n8n 2.47.0. Reviewing updates, changing the scope or the credential of a source, deleting a source, and the GitHub sign-in are available from n8n 2.49.0. The **Skill Sync** setting, and importing skills from GitHub with n8n Assistant and with MCP clients, are available from n8n 2.50.0. The **Skills** setting for instance-level MCP is available from n8n 3.8.0.
 {% endhint %}
 
 {% hint style="info" %}
@@ -136,7 +136,7 @@ Instance owners and admins control Skill Sync for the whole instance:
 
 Skill Sync defaults to off on Enterprise and on for other plans. When you upgrade an Enterprise instance with a connected source and no saved **Skill Sync** setting, n8n keeps Skill Sync on at startup.
 
-Turning off Skill Sync stops GitHub imports and update checks. n8n keeps the sources and synced skills. You can still use those skills, but their content stays read-only. Turning off Skill Sync isn't the same as selecting [**Stop syncing**](skills.md#work-with-synced-skills) for a skill.
+Turning off Skill Sync stops GitHub imports and update checks. n8n keeps the sources and synced skills. You can still use those skills, but their content stays read-only. Turning off Skill Sync isn't the same as selecting [**Stop syncing**](skills.md#work-with-synced-skills) for a skill. From n8n 3.8.0, you can still select **Stop syncing** while Skill Sync is off, to make a synced skill editable. In earlier releases, synced skills stay read-only until you turn Skill Sync back on.
 
 If the setting shows **Managed via environment variables**, you can't change it here. See [Turn on skills on a self-hosted instance](skills.md#turn-on-skills-on-a-self-hosted-instance).
 
@@ -409,7 +409,7 @@ To offer a skill to these clients, turn on **Enable for MCP clients** in the ski
 
 In an MCP client without the extension, this setting has no effect. Use the skill tools in that client instead.
 
-From n8n 3.8.0, the instance also needs instance-level MCP access and the **Skills** setting on. Users with the `mcp:manage` scope turn **Skills** on or off in **Instance settings** > **Instance-level MCP** > **Context**. If nobody changed the setting, **Skills** is off on an Enterprise plan and on for other plans. If `N8N_MCP_MANAGED_BY_ENV` is `true`, you can't change **Skills** in the UI, and `N8N_MCP_SKILLS_ENABLED` sets it. When **Skills** is off:
+From n8n 3.8.0, the instance also needs instance-level MCP access and the **Skills** setting on. Users with the `mcp:manage` scope turn **Skills** on or off in **Instance settings** > **Instance-level MCP** > **Context**. If nobody changed the setting, **Skills** is off on an Enterprise plan and on for other plans. Upgrading an Enterprise instance doesn't turn it on, even if skills already have **Enable for MCP clients** on. If `N8N_MCP_MANAGED_BY_ENV` is `true`, you can't change **Skills** in the UI, and `N8N_MCP_SKILLS_ENABLED` sets it. When **Skills** is off:
 
 * The n8n MCP server doesn't offer skills through the extension.
 * The skill's edit dialog doesn't show **Enable for MCP clients**, and the skills list doesn't show the MCP icon.
@@ -512,6 +512,8 @@ To turn on the [MCP skills extension](skills.md#use-skills-in-clients-with-the-s
 ```bash
 N8N_FEATURE_FLAG_OVERRIDES='{"128_mcp_skills_extension":true}'
 ```
+
+From n8n 3.8.0, the extension also needs the [**Skills** setting](skills.md#use-skills-in-clients-with-the-skills-extension) on for instance-level MCP. To set it from your `.env` file, see [MCP](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/manage-settings-using-environment-variables#mcp).
 
 Before n8n 3.7.0, also add `"136_skill_sync":true` to import skills from GitHub. Before n8n 3.5.0, also add `"130_attach_skills_to_assistant":true` to use **Enable for n8n Assistant**. For example:
 

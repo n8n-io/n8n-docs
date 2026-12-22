@@ -139,7 +139,7 @@ Manage [log streaming](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/observe-an
 {% hint style="info" %}
 **Feature availability**
 
-Managing instance-level MCP access from environment variables is available from n8n 2.20.0. Managing preferences for MCP clients is available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line.
+Managing instance-level MCP access from environment variables is available from n8n 2.20.0. Managing preferences for MCP clients is available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line. Managing the **Skills** setting for MCP clients is available from n8n 3.8.0.
 {% endhint %}
 
 Manage [instance-level MCP access](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) from environment variables.
@@ -153,6 +153,8 @@ N8N_MCP_MANAGED_BY_ENV=true
 N8N_MCP_ACCESS_ENABLED=true
 N8N_MCP_PREFERENCES_ENABLED=true
 ```
+
+To let MCP clients load [skills](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#use-skills-in-clients-with-the-skills-extension) through the MCP skills extension, also set `N8N_MCP_SKILLS_ENABLED=true`. If you leave it unset, n8n keeps the saved **Skills** setting.
 
 ## Preferences
 

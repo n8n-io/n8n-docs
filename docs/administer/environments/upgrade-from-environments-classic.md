@@ -39,7 +39,7 @@ Environments are in Preview and may change in future releases. Try them on test 
 | Before changes land | Pull can overwrite local changes after you confirm. | Apply checks for blockers first and asks you to confirm destructive changes. |
 | Credentials | Stubs without values. | Must exist on the target, or you create them during Apply. |
 | Variables | Stubs without values. You can't push variable values, so you set them on each instance. | Written to the repository with their values. Must exist on the target, or you create them during Apply. |
-| Who can use it | Instance owners and admins. Project admins can push. | Instance owners and admins for the whole instance. Project admins and editors, and custom project roles you grant, in their own projects. See [Promotion permissions](promotion-permissions.md). |
+| Who can use it | Instance owners and admins. Project admins can push. | Instance owners and admins for the whole instance. From n8n 3.8.0, project admins and editors, and custom project roles you grant, in their own projects. See [Promotion permissions](promotion-permissions.md). |
 | Personal projects | Included. | Not included. |
 | Automation | Source control endpoints in the public API, and a pull command in the n8n CLI. | Promotion endpoints in the public API, and promotion commands in the n8n CLI. |
 

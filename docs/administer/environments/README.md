@@ -23,7 +23,7 @@ Environments are available on:
 
 Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
 
-Instance owners and admins set up environments and run instance-level promotes and applies. Project admins and editors can promote, apply, and review changes in their own projects, and you can grant those actions to custom project roles. See [Promotion permissions](promotion-permissions.md).
+Instance owners and admins set up environments and run instance-level promotes and applies. From n8n 3.8.0, project admins and editors can promote, apply, and review changes in their own projects, and you can grant those actions to custom project roles. See [Promotion permissions](promotion-permissions.md).
 {% endhint %}
 
 {% hint style="info" %}

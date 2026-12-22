@@ -216,10 +216,10 @@ Promotion scopes control who can promote, apply, and review changes with Environ
 * `promotions:readReviews` - See a project's promotion reviews in the Inbox
 * `promotions:approveReviews` - Approve a project's promotion reviews
 
-Promotion scopes depend on other project permissions, which the role editor lists in each scope's tooltip:
+Promotion scopes depend on other project permissions. The role editor lists them in each scope's tooltip. Select them in the same role:
 
 * **Approve reviews** needs **View reviews**, because you can't approve a review you can't see.
-* **Promote** also needs **View reviews**, **View** and **Export** on the project, **Export** on workflows, and **View** on folders and data tables.
+* **Promote** also needs **View reviews**, because n8n checks for an open review before it promotes. It also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders and data tables.
 * **Apply** also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders, data tables, and credentials. Writing each change also needs the matching folder and workflow permissions, and updating a credential's name, description, or expression fields needs **Edit** on credentials.
 
 Instance-level promotes and applies, and setting up environments and providers, stay with instance owners and admins. See [Promotion permissions](../../environments/promotion-permissions.md).

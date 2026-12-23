@@ -51,7 +51,7 @@ This page describes **node version 2.3**, the default for new **Gmail** nodes.
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
-| [2.3](#node-version-2.3) | Default | n8n 3.7.0 | Output changed, Behavior changed, Added, Removed, Renamed | Custom forms add **Custom Field Name** and remove the **Multiple Choice** dropdown option. |
+| [2.3](#node-version-2.3) | Default | n8n 3.7.0 | Breaking, Output changed, Behavior changed, Added, Removed, Renamed | Custom forms add **Custom Field Name** and remove the **Multiple Choice** dropdown option. |
 | 2.2 | Supported | n8n 1.123.0 | Not documented yet | Not documented yet |
 | 2.1 | Supported | n8n 1.10.0 | Not documented yet | Not documented yet |
 | 2 | Supported | n8n 0.194.0 | Not documented yet | Not documented yet |
@@ -62,7 +62,7 @@ For what each status means and how to move to a newer node version, refer to [No
 ### Choose a node version
 
 * **New workflows**: use node version 2.3.
-* **Existing workflows on node version 2.2**: to use node version 2.3, add a new **Gmail** node and set it up again. There are no **Security** or **Breaking** entries. Check the custom form of the **Send and Wait for Response** operation: the **Multiple Choice** option of **Dropdown** elements is gone, and a **Custom Field Name** changes where the answer appears in the output.
+* **Existing workflows on node version 2.2**: node version 2.3 has a **Breaking** change. Add a new **Gmail** node and set it up again. In the custom form of the **Send and Wait for Response** operation, the **Multiple Choice** option of **Dropdown** elements no longer exists, so use a **Checkboxes** element instead. A **Custom Field Name** changes where the answer appears in the output.
 * **Existing workflows on node versions 2.1, 2 and 1**: to use node version 2.3, add a new **Gmail** node and set it up again. This page doesn't list the changes up to node version 2.2, so check every parameter of the new node.
 
 ## Operations <a href="#operations" id="operations"></a>
@@ -125,6 +125,7 @@ Available from n8n 3.7.0. Default for new nodes.
 
 These changes apply to the **Send and Wait for Response** operation with **Response Type** set to **Custom Form**.
 
+* **Breaking**: a **Dropdown** element with **Multiple Choice** turned on doesn't carry over. Rebuild it as a **Checkboxes** element.
 * **Output changed**: when a form element has a **Custom Field Name**, the node returns its answer in `data` under that name instead of under the **Label**.
 * **Behavior changed**: each form element shows only its required settings and the settings you set. To add another setting, select **Add Attributes**.
 * **Added**: **Custom Field Name** for every form element type except **Custom HTML**. It sets the name of the field, used in input attributes and referenced by the workflow.

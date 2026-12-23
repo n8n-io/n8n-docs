@@ -115,6 +115,18 @@ n8n opens and approves merge requests with the same GitLab token. GitLab approva
 
 **Workaround:** adjust the approval rules, or merge on GitLab. See [Promotion reviews](promotion-reviews.md#n8n-acts-as-the-tokens-user).
 
+## Instances on different n8n versions
+
+From n8n 3.8.0, a promote no longer writes `n8n/manifest.json` to the branch. Earlier versions need this file. After an instance on 3.8.0 or later promotes to a branch, instances on earlier versions can't preview, apply, or promote with that branch.
+
+Instances on 3.8.0 or later can still use branches that an earlier version wrote.
+
+**What you see:** the Apply preview, Apply, or the Promote preview stop with an error about `manifest.json`.
+
+**Before you upgrade:** upgrade all instances that use the same branch together. Upgrade the instances that apply first, then the instance that promotes. Don't promote from an upgraded instance until you upgrade the other instances too.
+
+**If you see the error:** upgrade the instance that shows it to n8n 3.8.0 or later, then try again. Don't add or edit `manifest.json` on the branch by hand.
+
 ## Related resources
 
 - [Environments](./)

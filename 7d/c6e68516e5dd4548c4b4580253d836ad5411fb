@@ -1,0 +1,20 @@
+docs/administer/environments/known-limitations.md
+  s_de8557e6566668::t_d691fcc96cb3b0 118-125,127-129
+  s_de8557e6566668::t_2b797466bbd77f 126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "7dc6e68516e5dd4548c4b4580253d836ad5411fb",
+  "prompts": {},
+  "sessions": {
+    "s_de8557e6566668": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c4fdf5c5-01f4-4908-bae7-5d8d7eb97d48",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sandra Zollner <sandra.zollner@n8n.io>"
+    }
+  }
+}

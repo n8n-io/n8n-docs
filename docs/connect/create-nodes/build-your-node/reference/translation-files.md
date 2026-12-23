@@ -217,6 +217,11 @@ Each value is the English text. The keys are sorted, so the difference between t
 
 A node file also has the keys of parameters and options that n8n adds to your node, for example `requestOptions` and the **Custom API Call** option of a declarative-style node. Users see this text in your node, so translate these keys too.
 
+If your node uses a credential type from another package, the command can't tell whether n8n adds **Custom API Call** to your node. It prints a message and leaves out the keys of this option. To translate the option, add these keys to your language file by hand:
+
+* `resource.options.__CUSTOM_API_CALL__.displayName`
+* `operation.options.__CUSTOM_API_CALL__.displayName`
+
 Run the command again after each change to your node's text. The command:
 
 * Rewrites the `en` folder, and deletes the English file of a node or a credential type that you removed.
@@ -230,6 +235,7 @@ Run the command again after each change to your node's text. The command:
 | `<file> does not have these keys: <keys>` | The file of another language doesn't have these keys yet. Add them and translate the values. |
 | `<file> does not exist. The type shows English text in this language.` | A language folder has no file for this node or credential type. Copy the file from `en` and translate it. |
 | `<file> matches no node and no credential type of the package.` | The file name doesn't match a node or a credential type. Fix the name or delete the file. |
+| `The node "<node>" uses the credential type "<credential>" of another package.` | The English file can be missing the keys of the **Custom API Call** option. Add the two keys that the message names to your language file and translate them. |
 | `Keys with texts that the files cannot keep apart` | Parameters with the same name have different English text, and no resource or operation separates them. The command lists each key and its English texts and leaves the key out of the file, so the text stays in English. To translate it, add the key to your language file by hand. All parameters with that key then show the same translation. |
 
 ## Translate the files
@@ -258,7 +264,7 @@ Missing and empty values fall back like this:
 
 * An empty value shows the English text.
 * A key that you remove shows the English text.
-* There's one exception. If you remove a key with a resource or an operation, n8n uses the translation of the key without them. To keep the English text for that case, keep the key and set its value to an empty string.
+* There's one exception. If you remove a key with a resource or an operation, n8n uses the next key in the order from [Keys for a resource or an operation](#keys-for-a-resource-or-an-operation) that has a value. For example, if you remove a key with a resource and an operation, n8n can show the translation of the key with only the resource. To keep the English text for that case, keep the key and set its value to an empty string.
 
 ## Build your package with translations
 

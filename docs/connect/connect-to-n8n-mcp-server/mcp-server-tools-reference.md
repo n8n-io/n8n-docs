@@ -681,7 +681,7 @@ Search for workflow executions with optional filters. Returns execution metadata
 | `status`        | `string[]` | No       | Filter by execution statuses. Values: `"canceled"`, `"crashed"`, `"error"`, `"new"`, `"running"`, `"success"`, `"unknown"`, `"waiting"` |
 | `startedAfter`  | `string`   | No       | ISO 8601 timestamp. Only return executions that started after this time.                                                                |
 | `startedBefore` | `string`   | No       | ISO 8601 timestamp. Only return executions that started before this time.                                                               |
-| `limit`         | `integer`  | No       | Limit the number of results (max 200)                                                                                                   |
+| `limit`         | `integer`  | No       | Limit the number of results (max 100). From n8n 3.9.0, the maximum is `100`. Earlier versions allow up to `200`.                        |
 | `cursor`        | `string`   | No       | Cursor for pagination. Pass the `nextCursor` from the previous page. Treat it as opaque.                                                |
 
 #### Output <a href="#output" id="output"></a>
@@ -703,6 +703,7 @@ Search for workflow executions with optional filters. Returns execution metadata
 
 #### Notes <a href="#notes" id="notes"></a>
 
+* Maximum result limit is 100. From n8n 3.9.0, the maximum is `100`, the same limit as the executions list in the n8n editor. Earlier versions allow up to `200`.
 * Renamed from `search_executions` in n8n 2.34.0.
 * `cursor` replaces the earlier `lastId` parameter. Pass the `nextCursor` value from the previous response and treat it as an opaque string.
 
@@ -1317,7 +1318,7 @@ Create a workflow in n8n from n8n Workflow SDK code. Validates and parses the co
 #### Output <a href="#output" id="output"></a>
 
 | Field                                      | Type                   | Description                                                                                                                                                                                                                                                                                                                                                        |
-| ------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `workflowId`                               | `string`               | The ID of the created workflow                                                                                                                                                                                                                                                                                                                                     |
 | `name`                                     | `string`               | The name of the created workflow                                                                                                                                                                                                                                                                                                                                   |
 | `nodeCount`                                | `number`               | The number of nodes in the workflow                                                                                                                                                                                                                                                                                                                                |

@@ -121,7 +121,10 @@ From n8n 3.8.0, a promote no longer writes `n8n/manifest.json` to the branch. Ea
 
 Instances on 3.8.0 or later can still use branches that an earlier version wrote.
 
-**What you see:** the Apply preview, Apply, or the Promote preview stop with an error about `manifest.json`, for example `Package is missing manifest.json`.
+**What you see:**
+
+- The Apply preview and Apply stop with an error about `manifest.json`, for example `Package is missing manifest.json`.
+- The Promote preview stops with an error. On n8n 3.7.5 and earlier, it's a generic Git error that doesn't name `manifest.json`: `Could not complete the Git operation. If it keeps failing, check the n8n server logs.` From n8n 3.7.6, the error names `manifest.json`.
 
 **Before you upgrade:** upgrade all instances that use the same branch together. Upgrade the instances that apply first, then the instance that promotes. Don't promote from an upgraded instance until you upgrade the other instances too.
 

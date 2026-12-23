@@ -31,11 +31,24 @@ Environments are in Preview and may change in future releases. Try them on test 
 
 You turn on promotion reviews on the environment you promote to. Each promote then opens a review instead of changing the environment's branch directly. Reviews appear in **Inbox** in the left menu of the source instance, where you inspect the changes and approve them.
 
+An instance owner or admin controls reviews across the instance from the promotion reviews card: **Enable promotion reviews** turns them on or off, and **Require approval** can force them for every GitLab environment. See [Promotion reviews settings](#promotion-reviews-settings).
+
 You can't add changes to an open review. If n8n finds an open review that includes your project in the target environment, **Changes to promote** shows **A review is open** instead of the changes. Once someone merges or closes the review, you can promote the project again. If you close the review in n8n, close its merge request on GitLab too, so it doesn't compete with the next promote.
 
 Promoting the whole instance doesn't check for open reviews.
 
-Only instance owners and instance admins can see and approve promotion reviews.
+Who sees and approves a review depends on its project. A review appears in the **Inbox** for people with `promotions:readReviews` in its project, and approving needs `promotions:approveReviews` in that project. Instance owners and admins see and approve every review, and a review from an instance-level promotion needs an instance owner or admin. You can't approve a review that includes a promotion you ran, unless you're an instance owner or admin. See [Promotion permissions](promotion-permissions.md).
+
+### Promotion reviews settings
+
+The promotion reviews card in **Instance settings** > **Environments** controls reviews across the instance. Changing these settings needs `promotions:manageEnvironments`.
+
+**Enable promotion reviews** turns reviews on or off for the whole instance. When it's off, every promote pushes directly to the environment's branch, with no review.
+
+When it's on, **Require approval** decides how reviews apply:
+
+- **Set per environment** (default): each environment uses its own review setting.
+- **Always required:** n8n turns on and locks the review setting of every GitLab environment, so every promote to one opens a review. This applies to every way to promote, including API keys and the CLI. Generic Git environments keep their own setting, because n8n can't open reviews for Generic Git.
 
 ## Supported providers
 
@@ -106,6 +119,7 @@ Secure the approval workflow itself. Require authentication on the webhook or AP
 - [Plan your environments](plan-your-environments.md)
 - [Promote changes](promote-changes.md)
 - [Apply changes](apply-changes.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Known limitations](known-limitations.md)
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md)

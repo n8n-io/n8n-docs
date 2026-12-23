@@ -23,7 +23,7 @@ Environments are available on:
 
 Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
 
-Only instance owners and instance admins can set up environments, promote, apply, and review promotions.
+Instance owners and admins set up environments and run instance-level promotes and applies. From n8n 3.8.0, project admins and editors can promote, apply, and review changes in their own projects, and you can grant those actions to custom project roles. See [Promotion permissions](promotion-permissions.md).
 {% endhint %}
 
 {% hint style="info" %}
@@ -114,6 +114,7 @@ An instance uses one or the other. To compare them and switch, see [Upgrade from
 - [Apply changes](apply-changes.md): bring changes from an environment into a project or the whole instance.
 - [Protect a production instance](protect-a-production-instance.md): limit changes in the UI on instances that only apply.
 - [Promotion reviews](promotion-reviews.md): approve promoted changes before they reach the environment's branch.
+- [Promotion permissions](promotion-permissions.md): who can promote, apply, and approve changes, and the promotion scopes you can assign to project roles.
 - [Git-based promotion](git-based-promotion/README.md): how environments use Git, and the supported Git providers.
 - [Known limitations](known-limitations.md): what Environments don't support yet, and workarounds.
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md): compare the two versions, migrate your instances, and switch back.

@@ -34,7 +34,9 @@ Each instance belongs to one environment and promotes to the next. You configure
 - **Apply:** the environment the instance belongs to. The instance applies changes from it.
 - **Promote:** the next environment. The instance promotes changes to it.
 
-With [Git-based promotion](git-based-promotion/README.md), each environment configuration uses a provider, repository, and branch. They don't have to match across directions or instances, and several configurations can share a provider. An instance can apply from one repository and promote to another, or use different branches of the same repository. Changes reach the next instance once they're on the branch it applies from, whether n8n commits them there directly or someone merges them in. To approve changes before they reach the branch, use [promotion reviews](promotion-reviews.md) with GitLab.
+With [Git-based promotion](git-based-promotion/README.md), each environment configuration uses a provider, repository, and branch. They don't have to match across directions or instances, and several configurations can share a provider. An instance can apply from one repository and promote to another, or use different branches of the same repository. Changes reach the next instance once they're on the branch it applies from, whether n8n commits them there directly or someone merges them in. To approve changes before they reach the branch, use [promotion reviews](promotion-reviews.md).
+
+Each instance can have one environment configuration per direction (promote or apply), which covers the whole instance. One repository holds every team project you promote, in the `n8n/` folder that n8n writes to. Anyone with read access to the repository can see the workflows and variable values of every promoted project, so only grant access that suits every project in it. Project-level environments, which give each project its own repository, are in development.
 
 Name each environment after its step in your release process, such as Staging or Production. The patterns below are common setups, not the only ones.
 

@@ -56,7 +56,7 @@ This page describes **node version 2.1**, the default for new **Microsoft Teams*
 
 | Node version | Status | Available from | Change type | Summary |
 | --- | --- | --- | --- | --- |
-| [2.1](n8n-nodes-base.microsoftteams/version-history.md#node-version-2.1) | Default | n8n 3.7.0 | Output changed, Added, Renamed, Removed, Behavior changed | Custom forms get a **Custom Field Name** that sets the output key. |
+| [2.1](n8n-nodes-base.microsoftteams/version-history.md#node-version-2.1) | Default | n8n 3.7.0 | Breaking, Output changed, Added, Removed, Renamed | Custom forms get a **Custom Field Name** that sets the output key. |
 | 2 | Supported | n8n 1.26.0 | Not documented yet | Not documented yet |
 | 1.1 | Supported | n8n 1.10.0 | Not documented yet | Not documented yet |
 | 1 | Supported | n8n 0.82.0 | Not documented yet | Not documented yet |

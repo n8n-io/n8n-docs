@@ -37,7 +37,18 @@ Only instance owners and instance admins can see and approve promotion reviews.
 
 ## Supported providers
 
-Only GitLab supports promotion reviews at the moment. n8n opens a merge request and syncs it to **Reviews**, where you see a visual diff of the changed workflows instead of the raw files. Support for more Git providers is planned, as well as promotion reviews that don't depend on a Git host. With [Generic Git](git-based-promotion/generic-git.md), n8n can push each promote to a feature branch, and someone merges it on the Git host manually.
+Only GitLab supports promotion reviews at the moment. n8n opens a merge request and syncs it to **Reviews**, where you see a visual diff of the changed workflows instead of the raw files. Support for more Git providers is planned, as well as promotion reviews that don't depend on a Git host.
+
+### Review changes with Generic Git
+
+Until your Git provider supports promotion reviews, you can use [Generic Git](git-based-promotion/generic-git.md) as a workaround. This applies to GitHub, Bitbucket, and any other Git host.
+
+Edit the environment you promote to and turn on **Send to a branch first**. Each promote then pushes a feature branch instead of changing the environment's branch directly. Complete the promotion on the Git host:
+
+1. On a Git host that supports pull or merge requests, open one from the feature branch into the environment's branch. Reviewers approve and merge it there. On a host without them, merge the feature branch manually.
+2. Once someone merges the branch, the instances that apply from that environment get the changes.
+
+n8n doesn't open the pull or merge request, and the promotion doesn't appear in **Reviews**. The access token needs permission to create branches.
 
 ## Promotion reviews with GitLab
 

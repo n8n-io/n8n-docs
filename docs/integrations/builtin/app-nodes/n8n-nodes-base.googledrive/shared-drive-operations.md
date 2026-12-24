@@ -14,7 +14,7 @@ url: >-
 description: >-
   Documentation for the Shared Drive operations in Google Drive node in n8n, a
   workflow automation platform. Includes details of operations and
-  configuration, and links to examples and credentials infor
+  configuration, and links to examples and credentials information.
 layout:
   width: default
   title:

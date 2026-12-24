@@ -31,7 +31,7 @@ Configuring SAML using environment variables instead of the UI is available from
 1. Set up SAML with your identity provider (IdP). You need the **Redirect URL** and **Entity ID URL**. You may also need an email address and name for the IdP user.
 1. After completing setup in your IdP, load the metadata XML into n8n. You can use a metadata URL or raw XML:
 	* **Metadata URL**: Copy the metadata URL from your IdP into the **Identity Provider Settings** field in n8n.
-	* **Raw XML**: Download the metadata XML from your IdP, toggle **Identiy Provider Settings** to **XML**, and then copy the raw XML into **Identity Provider Settings**.
+	* **Raw XML**: Download the metadata XML from your IdP, toggle **Identity Provider Settings** to **XML**, and then copy the raw XML into **Identity Provider Settings**.
 1. Select **Save settings**.
 1. Select **Test settings** to check your SAML setup is working.
 1. Set SAML 2.0 to **Activated**.

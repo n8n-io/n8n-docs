@@ -1,6 +1,5 @@
 ---
 title: Connect an agent to Microsoft Teams
-status: preview
 description: >-
   Connect an n8n agent to Microsoft Teams so people can chat with it in direct messages, team channels, and group chats. Covers how it works, where people can use it, how it listens, files, and limitations.
 layout:
@@ -21,9 +20,6 @@ layout:
     visible: true
   actions:
     visible: true
-tags:
-  - tag: preview
-    primary: true
 ---
 
 # Connect an agent to Microsoft Teams
@@ -37,12 +33,6 @@ The Microsoft Teams channel is available on:
 
 * **n8n Cloud:** All plans from n8n 2.46.0
 * **Self-hosted:** All plans from n8n 2.46.0
-{% endhint %}
-
-{% hint style="info" %}
-**Preview status**
-
-The Microsoft Teams channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
 {% endhint %}
 
 There are two ways to connect Teams:

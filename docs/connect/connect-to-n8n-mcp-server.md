@@ -265,9 +265,9 @@ Agents are a separate feature from workflows. See [Build and manage agents](http
 {% endhint %}
 
 {% hint style="info" %}
-**Preview status**
+**Limited enterprise readiness**
 
-Agents are in Preview and may change in future releases. Avoid relying on them in production workflows.
+Agents have Limited enterprise readiness. Refer to [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents) for the Enterprise capabilities they support.
 {% endhint %}
 
 If your instance has the agents feature, the **Access** section also shows **Agents exposed**. As with workflows, MCP clients can't read or manage an agent unless you explicitly enable MCP access for it.

@@ -80,12 +80,14 @@ To assign a role when you add a user to a project, refer to [Create and manage p
 | ---------- |------ | ------ | ------ | 
 | View workflows in the project | ✅ | ✅ | ✅ |
 | View credentials in the project | ✅ | ✅ | ✅ |
+| View project variables | ✅ | ✅ | ✅ |
+| Create, edit, and delete project variables | ✅ | ✅ | ❌ |
 | View executions | ✅ | ✅ | ✅ | 
 | Edit credentials and workflows | ✅ | ✅ | ❌ | 
 | Add workflows and credentials | ✅ | ✅ | ❌ | 
 | Execute workflows | ✅ | ✅ | ❌ | 
 | Manage members | ✅ | ❌ | ❌ | 
-| Modify the project | ✅ | ❌ | ❌ | 
+| Change project settings | ✅ | ❌ | ❌ |
 | Use external secrets in credentials | ✅* | ✅* | ❌ |
 | Manage project secret vaults | ✅* | ❌ | ❌ |
 
@@ -93,7 +95,11 @@ To assign a role when you add a user to a project, refer to [Create and manage p
 
 Project roles apply to the credentials the project holds. A project role doesn't let you use another member's personal credential in a project workflow. Only the credential's owner, or people they share it with, can run or publish with it. Refer to [Use personal credentials in projects](../../manage-credentials/use-personal-credentials-in-projects.md).
 
-[Variables](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/code-in-n8n/define-custom-variables) and [tags](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/tag-workflows) aren't affected by RBAC: they're global across the n8n instance.
+On plans that include [custom variables](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/code-in-n8n/define-custom-variables), your role in each team project controls access to that project's variables.
+
+From n8n 3.8.0, the owner of a personal space can view, create, edit, and delete variables in that space. This includes instance members.
+
+Your [instance role](understand-instance-roles.md) controls access to global variables and [tags](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/tag-workflows).
 
 ## Related resources
 

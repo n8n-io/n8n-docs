@@ -268,5 +268,4 @@ Lastly, you must setup OAuth for these services. Visit `https://console.cloud.go
 * [AWS](deploy-to-aws.md)
 * [Azure](deploy-to-azure.md)
 * [Google Kubernetes Engine](deploy-to-google-kubernetes.md)
-* [OpenShift Local (CRC)](deploy-to-openshift-local-crc.md)
 * [Use Docker Compose](use-docker-compose.md)

@@ -54,6 +54,7 @@
         * [Programmatic-style execute method](create-nodes/build-your-node/reference/base-files/programmatic-style-execute-method.md)
       * [Codex files](create-nodes/build-your-node/reference/codex-files.md)
       * [Credentials files](create-nodes/build-your-node/reference/credentials-files.md)
+      * [Translation files](create-nodes/build-your-node/reference/translation-files.md)
       * [HTTP request helpers](create-nodes/build-your-node/reference/http-request-helpers.md)
       * [Item linking](create-nodes/build-your-node/reference/item-linking.md)
       * [UX guidelines](create-nodes/build-your-node/reference/ux-guidelines.md)

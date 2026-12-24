@@ -22,6 +22,7 @@ This section contains reference information for node builders. It covers node UI
 * [Base files](base-files/README.md): the core code of your node, for declarative and programmatic styles.
 * [Codex files](codex-files.md): the JSON file that holds your node's metadata.
 * [Credentials files](credentials-files.md): define the authorization methods for your node.
+* [Translation files](translation-files.md): ship translations of your node's text in your package.
 * [HTTP request helpers](http-request-helpers.md): make HTTP requests from your node.
 * [Item linking](item-linking.md): link output items back to the items that generated them.
 * [UX guidelines](ux-guidelines.md): the UI conventions a verified community node must follow.

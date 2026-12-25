@@ -21,6 +21,7 @@ You can configure data saving and pruning to improve database performance. Refer
 
 * [Measure performance](scaling/measure-performance.md): benchmark n8n's performance and resource consumption.
 * [Enable queue mode](scaling/enable-queue-mode.md): run n8n across multiple worker processes for the best scalability.
+* [Use worker pools](scaling/use-worker-pools.md): route a project's executions to a dedicated group of workers.
 * [Control concurrency](scaling/control-concurrency.md): limit how many executions run at once.
 * [Manage execution data](scaling/manage-execution-data.md): configure data saving and pruning to improve database performance.
 * [Handle binary data](scaling/handle-binary-data.md): handle large files without degrading n8n's performance.

@@ -3,6 +3,7 @@
 * [Connect](README.md)
 * [n8n API](n8n-api/README.md)
   * [Authentication](n8n-api/authentication.md)
+  * [Authenticate with a service account](n8n-api/authenticate-with-a-service-account.md)
   * [Pagination](n8n-api/pagination.md)
   * [Idempotency](n8n-api/idempotency.md)
   * [Rate limits](n8n-api/rate-limits.md)

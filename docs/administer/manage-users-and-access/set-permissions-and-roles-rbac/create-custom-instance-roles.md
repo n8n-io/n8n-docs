@@ -131,6 +131,12 @@ Certain permission combinations create a privilege escalation risk:
 Only assign these permissions to fully trusted users, and avoid combining them unless necessary.
 {% endhint %}
 
+## Custom roles for service accounts
+
+You can give a custom instance role to a [service account](../service-accounts/README.md). n8n accepts the role only if it has no permissions to manage users, roles, API keys, service accounts, or sign-in settings such as SAML and LDAP. If the role has one, n8n refuses it and names the permissions that aren't allowed. Remove them from the role, or use another role.
+
+Service accounts are in Preview. Refer to [Create and manage service accounts](../service-accounts/create-and-manage-service-accounts.md#choose-an-instance-role) to assign the role.
+
 ## Related resources
 
 * [Custom roles](README.md#custom-roles)

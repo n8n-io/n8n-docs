@@ -23,6 +23,10 @@ This page contains advice on best practices relating to user management in n8n.
     * The path works for the first workflow that's run or published.
     * Other workflows will error if they try to run with the same path.
 
+## Use service accounts for integrations
+
+Don't run integrations and scripts under a person's account or API key. Create a [service account](service-accounts/README.md) for each integration, give it the lowest role it needs, and rotate its secrets. Refer to [Secure and audit service accounts](service-accounts/secure-and-audit-service-accounts.md).
+
 ## Name workflows consistently
 
 n8n doesn't enforce workflow names. When several teams or customers share an instance, agree on a naming pattern and document it in your team guidelines. A consistent pattern helps you find workflows and see who owns them across projects.

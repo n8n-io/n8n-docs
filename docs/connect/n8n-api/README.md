@@ -38,6 +38,7 @@ n8n provides an [n8n API node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/bu
 ## In this section
 
 * [Authentication](authentication.md): how to authenticate requests to the n8n API.
+* [Authenticate with a service account](authenticate-with-a-service-account.md): get an access token for a service account and call the API without a personal API key.
 * [Pagination](pagination.md): paginate large result sets.
 * [Idempotency](idempotency.md): retry a POST with an `Idempotency-Key` header.
 * [Rate limits](rate-limits.md): stay under the request limits and handle a `429` response.

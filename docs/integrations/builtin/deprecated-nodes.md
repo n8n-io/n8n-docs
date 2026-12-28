@@ -132,7 +132,7 @@ Always use the current version in new workflows to get the latest features and b
 | Date & Time | 2 | 1 |
 | DeepSeek Chat Model | 1.1 | 1 |
 | Default Data Loader | 1.1 | 1 |
-| Discord | 2 | 1 |
+| Discord | 2.1 | 1, 2 |
 | Discourse | 1.1 | 1 |
 | Edit Fields (Set) | 3.5 | 1, 2, 3, 3.1, 3.2, 3.3, 3.4 |
 | Edit Image | 2 | 1, 1.1 |
@@ -154,13 +154,14 @@ Always use the current version in new workflows to get the latest features and b
 | GitHub | 1.1 | 1 |
 | GitLab | 1.1 | 1 |
 | GitLab Trigger | 1.1 | 1 |
-| Gmail | 2.2 | 1, 2, 2.1 |
+| Gmail | 2.3 | 1, 2, 2.1, 2.2 |
 | Gmail Trigger | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Google Analytics | 2 | 1 |
 | Google BigQuery | 2.2 | 1, 2, 2.1 |
 | Google Books | 2.1 | 1, 2 |
 | Google Calendar | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Google Calendar Trigger | 1.1 | 1 |
+| Google Chat | 1.1 | 1 |
 | Google Cloud Firestore | 1.2 | 1, 1.1 |
 | Google Cloud Storage | 1.1 | 1 |
 | Google Docs | 2 | 1 |
@@ -203,10 +204,10 @@ Always use the current version in new workflows to get the latest features and b
 | Microsoft Excel (OneDrive) | 2.3 | 1, 2, 2.1, 2.2 |
 | Microsoft Foundry Chat Model | 1.1 | 1 |
 | Microsoft OneDrive | 1.1 | 1 |
-| Microsoft Outlook | 2 | 1 |
+| Microsoft Outlook | 2.1 | 1, 2 |
 | Microsoft SharePoint | 2 | 1 |
 | Microsoft SQL | 1.3 | 1, 1.1, 1.2 |
-| Microsoft Teams | 2 | 1, 1.1 |
+| Microsoft Teams | 2.1 | 1, 1.1, 2 |
 | Milvus Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Mindee | 4 | 1, 2, 3 |
 | MiniMax | 1.2 | 1, 1.1 |
@@ -253,7 +254,7 @@ Always use the current version in new workflows to get the latest features and b
 | Schedule Trigger | 1.4 | 1, 1.1, 1.2, 1.3 |
 | SeaTable | 2.1 | 1, 2 |
 | SeaTable Trigger | 2 | 1 |
-| Send Email | 2.1 | 1, 2 |
+| Send Email | 2.2 | 1, 2, 2.1 |
 | Sentiment Analysis | 1.1 | 1 |
 | Sentry.io | 1.1 | 1 |
 | Simple Memory | 1.4 | 1, 1.1, 1.2, 1.3 |
@@ -270,7 +271,7 @@ Always use the current version in new workflows to get the latest features and b
 | Supabase Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Switch | 3.5 | 1, 2, 3, 3.1, 3.2, 3.3, 3.4 |
 | Tapfiliate | 1.1 | 1 |
-| Telegram | 1.2 | 1, 1.1 |
+| Telegram | 1.3 | 1, 1.1, 1.2 |
 | Telegram Trigger | 1.5 | 1, 1.1, 1.2, 1.3, 1.4 |
 | Text Classifier | 1.1 | 1 |
 | TheHive Trigger | 2 | 1 |
@@ -286,7 +287,7 @@ Always use the current version in new workflows to get the latest features and b
 | Webflow | 2 | 1 |
 | Webflow Trigger | 2 | 1 |
 | Webhook | 2.3 | 1, 1.1, 2, 2.1, 2.2 |
-| WhatsApp Business Cloud | 1.1 | 1 |
+| WhatsApp Business Cloud | 1.2 | 1, 1.1 |
 | Workflow Retriever | 1.1 | 1 |
 | X (Formerly Twitter) | 2 | 1 |
 | Xata | 1.5 | 1, 1.1, 1.2, 1.3, 1.4 |

@@ -70,7 +70,7 @@ Nextcloud rejected the search. This Nextcloud version may be too old for this tr
 
 ## How the trigger polls
 
-The node checks Nextcloud on the schedule in **Poll Times**. A change reaches the workflow up to one poll interval after it happens.
+The node checks Nextcloud on the schedule in **Poll Times**. After the watch has a start point, a change reaches the workflow on the next poll. When more files change than one poll can read, it can take several polls.
 
 * The trigger reads the current time from the Nextcloud server, not from the n8n server. This keeps polls correct when the two clocks differ.
 * Each poll that finds changes starts one execution. The execution has one item for each changed file, with the oldest change first. A poll that finds no changes doesn't start an execution.
@@ -79,9 +79,11 @@ The node checks Nextcloud on the schedule in **Poll Times**. A change reaches th
 
 ### Start point of a watch
 
-When you publish the workflow, n8n runs one poll to check the setup. If the check fails, publishing fails and shows the error. The first scheduled poll after that sends nothing. It stores a start point, and the trigger never sends changes from before that point. Each later poll sends the changes since the previous poll.
+The first time you publish the workflow, n8n runs one poll to check the setup. If the check fails, publishing fails and shows the error. The first scheduled poll after that sends nothing. It stores a start point, and the trigger never sends changes from before that point. Each later poll sends the changes since the previous poll.
 
 When you change **Watch**, **Folder**, or **File**, the trigger starts a new watch with a new start point.
+
+When you unpublish the workflow and publish it again with the same **Watch**, **Folder**, and **File**, the trigger keeps its start point. The poll on publish sends the changes since the last poll before you unpublished. A file watch sends the file if it changed in that time. If more files changed than one poll can read, the trigger sends them over several polls.
 
 ## Output
 
@@ -98,7 +100,7 @@ Each item has these fields. Nextcloud returns the values as strings.
 | `contentType` | The MIME type, for example `application/pdf`. |
 | `uploadTime` | The upload time of the file. Only present when Nextcloud has a value for it. |
 | `type` | Always `file`. |
-| `eTag` | The entity tag of the file. It changes each time the file changes. |
+| `eTag` | The entity tag of the file. It changes when the file changes, but two changes in the same second can keep the same entity tag. |
 
 A field that Nextcloud doesn't return is missing from the item.
 
@@ -115,11 +117,12 @@ A test doesn't change the stored start point or what the published workflow send
 
 * **Deletes and folders**: deleting a file doesn't start the workflow. Creating or changing a folder doesn't start the workflow.
 * **Renamed, moved, copied, and restored files**: Nextcloud keeps the old times of a file when you rename it, or when you move, copy, or restore it into the watched folder from elsewhere in the same Nextcloud. These files don't start the workflow.
+* **Restored versions**: when you restore an older version of a file, Nextcloud sets its modified time back to the time of that version. A folder watch doesn't start the workflow for it.
 * **Large uploads on S3 primary storage**: on a Nextcloud server with S3 primary storage, a large upload in chunks doesn't start the workflow when the file keeps an old modified time.
-* **Changes before the first scheduled poll**: the trigger doesn't send changes that happen between publishing the workflow and the first scheduled poll. For a file watch, if someone renames or deletes the file in that time, every poll fails until the file is back.
+* **Changes before the first scheduled poll**: the trigger doesn't send changes that happen between publishing the workflow and the first scheduled poll. For a file watch, if the file is missing at the first scheduled poll, every poll fails until the file is back. With **By Path**, a rename, a move, or a delete makes the file missing. With **By ID**, a delete does.
 * **More than 1,000 files in one second**: if more than 1,000 files change in the same second, the trigger skips the rest of that second. Only the n8n server log shows a warning.
 * **Several poll times**: if you add several **Poll Times** that fire in the same second, the trigger can send the same files twice.
-* **Workflows that write to the watched folder or file**: when the workflow writes files into the watched folder or its subfolders, those files start the workflow again. When the workflow updates the watched file, the update starts it again. Write the output to another folder.
+* **Workflows that write to the watched folder or file**: files that the workflow writes into the watched folder or its subfolders start the workflow again. When the workflow updates the watched file, the update starts it again. Write the output outside the watched folder and its subfolders. The default **Folder**, `/`, includes every folder, so set **Folder** to a specific folder, for example `/inbox`.
 
 ## Common issues
 
@@ -149,7 +152,7 @@ A folder watch reads the time from the `Date` header of the Nextcloud response. 
 
 ### The file isn't found
 
-A file watch shows one of these errors when it can't find the file:
+A file watch shows one of these errors when it can't find the file. This happens during **Fetch Test Event**, and on publish or on a scheduled poll while the watch has no start point:
 
 ```text
 The file "<path>" does not exist
@@ -159,7 +162,7 @@ The file "<path>" does not exist
 No file has the ID <id>
 ```
 
-`<path>` is the path in **File** with **By Path**, and `<id>` is the ID in **File** with **By ID**. Check the **File** field. With **By Path**, someone may have renamed, moved, or deleted the file. With **By ID**, someone may have deleted the file. In both cases, the credential's user may not be able to see the file. When this error shows on publish, the workflow doesn't publish.
+`<path>` is the path in **File** with **By Path**, and `<id>` is the ID in **File** with **By ID**. Check the **File** field. With **By Path**, someone may have renamed, moved, or deleted the file. With **By ID**, someone may have deleted the file. In both cases, the credential's user may not be able to see the file. When this error shows on publish, the workflow doesn't publish. After the watch has a start point, a missing file shows no error. The watch waits and sends nothing until the file is back. With **By ID**, a file that someone deletes and uploads again gets a new ID, so enter the new ID in **File**. Refer to [Start point of a watch](#start-point-of-a-watch).
 
 ### The Nextcloud version is too old
 

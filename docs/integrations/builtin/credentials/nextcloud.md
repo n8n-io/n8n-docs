@@ -68,7 +68,7 @@ To set it up:
 1. In Nextcloud, open your **Administrator Security Settings**.
 2. Find the **Add client** section under **OAuth 2.0 clients**.
 3. Enter a **Name** for your client, like `n8n integration`.
-4. Copy the **OAuth Callback URL** from n8n and enter it as the **Redirection URI**.
+4. Copy the **OAuth Redirect URL** from n8n and enter it as the **Redirection URI**.
 5. Then select **Add** in Nextcloud.
 6. In n8n, update the **Authorization URL** to replace `https://nextcloud.example.com` with the URL you use to access Nextcloud. For example, if you access Nextcloud at `https://cloud.n8n.com`, the Authorization URL is `https://cloud.n8n.com/apps/oauth2/authorize`.
 7. In n8n, update the **Access Token URL** to replace `https://nextcloud.example.com` with the URL you use to access Nextcloud. For example, if you access Nextcloud at `https://cloud.n8n.com`, the Access Token URL is `https://cloud.n8n.com/apps/oauth2/api/v1/token`.<br>
@@ -93,9 +93,9 @@ The **Web DAV URL** can end in one of these two forms:
 
 If you have Nextcloud installed in a subdirectory, keep the subdirectory before `/remote.php` in both forms, for example `https://cloud.n8n.com/<subdirectory>/remote.php/dav/files/<user>`.
 
-From n8n 3.6.0, the credential test, the **User** operations, and **Share** with **Internal Link** work with a **Web DAV URL** that ends in `/remote.php/dav/files/<user>`. The credential test also checks the login. No n8n 2.x release includes these changes.
+From n8n 3.6.0, the credential test, the **User** operations, and the **Share** operations work with a **Web DAV URL** that ends in `/remote.php/dav/files/<user>`. The credential test also checks the login. No n8n 2.x release includes these changes.
 
-The **Folder** > **Search** operation and the **File** > **Update** operation with **By ID** need a **Web DAV URL** that ends in one of these two forms, not in a folder below them.
+The **User** operations, the **Share** operations, the **Folder** > **Search** operation, and the **File** > **Update** operation with **By ID** need a **Web DAV URL** that ends in one of these two forms, not in a folder below them.
 
 ## Credential test
 
@@ -114,16 +114,16 @@ The redirect check for **Allowed HTTP Request Domains** in the **Nextcloud** nod
 The **Nextcloud** node checks redirects against the **Allowed HTTP Request Domains** setting of its credential. This is an exception to the general rule in [Allowed HTTP request domains](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/create-and-edit-credentials#allowed-http-request-domains), where the setting has no effect in the credential's own node.
 
 - **All**: the node follows redirects to any host.
-- **Specific Domains**: the node always allows the host of your **Web DAV URL**, also when it isn't in **Allowed Domains**. A redirect to a host that isn't in **Allowed Domains** fails.
+- **Specific Domains**: the node always allows the host of your **Web DAV URL**, also when it isn't in **Allowed Domains**. A redirect to any other host that isn't in **Allowed Domains** fails.
 - **None**: doesn't block the **Nextcloud** node, and the node doesn't check redirects.
 
-Only GET requests follow redirects, for example **File** > **Download**. A redirect that the setting blocks fails with this error:
+Only GET requests follow redirects, for example **File** > **Download**. A redirect that the setting blocks fails with an error that contains this text:
 
 ```text
 Domain not allowed: This credential is restricted from accessing <host>. Only the following domains are allowed: <allowed-domains>
 ```
 
-`<host>` is the host that Nextcloud redirects to. `<allowed-domains>` is the list of domains the node allows. To allow the redirect, add the host to **Allowed Domains**.
+In most setups, the error starts with `Redirected request failed:` before this text. `<host>` is the host that Nextcloud redirects to. It can include a port. `<allowed-domains>` is the list of domains the node allows. To allow the redirect, add the host name to **Allowed Domains**, without the port.
 
 ## SSRF protection
 

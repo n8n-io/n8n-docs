@@ -95,7 +95,7 @@ The search works like this:
 * With **Return All** on, the search stops at 10,000 results and the node shows a hint in the output panel. To get the rest, narrow the search with a filter or a smaller **Folder**.
 * The node runs one search for each input item and outputs one item for each result. Refer to [Output of Search, Update, and Create From Text](#output-of-search-update-and-create-from-text) for the fields.
 
-**Folder** > **Search** needs a **Web DAV URL** in the credential that ends at the WebDAV root, `/remote.php/webdav` or `/remote.php/dav/files/<user>`, not at a folder below it. Enter the folder in **Folder** instead.
+The **User** operations, the **Share** operations, the **Folder** > **Search** operation, and the **File** > **Update** operation with **By ID** need a **Web DAV URL** in the credential that ends at the WebDAV root, `/remote.php/webdav` or `/remote.php/dav/files/<user>`, not at a folder below it. For **Folder** > **Search**, enter the folder in **Folder** instead.
 
 ## Update a file
 
@@ -109,7 +109,7 @@ The **File** > **Update** operation of the **Nextcloud** node is available from 
 
 | Parameter | Description |
 |---|---|
-| **File to Update** | The file to update. Select **By Path** and enter the path of the file, or select **By ID** and enter the file ID. A file ID is the `fileId` field of the output of **Folder** > **Search**, **File** > **Create From Text**, or **File** > **Update**. From n8n 3.7.0, **Folder** > **List** on node version 1.2 also outputs it. |
+| **File to Update** | The file to update. Select **By Path** and enter the path of the file, or select **By ID** and enter the file ID. A file ID is the `fileId` field of the output of **Folder** > **Search**, **File** > **Create From Text**, or **File** > **Update**. From n8n 3.7.0, **Folder** > **List** on node version 1.2 also outputs it. No n8n 2.x release includes it. |
 | **New Content** | **Keep Current Content** (default) keeps the content. **From Binary Field** replaces the content with the file in **Input Binary Field**, default `data`. **From Text** replaces the content with the text in **File Content**. |
 | **New File Name** | The new name of the file, in the same folder. Leave it empty to keep the name. To put the file in another folder, use **File** > **Move**. |
 
@@ -119,11 +119,12 @@ The update works like this:
 
 * A rename never replaces another file. If the folder already has a file or folder with the new name, the node stops and changes nothing.
 * If the file changed after the earlier node read it, **Only If ETag Matches** stops the node and changes nothing.
+* Nextcloud can keep the same `eTag` value when a file changes twice in the same second. The option can't detect the second change.
 * **File** > **Update** only changes a file that exists. To create a file, use **File** > **Upload** or **File** > **Create From Text**.
 * With **Keep Current Content** and an empty **New File Name**, the node changes nothing and outputs the details of the file.
 * The node outputs one item for each input item, with the details of the file after the update. Refer to [Output of Search, Update, and Create From Text](#output-of-search-update-and-create-from-text) for the fields.
 
-**By ID** needs a **Web DAV URL** in the credential that ends at the WebDAV root, `/remote.php/webdav` or `/remote.php/dav/files/<user>`, not at a folder below it. **By Path** uses the **Web DAV URL** as you entered it.
+**By ID** needs a **Web DAV URL** in the credential that ends at the WebDAV root, `/remote.php/webdav` or `/remote.php/dav/files/<user>`, not at a folder below it. The **User** operations, the **Share** operations, and the **Folder** > **Search** operation need the same. **By Path** uses the **Web DAV URL** as you entered it.
 
 ## Create a file from text
 
@@ -146,7 +147,7 @@ The node outputs one item for each input item, with the details of the new file.
 
 ## Output of Search, Update, and Create From Text
 
-The **Folder** > **Search**, **File** > **Update**, and **File** > **Create From Text** operations are available from n8n 3.6.0. They output one item for each file or folder, with these fields:
+The **Folder** > **Search**, **File** > **Update**, and **File** > **Create From Text** operations output one item for each file or folder, with these fields:
 
 | Field | Description |
 |---|---|
@@ -171,7 +172,7 @@ When you set **On Error** to continue, the node outputs an item with an `error` 
 |---|---|
 | 1.2 | Decoded, with a leading `/` and no trailing `/`. |
 | 1.1 | Decoded, with no leading `/`. Folder paths end in `/`. |
-| 1 | URL-encoded. |
+| 1 | URL-encoded, with no leading `/`. Folder paths end in `/`. The path is only correct when the **Web DAV URL** ends in `/remote.php/webdav` and Nextcloud is at the root of the domain. |
 
 **Nextcloud** node version 1.2 is available from n8n 3.6.0. No n8n 2.x release includes it. New **Nextcloud** nodes use node version 1.2.
 
@@ -179,9 +180,9 @@ The `fileId` and `uploadTime` fields of **Folder > List** in the **Nextcloud** n
 
 ### New output fields after an upgrade
 
-From n8n 3.7.0, a **Nextcloud** node with **Folder** > **List** on node version 1.2 outputs `fileId` in each item, and `uploadTime` when Nextcloud has a value for it. This also applies to a node you added on n8n 3.6.x, before the upgrade. The node has no setting to turn the fields off. The new fields reach every node that reads all the fields of the item.
+From n8n 3.7.0, a **Nextcloud** node with **Folder** > **List** on node version 1.2 outputs `fileId` in each item, and `uploadTime` when Nextcloud has a value for it. No n8n 2.x release includes them. This also applies to a node you added on n8n 3.6.x, before the upgrade. The node has no setting to turn the fields off. The new fields reach every node that reads all the fields of the item.
 
-A **Postgres** node with the **Insert**, **Insert or Update**, or **Update** operation and **Mapping Column Mode** set to **Map Automatically** fails if the table has no `fileId` or `uploadTime` column. In node versions 2 and 2.1, the setting is **Data Mode** set to **Auto-Map Input Data to Columns**. The node shows this error, with the name of the missing column:
+A **Postgres** node with the **Insert**, **Insert or Update**, or **Update** operation and **Mapping Column Mode** set to **Map Automatically** fails when an item has a `fileId` or `uploadTime` field and the table has no column with that name. In node versions 2 and 2.1, the setting is **Data Mode** set to **Auto-Map Input Data to Columns**. The node shows this error, with the name of the missing column:
 
 ```text
 Column 'fileId' does not exist in selected table
@@ -210,11 +211,13 @@ Here are some common errors and issues with the **Nextcloud** node and steps to 
 
 ### `The file "<path>" already exists`
 
-**File** > **Create From Text** shows this error when **If File Exists** is **Fail** and the folder already has a file with the name in **File Name**. `<path>` is the path of the file. The node keeps the existing file. To replace it, set **If File Exists** to **Overwrite**. To keep both files, set it to **Add Suffix**.
+**File** > **Create From Text** shows this error when **If File Exists** is **Fail** and the folder already has a file or folder with the name in **File Name**. `<path>` is the path of that file or folder. The node keeps the existing item. To keep both, set **If File Exists** to **Add Suffix**. To replace an existing file, set it to **Overwrite**. **Overwrite** can't replace a folder. If a folder has this name, enter another **File Name**.
 
 ### `The folder "<path>" does not exist`
 
-**File** > **Create From Text** shows this error when **Parent Folder** doesn't exist or is a file, or when the folder already has a folder with the name in **File Name**. `<path>` is the path in **Parent Folder**. Check the path. To create the folder first, use **Folder** > **Create**.
+**File** > **Create From Text** shows this error when **Parent Folder** doesn't exist or is a file. `<path>` is the path in **Parent Folder**. Check the path. To create the folder first, use **Folder** > **Create**.
+
+With **If File Exists** set to **Overwrite**, the node also shows this error when the folder already has a folder with the name in **File Name**. Creating a folder doesn't fix this. Enter another **File Name**.
 
 ### `The file "<path>" does not exist`
 
@@ -222,15 +225,19 @@ Here are some common errors and issues with the **Nextcloud** node and steps to 
 
 ### `No file has the ID <id>`
 
-**File** > **Update** with **By ID** shows this error when no file that the credential can see has this ID. Someone may have deleted the file, or the account in the credential has no access to it. Check the ID.
+**File** > **Update** with **By ID** shows this error when no file that the credential can see has this ID. Someone may have deleted the file, or the account in the credential has no access to it. A file that someone deletes and uploads again gets a new ID. Check the ID.
 
 ### `The folder already has a file or folder named "<name>"`
 
 **File** > **Update** shows this error when the folder of the file already has a file or folder with the name in **New File Name**. A rename never replaces another file, so the node changes nothing. Enter another name.
 
+### `The file was renamed to "<path>", but its content was not replaced`
+
+**File** > **Update** shows this error when it renamed the file but couldn't replace the content. `<path>` is the new path of the file. The node doesn't undo the rename. To replace the content, run the node again. With **By Path**, enter the new path in **File to Update**.
+
 ### `The file "<path>" has changed: its ETag is no longer "<etag>"`
 
-**File** > **Update** shows this error when the file changed after the node that gave the ETag in **Only If ETag Matches** ran. The node changes nothing. Get the file again, for example with **Folder** > **Search**, and use its current `eTag` field.
+**File** > **Update** shows this error when the file changed after the node that gave the ETag in **Only If ETag Matches** ran. The node changes nothing. If you replace the content, don't retry with the same content and only a new `eTag`, because that replaces the other changes. First get the current `eTag`, for example with **Folder** > **Search**. Then get the current content with **File** > **Download**. The download keeps the `eTag` field of its input item. Make your change to that content, and retry with that `eTag`. If you only rename the file, retry with the current `eTag`.
 
 ### `"<path>" is a file, not a folder`
 
@@ -242,4 +249,4 @@ Here are some common errors and issues with the **Nextcloud** node and steps to 
 
 ### Search or Update By ID fails with a Web DAV URL that ends in a folder
 
-**Folder** > **Search** and **File** > **Update** with **By ID** need a **Web DAV URL** in the credential that ends at the WebDAV root, `/remote.php/webdav` or `/remote.php/dav/files/<user>`. Change the **Web DAV URL** in the [Nextcloud credentials](../credentials/nextcloud.md) to end at the root. Then enter the folder in **Folder**, or the full path in **File to Update** > **By Path**.
+**Folder** > **Search** and **File** > **Update** with **By ID** need a **Web DAV URL** in the credential that ends at the WebDAV root, `/remote.php/webdav` or `/remote.php/dav/files/<user>`. To fix this, create a second [Nextcloud credential](../credentials/nextcloud.md) with a **Web DAV URL** that ends at the root, and select it in this node. Then enter the folder in **Folder**, or the full path in **File to Update** > **By Path**. If you change the existing credential instead, check every node that uses it. Their paths then start at the root, not at the old folder.

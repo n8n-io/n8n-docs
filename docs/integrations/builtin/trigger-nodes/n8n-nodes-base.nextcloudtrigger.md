@@ -26,7 +26,7 @@ Refer to [Nextcloud credentials](../credentials/nextcloud.md) for guidance on se
 ## Set up the trigger
 
 1. Add a **Nextcloud Trigger** node to a workflow.
-2. Set **Authentication** to **Access Token** (the default) or **OAuth2**, then select the credential. **Access Token** uses a **NextCloud API** credential. **OAuth2** uses a **NextCloud OAuth2 API** credential.
+2. Set **Authentication** to **Access Token** (the default) or **OAuth2**, then select the credential. **Access Token** uses a **NextCloud API** credential. **OAuth2** uses a **NextCloud OAuth2 API** credential. A folder watch and a file watch with **By ID** need a **Web DAV URL** in the credential that ends at the WebDAV root, `/remote.php/webdav` or `/remote.php/dav/files/<user>`, not at a folder below it. A file watch with **By Path** works with any **Web DAV URL**.
 3. Set **Watch** to **Folder** (the default) to watch a folder and its subfolders, or to **File** to watch one file. Refer to [Watch a folder](#watch-a-folder) and [Watch a file](#watch-a-file).
 4. Under **Poll Times**, select a poll **Mode** to set how often the trigger checks Nextcloud. The default is **Every Minute**. The shortest interval is one minute. Refer to [How the trigger polls](#how-the-trigger-polls).
 5. Select **Fetch Test Event** to check the setup. Refer to [Test the trigger](#test-the-trigger).
@@ -119,7 +119,7 @@ A test doesn't change the stored start point or what the published workflow send
 * **Renamed, moved, copied, and restored files**: Nextcloud keeps the old times of a file when you rename it, or when you move, copy, or restore it into the watched folder from elsewhere in the same Nextcloud. These files don't start the workflow.
 * **Restored versions**: when you restore an older version of a file, Nextcloud sets its modified time back to the time of that version. A folder watch doesn't start the workflow for it.
 * **Large uploads on S3 primary storage**: on a Nextcloud server with S3 primary storage, a large upload in chunks doesn't start the workflow when the file keeps an old modified time.
-* **Changes before the first scheduled poll**: the trigger doesn't send changes that happen between publishing the workflow and the first scheduled poll. For a file watch, if the file is missing at the first scheduled poll, every poll fails until the file is back. With **By Path**, a rename, a move, or a delete makes the file missing. With **By ID**, a delete does.
+* **Changes before the first scheduled poll**: for a new watch, the trigger doesn't send changes that happen between publishing the workflow and the first scheduled poll. For a new file watch, if the file is missing at the first scheduled poll, every poll fails until the file is back. With **By Path**, a rename, a move, or a delete makes the file missing. With **By ID**, a delete does.
 * **More than 1,000 files in one second**: if more than 1,000 files change in the same second, the trigger skips the rest of that second. Only the n8n server log shows a warning.
 * **Several poll times**: if you add several **Poll Times** that fire in the same second, the trigger can send the same files twice.
 * **Workflows that write to the watched folder or file**: files that the workflow writes into the watched folder or its subfolders start the workflow again. When the workflow updates the watched file, the update starts it again. Write the output outside the watched folder and its subfolders. The default **Folder**, `/`, includes every folder, so set **Folder** to a specific folder, for example `/inbox`.

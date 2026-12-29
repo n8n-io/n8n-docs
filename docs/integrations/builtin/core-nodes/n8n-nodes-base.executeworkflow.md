@@ -36,7 +36,7 @@ Select where the node should get the sub-workflow's information from:
 
 ### Workflow Inputs <a href="#workflow-inputs" id="workflow-inputs"></a>
 
-If you select a sub-workflow using the **database** and **From list** options, the sub-workflow's input items will automatically display, ready for you to fill in or map values.
+If you select a sub-workflow using the **Database** and **From list** options, the sub-workflow's input items will automatically display, ready for you to fill in or map values.
 
 You can optionally remove requested input items, in which case the sub-workflow receives `null` as the item's value. You can also enable **Attempt to convert types** to try to automatically convert data to the sub-workflow item's requested type.
 
@@ -52,6 +52,11 @@ Use this parameter to control how the node runs the sub-workflow. Choose from th
 ## Node options <a href="#node-options" id="node-options"></a>
 
 This node includes one option: **Wait for Sub-Workflow Completion**. This lets you control whether the main workflow should wait for the sub-workflow's completion before moving on to the next step (turned on) or whether the main workflow should continue without waiting (turned off).
+
+If the sub-workflow pauses at a [Wait](n8n-nodes-base.wait.md) node:
+
+- **Turned on**: The main workflow waits too. If the Wait node pauses for 65 seconds or longer, the main workflow's execution also shows as waiting. When the sub-workflow finishes, the main workflow continues with the output of the sub-workflow's last node, which is the data from after the Wait node. This is the behavior from n8n 2.0. Refer to [n8n 2.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v20-breaking-changes) for how it worked before.
+- **Turned off**: The main workflow continues straight away. The node's output contains no data from the sub-workflow. The sub-workflow keeps running on its own and resumes after the Wait node.
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 

@@ -72,6 +72,7 @@ Environments (Classic) uses the same setting. Turning it on or off changes it fo
 - [Promote changes](promote-changes.md)
 - [Apply changes](apply-changes.md)
 - [Promotion reviews](promotion-reviews.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Known limitations](known-limitations.md)
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md)

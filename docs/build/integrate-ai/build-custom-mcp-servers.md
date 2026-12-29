@@ -135,6 +135,8 @@ A workflow can be a tool when it meets all of the following criteria:
 * Its settings allow calls from other workflows.
 * It has no node that can't run as a tool.
 
+From n8n 3.7.5 and n8n 3.8.1, you need the `workflow:list`, `workflow:read`, and `workflow:execute` permissions in the server's project to add workflows as tools. You need the same permissions to change the inputs of a workflow tool, to generate a draft of its name and description, and to restore a server version that adds or changes a workflow tool. Project admins and project editors have these permissions. Without them, n8n hides **Add workflow** and you can't change the inputs of a workflow tool. In earlier versions, permission to edit the server is enough.
+
 ### Inputs and output of a workflow tool
 
 Select a workflow tool, then open **Advanced**. **Inputs** lists the inputs that the workflow trigger declares. For each input, choose where the value comes from:
@@ -210,6 +212,8 @@ An MCP client connected to the [instance-level n8n MCP server](https://app.gitbo
 | `remove_custom_mcp_server_tool` | Removes a tool |
 
 The roles of [Who can build and connect](build-custom-mcp-servers.md#who-can-build-and-connect) apply to these tools.
+
+From n8n 3.7.5 and n8n 3.8.1, `list_custom_mcp_server_tool_candidates` with workflows, `add_custom_mcp_server_workflow_tools`, and a change of inputs with `update_custom_mcp_server_tool` also need the `workflow:list`, `workflow:read`, and `workflow:execute` permissions in the server's project. Without them, the tool returns `ok: false` with the error `You need the permission to list, read, and execute the workflows of this project.`
 
 When you connect an MCP client with OAuth, the consent screen shows these tools in the **Custom MCP servers** group:
 

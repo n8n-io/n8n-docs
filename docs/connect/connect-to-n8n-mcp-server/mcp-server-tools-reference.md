@@ -681,7 +681,7 @@ Search for workflow executions with optional filters. Returns execution metadata
 | `status`        | `string[]` | No       | Filter by execution statuses. Values: `"canceled"`, `"crashed"`, `"error"`, `"new"`, `"running"`, `"success"`, `"unknown"`, `"waiting"` |
 | `startedAfter`  | `string`   | No       | ISO 8601 timestamp. Only return executions that started after this time.                                                                |
 | `startedBefore` | `string`   | No       | ISO 8601 timestamp. Only return executions that started before this time.                                                               |
-| `limit`         | `integer`  | No       | Limit the number of results (max 200)                                                                                                   |
+| `limit`         | `integer`  | No       | Maximum number of executions to return. From n8n 3.9.0, the default and the maximum are `100`, and a larger value fails input validation. Earlier versions use `200` for both. |
 | `cursor`        | `string`   | No       | Cursor for pagination. Pass the `nextCursor` from the previous page. Treat it as opaque.                                                |
 
 #### Output <a href="#output" id="output"></a>
@@ -703,6 +703,7 @@ Search for workflow executions with optional filters. Returns execution metadata
 
 #### Notes <a href="#notes" id="notes"></a>
 
+* To get more executions than one response holds, pass the `nextCursor` value from each response as `cursor` in the next call.
 * Renamed from `search_executions` in n8n 2.34.0.
 * `cursor` replaces the earlier `lastId` parameter. Pass the `nextCursor` value from the previous response and treat it as an opaque string.
 

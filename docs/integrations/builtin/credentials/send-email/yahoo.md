@@ -33,9 +33,8 @@ To configure the Send Email credential to use Yahoo Mail:
 1. Enter your Yahoo email address as the **User**.
 2. Enter the app password you generated above as the **Password**.
 3. Enter `smtp.mail.yahoo.com` as the **Host**.
-4. For the **Port**:
-    - Keep the default `465` for SSL or if you're unsure what to use.
-    - Enter `587` for TLS.
-5. Turn on the **SSL/TLS** toggle.
+4. For the **Port** and the **SSL/TLS** toggle, use one of these pairs:
+    - Keep the default `465` and turn on **SSL/TLS**.
+    - Enter `587` and turn off **SSL/TLS**. The connection then upgrades with STARTTLS.
 
 Refer to [IMAP server settings for Yahoo Mail](https://help.yahoo.com/kb/sln4075.html) for more information. If the settings above don't work for you, check with your email administrator.

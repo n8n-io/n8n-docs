@@ -39,7 +39,7 @@ Environments are in Preview and may change in future releases. Try them on test 
 | Before changes land | Pull can overwrite local changes after you confirm. | Apply checks for blockers first and asks you to confirm destructive changes. |
 | Credentials | Stubs without values. | Must exist on the target, or you create them during Apply. |
 | Variables | Stubs without values. You can't push variable values, so you set them on each instance. | Written to the repository with their values. Must exist on the target, or you create them during Apply. |
-| Who can use it | Instance owners and admins. Project admins can push. | Instance owners and admins. Support for project admins in project promotes and project applies is planned. |
+| Who can use it | Instance owners and admins. Project admins can push. | Instance owners and admins for the whole instance. From n8n 3.8.0, project admins and editors, and custom project roles you grant, in their own projects. See [Promotion permissions](promotion-permissions.md). |
 | Personal projects | Included. | Not included. |
 | Automation | Source control endpoints in the public API, and a pull command in the n8n CLI. | Promotion endpoints in the public API, and promotion commands in the n8n CLI. |
 
@@ -48,7 +48,6 @@ Environments are in Preview and may change in future releases. Try them on test 
 Environments don't cover everything Environments (Classic) does yet. Check these before you upgrade:
 
 - **Personal projects:** Classic includes them. Environments promote team projects only.
-- **Project admins:** in Classic, project admins can push. In Environments, only instance owners and instance admins can promote and apply. Support for project admins in project promotes and project applies is planned.
 - **Auto publish:** Classic can publish workflows when you pull. Apply doesn't change whether a workflow is published. Auto publish is planned.
 - **Instance color:** Classic lets you set a color for the instance. Environments don't have this setting.
 - **Selecting dependencies:** Classic lets you push credentials and data tables on their own. Environments include every dependency of the selected workflows, and you can't select dependencies yourself. Selecting dependencies is planned.
@@ -106,6 +105,7 @@ Switching back affects only this instance. You can upgrade again at any time.
 - [Promote changes](promote-changes.md)
 - [Apply changes](apply-changes.md)
 - [Promotion reviews](promotion-reviews.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Known limitations](known-limitations.md)
 - [Environments (Classic)](../use-source-control-and-environments/README.md)

@@ -12,7 +12,7 @@ layout:
 
 Browser Use lets n8n Assistant work in your own browser. After you install the **n8n Browser Use** Chrome extension and connect it, n8n Assistant can open tabs, navigate sites, click, type, read pages, and set up credentials for you.
 
-Browser Use runs in your real browser profile, so it can use the sites you're already signed in to. You don't need to install any other software.
+Browser Use runs in your real browser profile, so it can use the sites you're already signed in to. You don't need to install any other software. To let n8n Assistant work without your browser while you keep chatting, use the [virtual browser](virtual-browser.md).
 
 {% hint style="info" %}
 **Feature availability**
@@ -36,7 +36,7 @@ With Browser Use connected, you can ask n8n Assistant to:
 ## Requirements
 
 - Google Chrome or another Chromium-based browser, such as Microsoft Edge or Brave. Browser Use isn't available on phones and tablets.
-- An instance admin must turn on **Browser use** in **Instance settings** > **Assistant**.
+- An instance admin must turn on **Browser use** in **Instance settings** > **Assistant**. On instances that have the [virtual browser](virtual-browser.md), this setting is called **Local browser**.
 
 ## Connect Browser Use
 
@@ -114,3 +114,4 @@ The extension shows **Can't connect to `<host>`** when the instance isn't an n8n
 ## Related resources
 
 * [Use n8n Assistant](../n8n-assistant.md)
+* [Work with the virtual browser](virtual-browser.md)

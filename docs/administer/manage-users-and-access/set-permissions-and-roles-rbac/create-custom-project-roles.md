@@ -39,9 +39,9 @@ To create a custom role:
 2. Select **Create role**.
 3. Enter a role name and optional description.
 4. Select the permissions (scopes) for this role:
-	* **Workflow permissions**: View, execute, edit, create, publish, transfer, delete, or manage data redaction for workflows
+	* **Workflow permissions**: View, execute, execute in chat, edit, create, publish, transfer, delete, export, import, or manage data redaction for workflows
 	* **Credential permissions**: View, edit, create, share, unshare, transfer, or delete credentials
-	* **Project permissions**: View, edit, or delete projects
+	* **Project permissions**: View, edit, delete, or export projects
 	* **Folder permissions**: View, edit, create, transfer, or delete folders
 	* **Execution permission**: Reveal redacted execution data
 	* **Secret vault permissions**: View, create, edit, delete, or sync secret vaults of a project
@@ -49,6 +49,7 @@ To create a custom role:
 	* **Data table permissions**: View tables, view rows, edit tables, edit rows, create, or delete tables
 	* **Project variable permissions**: View, edit, create, or delete project variables
 	* **Source control**: Push to source control
+	* **Promotions**: Promote, apply, view reviews, or approve reviews for [Environments](../../environments/promotion-permissions.md)
 5. Select **Create role**.
 
 ## Assign a custom role to users <a href="#assign-a-custom-role-to-users" id="assign-a-custom-role-to-users"></a>
@@ -133,6 +134,9 @@ n8n pairs some scopes together, so they don't appear as separate checkboxes:
 * `workflow:move` - Transfer workflows between projects
 * `workflow:enableRedaction` - Turn on data redaction for a workflow (refer to [Execution data redaction](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/redact-execution-data))
 * `workflow:disableRedaction` - Turn off data redaction for a workflow (refer to [Execution data redaction](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/redact-execution-data))
+* `workflow:export` - Include workflows in a package export
+* `workflow:import` - Import workflows from a package into the project
+* `workflow:execute-chat` - Execute workflows in chat
 
 ### Credential scopes <a href="#credential-scopes" id="credential-scopes"></a>
 * `credential:create` - Create new credentials
@@ -147,6 +151,7 @@ n8n pairs some scopes together, so they don't appear as separate checkboxes:
 * `project:read` - View project details
 * `project:update` - Edit project settings
 * `project:delete` - Delete projects
+* `project:export` - Include projects in a package export
 
 ### Folder scopes <a href="#folder-scopes" id="folder-scopes"></a>
 * `folder:create` - Create new folders
@@ -196,6 +201,29 @@ The scope code uses the `externalSecret` prefix. The role editor lists this sect
 ### Source control scopes <a href="#source-control-scopes" id="source-control-scopes"></a>
 * `sourceControl:push` - Push changes to source control
 
+### Promotion scopes <a href="#promotion-scopes" id="promotion-scopes"></a>
+
+{% hint style="info" %}
+**Feature availability**
+
+Promotion scopes apply to [Environments](../../environments/README.md), which is in Preview and available on Enterprise. They appear in the role editor when Environments is enabled.
+{% endhint %}
+
+Promotion scopes control who can promote, apply, and review changes with Environments, within the project where the role is in use.
+
+* `promotions:promote` - Promote a project's changes to an environment
+* `promotions:apply` - Apply an environment's changes into a project
+* `promotions:readReviews` - See a project's promotion reviews in the Inbox
+* `promotions:approveReviews` - Approve a project's promotion reviews
+
+Promotion scopes depend on other project permissions. The role editor lists them in each scope's tooltip. Select them in the same role:
+
+* **Approve reviews** needs **View reviews**, because you can't approve a review you can't see.
+* **Promote** also needs **View reviews**, because n8n checks for an open review before it promotes. It also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders and data tables.
+* **Apply** also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders, data tables, and credentials. Writing each change also needs the matching folder and workflow permissions, and updating a credential's name, description, or expression fields needs **Edit** on credentials.
+
+Instance-level promotes and applies, and setting up environments and providers, stay with instance owners and admins. See [Promotion permissions](../../environments/promotion-permissions.md).
+
 ## Common custom role examples <a href="#common-custom-role-examples" id="common-custom-role-examples"></a>
 
 These are example custom project roles you can create for common use cases. Remember that these roles apply within individual projects, not across your entire n8n instance.
@@ -225,6 +253,10 @@ A role for users who can publish workflows without full edit access:
 * `credential:read`
 * `project:read`
 
+### Promotion reviewer <a href="#promotion-reviewer" id="promotion-reviewer"></a>
+A role for users who review and approve a project's promotions without promoting themselves:
+* `promotions:readReviews`, `promotions:approveReviews`
+
 {% hint style="info" %}
 **Combining scopes**
 
@@ -235,3 +267,4 @@ You can combine any scopes to create roles that match your specific needs. Consi
 
 * [Custom roles](README.md#custom-roles)
 * [Create custom instance roles](create-custom-instance-roles.md)
+* [Promotion permissions](../../environments/promotion-permissions.md)

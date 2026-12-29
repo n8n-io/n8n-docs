@@ -43,6 +43,7 @@
   * [Apply changes](environments/apply-changes.md)
   * [Protect a production instance](environments/protect-a-production-instance.md)
   * [Promotion reviews](environments/promotion-reviews.md)
+  * [Promotion permissions](environments/promotion-permissions.md)
   * [Git-based promotion](environments/git-based-promotion/README.md)
     * [Generic Git](environments/git-based-promotion/generic-git.md)
     * [GitLab](environments/git-based-promotion/gitlab.md)

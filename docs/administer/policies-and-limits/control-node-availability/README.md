@@ -172,6 +172,7 @@ The dialog shows each admin's name and email address. Select an email address to
 - **Source control pulls:** a workflow or credential that n8n skips stays different in Git and in n8n until you allow the node or credential type, or remove it. Before you pull, the pull dialog lists these items under **Not pulled · blocked by policy**.
 - **Sub-workflows:** n8n checks a sub-workflow against its own project's policy, not the policy of the workflow that calls it. The exception is a sub-workflow that you define inside a node's parameters. When you save or publish the parent workflow, n8n doesn't check the nodes of that sub-workflow. When the parent workflow runs, n8n checks them against the project of the parent workflow.
 - **Checks that can't finish:** if n8n can't finish a policy check in time, it refuses the action.
+- **Turning type policies off:** on self-hosted instances, the type policies module loads by default. To turn it off, add `type-availability-policies` to `N8N_DISABLED_MODULES` and restart n8n.
 - **Queue mode:** turn type policies on or off the same way on the main instance and on every worker. If you turn them off only on workers, n8n still checks saves and publishes on the main instance, but it doesn't check executions on the workers.
 - **License:** if the license no longer includes type policies while n8n runs, n8n stops enforcing them.
 

@@ -33,7 +33,7 @@ Environments have **Limited enterprise readiness**. They don't yet support the f
 
 - **Multi-main:** Environments don't support [multi-main setups](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/scaling/enable-queue-mode#multi-main-setup). Support is planned.
 - **Log streaming:** promote, apply, and review events don't reach [log streaming](../observe-and-log/stream-logs-to-external-systems.md) destinations. Support is planned.
-- **Public API:** the public API doesn't cover promotion reviews. Support is planned.
+- **Public API:** the public API and CLI can read promotion reviews, but can't approve them yet. Support is planned.
 - **External secrets:** provider access tokens can't come from an [external secrets vault](../manage-credentials/use-external-secret-stores.md). Support is planned.
 
 ## Cross-project dependencies
@@ -54,10 +54,6 @@ A project promote or project apply can't move workflows or folders from one proj
 ## Project-specific environments
 
 Environments currently cover the whole instance. Environments for individual projects are planned.
-
-## Roles that can use Environments
-
-Currently, only instance owners and instance admins can set up environments, promote, apply, and review promotions. Support for project roles is planned.
 
 ## Supported Git providers
 
@@ -127,5 +123,6 @@ n8n opens and approves merge requests with the same GitLab token. GitLab approva
 - [Promote changes](promote-changes.md)
 - [Apply changes](apply-changes.md)
 - [Promotion reviews](promotion-reviews.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md)

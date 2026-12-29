@@ -31,7 +31,7 @@ Before you start, add the environment this instance applies changes from. See [P
 
 ## Add missing projects
 
-A project apply needs the project on the instance. If the environment's branch holds team projects that aren't on this instance yet, add them first:
+A project apply needs the project on the instance. If the environment's branch holds team projects that aren't on this instance yet, add them first. Only instance owners and admins can add missing projects.
 
 1. Go to **Instance settings** > **Environments**.
 2. On the environment under **Apply changes from**, select **Add N missing projects**, next to **Apply**.
@@ -44,7 +44,7 @@ Don't create these projects by hand. A project you create by hand gets a differe
 
 ## Project apply
 
-A project apply brings the changes you select into one team project. The project must exist on the instance with the source's ID. See [Add missing projects](#add-missing-projects). A project apply never deletes projects. All projects on an instance share tags, so a tag rename applies in every project.
+A project apply brings the changes you select into one team project. Project admins and editors can run it, and you can grant `promotions:apply` to a custom project role. See [Promotion permissions](promotion-permissions.md). The project must exist on the instance with the source's ID. See [Add missing projects](#add-missing-projects). A project apply never deletes projects. All projects on an instance share tags, so a tag rename applies in every project.
 
 1. Open a team project. Next to the project name, a badge with a down arrow shows the number of incoming changes.
 2. Select the badge. The **Changes to apply** page opens.
@@ -77,7 +77,7 @@ Apply asks you to confirm before it:
 An instance apply overwrites every project to match the environment's branch. It deletes projects and content that aren't on the branch. You can't undo this. Only run it after an instance promote from the source, or after you back up the instance.
 {% endhint %}
 
-Use an instance apply to bring an instance fully in line with its environment, for example to seed a new production instance. For day-to-day changes, n8n recommends a project apply, which gives you finer control.
+Use an instance apply to bring an instance fully in line with its environment, for example to seed a new production instance. Only instance owners and admins can run an instance apply. For day-to-day changes, n8n recommends a project apply, which gives you finer control.
 
 1. Go to **Instance settings** > **Environments**.
 2. On the environment under **Apply changes from**, select **Apply**.
@@ -128,6 +128,7 @@ If a project apply fails, n8n shows **Couldn't apply the changes** and one of th
 - [Your first promotion](first-promotion.md)
 - [Promote changes](promote-changes.md)
 - [Promotion reviews](promotion-reviews.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Known limitations](known-limitations.md)
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md)

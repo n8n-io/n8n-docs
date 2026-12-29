@@ -45,6 +45,7 @@ Caddy
 Calendly
 [Cc]allout
 camelCase
+CAPTCHAs?
 Capterra
 cartesian
 Chargebee

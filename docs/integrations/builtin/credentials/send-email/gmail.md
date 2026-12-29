@@ -42,9 +42,8 @@ To set up the Send Email credential to use Gmail:
 1. Enter your Gmail email address as the **User**.
 2. Enter the app password you generated above as the **Password**.
 3. Enter `smtp.gmail.com` as the **Host**.
-4. For the **Port**:
-    - Keep the default `465` for SSL or if you're unsure what to use.
-    - Enter `587` for TLS.
-5. Turn on the **SSL/TLS** toggle.
+4. For the **Port** and the **SSL/TLS** toggle, use one of these pairs:
+    - Keep the default `465` and turn on **SSL/TLS**.
+    - Enter `587` and turn off **SSL/TLS**. The connection then upgrades with STARTTLS.
 
 Refer to the Outgoing Mail (SMTP) Server settings in [Read Gmail messages on other email clients using POP](https://support.google.com/mail/answer/7104828?hl=en) for more information. If the settings above don't work for you, check with your email administrator.

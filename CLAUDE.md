@@ -1,2 +1,2 @@
 When writing or reviewing documentation, follow the guidance in
-`skills/n8n-docs-author/SKILL.md`.
+`.agents/skills/n8n-docs-author/SKILL.md`.

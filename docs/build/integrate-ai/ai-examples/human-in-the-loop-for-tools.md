@@ -24,6 +24,12 @@ You can require human approval before an AI Agent executes a specific tool. When
 
 This feature allows for selective oversight of tool use within AI workflows, making it easier to apply additional review to tools with higher risk, such as sending messages, modifying records, or deleting data.
 
+## Default tool execution behavior
+
+By default, an AI Agent runs any connected tool immediately without asking for approval. This applies to all connected tools, including MCP Client tools and sub-workflows called as tools.
+
+Human approval applies only to tools you route through a human review step. The AI Agent node doesn't include a built-in approval toggle.
+
 ## When to use human review <a href="#when-to-use-human-review" id="when-to-use-human-review"></a>
 
 Human-in-the-loop (HITL) review is useful when:

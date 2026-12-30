@@ -39,6 +39,11 @@ The AI Agent node's agent type setting is deprecated from n8n 1.82.0. All AI Age
 The version of the node (v1) that has the agent type setting **will be removed from n8n 3.0**. If you're using v1 of the AI Agent node, update to the latest version. For use cases like an SQL Agent, use a Postgres/MySQL tool sub-node with a recent Agent node instead.
 {% endhint %}
 
+## Default tool execution and credentials
+
+By default, an AI Agent runs any connected tool immediately without asking for approval. This applies to all connected tools, including MCP Client tools and sub-workflows called as tools. To require approval before a tool runs, route that tool through a [human-in-the-loop review step](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/ai-examples/human-in-the-loop-for-tools).
+
+n8n doesn't send credential values to the AI model. When an AI Agent calls a tool, n8n decrypts the tool's credentials server-side during execution. However, if a tool returns a secret in its output (for example, an API response echoing an authorization header or a Code tool returning a secret), the model receives that output. n8n redacts credential values from HTTP Request tool error responses, but doesn't automatically scrub arbitrary tool outputs.
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 

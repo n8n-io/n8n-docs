@@ -25,7 +25,13 @@ You can add your own certificate authority (CA) or self-signed certificate to n8
 You can use your own certificate authority or self-signed certificate starting from n8n 1.42.0.
 {% endhint %}
 
-To use this feature you need to place your certificates in a folder and mount the folder to `/opt/custom-certificates` in the container. The external path that you map to `/opt/custom-certificates` must be writable by the container. 
+To use this feature, place your certificates in a folder and mount the folder to `/opt/custom-certificates` in the container. The external path that you map to `/opt/custom-certificates` must be writable by the container.
+
+{% hint style="info" %}
+**Default entrypoint required**
+
+n8n's default `docker-entrypoint.sh` script processes `/opt/custom-certificates` at startup. If you override the container entrypoint (for example, with `command` in a Kubernetes Pod spec or `--entrypoint` in Docker), `c_rehash` doesn't run and n8n doesn't load your custom certificates.
+{% endhint %}
 
 ## Docker <a href="#docker" id="docker"></a>
 
@@ -62,6 +68,46 @@ You should also give the right permissions to the imported certs. You can do thi
 docker exec --user 0 n8n chown -R 1000:1000 /opt/custom-certificates
 ```
 
+## Kubernetes
+
+At startup, n8n runs `c_rehash` to create hash symlinks inside `/opt/custom-certificates`, so the directory must be writable by the `node` user (UID `1000`). Because Kubernetes `Secret` and `ConfigMap` volume mounts are read-only, mounting them directly at `/opt/custom-certificates` causes `c_rehash` to fail.
+
+To work around this, use an `initContainer` to copy your certificates from a `ConfigMap` or `Secret` into a writable `emptyDir` volume mounted at `/opt/custom-certificates`:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: n8n
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: copy-custom-certs
+          image: busybox:1.36
+          command: ["sh", "-c", "cp /certs-ro/* /opt/custom-certificates/"]
+          volumeMounts:
+            - name: custom-certs-ro
+              mountPath: /certs-ro
+              readOnly: true
+            - name: custom-certs-rw
+              mountPath: /opt/custom-certificates
+      containers:
+        - name: n8n
+          image: n8nio/n8n
+          volumeMounts:
+            - name: custom-certs-rw
+              mountPath: /opt/custom-certificates
+      volumes:
+        - name: custom-certs-ro
+          configMap:
+            name: <your-certs-configmap>
+        - name: custom-certs-rw
+          emptyDir: {}
+```
+
+If you store your certificates on a writable `PersistentVolume` instead, set `securityContext.fsGroup: 1000` on the Pod so the `node` user can write to `/opt/custom-certificates`.
+
 ## Certificate requirements for Custom Trust Store <a href="#certificate-requirements-for-custom-trust-store" id="certificate-requirements-for-custom-trust-store"></a>
 
 Supported certificate types:
@@ -74,6 +120,7 @@ You must use PEM format:
 - Text-based format with BEGIN/END markers
 - Supported file extensions: `.pem`, `.crt`, `.cer`
 - Contains the public certificate (no private key needed)
+- One certificate per file: `c_rehash` (`openssl rehash`) skips files containing multiple certificates. If your CA provides a certificate bundle or chain in a single file, split it into separate files with one certificate in each file.
 
 For example:
 

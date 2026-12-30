@@ -122,8 +122,8 @@ When migrating from group-based claims to App Roles, adjust your role definition
 
 ## References <a href="#references" id="references"></a>
 
-* [n8n SAML Setup](https://docs.n8n.io/user-management/saml/setup/)
-* [n8n Okta Guide (reference)](https://docs.n8n.io/user-management/saml/okta/)
+* [n8n SAML Setup](set-up-saml.md)
+* [n8n Okta Guide (reference)](set-up-okta-workforce-identity-saml.md)
 * [Azure AD Claims Customization](https://learn.microsoft.com/en-us/entra/identity-platform/saml-claims-customization)
 
 ## Related resources

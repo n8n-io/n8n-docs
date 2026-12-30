@@ -20,12 +20,17 @@ jobs:
         id: changed
         uses: step-security/changed-files@3dbe17c78367e7d60f00d78ae6781a35be47b4a1 # v45.0.1
         with:
+          json: true
+          escape_json: false
           files: |
             docs/**/*.md
       - name: Check internal links
         if: steps.changed.outputs.any_changed == 'true'
+        env:
+          CHANGED_FILES: ${{ steps.changed.outputs.all_changed_files }}
         run: |
-          python3 .github/scripts/check_internal_links.py ${{ steps.changed.outputs.all_changed_files }}
+          mapfile -t files < <(jq -r '.[]' <<< "$CHANGED_FILES")
+          python3 .github/scripts/check_internal_links.py "${files[@]}"
       - name: Report status
         if: failure()
         run: echo "❌ Broken internal links detected. See the log above; run locally with python3 .github/scripts/check_internal_links.py <file>"

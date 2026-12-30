@@ -40,9 +40,11 @@ Skills are available on:
 * **n8n Cloud:** Starter, Pro, Enterprise
 * **Self-hosted:** Community, Registered Community, Business, Enterprise
 
-On Enterprise, skills are available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line. No switch turns skills on or off for the whole instance. They're on when agents, n8n Assistant, or instance-level MCP access is on. [Skill Sync](skills.md#turn-skill-sync-on-or-off) is off by default on Enterprise. From n8n 3.8.0, the [**Skills** setting for instance-level MCP](skills.md#use-skills-in-clients-with-the-skills-extension), which controls the MCP skills extension, is also off by default on Enterprise.
+On Enterprise, skills are available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line. No switch turns skills on or off for the whole instance. They're on when agents, n8n Assistant, or instance-level MCP access is on. [Skill Sync](skills.md#turn-skill-sync-on-or-off) is off by default on Enterprise.
 
-On other plans, skills are available from n8n 2.45.0. Managing skills from n8n Assistant, and the MCP skills extension on the n8n MCP server, are available from n8n 2.46.0. The **Enable for n8n Assistant** and **Enable for MCP clients** settings, and importing skills from GitHub, are available from n8n 2.47.0. Reviewing updates, changing the scope or the credential of a source, deleting a source, and the GitHub sign-in are available from n8n 2.49.0. The **Skill Sync** setting, and importing skills from GitHub with n8n Assistant and with MCP clients, are available from n8n 2.50.0. The **Skills** setting for instance-level MCP is available from n8n 3.8.0.
+On other plans, skills are available from n8n 2.45.0. Managing skills from n8n Assistant, and the MCP skills extension on the n8n MCP server, are available from n8n 2.46.0. The **Enable for n8n Assistant** and **Enable for MCP clients** settings, and importing skills from GitHub, are available from n8n 2.47.0. Reviewing updates, changing the scope or the credential of a source, deleting a source, and the GitHub sign-in are available from n8n 2.49.0. The **Skill Sync** setting, and importing skills from GitHub with n8n Assistant and with MCP clients, are available from n8n 2.50.0.
+
+On all plans, the [**Skills** setting for instance-level MCP](skills.md#use-skills-in-clients-with-the-skills-extension) is available from n8n 3.8.0.
 {% endhint %}
 
 {% hint style="info" %}

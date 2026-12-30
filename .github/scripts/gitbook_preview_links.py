@@ -227,6 +227,12 @@ def failed_spaces(status_json, spaces, pending) -> set:
 # Path -> URL mapping
 # --------------------------------------------------------------------------- #
 PROD_BASE = "https://docs.n8n.io/"
+# GitBook publishes this space at the site root (docs.n8n.io/), every other
+# space under its folder name.
+ROOT_SPACE = "get-started"
+# CommonMark ASCII punctuation backslash escapes (e.g. `\(node-name\).all.md`
+# written by GitBook in SUMMARY.md).
+MD_ESCAPE_RE = re.compile(r"\\([!-/:-@\[-`{-~])")
 
 
 def space_of(filename: str):
@@ -260,7 +266,11 @@ def deep_link(space_info: dict, rel: str) -> str:
 
 def production_url(filename: str) -> str:
     """Live docs URL for a page GitBook doesn't build a preview for (reusable
-    fan-out), path-derived (top folder == URL segment)."""
+    fan-out), path-derived (top folder == URL segment, except ROOT_SPACE which
+    GitBook publishes at the site root)."""
+    space = space_of(filename)
+    if space == ROOT_SPACE:
+        return PROD_BASE + rel_path(filename, space)
     return PROD_BASE + _rel(filename, "docs/")
 
 
@@ -271,7 +281,7 @@ def in_summary(space: str, filename: str) -> bool:
     except OSError:
         return False
     rel_md = filename[len(f"docs/{space}/"):]
-    return f"]({rel_md})" in text
+    return f"]({rel_md})" in MD_ESCAPE_RE.sub(r"\1", text)
 
 
 # --------------------------------------------------------------------------- #

@@ -114,6 +114,36 @@ def main():
     check("rel_path space README -> empty", gb.rel_path("docs/spacea/README.md", "spacea") == "")
     check("production_url is path-derived (folder == segment)",
           gb.production_url("docs/spaceb/custom-live.md") == "https://docs.n8n.io/spaceb/custom-live")
+    check("production_url for root space omits get-started segment",
+          gb.production_url("docs/get-started/key-concept-glossary.md")
+          == "https://docs.n8n.io/key-concept-glossary")
+    check("production_url for root space README maps to site root",
+          gb.production_url("docs/get-started/README.md") == "https://docs.n8n.io/")
+    check("production_url for non-root space keeps space segment",
+          gb.production_url("docs/build/workflows.md") == "https://docs.n8n.io/build/workflows")
+
+    # in_summary handles CommonMark backslash-escaped paths written by GitBook
+    # (e.g. `\(node-name\).all.md` in docs/build/SUMMARY.md).
+    import tempfile
+    saved_repo = gb.REPO
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            gb.REPO = Path(tmp)
+            summary_dir = gb.REPO / "docs" / "build"
+            summary_dir.mkdir(parents=True)
+            (summary_dir / "SUMMARY.md").write_text(
+                "* [(node-name).all](code-in-n8n/cookbook/built-in-methods-and-variables-examples/\\(node-name\\).all.md)\n",
+                encoding="utf-8",
+            )
+            check("in_summary matches backslash-escaped SUMMARY.md target",
+                  gb.in_summary(
+                      "build",
+                      "docs/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/(node-name).all.md",
+                  ))
+            check("in_summary still rejects unlisted page",
+                  not gb.in_summary("build", "docs/build/unlisted.md"))
+    finally:
+        gb.REPO = saved_repo
 
     # markdown injection in title is escaped
     check("title markdown escaped (no raw ']( ' breakout)",

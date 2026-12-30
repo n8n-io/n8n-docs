@@ -108,7 +108,7 @@ A limit has a period (`day`, `week`, or `month`) and a maximum number of executi
 
 You can also give every new team project a policy when someone creates it, and set one shared limit for all personal projects.
 
-For the endpoints, API key scopes, request examples, and how to read usage, refer to [Execution limits and usage API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits).
+For the endpoints, API key scopes, request examples, and how to read the status of a limit, refer to [Execution limits API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits).
 
 ## What happens when usage reaches a limit
 
@@ -180,5 +180,5 @@ Because refused executions don't appear in the **Executions** list, use [log str
 * [Move workflows and credentials](../manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials.md)
 * [Track usage with Insights](../observe-and-log/track-usage-with-insights.md)
 * [Stream logs to external systems](../observe-and-log/stream-logs-to-external-systems.md)
-* [Execution limits and usage API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits)
+* [Execution limits API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits)
 * [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference)

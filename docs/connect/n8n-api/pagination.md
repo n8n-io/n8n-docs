@@ -68,6 +68,6 @@ curl -X 'GET' \
 * [Authentication](authentication.md)
 * [Idempotency](idempotency.md)
 * [Rate limits](rate-limits.md)
-* [Execution limits and usage](execution-limits.md)
+* [Execution limits](execution-limits.md)
 * [Use an API playground](use-an-api-playground.md)
 * [Endpoint reference](api-reference.md)

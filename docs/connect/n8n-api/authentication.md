@@ -147,7 +147,7 @@ The following tables list the scopes available when you create a scoped API key,
 
 ### Execution limit scopes <a href="#execution-limit-scopes" id="execution-limit-scopes"></a>
 
-These scopes need an Enterprise plan. Refer to [Execution limits and usage](execution-limits.md) for feature availability.
+These scopes need an Enterprise plan. Refer to [Execution limits](execution-limits.md) for feature availability.
 
 | Scope | Description |
 |-------|-------------|
@@ -253,7 +253,7 @@ These scopes need an Enterprise plan. Refer to [Execution limits and usage](exec
 * [Pagination](pagination.md)
 * [Idempotency](idempotency.md)
 * [Rate limits](rate-limits.md)
-* [Execution limits and usage](execution-limits.md)
+* [Execution limits](execution-limits.md)
 * [Use an API playground](use-an-api-playground.md)
 * [Endpoint reference](api-reference.md)
 

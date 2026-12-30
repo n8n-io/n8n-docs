@@ -28,7 +28,7 @@ tags:
     primary: true
 ---
 
-# Execution limits and usage
+# Execution limits
 
 Use the n8n public API to set production workflow execution limits and read their status for your instance, each team project, and each personal project.
 

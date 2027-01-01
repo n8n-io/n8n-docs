@@ -29,6 +29,8 @@ For each workflow, you can set an error workflow in **Workflow Settings**. It ru
 
 You can use the same error workflow for multiple workflows.
 
+Publish the error workflow before you use it. It only runs when it's published and an automatic execution of a linked workflow fails.
+
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/odStQfuU7M0KPowwye9k/" %}
 
 ## What data does an error workflow receive? <a href="#error-data" id="error-data"></a>

@@ -216,5 +216,4 @@ kubectl delete -f .
 * [Azure](deploy-to-azure.md)
 * [Google Cloud Run](deploy-to-google-cloud-run.md)
 * [Google Kubernetes Engine](deploy-to-google-kubernetes.md)
-* [OpenShift Local (CRC)](deploy-to-openshift-local-crc.md)
 * [Use Docker Compose](use-docker-compose.md)

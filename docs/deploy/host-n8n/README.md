@@ -107,7 +107,7 @@ Select the installation method that best fits your technical requirements and in
 
 	Enterprise Kubernetes platform for containerized applications.
 
-	[OpenShift setup guide](install-options/use-a-cloud-provider/deploy-to-openshift-local-crc.md)
+	[OpenShift setup guide](install-options/install-with-helm/install-on-openshift.md)
 
 - __npm__
 

@@ -115,6 +115,5 @@ This module is open source, maintained by the n8n Solutions team independently o
 * [Azure](../deploy-to-azure.md)
 * [Google Cloud Run](../deploy-to-google-cloud-run.md)
 * [Google Kubernetes Engine](../deploy-to-google-kubernetes.md)
-* [OpenShift Local (CRC)](../deploy-to-openshift-local-crc.md)
 * [Use Docker Compose](../use-docker-compose.md)
 * [Enable queue mode](../../../configure-n8n/scaling/enable-queue-mode.md)

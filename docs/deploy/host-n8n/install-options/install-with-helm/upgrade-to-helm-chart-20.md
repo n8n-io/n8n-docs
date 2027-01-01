@@ -187,6 +187,7 @@ If you removed `N8N_HOST`, `N8N_PORT`, and `N8N_PROTOCOL` from your core Secret,
 ## Related resources
 
 * [Install with Helm](../install-with-helm.md)
+* [Install on OpenShift](install-on-openshift.md)
 * [Update self-hosted n8n](../../keep-n8n-running/update-n8n.md)
 * [Back up and restore](../../keep-n8n-running/backup-and-restore.md)
 * [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes)

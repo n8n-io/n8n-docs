@@ -32,7 +32,7 @@ Starting points for a Kubernetes setup:
 * [Azure with Terraform](deploy-to-azure-with-terraform.md): deploy n8n in queue mode on Azure Kubernetes Service using the official Terraform module.
 * [Google Cloud with Terraform](deploy-to-gcp-with-terraform.md): deploy n8n in queue mode on Google Kubernetes Engine using the official Terraform module.
 * [Google Kubernetes Engine (GKE)](deploy-to-google-kubernetes.md): self-host n8n on Google Kubernetes Engine.
-* [OpenShift Local (CRC)](deploy-to-openshift-local-crc.md): deploy n8n on a local OpenShift cluster for testing, without cloud costs.
+* [OpenShift](../install-with-helm/install-on-openshift.md): install n8n on Red Hat OpenShift with the official n8n Helm chart.
 
 Configuration guides to help you get started on other platforms:
 

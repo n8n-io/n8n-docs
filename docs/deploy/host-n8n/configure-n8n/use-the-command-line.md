@@ -67,6 +67,32 @@ Execute a saved workflow by its ID:
 n8n execute --id <ID>
 ```
 
+The workflow needs an enabled **Manual Trigger** or **Execute Sub-workflow Trigger** node. If it has both, n8n starts from the **Execute Sub-workflow Trigger**. A workflow that only has other triggers, such as a **Schedule Trigger**, fails with `Missing node to start execution`.
+
+{% hint style="info" %}
+**Running `execute` next to a running instance**
+
+`n8n execute` starts its own task broker, which listens on port 5679 by default. If you run the command inside the container of a running n8n instance, that port is already in use and the command fails with `n8n Task Broker's port 5679 is already in use`. Give the command a free port with [`N8N_RUNNERS_BROKER_PORT`](basic-configuration/use-environment-variables/task-runners.md):
+
+```sh
+docker exec -u node -e N8N_RUNNERS_BROKER_PORT=5690 -it <n8n-container-name> n8n execute --id <ID>
+```
+
+If a workflow with a Code node then fails with `Task request timed out`, see [Run workflows with a separate runners container](#run-workflows-with-a-separate-runners-container).
+{% endhint %}
+
+### Run workflows with a separate runners container <a href="#run-workflows-with-a-separate-runners-container" id="run-workflows-with-a-separate-runners-container"></a>
+
+If n8n has `N8N_RUNNERS_MODE=external` set ([external mode](set-up-task-runners.md#external-mode)), your runners container stays connected to the running instance. Before you run `n8n execute`, start a temporary runner for the new port. With Docker Compose, replace `task-runners` with the name of your runners service:
+
+```sh
+docker compose run --rm -d --name n8n-execute-runner \
+  -e N8N_RUNNERS_TASK_BROKER_URI=http://<n8n-container-name>:5690 \
+  task-runners
+```
+
+When the command finishes, stop the runner with `docker stop n8n-execute-runner`.
+
 ## Publish or unpublish a workflow <a href="#publish-or-unpublish-a-workflow" id="publish-or-unpublish-a-workflow"></a>
 
 You can publish or unpublish a workflow using the CLI. In n8n 2.0, the [previous active/inactive toggle](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v20-breaking-changes) was replaced by a publish/unpublish model. Use `publish:workflow` and `unpublish:workflow` to change a workflow's published state from the CLI.

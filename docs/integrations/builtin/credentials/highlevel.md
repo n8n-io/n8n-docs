@@ -69,7 +69,9 @@ To generate both, create an app in **My Apps > Create App**. Use these settings:
 4. Copy the **Client ID** and **Client Secret** from HighLevel and add them to your n8n credential.
 5. Add the same scopes added above to your n8n credential in a space-separated list. For example:
 
-    ```locations.readonly contacts.readonly contacts.write opportunities.readonly opportunities.write users.readonly```
+   ```text
+   locations.readonly contacts.readonly contacts.write opportunities.readonly opportunities.write users.readonly
+   ```
 
 Refer to HighLevel's [API Authorization documentation](https://highlevel.stoplight.io/docs/integrations/a04191c0fabf9-authorization) for more details. Refer to HighLevel's [API Scopes documentation](https://highlevel.stoplight.io/docs/integrations/vcctp9t1w8hja-scopes) for more information about available scopes.
 

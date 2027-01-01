@@ -1,6 +1,5 @@
 ---
 title: Manage the WhatsApp channel
-status: preview
 description: >-
   Manage the WhatsApp channel for an n8n agent: change the conversation and approval settings, understand Meta status messages, switch credentials, set up the channel again, remove it, and troubleshoot common problems.
 layout:
@@ -34,12 +33,6 @@ The WhatsApp channel is available on:
 
 * **n8n Cloud:** All plans from n8n 2.50.0
 * **Self-hosted:** All plans from n8n 2.50.0
-{% endhint %}
-
-{% hint style="info" %}
-**Preview status**
-
-The WhatsApp channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
 {% endhint %}
 
 The channel settings show:

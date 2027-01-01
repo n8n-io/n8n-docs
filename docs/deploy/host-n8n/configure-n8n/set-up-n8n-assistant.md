@@ -561,7 +561,7 @@ Node type counting reports counts of node types, never parameter values.
 
 ## Enable agents
 
-You can [build and run agents on your instance](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents) with or without n8n Assistant. Agents are in Preview and available from n8n 2.32.3.
+You can [build and run agents on your instance](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents) with or without n8n Assistant. Agents are available from n8n 2.32.3.
 
 {% hint style="info" %}
 **Feature availability**

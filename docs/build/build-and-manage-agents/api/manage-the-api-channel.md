@@ -1,6 +1,5 @@
 ---
 title: Manage the API channel
-status: preview
 description: >-
   Manage the API channel for an n8n agent: change the authentication or credential, remove the channel, configure self-hosted instances, and fix errors.
 layout:
@@ -34,12 +33,6 @@ The API channel is available on:
 
 * **n8n Cloud:** All plans from n8n 2.49.0
 * **Self-hosted:** All plans from n8n 2.49.0
-{% endhint %}
-
-{% hint style="info" %}
-**Preview status**
-
-The API channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
 {% endhint %}
 
 The channel settings show:

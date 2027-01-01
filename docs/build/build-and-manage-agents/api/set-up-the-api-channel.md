@@ -1,6 +1,5 @@
 ---
 title: Set up the API channel
-status: preview
 description: >-
   Set up the API channel for an n8n agent: choose who can call the agent, create a Header Auth or JWT Auth credential, copy the endpoint URL, and send the first request.
 layout:
@@ -34,12 +33,6 @@ The API channel is available on:
 
 * **n8n Cloud:** All plans from n8n 2.49.0
 * **Self-hosted:** All plans from n8n 2.49.0
-{% endhint %}
-
-{% hint style="info" %}
-**Preview status**
-
-The API channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
 {% endhint %}
 
 For how the channel works and the request format, see [Connect an agent to your app with the API channel](./).

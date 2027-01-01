@@ -23,7 +23,7 @@ Use the Message an Agent node to send a message to an agent from a workflow, the
 You can message an agent you've already built, or define an agent inline in the node.
 
 {% hint style="info" %}
-Agents are in preview. To learn how to build, publish, and manage them, refer to [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
+Agents have Limited enterprise readiness. To learn how to build, publish, and manage them, refer to [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
 {% endhint %}
 
 Each message you send counts as one execution, the same as any other workflow execution.

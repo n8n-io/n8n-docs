@@ -1,6 +1,5 @@
 ---
 title: Guardrails and approvals
-status: preview
 description: >-
   Add guardrails to constrain what an n8n agent does, set spend budgets, and use approvals to let people or workflows review sensitive requests before they run.
 layout:
@@ -21,9 +20,6 @@ layout:
     visible: true
   actions:
     visible: true
-tags:
-  - tag: preview
-    primary: true
 ---
 
 # Guardrails and approvals
@@ -34,12 +30,6 @@ Add guardrails to constrain what an agent does, and approvals to let people revi
 **Feature availability**
 
 Agent guardrails and budgets are available from n8n 3.7.0.
-{% endhint %}
-
-{% hint style="info" %}
-**Preview status**
-
-Agent guardrails and approvals are in Preview and may change in future releases. Avoid relying on them in production. See [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 Guardrails are rules you attach to an agent. They apply to the whole agent, so you set them up once instead of on each tool. When an event the guardrail checks breaks a rule, the agent runs the response you configured under **When it triggers**: **Block execution**, **Redact the match**, or **Send to review**. Approvals pause the agent until a person or an approval workflow decides what happens next. You can use approvals from a guardrail, from a tool call, or both.

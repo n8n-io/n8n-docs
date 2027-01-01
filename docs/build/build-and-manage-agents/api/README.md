@@ -1,6 +1,5 @@
 ---
 title: Connect an agent to your app with the API channel
-status: preview
 description: >-
   Connect an n8n agent to your own app or backend with the API channel. Covers how the channel works, the request and response format, conversations, approvals, and limitations.
 layout:
@@ -21,9 +20,6 @@ layout:
     visible: true
   actions:
     visible: true
-tags:
-  - tag: preview
-    primary: true
 ---
 
 # Connect an agent to your app with the API channel
@@ -37,12 +33,6 @@ The API channel is available on:
 
 * **n8n Cloud:** All plans from n8n 2.49.0
 * **Self-hosted:** All plans from n8n 2.49.0
-{% endhint %}
-
-{% hint style="info" %}
-**Preview status**
-
-The API channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
 {% endhint %}
 
 You connect the API channel by choosing an authentication method and copying the agent's endpoint URL. See [Set up the API channel](set-up-the-api-channel.md) for the steps.

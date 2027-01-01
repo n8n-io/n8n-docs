@@ -1,6 +1,5 @@
 ---
 title: Connect an agent to WhatsApp
-status: preview
 description: >-
   Connect an n8n agent to WhatsApp so people can message it from their phone. Covers how the channel works, conversations and sessions, the 24-hour customer service window, template messages, media, approvals, and limitations.
 layout:
@@ -21,9 +20,6 @@ layout:
     visible: true
   actions:
     visible: true
-tags:
-  - tag: preview
-    primary: true
 ---
 
 # Connect an agent to WhatsApp
@@ -37,12 +33,6 @@ The WhatsApp channel is available on:
 
 * **n8n Cloud:** All plans from n8n 2.50.0
 * **Self-hosted:** All plans from n8n 2.50.0
-{% endhint %}
-
-{% hint style="info" %}
-**Preview status**
-
-The WhatsApp channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
 {% endhint %}
 
 You connect WhatsApp with a Meta app, a phone number, and a credential in n8n. See [Set up the WhatsApp channel](set-up-the-whatsapp-channel.md) for the steps.

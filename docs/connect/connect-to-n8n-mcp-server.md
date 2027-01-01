@@ -315,6 +315,19 @@ Consider using coding agents (such as Claude Code or Google ADK agents) instead 
 
 The n8n MCP server exposes tools for workflow management, workflow building, agent management, user preferences, and data tables. For a complete list of available tools and their parameters, refer to the [MCP server tools reference](connect-to-n8n-mcp-server/mcp-server-tools-reference.md).
 
+In **Instance settings** > **Instance-level MCP** > **Context**, you can control how MCP clients use preferences and skills:
+
+* **Preferences** lets MCP clients read and save preferences. You must also turn on **Preferences** in **Instance settings** > **Context** > **Preferences**. See [Turn preferences on or off for your instance](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/preferences#turn-preferences-on-or-off-for-your-instance) and [Turn preferences on or off for MCP clients](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/preferences#turn-preferences-on-or-off-for-mcp-clients).
+* **Skills** lets clients use the MCP skills extension from n8n 3.8.0. Clients can still use the skill tools when this setting is off. See [Use skills in clients with the skills extension](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#use-skills-in-clients-with-the-skills-extension).
+
+{% hint style="info" %}
+**Upgrading an Enterprise instance?**
+
+Both MCP settings default to off on Enterprise, even if clients used preferences or skills before the upgrade. If you haven't set them explicitly, turn on the ones you want clients to use. n8n keeps your saved preferences and skills.
+
+On new Enterprise instances, both **Preferences** switches are off. If an upgrade keeps preferences on for the instance, you still need to check the separate MCP switch.
+{% endhint %}
+
 ## n8n Skills for coding agents
 
 When you connect a coding agent to the n8n MCP server, the agent can build and edit workflows, but it doesn't automatically know n8n's conventions for expressions, node configuration, error handling, and other patterns. n8n Skills give the agent that knowledge so it gets workflows right the first time.

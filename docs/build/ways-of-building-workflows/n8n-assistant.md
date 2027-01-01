@@ -130,7 +130,7 @@ Instance context doesn't include:
 {% hint style="info" %}
 **Feature availability**
 
-Preferences are available from n8n 2.40.0. Saving preferences from n8n Assistant is available from n8n 2.42.0.
+Preferences are available from n8n 2.40.0. Saving preferences from n8n Assistant is available from n8n 2.42.0. On Enterprise, preferences are available from n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line, and start off on new instances.
 {% endhint %}
 
 {% hint style="info" %}
@@ -149,7 +149,7 @@ When you state a lasting rule in the chat, for example "From now on, always add 
 
 To manage all your preferences, go to **Instance settings** > **Context** > **Preferences**.
 
-From n8n 2.50.0, instance owners and admins can turn preferences off for the whole instance. With preferences off, n8n Assistant doesn't read or save preferences, and doesn't show the preference card. n8n keeps the saved preferences. Refer to [Turn preferences on or off for your instance](../agentic-context-management/preferences.md#turn-preferences-on-or-off-for-your-instance).
+From n8n 2.50.0 on the 2.x release line and n8n 3.4.0 on the 3.x release line, instance owners and admins can turn preferences on or off for the whole instance. With preferences off, n8n Assistant doesn't read or save preferences, and doesn't show the preference card. n8n keeps the saved preferences. Refer to [Turn preferences on or off for your instance](../agentic-context-management/preferences.md#turn-preferences-on-or-off-for-your-instance).
 
 ## Before you start
 

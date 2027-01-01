@@ -84,13 +84,13 @@ n8n Docs uses a few distinct page types. Understanding which type you're working
 
 Using AI tools to help draft or improve contributions is fine and welcome.
 
-We recommend using the n8n Docs skill file at [`skills/n8n-docs-author/SKILL.md`](https://github.com/n8n-io/n8n-docs/tree/main/skills/n8n-docs-author) alongside your AI tool of choice. It's a distillation of our style guide, providing context for agents about n8n's style and documentation conventions. This produces better output from the start and reduces editing afterwards.
+We recommend using the n8n Docs skill file at [`.agents/skills/n8n-docs-author/SKILL.md`](https://github.com/n8n-io/n8n-docs/tree/main/.agents/skills/n8n-docs-author) alongside your AI tool of choice. It's a distillation of our style guide, providing context for agents about n8n's style and documentation conventions. This produces better output from the start and reduces editing afterwards.
 
 **How it works**
 
 If you use an AI coding agent from within a local fork of the n8n Docs GitHub repo, the skill can load automatically. For example, the `CLAUDE.md` file at the repo root points Claude Code at the skill, so you don't need to do anything extra.
 
-If you haven't forked the repo, or you're using a tool that doesn't load the skill automatically, you can still use it. Copy the contents of [`SKILL.md`](https://github.com/n8n-io/n8n-docs/blob/main/skills/n8n-docs-author/SKILL.md), [reference.md](https://github.com/n8n-io/n8n-docs/blob/main/skills/n8n-docs-author/reference.md) and the style guide into your agent's context, then ask it to follow that guidance when it writes or reviews your doc contribution.
+If you haven't forked the repo, or you're using a tool that doesn't load the skill automatically, you can still use it. Copy the contents of [`SKILL.md`](https://github.com/n8n-io/n8n-docs/blob/main/.agents/skills/n8n-docs-author/SKILL.md), [reference.md](https://github.com/n8n-io/n8n-docs/blob/main/.agents/skills/n8n-docs-author/reference.md) and the style guide into your agent's context, then ask it to follow that guidance when it writes or reviews your doc contribution.
 
 **How to use it**
 

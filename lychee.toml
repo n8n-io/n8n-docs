@@ -201,6 +201,8 @@ exclude = [
   # Example URLs written as text, not links (DOC-2615). example.com and private hosts are
   # skipped already; these are made-up hosts that look real.
   '^https://cloud\.n8n\.com(/|$)',  # Sample Nextcloud address on the Nextcloud credentials page
+  # Temporary, added on 2026-12-30: these paths return 404 until PR #6048 merges. Remove this line after the merge.
+  '^https://github\.com/n8n-io/n8n-docs/(blob|tree)/main/\.agents/skills/n8n-docs-author',
   ]
 
 # Exclude these filesystem paths from getting checked.

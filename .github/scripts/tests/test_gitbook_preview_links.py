@@ -271,9 +271,9 @@ def main():
     # Regression (DOC-2188): a changed .md file OUTSIDE docs/ (e.g. a skill file
     # or top-level README) has no space. render() must skip it silently, never
     # feeding a None space into in_summary() (which would raise TypeError).
-    check("space_of outside docs/ is None", gb.space_of("skills/n8n-docs-author/SKILL.md") is None)
+    check("space_of outside docs/ is None", gb.space_of(".agents/skills/n8n-docs-author/SKILL.md") is None)
     out_nondocs = gb.render(
-        [{"status": "modified", "filename": "skills/n8n-docs-author/SKILL.md"},
+        [{"status": "modified", "filename": ".agents/skills/n8n-docs-author/SKILL.md"},
          {"status": "modified", "filename": "README.md"},
          {"status": "modified", "filename": "docs/spacea/page-one.md"}],
         spaces, gb.load_reusable_index())

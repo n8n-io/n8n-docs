@@ -262,6 +262,7 @@
     * [Microsoft SharePoint](builtin/app-nodes/n8n-nodes-base.microsoftsharepoint.md)
     * [Microsoft SQL](builtin/app-nodes/n8n-nodes-base.microsoftsql.md)
     * [Microsoft Teams](builtin/app-nodes/n8n-nodes-base.microsoftteams.md)
+      * [Version history](builtin/app-nodes/n8n-nodes-base.microsoftteams/version-history.md)
     * [Microsoft To Do](builtin/app-nodes/n8n-nodes-base.microsofttodo.md)
     * [Mindee](builtin/app-nodes/n8n-nodes-base.mindee.md)
     * [MISP](builtin/app-nodes/n8n-nodes-base.misp.md)

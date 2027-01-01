@@ -82,6 +82,12 @@ The `release` command publishes your community node package to npm. It uses [`re
 
 Learn more about how to use the `release` command in the [release your node section](#release-your-node).
 
+### translations extract
+
+The `translations extract` command writes the English translation file of each node and each credential type in your package. You copy these files to a language folder and translate them.
+
+Learn more about how to use the `translations extract` command in [Translation files](reference/translation-files.md).
+
 ## Creating a new node <a href="#creating-a-new-node" id="creating-a-new-node"></a>
 
 To create a new node with `n8n-node`, call `n8n-node new`. You can call this command entirely interactively or provide details on the command line.

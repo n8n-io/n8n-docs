@@ -79,7 +79,7 @@ When configuring [MySQL credentials](../../credentials/mysql.md), use the MySQL 
 
 ### If MySQL and n8n are running in the same Docker container <a href="#if-mysql-and-n8n-are-running-in-the-same-docker-container" id="if-mysql-and-n8n-are-running-in-the-same-docker-container"></a>
 
-If MySQL and n8n are running in the same Docker container, the `localhost` address doesn't need any special configuration. You can configure MySQL to listen on `localhost` and configure the **Host** in the [MySQL credentials in n8n](../../credentials/ollama.md) to use `localhost`.
+If MySQL and n8n are running in the same Docker container, the `localhost` address doesn't need any special configuration. You can configure MySQL to listen on `localhost` and configure the **Host** in the [MySQL credentials in n8n](../../credentials/mysql.md) to use `localhost`.
 
 ## Decimal numbers returned as strings <a href="#decimal-numbers-returned-as-strings" id="decimal-numbers-returned-as-strings"></a>
 

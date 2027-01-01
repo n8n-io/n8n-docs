@@ -155,7 +155,7 @@ A few things to know about the channel:
 {% hint style="warning" %}
 **Preview status**
 
-n8n Agents and the WhatsApp channel are in [Preview](https://docs.n8n.io/administer/understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
+n8n Agents and the WhatsApp channel are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 {% endhint %}
 
 Learn more in [Connect an Agent to WhatsApp](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/whatsapp).

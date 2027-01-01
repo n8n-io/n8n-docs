@@ -78,6 +78,12 @@ The field has three options:
 
 This field prevents credential misuse, for example sending the credential to URLs outside the intended domain.
 
+## Credentials and AI Agents
+
+n8n doesn't send credential values to the AI model. When an AI Agent calls a tool, n8n decrypts the tool's credentials server-side during execution.
+
+However, if a tool returns a secret in its output (for example, an API response echoing an authorization header or a Code tool returning a secret), the model receives that output. n8n redacts credential values from HTTP Request tool error responses, but doesn't automatically scrub arbitrary tool outputs.
+
 ## Expressions in credentials <a href="#expressions-in-credentials" id="expressions-in-credentials"></a>
 
 You can use expressions[^2] to set credentials dynamically as your workflow runs:

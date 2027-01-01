@@ -13,39 +13,43 @@ layout:
 
 # `vars` <a href="#vars" id="vars"></a>
 
+`$vars` gives a workflow read-only access to global [custom variables](../../define-custom-variables.md) and variables in its own project. If both scopes have the same key, `$vars` uses the project's value.
+
 {% hint style="info" %}
 **Feature availability**
 
-`vars` is available on:
+`$vars` is available on:
 
 - **n8n Cloud:** Pro, Enterprise
 - **Self-hosted:** Business, Enterprise
 
-You need access to the n8n instance owner account to create variables.
+Members can create variables in their personal space from n8n 3.8.0.
 {% endhint %}
 
-`vars` contains all [Variables](../../define-custom-variables.md) for the active environment. It's read-only: you can access variables using `vars`, but must set them using the UI.
+For example, [create a variable](../../define-custom-variables.md#create-variables) named `REGION` under **Personal** > **Variables**. In a workflow in your personal space, read its value in an expression or a **Code** node.
 
 {% tabs %}
-{% tab title="JavaScript" %}
-```js
-// Access a variable
-$vars.<variable-name>
+{% tab title="Expression" %}
+```
+{{ $vars.REGION }}
 ```
 {% endtab %}
 
-{% tab title="Python" %}
-```python
-# Access a variable
-_vars.<variable-name>
+{% tab title="JavaScript (Run Once for All Items)" %}
+```js
+// Return the region as a single output item.
+return [{ json: { region: $vars.REGION } }];
 ```
 {% endtab %}
+
 {% endtabs %}
 
-{% hint style="info" %}
-**`vars` and `env`**
+Native Python doesn't support `_vars`. To use the value in Python, set a field with the expression in an **Edit Fields (Set)** node before the **Code** node. Then read that field from the input item.
 
-`vars` gives access to user-created variables. It's part of the [Environments](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/use-source-control-and-environments) feature. `env` gives access to the [configuration environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables) for your n8n instance.
+{% hint style="info" %}
+**`$vars` and `$env`**
+
+Use `$vars` for custom variables you create in n8n. `$env` refers to [configuration environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables) for your n8n instance.
 {% endhint %}
 
 ## Related resources

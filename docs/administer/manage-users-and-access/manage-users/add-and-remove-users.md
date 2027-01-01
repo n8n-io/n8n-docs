@@ -38,6 +38,8 @@ Select the **Options menu** <img src="../../.gitbook/assets/three-dot-options-me
 
 ## Delete a user <a href="#delete-a-user" id="delete-a-user"></a>
 
+When you delete a user, n8n permanently deletes the [custom variables](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/code-in-n8n/define-custom-variables) in their personal space, even if you transfer their workflows. Before you transfer workflows, check which `$vars` keys they use and recreate any missing variables in the destination project.
+
 1. Select the **Options menu** <img src="../../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line"> for the user you want to delete, then select **Delete user**.
 2. Confirm you want to delete them.
 3. If they're an active user, n8n asks what should happen to their data. Choose one of the following:

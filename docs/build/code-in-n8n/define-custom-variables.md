@@ -13,6 +13,8 @@ layout:
 
 # Custom variables <a href="#custom-variables" id="custom-variables"></a>
 
+Use custom variables to store values once and reuse them across workflows.
+
 {% hint style="info" %}
 **Feature availability**
 
@@ -21,60 +23,55 @@ Custom variables are available on:
 - **n8n Cloud:** Pro, Enterprise
 - **Self-hosted:** Business, Enterprise
 
-Only instance owners and admins can create variables.
+Project-scoped variables are available from n8n 1.118.0. Members can manage variables in their personal space from n8n 3.8.0.
 {% endhint %}
 
-Custom variables are read-only variables that you can use to store and reuse values in n8n workflows.
+## Variable scope and permissions
 
-{% hint style="warning" %}
-**Variable scope and availability**
+The scope determines who can create a variable and which workflows can use it.
 
-* **Global variables** are available to everyone on your n8n instance, across all projects.
-* **Project-scoped variables** are available only within the specific project they're created in.
-* Project-scoped variables are available from n8n 1.118.0. Previous versions only support global variables accessible from the left side menu.
-{% endhint %}
+| Scope | Who can create variables by default | Which workflows can use them |
+| --- | --- | --- |
+| **Global** | Instance owners and admins | All workflows on the instance |
+| **Personal** | Instance owners, admins, and members in their own personal space | Workflows in that personal space |
+| Team project | Project admins and editors | Workflows in that team project |
+
+Personal and team project variables are project-scoped. All scopes share one variable limit per instance.
 
 ## Create variables <a href="#create-variables" id="create-variables"></a>
 
-You can access the **Variables** tab from either the overview page or a specific project.
+1. Open **Overview** > **Variables** and select **Create variable**.
+2. Enter a **Key**, such as `REGION`. Use up to 50 letters (`A-Z`, `a-z`), numbers, or underscores. The key can't start with a number.
+3. Enter a **Value** of up to 1,000 characters, such as `eu-west-1`.
+4. For **Scope**, select **Global**, **Personal**, or the name of a team project. If you can't create global variables, n8n selects **Personal** by default.
+5. Select **Save**.
 
-To create a new variable:
-
-1. On the **Variables** tab, select **Add Variable**.
-2. Enter a **Key** and **Value**. The maximum key length is 50 characters, and the maximum value length is 1000 characters. n8n limits the characters you can use in the key and value to lowercase and uppercase letters, numbers, and underscores (`A-Z`, `a-z`, `0-9`, `_`).
-3. Select the **Scope** (only available when creating from the overview page):
-    * **Global**: The variable is available across all projects in the n8n instance.
-    * **Project**: The variable is available only within a specific project (you can select which project).
-    * When creating from a project page, the scope is automatically set to that project.
-4. Select **Save**. The variable is now available for use in workflows according to its scope.
+You can also start from **Personal** > **Variables** or the **Variables** tab in a team project. n8n sets the scope to that project and hides the **Scope** field.
 
 ## Edit and delete variables <a href="#edit-and-delete-variables" id="edit-and-delete-variables"></a>
 
-To edit or delete a variable:
-
-1. On the **Variables** tab, hover over the variable you want to change.
-2. Select **Edit** or **Delete**.
+1. In **Overview** > **Variables**, check the **Scope** column to find the variable you want to change. To see only your personal variables, set the **Owner** filter to **Personal**.
+2. Hover over the variable and select **Edit** or **Delete**. Your permissions for that scope determine which actions you can take.
 
 ## Use variables in workflows <a href="#use-variables-in-workflows" id="use-variables-in-workflows"></a>
 
-You can access variables in the Code node and in expressions[^1]:
+Suppose you set `REGION` to `eu-west-1` in your personal space. In a workflow in that space, this expression[^1] returns `eu-west-1`.
 
-```javascript
-// Access a variable
-$vars.<variable-name>
+```
+{{ $vars.REGION }}
 ```
 
-All variables are strings.
+In the **Code** node, use [`$vars` in JavaScript](cookbook/built-in-methods-and-variables-examples/vars.md) to read the same value.
 
-During workflow execution, n8n replaces the variables with the variable value. If the variable has no value, n8n treats its value as `undefined`. Workflows don't automatically fail in this case.
+Variable values are strings. If a variable has no value, n8n returns `undefined`. Workflows don't automatically fail in this case.
 
 {% hint style="info" %}
 **Variable precedence**
 
-When a project-scoped variable has the same key as a global variable, the project-scoped variable value takes precedence and overrides the global variable value within that project's workflows.
+If a project variable and a global variable share a key, `$vars` uses the project value in that project's workflows. For example, a personal `REGION` overrides the global `REGION` only in your personal space.
 {% endhint %}
 
-Variables are read-only. You must use the UI to change the values. If you need to set and access custom data within your workflow, use [Workflow static data](cookbook/built-in-methods-and-variables-examples/getworkflowstaticdata.md).
+Workflows can read variables but can't change them. To change a value, edit it on the **Variables** tab. To store and update data within a workflow, use [workflow static data](cookbook/built-in-methods-and-variables-examples/getworkflowstaticdata.md).
 
 [^1]: In n8n, expressions allow you to populate node parameters dynamically by executing JavaScript code. Instead of providing a static value, you can use the n8n expression syntax to define the value using data from previous nodes, other workflows, or your n8n environment.
 

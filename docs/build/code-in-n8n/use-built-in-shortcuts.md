@@ -28,7 +28,7 @@ If code in the Code node throws `... is not a function`, or silently produces th
 All data transformation functions (the top-level helper functions listed in this section, such as `$if()` or `$jmespath()`) are only available in the expressions editor, not the Code node.
 {% endhint %}
 
-The [Cookbook](README.md) contains examples for some common tasks, including some [Code node only](cookbook/code-node/README.md) functions.
+The [Cookbook](cookbook/README.md) contains examples for some common tasks, including some [Code node only](cookbook/code-node/README.md) functions.
 
 ## In this section
 

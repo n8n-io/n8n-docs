@@ -193,8 +193,8 @@ Add the following JSON in the **JSON** field, with **Include Other Input Fields*
   "object": {
     "innerKey1": "new value",
     "innerKey2": "{{ $json.id }}",
-    "innerKey3": "{{ $json.name }}",
- }
+    "innerKey3": "{{ $json.name }}"
+  }
 }
 ```
 

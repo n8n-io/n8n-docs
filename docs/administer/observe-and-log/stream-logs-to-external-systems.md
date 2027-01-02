@@ -238,6 +238,10 @@ These six audit events record successful changes to providers and environments i
 
 To stream all six, subscribe your destination to `n8n.audit.promotions`. In **Instance settings** > **Log streaming** > **Events**, they appear in the **Audit** group.
 
+### Service account events
+
+n8n sends audit events when someone creates, changes, disables, or deletes a service account or one of its client secrets, and when a service account logs in or fails to. Refer to [Audit service account activity](../manage-users-and-access/service-accounts/secure-and-audit-service-accounts.md#audit-service-account-activity) for the event names and properties.
+
 ### Public API rate limit events
 
 {% hint style="info" %}

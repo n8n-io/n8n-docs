@@ -44,6 +44,8 @@ To add a user to a project:
 5. Check the [role type](../set-permissions-and-roles-rbac/understand-project-roles.md) and change it if needed.
 6. Select **Save**.
 
+Instance owners and instance admins can also add [service accounts](../service-accounts/create-and-manage-service-accounts.md#add-a-service-account-to-a-project) to a project. Service accounts appear in the member search with a **Service account** label.
+
 To remove a user from a project:
 
 1. Select the project.

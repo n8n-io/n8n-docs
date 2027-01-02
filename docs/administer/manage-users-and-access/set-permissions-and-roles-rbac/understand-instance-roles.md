@@ -54,6 +54,10 @@ n8n recommends that owners create a second account with the **Member** role for 
 | Add and remove users | ✅ | ✅ | ❌ | ❌ |
 | Access the n8n Cloud console | ✅ | ❌ | ❌ | ❌ |
 
+## Instance roles for service accounts
+
+A [service account](../service-accounts/README.md) has the **Member** role or a custom instance role. It can't have the **Owner**, **Admin**, or **Chat user** role.
+
 ## Assign an instance role <a href="#assign-an-instance-role" id="assign-an-instance-role"></a>
 
 Instance owners and instance admins can change a user's instance role.

@@ -43,6 +43,11 @@ n8n keeps the following visible:
 - **The logs panel** to display execution logs of individual nodes.
 - **The node creator panel.** The "Add a node" panel still opens from the canvas, repositioned to the top of the screen instead of below the header.
 
+## Translate the canvas-only editor
+
+n8n shows the editor in English by default. OEM customers can supply their own translation files and set each user's language through the public API. Refer to [Translate the canvas-only editor](deploy-n8n-in-canvas-only-mode/translate-the-canvas-only-editor.md).
+
 ## Related resources
 
 * [Configure n8n](./)
+* [Translate the canvas-only editor](deploy-n8n-in-canvas-only-mode/translate-the-canvas-only-editor.md)

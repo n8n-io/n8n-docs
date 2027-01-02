@@ -153,7 +153,7 @@ The launcher reads environment variables from runners container environment, and
 * Passing environment variables from the launcher's own environment to all runners (`allowed-env`)
 * Setting specific environment variables on specific runners (`env-overrides`)
 
-Which environment variables to pass and to set are defined in the [launcher config file](https://github.com/n8n-io/n8n/blob/master/docker/images/runners/n8n-task-runners.json) included in the runners image. This config file is located in the container at `/etc/task-runners.json`. To learn more about the launcher config file, refer to the [Config file documentation](https://github.com/n8n-io/task-runner-launcher/blob/main/docs/setup.md#config-file).
+The [launcher config file](https://github.com/n8n-io/n8n/blob/master/docker/images/runners/n8n-task-runners.json) defines which environment variables the launcher passes and sets. You can find it at `/etc/n8n-task-runners.json` in the runners container. To learn more about the launcher config file, refer to the [Config file documentation](https://github.com/n8n-io/task-runner-launcher/blob/main/docs/setup.md#config-file).
 
 The default launcher configuration file is locked down, but you can edit this file, for example, to allowlist first- or third-party modules. To customize the launcher configuration file, mount to this path:
 
@@ -165,38 +165,37 @@ path/to/n8n-task-runners.json:/etc/n8n-task-runners.json
 
 ### 1. Extend the `n8nio/runners` image <a href="#id-1-extend-the-n8niorunners-image" id="id-1-extend-the-n8niorunners-image"></a>
 
-You can extend the `n8nio/runners` image to add extra dependencies to the runners. You'll need at least `n8nio/runners:1.121.0` to do this.
+You can extend the `n8nio/runners` image from n8n 1.121.0. Create a `Dockerfile` with the following contents. Replace `3.6.5` with your n8n version:
 
 ```dockerfile
-FROM n8nio/runners:1.121.0
+FROM n8nio/runners:3.6.5
 USER root
 RUN cd /opt/runners/task-runner-javascript && pnpm add moment uuid
-RUN cd /opt/runners/task-runner-python && uv pip install numpy pandas
+RUN cd /opt/runners/task-runner-python && uv pip install six
 COPY n8n-task-runners.json /etc/n8n-task-runners.json
 USER runner
 ```
 
-You must also allowlist any first-party or third-party packages for use by the Code node. Do this by editing the configuration file `n8n-task-runners.json` to include the packages in your extended image.
+To allow the Code node to import these packages, copy `/etc/n8n-task-runners.json` from the matching runners image into the same folder as your `Dockerfile`. Merge the following settings into each runner's existing `env-overrides`. Don't replace the full file with this example.
 
 ```json
 {
-  "task-runners": [
-    {
-      "runner-type": "javascript",
-      "env-overrides": {
-        "NODE_FUNCTION_ALLOW_BUILTIN": "crypto",         // <-- allowlist Node.js builtin modules here
-        "NODE_FUNCTION_ALLOW_EXTERNAL": "moment,uuid",   // <-- allowlist third-party JS packages here
-      }
-    },
-    {
-      "runner-type": "python",
-      "env-overrides": {
-        "PYTHONPATH": "/opt/runners/task-runner-python",
-        "N8N_RUNNERS_STDLIB_ALLOW": "json",              // <-- allowlist Python standard library packages here
-        "N8N_RUNNERS_EXTERNAL_ALLOW": "numpy,pandas"     // <-- allowlist third-party Python packages here
-      }
-    }
-  ]
+	"task-runners": [
+		{
+			"runner-type": "javascript",
+			"env-overrides": {
+				"NODE_FUNCTION_ALLOW_BUILTIN": "crypto",
+				"NODE_FUNCTION_ALLOW_EXTERNAL": "moment,uuid"
+			}
+		},
+		{
+			"runner-type": "python",
+			"env-overrides": {
+				"N8N_RUNNERS_STDLIB_ALLOW": "json",
+				"N8N_RUNNERS_EXTERNAL_ALLOW": "six"
+			}
+		}
+	]
 }
 ```
 
@@ -205,15 +204,14 @@ You must also allowlist any first-party or third-party packages for use by the C
 * `N8N_RUNNERS_STDLIB_ALLOW`: comma-separated list of allowed Python standard library packages.
 * `N8N_RUNNERS_EXTERNAL_ALLOW`: comma-separated list of allowed Python packages.
 
+By default, you must also allow the modules that a Python package imports. For example, `pandas` imports `pytz`. See [`N8N_RUNNERS_ALLOW_TRANSITIVE_IMPORTS`](basic-configuration/use-environment-variables/task-runners.md#task-runner-environment-variables-python) for details.
+
 ### 2. Build your custom image <a href="#id-2-build-your-custom-image" id="id-2-build-your-custom-image"></a>
 
-For example, from the n8n repository root:
+Run this command in the folder that contains your `Dockerfile` and `n8n-task-runners.json`:
 
 ```bash
-docker buildx build \
-  -f docker/images/runners/Dockerfile \
-  -t n8nio/runners:custom \
-  .
+docker build -t n8nio/runners:custom .
 ```
 
 ### 3. Run the image <a href="#id-3-run-the-image" id="id-3-run-the-image"></a>
